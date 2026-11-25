@@ -1,6 +1,6 @@
 # Literature Review (Phase 0.2)
 
-Status: **DRAFT**. Search date: 2026-11-25.
+Status: **DRAFT** (revised in Phase 0-R1). Search dates: 2026-11-25 (Phase 0 and Phase 0-R1).
 
 ## Method and verification levels
 
@@ -16,7 +16,7 @@ Sources were found by web search and, for the most important ones, by reading th
 Nothing here was filled in from memory without a source. Entries with no verifiable DOI show the arXiv ID
 or the publisher URL. Gaps are written as "not verified".
 
-**Counts.** 31 sources identified; 25 V-FULL or V-META; 3 V-SECONDARY; 3 PARTIAL.
+**Counts (recounted in Phase 0-R1 from the entry tags).** 44 sources: 3 V-FULL, 38 V-META, 2 V-SECONDARY (L20, L24), 1 PARTIAL (L12). The Phase 0 report stated 25/3/3 for 31 sources; the tag-based recount for those 31 is 27 V-FULL/V-META, 2 V-SECONDARY, 2 PARTIAL (see ERRATA E-02).
 
 ---
 
@@ -78,7 +78,7 @@ or the publisher URL. Gaps are written as "not verified".
 - **Findings (abstract/summary):** large minority-class F1 gains on synthetic AML data. Reverse MP plus port numbering gives most of the gain.
 - **Relevance:** **direction-aware message passing is already established for AML graphs.** Directly limits our novelty claim for C1.
 
-### L09. Šafář, Pluskal, Veselý & Ryšavý, 2026 [PARTIAL]
+### L09. Šafář, Pluskal, Veselý & Ryšavý, 2026 [V-META; upgraded from PARTIAL in Phase 0-R1; full text not read]
 - **Title:** The Enemy of Reproducibility is Opacity: What's Inside the Elliptic Bitcoin Dataset (and Why It Is Wrong)
 - **Venue:** DFRWS USA 2026; Forensic Science International: Digital Investigation 57 (2026) 302124 (bibliographic data from a citing paper and the DFRWS program; DOI not yet confirmed).
 - **Content (from search summaries only; full text returned HTTP 403):** reverse-engineers the meaning of most Elliptic features. Reports that commonly used train/test splits are not properly isolated (temporal leakage, and addresses recurring across splits). Releases a tool that rebuilds a transparent dataset from raw blockchain data.
@@ -140,7 +140,7 @@ or the publisher URL. Gaps are written as "not verified".
   - Jumping knowledge is used.
 - **Datasets:** heterophilic and homophilic benchmarks. No financial data.
 - **Findings:** large gains on heterophilic graphs. Twice the parameters of the undirected counterpart. Many nodes have no in-edges (for example 62% on Chameleon).
-- **Relevance: decisive.** Dir-SAGE is **identical in structure to our "Direction-Aware GraphSAGE"**. Our reference model is therefore an existing method.
+- **Relevance: decisive.** Dir-SAGE is **identical in structure to this project's direction-aware reference model** (renamed Dir-SAGE in Phase 0-R1, D-02R). That reference model is therefore an existing method.
 
 ### L18. Gupta, Waghmare, Oberoi & Srivastava, 2025 [V-FULL, preprint]
 - **Title:** Flow Matters: Directional and Expressive GNNs for Heterophilic Graphs
@@ -218,9 +218,98 @@ or the publisher URL. Gaps are written as "not verified".
 
 ---
 
+## E. Targeted review added in Phase 0-R1 (robustness, reliability, adaptive aggregation, fraud)
+
+Search date: 2026-11-25. These sources are V-META unless marked. For most of them only abstracts, search summaries or snippets were read.
+
+### L32. Tang, Hua, Gao, Zhao & Li, 2023 [V-META]
+- **Title:** GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection
+- **Venue:** NeurIPS 2023 Datasets and Benchmarks. arXiv:2306.12251
+- **Dataset:** 10 datasets **including Elliptic** (confirmed from the repository's dataset list).
+- **Finding:** tree ensembles with simple neighbourhood aggregation outperform GNNs built for graph anomaly detection.
+- **Relevance:** independent support for strong tree baselines on Elliptic; motivates RQ1.
+
+### L33. Zhang & Zitnik, 2020 [V-META]
+- **Title:** GNNGuard: Defending Graph Neural Networks against Adversarial Attacks
+- **Venue:** NeurIPS 2020. arXiv:2006.08149
+- **Method:** cosine similarity between incident nodes' hidden representations is used to weight or prune edges, with layer-wise memory.
+- **Relevance:** closest prior work for **similarity-based reliability weighting**. Ours differs: input-space similarity, a channel-level direction gate, and evaluation under temporal shift.
+
+### L34. Jin, Derr, Wang, Ma, Liu & Tang, 2021 [V-META]
+- **Title:** Node Similarity Preserving Graph Convolutional Networks (SimP-GCN)
+- **Venue:** WSDM 2021. DOI 10.1145/3437963.3441735. arXiv:2011.09643
+- **Method:** adaptively balances graph structure and feature similarity. The exact node-wise mechanism was not read.
+- **Relevance:** node-adaptive reliance on structure versus features.
+
+### L35. Dou et al., 2020 [V-META]
+- **Title:** Enhancing Graph Neural Network-based Fraud Detectors against Camouflaged Fraudsters (CARE-GNN)
+- **Venue:** CIKM 2020. DOI 10.1145/3340531.3411903. arXiv:2008.08692
+- **Method:** **label-aware** similarity neighbour selector, RL-tuned thresholds, relation-wise aggregation.
+- **Caveat:** the authors' repository lists errata (Table 2 similarity values).
+- **Relevance:** fraud-domain neighbour reliability. Our proxies are deliberately label-free.
+
+### L36. Liu, Ao, Qin, Chi, Feng, Yang & He, 2021 [V-META]
+- **Title:** Pick and Choose: A GNN-based Imbalanced Learning Approach for Fraud Detection (PC-GNN)
+- **Venue:** WWW 2021, pp. 3168–3177. DOI 10.1145/3442381.3449989
+- **Relevance:** imbalance-aware neighbour selection in fraud graphs.
+
+### L37. Zeng, Lyu, Hu, Xia & Luo, 2024 [V-META]
+- **Title:** Mixture of Weak & Strong Experts on Graphs (Mowst)
+- **Venue:** ICLR 2024. arXiv:2311.05185
+- **Method:** a node-wise gate between an MLP and a GNN, driven by the **dispersion of the MLP's logits**.
+- **Relevance:** conceptually closest "neighbourhood-reliance gate". It is expert-level, not direction-channel-level.
+
+### L38. Liu, Nguyen & Fang, 2021 [V-META]
+- **Title:** Tail-GNN: Tail-Node Graph Neural Networks
+- **Venue:** KDD 2021, pp. 1109–1119. DOI 10.1145/3447548.3467276
+- **Relevance:** degree-conditioned neighbourhood handling for low-degree nodes; DEMO-Net is cited there as degree-specific.
+
+### L39. Bo, Wang, Shi & Shen, 2021 [V-META]
+- **Title:** Beyond Low-frequency Information in Graph Convolutional Networks (FAGCN)
+- **Venue:** AAAI 2021, 35(5):3950–3957. DOI 10.1609/aaai.v35i5.16514
+- **Method:** self-gating over low- and high-frequency signals during message passing.
+- **Relevance:** adaptive filtering.
+
+### L40. Jin, Ma, Liu, Tang, Wang & Tang, 2020 [V-META]
+- **Title:** Graph Structure Learning for Robust Graph Neural Networks (Pro-GNN)
+- **Venue:** KDD 2020. DOI 10.1145/3394486.3403049
+- **Relevance:** structural robustness by structure learning. A heavier alternative, out of scope.
+
+### L41. Zhu, Ponomareva, Han & Perozzi, 2021 [V-META]
+- **Title:** Shift-Robust GNNs: Overcoming the Limitations of Localized Graph Training Data (SR-GNN)
+- **Venue:** NeurIPS 2021. arXiv:2108.01099
+- **Relevance:** distribution shift between biased training labels and inference; relevant to label-selection bias (T05).
+
+### L42. DEDGAT, 2023 [V-META, snippet only; authors not verified]
+- **Title:** Dual Embedding of Directed Graph Attention Networks for Detecting Financial Risk
+- **Venue:** arXiv:2303.03933
+- **Method:** separate in- and out-neighbour attention with direction-specific transforms; financial risk application.
+- **Relevance:** directional attention in the financial domain; edge-level, with no node-wise channel gate seen.
+
+### L43. HU-GNN, 2025 [V-META, preprint, snippet only]
+- **Title:** Hierarchical Uncertainty-Aware Graph Neural Network
+- **Venue:** arXiv:2504.19820
+- **Method:** neighbour weighting by uncertainty and feature similarity.
+
+### L44. DPR-GM, 2026 [V-META, preprint, snippet only]
+- **Title:** Domain-Prior-Regularized Graph Modeling for Anomaly Detection in Cyber-Physical Systems
+- **Venue:** arXiv:2607.23197
+- **Method:** "CV-based node reliability weighting" on a weighted-GraphSAGE backbone.
+- **Relevance:** **name and terminology check.** The phrase "reliability weighting" is in use; no "RA-DirSAGE" was found.
+
+### Updates to earlier entries (Phase 0-R1)
+- **L09** is upgraded from PARTIAL to **V-META**:
+  - The VUT FIT institutional record confirms the authors (Šafář, Pluskal, Veselý, Ryšavý), *Forensic Science International: Digital Investigation* 57 (2026) 302124, and DOI 10.1016/j.fsidi.2026.302124.
+  - The abstract confirms: the training and testing splits are "not properly isolated"; the authors recover "almost all" feature meanings; an open-source tool is released.
+  - The institutional PDF (publicly served, no access control bypassed) was downloaded, but its text could not be reliably extracted with the standard library alone (embedded CID fonts). See the Phase 0-R1 report for the extraction outcome.
+  - **The specific leakage mechanisms remain unverified by us.**
+- **Dataset licence:** see DATASET_SPECIFICATION §2. This is not literature, but it was verified in the same pass.
+
+**Counts after Phase 0-R1:** see the Counts line at the top (44 sources). L42–L44 are V-META at snippet level only and must be read before citing.
+
 ## Synthesis
 
-**Closest works to the proposed model.** Dir-SAGE (L17), edGNN (L16), R-GCN with inverse relations (L15)
+**Closest works to the proposed models** (Phase 0 synthesis; extended for RA-DirSAGE in RELATED_METHODS_COMPARISON.md). Dir-SAGE (L17), edGNN (L16), R-GCN with inverse relations (L15)
 and reverse message passing for AML (L08) cover separate in/out aggregation. ACM-GNN (L21) covers node-wise
 adaptive mixing of an identity channel with neighbourhood channels. No searched paper was found that applies
 a node-wise softmax gate over self/in/out direction channels and evaluates it on Elliptic. The search was

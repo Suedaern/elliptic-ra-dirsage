@@ -3,50 +3,56 @@
 **Working title (EN):** Temporal Robustness and Direction-Aware Adaptive Graph Learning for Illicit Transaction Detection in Financial Networks
 **Working title (TR):** Finansal Ağlarda Yasa Dışı İşlem Tespiti için Zamansal Dayanıklılık ve Yön Duyarlı Adaptif Çizge Öğrenimi
 
-> **Status: PHASE 0 (research design), DRAFT / PENDING_APPROVAL.**
-> No code, no dataset, no experiments yet. Every protocol in `docs/` and `configs/` is a draft until the user approves it.
+> **Status: PHASE 0-R1 (research design revision), DRAFT / PENDING_APPROVAL.**
+> No dataset, no model code, no experiments yet. All protocols are drafts until the user approves them.
 
 ## What this project is
 
-A graduate AI course project that will become an IEEE-format conference paper. The task is
-**supervised binary node classification** on the Elliptic Bitcoin transaction graph
-(positive class = illicit, negative = licit, unknown nodes excluded from loss and metrics).
+A graduate AI course project, to be written up as an IEEE-format conference paper.
 
-The project is a test-locked, controlled empirical study. It asks:
+- **Task:** supervised binary node classification on the Elliptic Bitcoin transaction graph. The positive class is illicit; unknown nodes are excluded from the loss and the metrics.
+- **Research direction:** reliability-aware directional message passing under temporal distribution shift and structural perturbations.
+- **Research questions:**
+  - **RQ1** topology utility beyond local and precomputed features;
+  - **RQ2** directional and gated aggregation;
+  - **RQ3** reliability-conditioned gating versus a reliability-input control;
+  - **RQ4** inference-time structural robustness;
+  - **RQ5** temporal robustness.
+- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE (working name) and the RI-DirSAGE-G control.
+- **Novelty position:**
+  - Dir-SAGE is an existing method (Rossi et al., 2023).
+  - Dir-SAGE-G and RA-DirSAGE are incremental combinations of existing mechanisms.
+  - The main contribution is the controlled, test-locked evaluation (docs/NOVELTY_ASSESSMENT.md).
 
-- whether graph learning helps beyond strong tabular baselines under a chronological split (RQ1);
-- where any gain comes from: local features, pre-aggregated features, or message passing (RQ2);
-- whether modelling edge direction separately helps (RQ3);
-- whether node-wise gating of self/incoming/outgoing channels helps (RQ4);
-- how models degrade over time (RQ5), with class-imbalance handling (RQ6) and at what cost (RQ7).
+## Data licence
 
-The novelty assessment (`docs/NOVELTY_ASSESSMENT.md`) found that the direction-aware model is already
-published (Dir-SAGE, Rossi et al., 2023) and that node-wise softmax channel mixing exists (ACM-GNN,
-Luan et al., 2022). The proposed gated model is therefore positioned as an **incremental architectural
-adaptation** inside a **controlled empirical study**, pending user approval.
+The Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0**, according to Kaggle's public API metadata
+(user confirmation pending; docs/DATASET_SPECIFICATION.md §2). Raw data, processed data and dataset-derived
+artifacts are **not** redistributed in this repository. The licence for this repository's source code is a separate
+decision (not yet chosen).
 
 ## Documentation map
 
 | File | Content |
 |---|---|
-| `docs/PROJECT_SCOPE.md` | Scope, contributions (as re-assessed), out-of-scope items |
-| `docs/ENVIRONMENT_REPORT.md` | Verified hardware/software audit |
-| `docs/LITERATURE_REVIEW.md` | Verified sources with per-paper notes |
-| `docs/NOVELTY_ASSESSMENT.md` | Novelty matrix and recommended framing |
+| `docs/PROJECT_SCOPE.md` | Scope, contributions, optional and out-of-scope items |
+| `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the Phase 1 installation plan |
+| `docs/LITERATURE_REVIEW.md` | 44 sources with verification levels |
+| `docs/NOVELTY_ASSESSMENT.md` | Novelty matrix and safe contribution claims |
+| `docs/RELATED_METHODS_COMPARISON.md` | Feature-by-feature comparison of RA-DirSAGE with its closest methods |
 | `docs/RESEARCH_PROTOCOL.md` | RQs, hypotheses, splits, test lock, leakage, fairness |
-| `docs/DATASET_SPECIFICATION.md` | Dataset facts, feature sets, unknown-node policy, integrity checks |
-| `docs/MODEL_DESIGN.md` | The eight model families and the controls |
-| `docs/EXPERIMENT_MATRIX.md` | Experiment groups, run counts, MVP vs extended scope |
-| `docs/STATISTICAL_ANALYSIS_PLAN.md` | Metrics, undefined-metric policy, temporal block bootstrap |
+| `docs/DATASET_SPECIFICATION.md` | Dataset facts, licence, feature sets, entity-overlap limits |
+| `docs/MODEL_DESIGN.md` | Model equations, reliability proxies, controls |
+| `docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md` | Inference-time perturbation protocol (P1, P2) |
+| `docs/EXPERIMENT_MATRIX.md` | Experiment groups and the training/evaluation budget |
+| `docs/STATISTICAL_ANALYSIS_PLAN.md` | Metrics, primary family PF1–PF7, hierarchical bootstrap |
 | `docs/THREATS_TO_VALIDITY.md` | Risk register |
 | `docs/REPRODUCIBILITY.md` | Metadata, ledger, artifact policy |
-| `docs/PHASE_PLAN.md` | Phases 0 to 11 |
-| `docs/ACCEPTANCE_CRITERIA.md` | Acceptance criteria for every phase |
-| `docs/DECISION_LOG.md` | Decisions made or pending |
-| `docs/ERRATA.md` | Protocol deviations and errors |
-| `docs/PHASE_0_REPORT.md` | Phase 0 completion report |
-| `configs/protocols/research_protocol_draft.yaml` | Machine-readable protocol draft |
-| `configs/experiments/experiment_matrix_draft.yaml` | Machine-readable experiment matrix draft |
+| `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and their acceptance criteria |
+| `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` | Phase reports |
+| `configs/protocols/research_protocol_draft.yaml` · `configs/experiments/experiment_matrix_draft.yaml` | Machine-readable drafts |
+| `scripts/validate_docs.py` | Documentation consistency validator (`python scripts/validate_docs.py`) |
 
 ## Ground rules
 

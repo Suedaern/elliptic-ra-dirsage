@@ -1,0 +1,127 @@
+# Structural Robustness Protocol (synthetic, inference-time)
+
+Status: **DRAFT / PENDING_APPROVAL** (added in Phase 0-R1). Serves RQ4. Experiment ID: **E5-ROB**.
+
+## 1. Scope
+
+This experiment measures how much trained GNNs degrade when the **graph given at inference** is perturbed in a
+controlled, synthetic way. It is an **inference-time structural robustness** test:
+
+- Models are trained once, on **clean** development graphs (fold F3: steps 1–28).
+- Models are evaluated on clean and on perturbed versions of the evaluated snapshots.
+  - During development: validation snapshots 29–34.
+  - Phase 9 only: the locked test snapshots 35–49.
+- There is **no** retraining per perturbation level, **no** threshold re-tuning per condition, and **no** test-time adaptation.
+- Training-time corruption and adversarial training are out of scope unless the user approves them.
+
+These perturbations are synthetic. They are not adversarial attacks and are not claimed to model real-world graph errors.
+
+## 2. Feature set
+
+The primary experiment uses **LOCAL** features only (time index excluded, D-03). FULL features contain statistics
+pre-aggregated over the *original* neighbourhood (L01). Perturbing the graph while keeping those statistics would
+mix clean and corrupted structural information. FULL robustness runs are **optional** and inference-only (no extra training).
+
+## 3. Perturbation types
+
+All perturbations act **within one snapshot** at a time. They never create cross-snapshot edges. Every node of
+the snapshot (labelled and unknown) can be an endpoint, because unknown nodes are part of the message-passing graph.
+
+### P1: random directed edge deletion
+- Given the directed edge set E_t of snapshot t and a level ρ, remove k_t = round(ρ · |E_t|) edges, sampled
+  uniformly without replacement.
+- **Realised ratio** = k_t / |E_t|. It differs from ρ only by rounding, and is reported.
+- Degrees decrease, so the degree-based reliability proxies change. This is intended: P1 tests whether models
+  cope with missing information.
+
+### P2: degree-preserving directed rewiring (primary)
+- Directed double-edge swap: pick two distinct edges (a→b) and (c→d) uniformly and replace them with (a→d) and (c→b).
+- A swap is rejected if it would create a self-loop (a = d or c = b), or an edge already present in the current
+  edge set (no duplicates).
+- Every accepted swap keeps **each node's in-degree and out-degree exactly**.
+- **Target:** at least ⌈ρ · |E_t|⌉ original edges are no longer present.
+- **Realised ratio** ρ̂_t = |E_t \ E'_t| / |E_t|. Each accepted swap can remove up to 2 original edges, and later
+  swaps can restore earlier ones, so ρ̂_t ≠ ρ in general.
+- Swapping stops when ρ̂_t ≥ ρ, or after A_max = 100 · |E_t| attempts. **Snapshots that do not reach the target are
+  reported, never silently accepted.** Hub-dominated or very small snapshots may not reach it.
+- **Verification:** the in- and out-degree vector of every node equals the clean one (exact assertion), there are
+  no self-loops or duplicates, and every endpoint lies in V_t.
+
+### Levels
+ρ ∈ {0 (clean), 0.10, 0.25, 0.50}. Six perturbed conditions in total (two types × three non-zero levels).
+
+## 4. Determinism and manifests
+
+- Perturbation seeds: **R = 3 realisations**, with base seeds {101, 202, 303}.
+- The per-snapshot generator is `numpy.random.default_rng(SeedSequence([base_seed, type_id, int(1000·ρ), t]))`.
+  The same graph is therefore produced on every run and machine (same numpy version).
+- **Identical perturbed graphs are given to all compared models.** Graphs are generated once, stored under
+  `artifacts/perturbations/`, and loaded by hash.
+- The original graphs are never modified in place. The clean edge index is read-only, and a test checks it is
+  unchanged after perturbation.
+- Manifest `artifacts/manifests/perturbations.json`, one entry per (type, ρ, seed, t), with fields:
+  `edge_hash` (SHA-256 of the sorted int64 edge array), `n_edges`, `realised_ratio`, `target_reached`,
+  `degree_check` (P2), `self_loops = 0`, `duplicates = 0`.
+- Perturbed **test** graphs (steps 35–49) are generated only after Phase 9 authorisation. The generator code and the
+  seeds are frozen beforehand.
+
+## 5. Topology-dependent inputs
+
+All topology-dependent quantities are **recomputed** on every perturbed graph:
+- neighbourhood means;
+- availability masks;
+- the RA-DirSAGE reliability proxies (degrees, similarities);
+- the undirected graph for GraphSAGE (symmetrised from the perturbed directed graph).
+
+Scalers for the reliability proxies stay the ones fitted on the clean training fold. Proxies outside the training
+range are **not** clipped; their range is reported.
+
+## 6. Models evaluated
+
+GNNs trained on clean LOCAL F3 graphs, with all 5 seeds each:
+
+| Model | Description |
+|---|---|
+| GraphSAGE | undirected reference |
+| Dir-SAGE | direction-aware reference |
+| Dir-SAGE-G | node-specific gated directional aggregation |
+| RA-DirSAGE | reliability-aware gated candidate |
+| RI-DirSAGE-G | reliability-input control |
+
+MLP, RF and XGBoost do not use the graph, so they are **flat reference lines**. They are not re-evaluated.
+
+## 7. Thresholds
+
+Thresholds τ_F1 and τ_lowFPR are frozen from the **clean validation** predictions. They are applied unchanged
+under every perturbation, so the realised FPR under perturbation is part of the result.
+
+## 8. Metrics
+
+- **Primary robustness metric (pre-registered): RDA, Robustness Degradation Area, under P2.**
+  - AUPC = (1/0.5) ∫₀^0.5 AP(ρ) dρ, the trapezoidal rule over ρ ∈ {0, 0.1, 0.25, 0.5}, with AP(ρ) averaged over the R realisations.
+  - RDA = AP(0) − AUPC, the average AP lost over the perturbation range. Lower RDA means more robust.
+  - **RDA can be negative** if perturbed graphs give higher AP. That is reported as a finding (cf. L10), not as an error.
+- **Secondary:**
+  - clean AP;
+  - perturbed AP per level;
+  - absolute degradation AP(0) − AP(ρ);
+  - relative degradation (AP(0) − AP(ρ)) / AP(0), only if AP(0) ≥ 2× the illicit prevalence (otherwise not reported);
+  - worst-condition AP (minimum over the six conditions);
+  - illicit F1 and realised FPR at the frozen thresholds;
+  - RDA under P1.
+- **Gate diagnostics (descriptive):** change in mean α_self/α_in/α_out between clean and perturbed graphs, per
+  degree bin. **Not evidence of causal robustness.**
+- No assumption that performance falls monotonically with ρ. Non-monotone curves are reported as observed.
+
+## 9. Statistics
+
+See STATISTICAL_ANALYSIS_PLAN §6.
+- Model seeds: probability-averaged into a seed ensemble.
+- Perturbation realisations: metrics are averaged over the R = 3 realisations (fixed Monte-Carlo replicates, not independent observations).
+- Inference: paired time-step bootstrap of ΔRDA between models, with identical realisations for both models.
+
+## 10. Cost
+
+0 additional training runs. Inference-only evaluations (development, on validation):
+5 models × 5 seeds × 6 conditions × 3 realisations = **450**. The same number again on test in Phase 9.
+Graph generation: 6 conditions × 3 realisations × 6 validation snapshots (development).

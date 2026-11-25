@@ -1,5 +1,7 @@
 # FAZ 0 Tamamlanma Raporu
 
+> **Not (FAZ 0-R1):** Bu rapor tarihsel kayıt olarak korunmuştur. Araştırma kapsamı, modeller, bütçe ve istatistik planı FAZ 0-R1'de revize edildi; güncel durum için [PHASE_0_R1_REPORT.md](PHASE_0_R1_REPORT.md) belgesine bakınız. Bu rapordaki literatür sayımı düzeltildi (ERRATA E-02).
+
 Tarih: 2026-11-25 · Kapsam: yalnızca FAZ 0 (araştırma tasarımı ve ortam denetimi)
 
 ## 1. Genel durum: **PARTIAL**

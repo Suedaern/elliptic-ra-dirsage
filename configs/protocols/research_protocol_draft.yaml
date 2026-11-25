@@ -1,106 +1,107 @@
-# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md
+# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md (revised in Phase 0-R1)
 status: PENDING_APPROVAL
-version: 0.1.0-draft
+version: 0.2.0-draft
 date: "2026-11-25"
 frozen: false
+supersedes: "0.1.0-draft (commit 1096794)"
 
 task:
   type: supervised_binary_node_classification
   positive_class: illicit
   negative_class: licit
-  unknown_nodes:
-    in_loss: false
-    in_metrics: false
-    in_message_passing: true
-    pseudo_labels: false
-  claim_scope: snapshot_level_retrospective   # not real-time
+  unknown_nodes: {in_loss: false, in_metrics: false, in_message_passing: true, in_proxies: true, pseudo_labels: false}
+  research_direction: reliability_aware_directional_message_passing_under_temporal_shift_and_structural_perturbation
+  claim_scope:
+    - chronological_snapshot_generalization
+    - retrospective_transaction_classification
+  excluded_claims:
+    - entity_disjoint_generalization
+    - strict_real_time_detection
 
 dataset:
   name: elliptic_bitcoin
   source: "kaggle:ellipticco/elliptic-data-set"
-  license_verified: false
-  expected:
-    nodes: 203769
-    edges: 234355
-    feature_columns: 166        # L10 reports 165; verify in Phase 2
-    time_steps: 49
-    licit: 42019
-    illicit: 4545
-    unknown: 157205
-    cross_time_edges: 0
+  acquisition: manual_phase2
+  downloaded: false
+  license:
+    name: "CC BY-NC-ND 4.0"
+    evidence: kaggle_public_api_metadata_2026-11-25
+    status: verified_pending_user_confirmation
+    redistribution_allowed: false
+  expected: {nodes: 203769, edges: 234355, feature_columns: 166, time_steps: 49, licit: 42019, illicit: 4545, unknown: 157205, cross_time_edges: 0}
+  entity_identifiers_available: unknown_expected_false
 
 feature_sets:
   decision_ref: D-03
-  definitions:
-    LOCAL: {includes_time: true, columns: "time + 93 local", count_expected: 94}
-    LOCAL_NO_TIME: {includes_time: false, columns: "93 local", count_expected: 93}
-    FULL: {includes_time: true, columns: "time + 93 local + aggregated", count_expected: 166}
-    FULL_NO_TIME: {includes_time: false, columns: "93 local + aggregated", count_expected: 165, proposed_addition: true}
-  primary_option_a: [LOCAL, FULL]                    # as in master instruction
-  primary_option_b: [LOCAL_NO_TIME, FULL_NO_TIME]    # recommended
-  topology_primary: local_variant
+  model_inputs_exclude: [txId, time_step]
+  primary:
+    LOCAL: {columns: "93 non-time local features", count_expected: 93}
+    FULL: {columns: "93 local + aggregated", count_expected: 165}
+  optional_sensitivity:
+    LOCAL_T: {columns: "LOCAL + time_step", count_expected: 94}
+    FULL_T: {columns: "FULL + time_step", count_expected: 166}
+  topology_and_robustness_primary: LOCAL
 
 splits:
-  development_steps: [1, 34]
   test_steps: [35, 49]
   test_locked: true
   folds:
-    - {id: F1, train: [1, 16], val: [17, 22]}
-    - {id: F2, train: [1, 22], val: [23, 28]}
-    - {id: F3, train: [1, 28], val: [29, 34]}
-  final_training:
-    decision_ref: D-04
-    option_a: {train: [1, 28], early_stopping_and_threshold: [29, 34], retrain: false}
-    option_b: {train: [1, 34], epochs: fixed_from_folds, threshold_from: F3_val, retrain: true}
-    recommended: option_a
+    - {id: F1, train: [1, 16], val: [17, 22], use: [hpo]}
+    - {id: F2, train: [1, 22], val: [23, 28], use: [hpo]}
+    - {id: F3, train: [1, 28], val: [29, 34], use: [hpo, final_checkpoints, early_stopping, thresholds]}
+  final_policy: {decision_ref: D-04, status: approved, train: [1, 28], val: [29, 34], retrain_on_1_34: false}
+  secondary_stratification: {pre: [35, 42], post: [43, 49], source: L01}
+
+model_selection:
+  selection_seed: 42
+  final_seeds: [42, 123, 2026, 3407, 5678]
+  objective: mean_pooled_val_ap_over_F1_F2_F3
+  tie_rule: {tolerance: 0.002, prefer: [fewer_params, lower_lr]}
+  reuse_seed42_f3_checkpoint: true
+  hpo_feature_set: LOCAL
+  full_inherits_local_config: true
+  shared_gnn_config_list: true
 
 test_lock:
   mechanism: token_required_fail_closed
   authorization_file: artifacts/manifests/test_authorization.json
-  allowed_before_phase9:
-    - structural_integrity_checks
-    - aggregate_label_counts_per_step   # D-07
-  forbidden_before_phase9:
-    - hpo
-    - model_selection
-    - early_stopping
-    - threshold_selection
-    - feature_selection
-    - architecture_development
-    - calibration_fit
-    - scaler_fit
-    - class_weight_fit
-    - model_scoring
+  allowed_before_phase9: [structural_integrity_checks, aggregate_label_counts_per_step]
+  forbidden_before_phase9: [hpo, model_selection, early_stopping, threshold_selection, feature_selection, architecture_development, calibration_fit, scaler_fit, proxy_scaler_fit, class_weight_fit, shift_reference, perturbation_generation, model_scoring]
   campaigns_allowed: 1
 
 preprocessing:
-  scaler: standard
-  scaler_fit_scope: fold_train_snapshots_all_nodes   # D-06
+  feature_scaler: {type: standard, fit_scope: fold_train_snapshots_all_nodes}
+  proxy_scaler: {type: standard, fit_scope: fold_train_snapshots_all_nodes_clean_graph, clip: false}
   class_weight_scope: fold_train_labelled_nodes
-  undirected_construction: {symmetrize: true, deduplicate: true, self_loops: only_if_required}
+  undirected_construction: {symmetrize: true, deduplicate: true, self_loops: false}
+
+reliability_proxies:
+  decision_ref: D-15
+  core: [log1p_in_degree, log1p_out_degree, mean_cosine_in, mean_cosine_out]
+  optional: [dispersion_in, dispersion_out]
+  computed_on: standardized_model_input_features
+  label_free: true
+  static_precomputed: true
+  recompute_on_perturbation: true
+  empty_neighborhood_value: 0
+  cosine_eps: 1.0e-8
 
 training:
-  seeds: [42, 123, 2026, 3407, 5678]
-  deterministic_models_single_run: [lr]
-  early_stopping: {metric: val_ap, patience: 30, max_epochs: 300, restore_best: true, to_be_frozen_in: phase6}
   default_loss: weighted_bce
+  early_stopping: {metric: val_ap, to_be_frozen_in: phase6}
   mixed_precision: false
 
-hpo:
-  objective: mean_val_ap_over_folds
-  seed: 42
-  trials_per_model_featureset: 20     # D-10
-  sampler: optuna_tpe_seeded
-  log_failed_trials: true
-  space_frozen_in: phase6
-
 thresholds:
-  - {name: default, value: 0.5}
-  - {name: f1_opt, source: validation}
-  - {name: low_fpr, source: validation, target_fpr: 0.01}   # D-08
+  source: clean_F3_validation_seed_ensemble
+  points:
+    - {name: default, value: 0.5}
+    - {name: f1_opt}
+    - {name: low_fpr, target_fpr: 0.01}
+  retune_per_perturbation: false
 
 metrics:
   primary: average_precision_stepwise
+  robustness_primary: {name: RDA, perturbation: P2}
   not_reported: trapezoidal_pr_auc
   secondary: [f1_illicit, precision, recall, roc_auc, mcc, balanced_accuracy, fpr, confusion_matrix]
   operational: [recall_at_low_fpr, test_fpr_at_frozen_threshold, fp_per_1000_licit]
@@ -110,14 +111,12 @@ metrics:
 statistics:
   resampling_unit: time_step
   bootstrap: {type: paired_timestep, B: 10000, ci: 0.95}
-  robustness: {type: moving_block, block_length: 3}
-  seed_handling: probability_average_ensemble
+  sensitivity: {type: moving_block, block_length: 3}
+  model_seed_handling: probability_average_ensemble
+  perturbation_realization_handling: metric_average_fixed_replicates
   multiple_comparison: holm
-  primary_family: [P1, P2, P3, P4, P5, P6]
-  stratification: {pre: [35, 42], post: [43, 49]}
+  primary_family: [PF1, PF2, PF3, PF4, PF5, PF6, PF7]
 
 profiling:
-  gpu_warmup_iters: 10
-  gpu_sync: true
-  repetitions: 30
-  report: [train_wallclock, inference_wallclock, latency, throughput, peak_rss, peak_gpu_allocated, peak_gpu_reserved, params, checkpoint_size]
+  during_training: [wallclock, peak_rss, peak_gpu_allocated, peak_gpu_reserved]
+  inference_benchmark: {warmup: 10, sync: true, repetitions: 30}

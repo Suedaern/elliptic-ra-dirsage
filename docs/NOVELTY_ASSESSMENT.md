@@ -1,83 +1,104 @@
-# Novelty Assessment (Phase 0.3)
+# Novelty Assessment
 
-Status: **PENDING_APPROVAL**. The final scope of the novelty claims is decided by the user.
+Status: **PENDING_APPROVAL** (revised in Phase 0-R1). The Phase 0 version, at commit `1096794`, assessed only
+Dir-SAGE-G. This version adds RA-DirSAGE. Detailed per-feature comparison: RELATED_METHODS_COMPARISON.md.
 
-## 1. The proposed model compared with its closest relatives
+## 1. Models assessed
 
-Per layer, with `h_v` the node state:
+| Model | Short description | Category |
+|---|---|---|
+| GraphSAGE | L13 | **Existing method** |
+| Dir-SAGE | = Dir-SAGE of L17 (also edGNN L16, R-GCN with inverse relations L15, reverse MP L08) | **Existing method** |
+| Dir-SAGE-G | Dir-SAGE + node-wise masked-softmax mixing of self/in/out channels (ACM-style, L21) | **Incremental architectural adaptation** (existing mechanism in a different channel setting) |
+| RA-DirSAGE | Dir-SAGE-G whose gate also takes label-free, direction-specific neighbourhood proxies (log-degree, input-space cosine similarity) | **Incremental architectural adaptation**; potentially novel *combination*, with insufficient evidence for a stronger claim |
 
-| Model | Self term | In-neighbours | Out-neighbours | Combination |
-|---|---|---|---|---|
-| GraphSAGE (L13), mean, undirected | `W_self h_v` | merged | merged | sum / concat, fixed |
-| R-GCN (L15) with relations {fwd, inv} | `W_0 h_v` | `W_inv` sum (normalised) | `W_fwd` sum (normalised) | fixed sum |
-| edGNN (L16) | yes | separate W | separate W | fixed sum |
-| **Dir-SAGE (L17)** | `Ω h_v` | `W_in · mean` | `W_out · mean` | fixed sum; optional *global scalar* α, grid-searched |
-| Reverse MP for AML (L08) | yes | separate | separate | fixed (MPNN combine) |
-| ACM-GNN (L21) | identity channel | low-pass channel (undirected) | high-pass channel (undirected) | **node-wise adaptive mixing** |
-| Dir-Poly (L18) | yes | directed GAT | directed GAT | feature-wise sigmoid gate; per-layer β; no softmax over directions |
-| **DA-Gated GraphSAGE (ours)** | `W_self h_v` | `W_in · mean` | `W_out · mean` | **node-wise masked softmax over {self, in, out}** |
+## 2. Novelty matrix (updated)
 
-Our "Direction-Aware GraphSAGE" is **Dir-SAGE**. "DA-Gated GraphSAGE" is **Dir-SAGE with ACM-style node-wise
-channel mixing, where the channels are directions instead of frequency bands**, plus masking of empty
-neighbourhoods.
+| # | Dimension | Closest prior work | Category |
+|---|---|---|---|
+| N1 | Separate in/out aggregation | L15, L16, L17, L08, L42 | Existing method |
+| N2 | Separate self channel | L13, L17, L22 | Existing method |
+| N3 | Node-wise adaptive channel mixing | L21 (ACM), L37 (Mowst, expert level), L23 | Existing method in a different setting |
+| N4 | N3 over direction channels | L17 + L21 | Incremental architectural adaptation |
+| N5 | Masking of empty direction channels in the gate | L17 (implicit zero aggregation) | Incremental (engineering detail) |
+| N6 | Degree as a conditioning signal | L38 (Tail-GNN), DEMO-Net (cited in L38) | Existing method in a different setting |
+| N7 | Feature similarity as a reliability signal | L33 (GNNGuard, hidden-state cosine, edge-level), L34 (SimP-GCN), L35 (CARE-GNN, label-aware), L43 | Existing method in a different setting |
+| N8 | Dispersion as a gating signal | L37 (logit dispersion) | Existing method in a different setting (optional in our design) |
+| N9 | **Label-free, direction-specific proxies conditioning a node-wise self/in/out gate** | none found with this exact form | **Potentially novel combination; insufficient evidence** (limited search; ACM's exact gate inputs not read) |
+| N10 | Reliability-input vs reliability-gate control (C7) | general ablation practice | Experimental contribution |
+| N11 | Inference-time directed perturbation (deletion; in/out-degree-preserving rewiring) on Elliptic | L10 (undirected edge shuffling at training time); L33/L40 (adversarial robustness on citation graphs) | Methodological contribution (incremental) |
+| N12 | Combining temporal shift with structural perturbation on a directed financial graph | L10 (temporal + shuffle, undirected) | Experimental contribution |
+| N13 | Test-locked protocol; time-step bootstrap; hierarchical seed/realisation handling | L25, L26, L31 | Methodological contribution |
+| N14 | Gate behaviour under perturbation and over time (descriptive) | L21 analyses mixing weights on generic benchmarks | Potentially novel (descriptive, domain-specific) |
 
-## 2. Novelty matrix
+## 3. Answers to the seven questions
 
-Categories: Existing method · Existing method in a different setting · Incremental architectural adaptation ·
-Experimental contribution · Methodological contribution · Potentially novel contribution · Insufficient evidence.
+1. **Has RA-DirSAGE been proposed in the same mathematical form?** Not in any work found. No searched paper feeds
+   label-free degree and similarity descriptors per direction into a node-wise softmax gate over separate
+   self/in/out transforms. The search was targeted, not exhaustive (no Scopus or IEEE Xplore full-text search), and
+   ACM-GNN's (L21) exact gate inputs were not read. **Absence is not established.**
+2. **Is it an existing model under a new name?** No single existing model matches it. However, **every component
+   exists**:
+   - the channel structure: Dir-SAGE (L17);
+   - node-wise channel mixing: ACM (L21);
+   - similarity or degree used as reliability signals: GNNGuard (L33), SimP-GCN (L34), Tail-GNN (L38), Mowst (L37).
+   It is a **recombination**.
+3. **Is the architectural difference defensible?** Only narrowly. It conditions *channel-level, direction-specific*
+   reliance on *explicit, label-free* descriptors. GNNGuard weights edges, Mowst gates whole experts, and ACM mixes
+   frequency channels. That is a real but small difference.
+4. **Is it an incremental architectural contribution?** Yes, at most. It must be presented as such.
+5. **Does the originality come mainly from the experimental protocol?** Yes. The stronger contribution is the
+   controlled question:
+   - real vs rewired topology;
+   - direction;
+   - gating;
+   - reliability-in-gate vs reliability-as-input;
+   - inference-time structural perturbation crossed with temporal shift on a directed financial graph;
+   - all under a test-locked protocol with step-level statistics.
+6. **How does this complement Maganti 2026 (L10)?** L10 (a preprint) reports that, under its protocol, RF beats all
+   GNNs and that shuffled edges beat the real graph. Its setting:
+   - undirected graphs, with training-time shuffling;
+   - F1 as the primary metric;
+   - a row-level bootstrap.
 
-| # | Dimension | Closest prior work | Category | Notes |
-|---|---|---|---|---|
-| N1 | Separate incoming/outgoing aggregation | L15, L16, L17, L08 | **Existing method** | Dir-SAGE is the same structure. L08 already applies it to AML graphs. |
-| N2 | Separate self-information channel | L13, L17 (Ω), L22 | **Existing method** | Standard. |
-| N3 | Node-specific adaptive gating over channels | L21 (ACM), L23 (head gates) | **Existing method in a different setting** | ACM mixes identity/low/high-pass channels node-wise. |
-| N4 | N3 applied to direction channels (self/in/out) | L17 + L21 | **Incremental architectural adaptation** | No exact match found in the searched literature. The search was limited, so the absence of such work is not established. |
-| N5 | Missing-neighbourhood masking in the gate | L17 (zero aggregation for nodes without in-edges) | **Incremental architectural adaptation** | Engineering detail. Worth testing, but not a headline claim. |
-| N6 | Directed GNN on Elliptic specifically | L08 (synthetic AML), L10 (undirected), L11 (undirected) | **Insufficient evidence** | We found no Dir-SAGE results on Elliptic. Possible empirical gap; must not be called "first". |
-| N7 | Temporal generalisation evaluation on Elliptic | L01, L10 | **Existing method** (as a setting) | Our addition is the protocol: test lock, rolling-origin validation, temporal-block statistics. |
-| N8 | Local versus aggregated feature isolation | L01 (AF vs LF), L10 | **Existing method** | Our addition is crossing it with topology randomisation. |
-| N9 | Topology randomisation control | L10 (undirected edge shuffling) | **Methodological contribution (incremental)** | Ours: per-snapshot, directed, in/out-degree-preserving, with LOCAL features held fixed. |
-| N10 | Parameter-matched and uniform-fusion ablation of the gate | general practice | **Experimental contribution** | Isolates gating from capacity. Rare in this domain, not new in ML. |
-| N11 | Gate behaviour analysis (degree/class/time/error) | L21 analyses mixing weights on generic benchmarks | **Potentially novel contribution** (descriptive, domain-specific) | Value depends on the results. Descriptive only, not causal. |
-| N12 | Test-locked, pre-registered, block-bootstrap evaluation | L25, L26, L31 | **Methodological contribution** | Contrasts with row-level bootstrap in L10. |
+   This study:
+   - (i) tests whether the topology finding **replicates** under a different protocol: directed graphs, a
+     degree-preserving rewiring control (E2-TOPO), AP, and step-level CIs;
+   - (ii) separates training-time topology utility (RQ1) from inference-time robustness (RQ4);
+   - (iii) tests whether a model that can **down-weight neighbourhood channels per node** reduces any harm (RQ3–RQ4).
 
-## 3. Defensible academic contributions (recommended framing)
+   A non-replication would also be informative.
+7. **Contribution claims safe for a strong conference paper** (wording to be adjusted to the results):
+   - "We present a test-locked, controlled evaluation of directional and gated message passing for illicit
+     transaction classification on Elliptic, separating local features, precomputed neighbourhood features,
+     real vs degree-preserving rewired topology, edge direction, and adaptive fusion."
+   - "We evaluate a reliability-conditioned variant of directional gating (RA-DirSAGE), an incremental combination
+     of Dir-SAGE and node-wise channel mixing conditioned on label-free neighbourhood descriptors, against a control
+     that supplies the same descriptors as input features."
+   - "We introduce an inference-time structural perturbation protocol (directed edge deletion, in/out-degree-
+     preserving rewiring) and report robustness jointly with temporal degradation, using step-level paired
+     bootstrap inference."
+   - "We report negative results where present."
 
-1. **Controlled empirical study (primary contribution).** Under a fixed chronological protocol with a
-   locked test set, we separate the contributions of local features, pre-aggregated features, real versus
-   degree-preserving randomised directed topology, edge direction and adaptive fusion, against strong
-   tabular baselines (RQ1–RQ3, RQ5).
-2. **Capacity-controlled evaluation of node-wise direction gating (secondary contribution).** An
-   ACM-style gate applied to Dir-SAGE's direction channels, tested against uniform fusion and a
-   parameter-matched control (RQ4). Presented as an *adaptation*, with negative results reported as such.
-3. **Descriptive gate analysis (tertiary contribution).** How learned self/in/out weights relate to degree,
-   class, time and error type (C4).
-4. **Evaluation methodology.** Temporal-block uncertainty, an undefined-metric policy, validation-frozen
-   operating thresholds, and an explicit snapshot-level versus real-time distinction.
+   **Not safe:**
+   - "first", "novel architecture", "state of the art";
+   - "solves harmful topology";
+   - "reliability" presented as validated;
+   - entity-disjoint or real-time generalisation;
+   - causal readings of gate weights.
 
-## 4. Recommended final research focus
+## 4. Fallback if novelty proves weaker (decision for the user)
 
-Retitle so that the paper leads with the evaluation, for example:
+If ACM-GNN's (L21) gate turns out to take node descriptors as inputs, or a closer method appears, then:
 
-> *Does Direction Matter? A Test-Locked Evaluation of Direction-Aware and Node-wise Gated GraphSAGE for
-> Illicit Transaction Classification under Temporal Shift*
-
-Rename the model to avoid implying a new architecture family, for example **Dir-SAGE + node-wise gate
-("Dir-SAGE-G")**, and cite L17 and L21 as its components.
-
-**Do not claim:** "first", "novel architecture", "state of the art", or real-time detection.
-
-**Expected-results caution.** L01 and L10 both found RF ahead of GNNs under the temporal split, and L10 found
-shuffled edges ahead of the real graph. A negative answer to RQ1 and RQ4 is a realistic outcome; the design
-is built to make it publishable.
+- **Closest method:** "ACM-style mixing over direction channels with descriptor inputs".
+- **Differences to show:** the direction channels, the specific label-free proxies, the masking, and the application and evaluation setting.
+- **Alternative framing:** "a controlled adaptation of [closest method] to directed transaction graphs". The
+  architecture is held fixed and the contribution rests on N10–N14.
+- No further architectural invention is planned without user approval.
 
 ## 5. Open uncertainties
-
-- L09 (Elliptic leakage) has not been read in full. If it shows that the time-step split itself leaks
-  (for example, through address reuse), the claims we can make about temporal generalisation are limited,
-  and a mitigation (or an explicit caveat) is needed.
-- The ACM mixing equation (L21) has not been read in detail. If it is structurally identical to our gate
-  (softmax over channel-transformed features), N4 moves closer to "existing method in a different setting".
-- The literature search was not exhaustive (no access to Scopus/IEEE Xplore full search). A targeted
-  search for "direction gate", "in/out attention" and "bidirectional attention GNN" is to be repeated
-  before the paper is written.
+- ACM-GNN's (L21) gate equations, GNNGuard's (L33) and SimP-GCN's (L34) exact formulations, and DEDGAT (L42) are
+  all at abstract or snippet level only. They must be read before Phase 5 and before the paper.
+- L09's leakage mechanisms are unread (the full text could not be extracted).
+- L10's degree handling in its shuffling and its feature set: not fully read.

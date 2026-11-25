@@ -1,6 +1,6 @@
 # Environment Report (Phase 0.1)
 
-Status: **COMPLETE (audit only; nothing installed)**. Audit date: 2026-11-25.
+Status: **COMPLETE (audit only; nothing installed)**. Audit date: 2026-11-25. §5 (installation plan) added in Phase 0-R1.
 
 All values below come from commands run on the machine (PowerShell `Get-CimInstance`, `nvidia-smi`,
 `git --version`, `py -0p`, `importlib.metadata`). Nothing was installed or changed.
@@ -63,7 +63,43 @@ Python 3.13 has none of the relevant packages.
 6. **Timing caveat.** GPU timings on a laptop GTX 1650 (WDDM driver mode, shared with display) are noisy.
    The protocol in `docs/RESEARCH_PROTOCOL.md` §9 specifies warm-up and synchronisation.
 
-## 4. Not verified / could not run
+## 5. Phase 1 installation plan (Phase 0-R1; PLAN ONLY, nothing installed)
+
+### 5.1 Verified compatibility facts (official sources, read 2026-11-25)
+
+| Fact | Source |
+|---|---|
+| PyTorch 2.6.0 has official Windows/Linux wheels for CUDA 12.4: `pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124` | pytorch.org "previous versions" (page updated 2026-10-28) |
+| CUDA variants: 2.7.x offers cu118/cu126/cu128; 2.8.0 offers cu126/cu128/cu129 (no cu124) | same |
+| CUDA 12.4 GA requires Windows driver ≥ 551.61 (12.4 Update 1: ≥ 551.78). **Driver 552.44 satisfies this.** | NVIDIA CUDA toolkit release notes, Table 4 |
+| CUDA 12.6 requires Windows driver ≥ 560.76 for full support. CUDA 13.x requires the R580 branch or newer. **Driver 552.44 does not meet either** (12.6 might run under minor-version compatibility; not verified for Windows). | same, Tables 2–4 |
+| PyG 2.7 supports PyTorch 2.6 and 2.7 (wheel table for 2.6: cpu, cu118, cu124, cu126) and is "fully compatible with PyTorch 2.8". PyG 2.8 dropped PyTorch 2.8. | PyG GitHub release notes |
+| "From PyG 2.3 onwards, you can install and use PyG without any external library required except for PyTorch." pyg-lib, torch-scatter and torch-sparse are "fully optional" (sampling, heterogeneous ops, SplineConv, accelerated sparse reductions, SparseTensor) | PyG installation docs |
+| Current PyTorch (2.15) no longer ships CUDA 12.x wheels. Turing (sm_75) is retained on CUDA 13.x builds, which need a newer driver. | PyTorch developer mailing list (2.15 support-matrix notice) |
+
+### 5.2 Recommended combination (D-23, PROPOSED)
+
+| Component | Choice | Reason |
+|---|---|---|
+| Python | 3.12.3 (`C:\Python312\python.exe`) | Installed; supported by torch 2.6 |
+| Environment | `C:\yz\.venv` via `python -m venv` | Project-local; git-ignored; no global changes |
+| PyTorch | **2.6.0 + cu124** | The newest line with official cu124 wheels; matches driver 552.44 without a driver update. Not chosen for newness. |
+| PyG | **torch_geometric 2.7.x**, **no** pyg-lib, torch-scatter or torch-sparse | Officially supports torch 2.6. Full-batch snapshot training needs no sampling extensions, which removes a compiled-wheel risk. |
+| Others | numpy, pandas, scipy, scikit-learn, xgboost, matplotlib, pyyaml, pytest, ruff, psutil; optuna optional | Versions pinned in a lock file in Phase 1 |
+| Validation (Phase 1) | `torch.cuda.is_available()`; `torch.cuda.get_arch_list()` includes `sm_75`; a small matmul and a `SAGEConv` forward pass on the GPU; record versions | Phase 1 acceptance criteria |
+
+**Not changed:** the global Python installations, the user-site CPU torch 2.6.0, Anaconda, the NVIDIA driver.
+
+### 5.3 Alternatives
+- **Driver update** (to ≥ 580) plus a current PyTorch with CUDA 13.x. This changes the global system, so it needs explicit user approval. It is not needed for this project.
+- **torch 2.7.x + cu126** under CUDA minor-version compatibility on driver 552.44. Not verified for Windows; second choice only if cu124 fails.
+
+### 5.4 CPU fallback
+If the GPU smoke test fails, install the same versions with the CPU wheels (`--index-url .../whl/cpu`). All models
+run on CPU (the data are small). The device is recorded per run; CPU and GPU timings are reported separately; the
+fallback is logged in ERRATA.
+
+## 6. Not verified / could not run (Phase 0)
 
 - `nvcc`: not installed (not needed).
 - `conda`: not on PATH; the Anaconda installation was not used and should not be modified.

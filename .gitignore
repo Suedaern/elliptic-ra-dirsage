@@ -39,6 +39,9 @@ data/processed/*
 artifacts/checkpoints/
 artifacts/predictions/
 artifacts/pilots/
+artifacts/perturbations/
+# Split ID lists are git-ignored by default (licence policy D-21); their hashes are committed.
+data/manifests/splits/
 artifacts/**/*.pt
 artifacts/**/*.pth
 artifacts/**/*.ckpt

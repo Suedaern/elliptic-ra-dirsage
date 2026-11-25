@@ -1,26 +1,33 @@
-# Threats to Validity (Phase 0.6)
+# Threats to Validity
 
-Status: **DRAFT**. Severity and likelihood: H / M / L.
+Status: **DRAFT** (revised in Phase 0-R1). Severity and likelihood: H / M / L. T01–T20 are from Phase 0 (updated where noted); T21–T27 are new.
 
-| ID | Threat | Description | Sev. | Lik. | Mitigation | Residual risk | Verification |
+| ID | Threat | Description | Sev. | Lik. | Mitigation | Residual | Verification |
 |---|---|---|---|---|---|---|---|
-| T01 | Temporal leakage | Future snapshots influence training (message passing, scaling, weights, selection) | H | L | Per-snapshot graphs; fold-local scalers and weights; fail-closed test lock | L | Phase 3 sentinel tests: a cross-step edge assertion; test loader without token raises |
-| T02 | Feature leakage | FULL features aggregate one-hop *forward* neighbours (L01); L09 reports that the common split is not isolated (address reuse) | H | H (known) | Label FULL results "retrospective"; LOCAL primary for topology; read L09 and quantify where possible | M (we cannot rebuild the features) | Literature check before Phase 2; documented caveat |
-| T03 | Aggregated-feature confounding | FULL already encodes the neighbourhood, so GNN-vs-tabular gains on FULL do not isolate message passing | H | H | E2 uses LOCAL as the primary; interaction contrast LOCAL vs FULL | L | E2 design review |
-| T04 | Snapshot vs real-time | Whole-snapshot context (about 3 h) and forward features are not available in real time; within-step ordering is unknown | M | H | Claims limited to snapshot-level retrospective classification | L | Paper wording review (Phase 11) |
-| T05 | Label selection bias | Labels exist only for about 23% of nodes and come from heuristics or entity knowledge (L01); labelled nodes are not a random sample | H | H | Caveat stated; metrics conditional on labelled nodes; E9a unknown-removed sensitivity | M | E9a |
-| T06 | Unknown-node bias | Unknown nodes shape message passing, and their own (unseen) class mix may differ | M | M | Kept by default (documented); E9a removes them | M | E9a |
-| T07 | Class imbalance | About 10% illicit overall; it varies by step | M | H | AP primary; WBCE default; E5; low-FPR operating point | L | E5 |
-| T08 | Model capacity confounding | Dir-SAGE has about 1.5× the transform parameters of SAGE; the gate adds more | H | H | Parameter counts reported; dirsage_pm; uniform-fusion control | L–M | E4; parameter table |
-| T09 | HPO budget imbalance | Some families get more effective tuning; controls inherit their parent's hyperparameters | M | M | Equal trial budgets; failed trials logged; inheritance documented; optional extended HPO for the controls | M | HPO logs |
-| T10 | Temporal dependence | Nodes within and across steps are dependent | H | H | Step-level and block bootstrap; no node-level naive bootstrap | M | SAP §5 |
-| T11 | Limited statistical power | n = 15 test steps; few illicit nodes after step 43 | H | H | Pre-registered small primary family; CIs; pre/post-43 stratification; power stated explicitly | H (inherent) | Report |
-| T12 | Single dataset | One dataset, one blockchain, 2016–2017-era behaviour (era to be verified) | M | H | Stated as a limitation; AMLworld (L07) noted as future work | H | n/a |
-| T13 | Gate interpretation | Gate weights are not explanations; masking mechanically sets α | M | H | Descriptive language; masked nodes analysed separately | L | Paper review |
-| T14 | Hardware constraints | 4 GB VRAM; CPU-only torch installed now | M | M | Measured in the pilot; CPU fallback documented as a deviation | L | Phase 6 profiling |
-| T15 | Nondeterministic ops | CUDA scatter/atomic adds; XGBoost GPU | M | M | Seeds; the deterministic flag where available; determinism check in the pilot; seed variance reported | L–M | Pilot determinism runs |
-| T16 | Reproducibility failure | Unpinned dependencies, overwritten artifacts, hidden reruns | H | M | Lock file; ledger; immutable run directories; config hashes; git commit and dirty flag | L | Phase 1 tests; Phase 11 rebuild |
-| T17 | Post-hoc hypothesis modification | Changing RQs or metrics after seeing results | H | M | This pre-registration; ERRATA for every deviation; git history | L | Diff of the docs before and after unlock |
-| T18 | Test contamination | Test data influence any decision | H | L | Fail-closed token; single campaign; approval file with the manifest hash | L | Sentinel tests; audit of access logs |
-| T19 | Benchmark-protocol mismatch | Different splits (1–28 vs 1–34 training) make comparison with L01 and L10 inexact | L | H | State it; optional Option B run as a sensitivity analysis | L | n/a |
-| T20 | Feature-count ambiguity | 166 (L01) vs 165 (L10) features; position of the time column | M | M | Verified from the raw files in Phase 2 before any feature set is frozen | L | Phase 2 schema check |
+| T01 | Temporal leakage | Future snapshots influence training | H | L | Per-snapshot graphs; fold-local scalers and weights; fail-closed test lock | L | Phase 3 sentinels |
+| T02 | Feature leakage | FULL features and out-direction proxies use forward neighbours; L09 reports non-isolated splits | H | H | "Retrospective" label; LOCAL primary for topology and robustness; L09 caveat | M | Literature; schema check |
+| T03 | Aggregated-feature confounding | FULL encodes the original neighbourhood | H | H | LOCAL for E2-TOPO and E5-ROB; FULL robustness optional | L | Design review |
+| T04 | Snapshot vs real-time | Whole-snapshot context; unknown within-step order | M | H | Claim scope (RESEARCH_PROTOCOL §1) | L | Paper review |
+| T05 | Label selection bias | Labels are not a random sample (L01) | H | H | Caveat; metrics conditional on labelled nodes; O-UNK | M | n/a |
+| T06 | Unknown-node bias | Unknown nodes shape message passing and the proxies | M | M | Kept by default; O-UNK optional | M | n/a |
+| T07 | Class imbalance | About 10% illicit, varying over time | M | H | AP primary; weighted BCE; low-FPR operating point; O-LOSS optional | L | n/a |
+| T08 | Capacity confounding | Dir-SAGE has 1.5× GraphSAGE's transform parameters; the gate adds about 5%; RI adds about 4·d_h | M | H | Parameter counts reported; C7; O-PM optional | M | Parameter table |
+| T09 | HPO budget | **Small budget (6–8 configurations)**; FULL inherits LOCAL hyperparameters; C7 inherits RA's | H | H | Shared GNN configuration list; strong defaults; documented; O-HPO+ optional | M–H | HPO logs |
+| T10 | Temporal dependence | Nodes are dependent within and across steps | H | H | Step-level bootstrap; seeds and realisations collapsed | M | SAP §4–6 |
+| T11 | Limited power | n = 15 steps; few illicit nodes after step 43; 7 Holm-corrected tests | H | H | Small pre-registered family; CIs; power stated | H | Report |
+| T12 | Single dataset | One blockchain and one era | M | H | Limitation stated; second dataset out of scope | H | n/a |
+| T13 | Gate interpretation | Gates are not explanations; masks fix α mechanically | M | H | Descriptive language; masked nodes analysed separately | L | Paper review |
+| T14 | Hardware | 4 GB VRAM; currently CPU-only torch | M | M | Phase 1 venv plan; pilot profiling | L | Phase 1/6 |
+| T15 | Nondeterminism | CUDA scatter operations | M | M | Determinism check in the pilot; seed ensemble | L–M | Pilot |
+| T16 | Reproducibility | Dependencies, overwrites, hidden reruns | H | M | Lock file, ledger, hashes, immutable run directories | L | Phase 1 tests |
+| T17 | Post-hoc changes | Changing RQs or metrics after results | H | M | This pre-registration; ERRATA; Phase 0-R1 changes logged **before** any data access | L | Git diff |
+| T18 | Test contamination | Test data influence decisions | H | L | Token; single campaign | L | Sentinels |
+| T19 | Benchmark mismatch | Training on 1–28 (not 1–34) differs from L01/L10 | L | H | Stated | L | n/a |
+| T20 | Feature-count ambiguity | 166 vs 165 columns | M | M | Phase 2 schema verification | L | Phase 2 |
+| T21 | **Entity overlap across splits (new)** | Addresses or entities may recur across training and test (reported in general terms by L09). This cannot be audited without identifiers. | H | M (unverified) | Claims limited to chronological generalisation; no entity-disjoint claim; read L09 in full if possible | M–H | Phase 2 schema check (identifiers absent?) |
+| T22 | **Selection-on-validation optimism (new)** | F3 validation is used for early stopping, selection and thresholds | M | H | Development metrics labelled optimistic; the test set is the only unbiased estimate | L | n/a |
+| T23 | **Perturbation realism (new)** | P1 and P2 are synthetic, not real-world noise models or attacks; P2 may not reach its target in hub-dominated snapshots | M | H | Labelled synthetic; realised ratios reported; snapshots that miss the target flagged | M | Manifest checks |
+| T24 | **Proxy interpretation (new)** | "Reliability" proxies (degree, similarity) are not validated reliability measures; input-space cosine similarity may reflect irrelevant feature dimensions | M | H | Terminology rule; C7 control; descriptive analysis only | M | Paper review |
+| T25 | **Proxy distribution shift (new)** | Degree and similarity distributions drift over time and under perturbation; the scaler extrapolates | M | M | Ranges reported, not clipped; the proxy shift is part of the E6 analysis | M | E6 |
+| T26 | **Control indirectness (new)** | In C7 the gate can see the proxies indirectly via z_self, which weakens the contrast | M | M | Stated; readout-only variant noted as optional | M | Design review |
+| T27 | **Licence constraints (new)** | Under CC BY-NC-ND 4.0, data-derived artifacts are not redistributed, which limits external reproduction | M | H | Release code, configs, hashes and instructions to rebuild from the official source | L | Phase 11 |

@@ -1,84 +1,67 @@
 # Acceptance Criteria (all phases)
 
-Status: **DRAFT**. A phase is marked PASSED only when every criterion is met. Otherwise it is PARTIAL, BLOCKED or FAILED, with reasons.
+Status: **DRAFT** (revised in Phase 0-R1). A phase is PASSED only when every criterion is met. Otherwise it is
+PARTIAL, BLOCKED or FAILED, with the reasons stated.
 
-## Phase 0: Research design
-- [ ] Environment audit complete with real command output
-- [ ] Hardware constraints identified
-- [ ] Dataset source and licence researched (licence status recorded honestly)
-- [ ] Literature review based on verifiable sources, with verification levels
-- [ ] Closest prior work to the proposed architecture examined
-- [ ] Novelty claims classified realistically
-- [ ] RQs, hypotheses and the RQ-to-experiment mapping defined
-- [ ] Temporal protocol, leakage risks, test lock and fairness policy defined
-- [ ] Experiment matrix with MVP and extended scope
-- [ ] Statistical analysis plan, reproducibility requirements, criteria for all phases
-- [ ] Documentation consistency checks pass (YAML parses, unique IDs, RQ coverage, file references)
-- [ ] No user files lost; no experiments run; next phase not started
+## Phase 0 / 0-R1: Research design
+- [ ] Environment audited from real command output; Phase 1 installation plan checked against official compatibility sources
+- [ ] Dataset source and licence researched; licence evidence level recorded honestly
+- [ ] Literature review (including the targeted review) with verification tags; counts derived from the tags
+- [ ] Closest prior work for Dir-SAGE-G and RA-DirSAGE compared (RELATED_METHODS_COMPARISON)
+- [ ] Novelty claims classified; safe and unsafe claims listed
+- [ ] RQs, hypotheses, primary comparisons and metrics defined; RQ-to-experiment mapping complete
+- [ ] Temporal protocol, model-selection procedure, test lock, leakage and claim scope defined
+- [ ] Structural robustness protocol defined
+- [ ] Experiment matrix with recomputed totals; mandatory and optional scope separated; no duplicate training configurations
+- [ ] Statistical plan covers the dependency structure (steps, seeds, realisations)
+- [ ] `scripts/validate_docs.py` passes
+- [ ] No user files lost; no data downloaded; no experiments run; no dependencies installed; next phase not started
 
 ## Phase 1: Infrastructure
-- [ ] Project venv (Python 3.12) created inside the repository directory; no global changes
-- [ ] Dependencies pinned and locked; GPU smoke test (CUDA available, tensor operation on the GTX 1650) passes, or the CPU fallback is documented
-- [ ] PyG import and a tiny SAGEConv forward pass on the GPU succeed
-- [ ] Package skeleton matches the approved structure; `ruff check` is clean; `pytest` runs (the infrastructure tests pass)
-- [ ] Config loading plus hashing is deterministic (test)
-- [ ] Ledger: append-only; a failed run is recorded as FAILED (test)
-- [ ] Artifact manager refuses to overwrite (test)
-- [ ] Test-access guard raises without a token (test)
+- [ ] `.venv` (Python 3.12.3) inside the repository; global Python, user-site torch and Anaconda untouched
+- [ ] torch 2.6.0+cu124 and torch_geometric 2.7.x installed and locked; `cuda.is_available()`; `get_arch_list()` contains `sm_75`; GPU matmul and SAGEConv forward pass succeed. Otherwise the CPU fallback is documented in ERRATA.
+- [ ] Package skeleton; `ruff check` is clean; `pytest` runs; `scripts/validate_docs.py` still passes
+- [ ] Deterministic config hashing (test); append-only ledger with FAILED status (test); artifact no-overwrite (test); test-access guard raises without a token (test)
 
 ## Phase 2: Dataset
-- [ ] Files obtained from the official source; licence recorded; SHA-256 manifest committed
-- [ ] All integrity checks in DATASET_SPECIFICATION §7 run, with results reported (no silent fixes)
-- [ ] Feature count and time-column position verified; feature sets defined from verified indices
-- [ ] Split manifests produced and hashed; class counts per fold reported
-- [ ] EDA covers the development period only (plus approved aggregate test counts)
-- [ ] Dataset report written
+- [ ] Licence record (screenshot + `license_record.json`) exists **before** download
+- [ ] Files obtained from the official source; SHA-256 manifest committed; no raw data committed
+- [ ] Every integrity check run and reported; feature count and time column resolved; presence or absence of entity identifiers documented
+- [ ] Feature sets defined from verified indices; split manifests hashed; fold class counts reported (D-05 check)
 
-## Phase 3: Graphs and leakage
-- [ ] In/out orientation verified on synthetic graphs
-- [ ] No cross-split edges or message passing (sentinel test)
-- [ ] Scalers and class weights fitted on the training range only (test)
-- [ ] Unknown nodes absent from the loss and metric masks (test)
+## Phase 3: Graphs, proxies, perturbations, leakage
+- [ ] In/out orientation verified on synthetic graphs; no cross-split message passing (sentinel)
+- [ ] Scalers (feature and proxy) fitted on the training range only (test)
+- [ ] Proxies match a brute-force reference; recomputed on perturbed graphs
+- [ ] P1/P2 are deterministic given the seed; P2 preserves every node's in/out-degree (assertion); no self-loops or duplicates; realised ratios recorded; manifest hashes stable across runs; clean graph unchanged
 - [ ] Test-period access is impossible without a token (test)
 
-## Phase 4: Baselines
-- [ ] Six baselines train and evaluate through one interface on synthetic or tiny data
-- [ ] Metric functions are validated against sklearn on known inputs; undefined-metric policy tested
-- [ ] No model trained on the real development data beyond smoke-size runs without approval
+## Phase 4: Baselines and evaluation code
+- [ ] RF, XGBoost, MLP and GraphSAGE run through the unified interface on synthetic or tiny data
+- [ ] AP equals sklearn on known inputs; undefined-metric policy tested; the bootstrap and RDA give known values on synthetic data
 
-## Phase 5: Proposed architecture
-- [ ] Gate: non-negative, sums to 1, masked channels at exactly 0, isolated node → (1, 0, 0), no NaN/Inf (tests)
-- [ ] Masked channels receive zero gradient for that node (test)
-- [ ] Uniform control equals the gated model with constant logits (test)
-- [ ] Parameter counts reported; parameter-matched width computed
-- [ ] Gate weights can be exported per node and per layer
+## Phase 5: Directional models
+- [ ] Gate properties (α ≥ 0, Σ = 1, masked channels at exactly 0 with zero gradient, isolated node → (1, 0, 0), no NaN/Inf)
+- [ ] Constant-logit gate equals uniform fusion; no label reaches a gate input (test)
+- [ ] Parameter counts reported for all models; gate export per node and per layer works
 
 ## Phase 6: Pilot and freeze
-- [ ] Pilot fits run as planned and stored under `artifacts/pilots/`
-- [ ] Time and memory profiles per family recorded; total campaign estimate computed from the measurements
-- [ ] Determinism check reported
-- [ ] HPO spaces, early stopping, thresholds and protocol frozen (hash); user approval recorded
+- [ ] 10 pilot fits and the perturbation dry run complete; pilot artifacts isolated
+- [ ] Time and memory per family measured; total runtime estimate computed from the measurements
+- [ ] Determinism check reported; search spaces, early stopping and thresholds frozen (hash); user approval recorded
 
-## Phase 7: Main development experiments
-- [ ] HPO completed within the budget; all trials (including failed) logged
-- [ ] E1 development runs complete; failures reported
-- [ ] Selected configurations hashed; test still locked (access log empty)
-
-## Phase 8: Ablations
-- [ ] E2–E5 (and approved E9) development runs complete; reuse documented
-- [ ] Development-only analysis written; test still locked
+## Phase 7–8: Development
+- [ ] HPO within budget; all trials logged; seed-42 F3 checkpoints reused (hash-verified)
+- [ ] Mandatory groups complete; failures reported; test access log empty
 
 ## Phase 9: Locked test
-- [ ] Explicit user approval stored with the manifest hash
-- [ ] Single campaign executed; every frozen configuration evaluated; predictions archived with hashes
-- [ ] No configuration change after unlock (git diff check)
+- [ ] Explicit approval stored with the manifest hash; perturbed test graphs generated after authorisation with the frozen seeds
+- [ ] Single campaign; every frozen configuration evaluated; predictions archived with hashes; no changes after unlock
 
 ## Phase 10: Analysis
-- [ ] Every SAP analysis executed as specified; deviations listed in ERRATA
-- [ ] Negative results reported; no causal claims from shift association or gates
+- [ ] PF1–PF7 with Holm correction, as pre-registered; deviations recorded in ERRATA; negative results reported; no causal claims
 
 ## Phase 11: Paper
-- [ ] Every number traceable to ledger runs; no unexecuted experiments described as done
-- [ ] Novelty wording matches NOVELTY_ASSESSMENT as approved
-- [ ] References verified (no V-SECONDARY or PARTIAL entries cited without checking)
-- [ ] Reproduction instructions tested on a clean checkout
+- [ ] Every number traceable to the ledger; claims match the approved novelty wording and the claim scope
+- [ ] References verified (no V-SECONDARY, PARTIAL or snippet-level entries cited unchecked)
+- [ ] Reproduction instructions rebuild from the official source without redistributing data

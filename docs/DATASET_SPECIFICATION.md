@@ -1,102 +1,122 @@
 # Dataset Specification
 
-Status: **DRAFT**. The dataset has **not** been downloaded. Every number here is a reference value to be
-verified against the real files in Phase 2.
+Status: **DRAFT** (revised in Phase 0-R1). The dataset has **not** been downloaded. Every number here is a reference
+value to verify in Phase 2.
 
-## 1. Source, licence, citation
+## 1. Source and citation
 
 | Item | Status |
 |---|---|
-| Original publication | Weber et al., 2019, arXiv:1908.02591 (L01). Verified. |
-| Official distribution | Kaggle, `ellipticco/elliptic-data-set`, linked from Elliptic's own page (elliptic.co, 2019 post by T. Robinson). Link verified. |
-| Licence | **NOT VERIFIED.** The Kaggle page body did not render for automated fetching. A Hugging Face mirror states MIT, but that is the mirror's own claim and is **not** accepted. The paper states only that "Elliptic has agreed to share this data set publicly". |
-| Access | Kaggle requires an account (and an API token for CLI download). The user must download the files or provide credentials **outside the repository**. Credentials are never committed. |
-| Alternatives | PyTorch Geometric ships an `EllipticBitcoinDataset` loader. Its download origin, and whether its files are byte-identical to Kaggle's, are **not verified**. It will be used, if at all, only after a hash comparison with the Kaggle files. |
+| Original publication | Weber et al., 2019, arXiv:1908.02591 (L01). Verified (full text). |
+| Official distribution | Kaggle `ellipticco/elliptic-data-set` (owner "Elliptic"; creator listed as Claudio Bellei; version 1, last updated 2019-07-31; total size 697,459,499 bytes per Kaggle API metadata). Linked from elliptic.co. |
+| Acquisition | Manual download by the user from the official Kaggle page in Phase 2 (D-13 approved). **Not started.** |
+| Alternatives | PyG `EllipticBitcoinDataset`: origin unverified. Used only if its files are byte-identical (SHA-256) to the Kaggle files. |
 
-**Action for the user:** open the Kaggle page, record the licence field, and confirm the terms permit academic use and publication of derived results.
+## 2. Licence
 
-## 2. Reference statistics (to verify)
+| Evidence | Level |
+|---|---|
+| Kaggle public API (`/api/v1/datasets/view/ellipticco/elliptic-data-set`, fetched 2026-11-25, no authentication): `licenseName` = **"Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)"**. The description's License section states the data set is "distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives License 4.0 International." | **Official-platform metadata (primary, machine-read).** The rendered Kaggle page was not visible to the automated fetch. |
+| Third-party mentions of CC BY-NC-ND 4.0 | secondary |
+| Hugging Face mirror claiming MIT | **rejected** (the mirror's own claim, contradicted by the official metadata) |
+
+**Status: VERIFIED-PENDING-USER-CONFIRMATION.** The licence is considered verified from Kaggle's official API
+metadata. The user's own confirmation from the rendered page is still to be recorded (procedure below).
+
+### 2.1 Recording the user's licence evidence (Phase 2, before download)
+1. Open the Kaggle dataset page while logged in, and take a screenshot of the licence field and the date.
+2. Save it as `docs/evidence/kaggle_license_<YYYY-MM-DD>.png`. Small, committed. It is not the data.
+3. Fill `data/manifests/license_record.json` with: `dataset`, `source_url`, `license_name`, `license_url`
+   (https://creativecommons.org/licenses/by-nc-nd/4.0/), `retrieved_on`, `retrieved_by` (role, not personal
+   data), `evidence_file`, `api_metadata_sha256` (hash of the saved API JSON).
+4. Phase 2 starts only after this record exists.
+
+### 2.2 Consequences of CC BY-NC-ND 4.0 (working interpretation, not legal advice)
+- **Attribution:** cite L01 and the Kaggle source in the paper and README.
+- **Non-commercial:** an academic course project fits; no commercial use.
+- **No derivatives:** **do not redistribute** raw files, processed or modified versions (feature matrices, cleaned
+  CSVs, graph tensors, split files containing data values), perturbed graphs, or **dataset-derived prediction
+  artifacts and model checkpoints**, unless the user decides otherwise after reviewing the licence.
+- **Committed manifests contain only:** hashes, counts, and node-ID lists for splits. Node-ID lists are identifiers
+  of public blockchain transactions in anonymised form. Whether they may be committed is decided by the user at
+  Phase 2 (D-21). Default: hashes only, with ID lists git-ignored.
+- **Data licence ≠ code licence.** The repository's source code can carry its own licence (D-21, user decision, for
+  example MIT). The data are never covered by that licence.
+
+## 3. Reference statistics (to verify)
 
 | Quantity | Expected |
 |---|---|
-| Nodes (transactions) | 203,769 |
+| Nodes | 203,769 |
 | Directed edges | 234,355 |
-| Feature columns | 166, per L01, *including the time step*. A 2026 preprint (L10) reports 165 raw features (94 local + 71 aggregated). **There is a discrepancy to resolve in Phase 2.** |
-| Time steps | 49, about two weeks apart; each is a connected component of transactions within about 3 hours (L01) |
+| Feature columns | 166 including the time step (L01). L10 reports 165 raw features (94 local + 71 aggregated). **Discrepancy to resolve in Phase 2.** |
+| Time steps | 49, about two weeks apart; each a connected component of transactions within about 3 h (L01) |
 | Licit / illicit / unknown | 42,019 / 4,545 / 157,205 |
-| Cross-time-step edges | 0 (L01: "no edges connecting different time steps") |
+| Cross-step edges | 0 (L01) |
 
-## 3. Expected file layout (to verify; nothing is assumed in code)
+## 4. Expected file layout (to verify)
 
-| File | Expected content |
+| File | Expected |
 |---|---|
-| `elliptic_txs_features.csv` | No header (expected). Column 0 = txId; column 1 = time step; then the remaining features. |
-| `elliptic_txs_classes.csv` | `txId,class` with values `1` (illicit), `2` (licit), `unknown` (expected encoding) |
-| `elliptic_txs_edgelist.csv` | `txId1,txId2`, directed. The direction semantics (payer → payee, i.e. output of tx1 spent by tx2) must be confirmed from the documentation or L09. |
+| `elliptic_txs_features.csv` | Column 0 = txId; column 1 = time step; then the features (no header expected) |
+| `elliptic_txs_classes.csv` | `txId,class` with `1` = illicit, `2` = licit, `unknown` (expected) |
+| `elliptic_txs_edgelist.csv` | `txId1,txId2`, directed. The direction semantics must be confirmed. |
 
-Phase 2 will check the column positions against L01 (time step in the 94 local features) and against L09's
-reverse-engineered semantics.
+## 5. Feature sets (D-03 approved)
 
-## 4. Feature sets (definitions PENDING_APPROVAL; see DECISION_LOG D-03)
-
-Let `T` = the time-step column, `Lx` = the 93 non-time local columns, and `A` = the aggregated columns
-(72 or 71, to verify).
-
-| Name | Columns | Role |
+| Name | Columns | Use |
 |---|---|---|
-| `LOCAL` | `T ∪ Lx` (94, as in L01) | As specified in the master instruction |
-| `LOCAL_NO_TIME` | `Lx` (93) | Sensitivity analysis in the master instruction |
-| `FULL` | `T ∪ Lx ∪ A` | As specified |
-| `FULL_NO_TIME` | `Lx ∪ A` | **Proposed addition** (see below) |
+| `LOCAL` | the 93 non-time local features (L01's 94 local minus the time step) | primary |
+| `FULL` | `LOCAL` + aggregated features (72 per L01, or 71) | primary |
+| `LOCAL_T`, `FULL_T` | as above + the time step | optional sensitivity only (O-TIME) |
 
-**Issue raised for decision.** Under the chronological split, every test value of `T` (35–49) lies outside
-the training range (1–28 or 1–34). Within a snapshot `T` is constant. So `T` cannot carry transferable
-information about the class. It can only encode a time-specific prevalence prior that tree models
-extrapolate as a constant and linear/neural models extrapolate linearly. **Recommendation:** use
-`LOCAL_NO_TIME` and `FULL_NO_TIME` as the *primary* feature sets, and run time-included variants as the E9
-sensitivity analysis. This changes the master instruction, so it needs user approval (D-03).
+- **txId** is never an input.
+- **The time step** is used only for splitting, snapshot construction, temporal evaluation and approved sensitivity
+  analysis. Rationale: test-time values (35–49) lie outside the training range, and the value is constant within a snapshot.
+- **Column positions** are confirmed against L01 and the real schema in Phase 2. Nothing is assumed in code.
+- **Feature meanings:** none are attributed beyond L01, or L09 if its full text becomes available and is read.
 
-**Feature semantics.** Features are anonymised. No financial meaning is attributed to any column unless L09
-documents it, and even then it will be used only descriptively.
+## 6. Aggregated-feature caveat
 
-## 5. Aggregated-feature caveat
+The aggregated features use **one-hop backward and forward** neighbours (L01), so FULL contains information from
+later transactions. The same holds for message passing over out-edges and for the out-direction reliability
+proxies. Results are labelled **retrospective**.
 
-L01: the aggregated features use **one-hop backward and forward** neighbours. "Forward" neighbours are
-transactions that spend the outputs of the centre transaction, so they happen later. FULL features
-therefore contain information that is **not available when the transaction is made**. Using FULL is valid for
-**snapshot-level retrospective classification** only. It also confounds topology analyses, because FULL
-already encodes neighbourhood information. The primary topology analysis (E2) uses LOCAL features (§9 of the
-master instruction).
+The primary topology and robustness analyses use LOCAL, because FULL encodes the original neighbourhood.
 
-## 6. Unknown-node policy
+## 7. Unknown-node policy
 
-- Never labelled licit or illicit; no pseudo-labels; no label propagation.
-- Excluded from the supervised loss and from every metric.
-- Kept in their own snapshot's graph and used for message passing (default).
-- Sensitivity analysis (E9, optional): remove unknown nodes and their incident edges, then rerun the selected GNNs.
-- Unknown-node features enter the normalisation statistics only through the policy in RESEARCH_PROTOCOL §5.3.
+Unknown nodes are:
+- never labelled;
+- excluded from the loss and the metrics;
+- kept for message passing and as perturbation endpoints;
+- used, through their features, in the label-free proxies.
 
-## 7. Integrity checks (implemented in Phase 2; listed here as the specification)
+Optional sensitivity analysis: removing them (O-UNK).
 
-| Check | Pass condition | On failure |
-|---|---|---|
-| SHA-256 of the three raw files | Recorded in `data/manifests/raw_hashes.json` | n/a (first record) |
-| Node ID uniqueness | No duplicate txId in features or classes | Report; no silent dedup |
-| Feature–label alignment | The txId sets of features and classes are equal | Report |
-| Missing node references | Every edge endpoint exists in features | Report count; no silent drop |
-| Duplicate edges | Count reported | Policy decided and logged |
-| Self-loops | Count reported | Policy decided and logged |
-| Missing / NaN / Inf | 0 expected | Report |
-| Label values | ⊆ {1, 2, unknown} | Report |
-| Feature dimension | Matches the verified count | Report (resolves the 165/166 discrepancy) |
-| Class distribution (overall and per step) | Recorded | n/a |
-| Time-step distribution | 49 steps | Report |
-| Cross-time edges | 0 expected | Report; affects the leakage design |
-| Connectivity per snapshot | Number of weakly connected components per step | Report (L01 claims one per step) |
-| In/out-degree distributions | Recorded per step | n/a |
+## 8. Split isolation and entity overlap (L09 follow-up)
 
-**Test-period checks.** The integrity checks read structure only: IDs, counts, hashes, edges, degree
-distributions, and NaN checks on features. **Test-period labels are counted only in aggregate (class counts per
-step) for the dataset report.** The counts are allowed because they are already published (L01 figures) and are
-needed to plan the undefined-metric policy. No model output on the test period is computed before Phase 9.
-This exception needs approval (D-07).
+- **What L09 reports** (abstract on the VUT FIT record and DFRWS page, verified): "the dataset's commonly used
+  training and testing splits are not properly isolated". The authors reverse-engineer "almost all" features.
+  **The specific mechanisms are not verified by us** (the full text was not extractable; see LITERATURE_REVIEW L09).
+- **What we can audit:** cross-step edges (Phase 2), and temporal isolation of our own pipeline (Phase 3 tests).
+- **What we cannot audit from the public release:** address or entity overlap between training and test
+  transactions. Elliptic transactions are anonymised, and the release (expected) has no address, entity or
+  original transaction hash. Confirmed in Phase 2 by inspecting the schema. A third-party "deanonymised" Kaggle
+  dataset exists (referenced from the L09 record). Using it would change the data source and its licence status,
+  so it is **out of scope** unless the user decides otherwise.
+- **Consequence:** chronological splitting is **not** entity-disjoint evaluation. Entity overlap is treated as an
+  **unverified possible risk** (T21), stated in the paper's threats section, and no entity-disjoint generalisation is claimed.
+
+## 9. Integrity checks (Phase 2 specification)
+
+Unchanged from Phase 0:
+- SHA-256 of the raw files; ID uniqueness; feature–label alignment; missing edge endpoints; duplicate edges;
+  self-loops; NaN/Inf; label values; feature dimension (resolves 165/166); class and time distributions;
+  cross-step edges; weakly connected components per step; in/out-degree distributions.
+- **Added in Phase 0-R1:**
+  - presence or absence of any address/entity column (§8);
+  - reciprocal-edge count (relevant to undirected construction);
+  - the per-step degree sequence (relevant to whether P2 rewiring can reach its target).
+
+Test-period labels are counted only in aggregate (D-07). No modelling uses test data before Phase 9.

@@ -1,101 +1,144 @@
-# Experiment Matrix and Computational Budget (Phase 0.5)
+# Experiment Matrix and Computational Budget
 
-Status: **DRAFT / PENDING_APPROVAL**. Machine-readable mirror: `configs/experiments/experiment_matrix_draft.yaml`.
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1; the Phase 0 matrix at commit `1096794` is superseded).
+Machine-readable mirror: `configs/experiments/experiment_matrix_draft.yaml`.
 
-## 1. Counting conventions
+## 1. Conventions
 
-- **Fit** = one model training run (one model × feature set × fold × seed × variant).
-- **Eval** = scoring one trained model on one split.
-- S = 5 seeds (42, 123, 2026, 3407, 5678) for stochastic models. `lr` is deterministic: 1 run.
-- Fo = 3 rolling-origin folds (F1, F2, F3).
-- FS = 2 primary feature sets: `LOCAL*` and `FULL*`, where * = with or without time, depending on D-03.
-- Under **Option A** (D-04), the final test models **are** the F3 models of the frozen configurations, so the final
-  campaign needs **no retraining**: only test evaluations of saved F3 checkpoints. Under Option B, add one
-  retraining per final model.
-- Pilots, HPO, development runs and the final test campaign are counted separately. Pilot results are
-  never mixed with final results.
-- **No runtime estimates are given.** No measurements exist yet. Phase 6 measures t_fit per model family; the
-  total is then Σ (fits × t_fit), reported before Phase 7 starts.
+- **Training run (fit):** one model trained once (model × feature set × fold × seed × graph variant).
+- **Inference-only evaluation:** scoring an existing checkpoint on a (possibly perturbed) graph, with no training.
+  The validation scoring that is part of a fit is **not** counted separately.
+- Folds: F1 (train 1–16 / val 17–22), F2 (1–22 / 23–28), F3 (1–28 / 29–34). Test 35–49 is locked.
+- Selection seed: **42** (one seed, used in HPO). Final seeds: **{42, 123, 2026, 3407, 5678}** on F3.
+- **Checkpoint reuse:** every HPO trial saves its F3 (seed 42) checkpoint. The selected configuration's seed-42
+  F3 checkpoint therefore **is** one of the five final checkpoints, and only four new F3 fits are needed per
+  tuned model. This avoids training the same configuration twice.
+- Feature sets (D-03 approved): `LOCAL` (local features, no time index, no txId) and `FULL` (local + aggregated, no time index).
+- **HPO on LOCAL only** (D-17). FULL runs inherit the LOCAL-selected configuration.
+- No runtime estimates (nothing measured). Phase 6 measures the time per fit.
 
-## 2. Hyperparameter optimisation (Phase 7, before E1)
+## 2. Model-selection procedure (D-04 detail)
 
-| Item | MVP | Extended |
+1. **Search space and budget** are frozen in Phase 6 (§3 budgets). Configurations come from a pre-registered
+   seeded list. The **same configuration list is used for all four tuned GNN variants** (shared configuration set), so the GNNs get identical tuning opportunities.
+2. Every configuration is trained on **F1, F2 and F3** with seed 42.
+   - Neural models: early stopping on that fold's own validation AP (patience and max epochs frozen in Phase 6).
+   - XGBoost: early stopping on boosting rounds against that fold's validation set.
+   - RF: no early stopping.
+3. **Selection score** = mean over F1–F3 of the pooled validation AP of each fold. Tie (|Δ| < 0.002): pick the
+   configuration with fewer parameters, then the lower learning rate. The rule is fixed in advance.
+4. The selected configuration is serialised and hashed (`config_hash`). Failed trials stay in the ledger and count against the budget.
+5. **Final eligible checkpoints:** the selected configuration on F3 with all 5 seeds (seed 42 reused).
+   Thresholds (τ_F1, τ_lowFPR) come from the F3 validation predictions (steps 29–34) of the 5-seed probability-averaged ensemble, plus per-seed thresholds for per-seed analyses.
+6. **No retraining on 1–34** before the test (D-04 approved). The F3 checkpoints are exactly what is tested in Phase 9.
+7. **Validation optimism.** F3 validation is used for early stopping, selection (as one of three folds) and
+   thresholds, so development-phase F3 metrics are optimistic for the selected configurations. They are reported as *development only*. The locked test is the unbiased estimate.
+
+## 3. HPO budgets (LOCAL, selection seed 42, 3 folds)
+
+| Family | Search dimensions (Phase 6 freezes values) | Configs | Fits |
+|---|---|---|---|
+| RF | max_features ∈ {sqrt, 0.3}, min_samples_leaf ∈ {1, 5}, class_weight ∈ {None, balanced_subsample}; 500 trees; 6 of 8 grid points, pre-registered | 6 | 18 |
+| XGBoost | seeded random: max_depth, learning_rate, subsample, colsample_bytree, scale_pos_weight ∈ {1, n_neg/n_pos}; early stopping on rounds | 8 | 24 |
+| MLP | hidden ∈ {64, 128}, lr ∈ {1e-3, 3e-3}, dropout ∈ {0.2, 0.5}: 6 pre-registered points | 6 | 18 |
+| GNN ×4 (GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE) | **shared** 6 configs: hidden ∈ {64, 128}, lr ∈ {1e-3, 3e-3}, dropout ∈ {0.2, 0.5}, weight_decay = 5e-4 fixed, L = 2 fixed | 6 each | 72 |
+| RI-DirSAGE-G (C7) | inherits RA-DirSAGE's configuration (D-11 revised) | 0 | 0 |
+| **Total HPO** | | | **132** |
+
+**Adequacy.** 6–8 configurations per family is a small budget. Mitigations:
+- Spaces are restricted to the parameters known to matter most.
+- Defaults are strong (tree ensembles are robust to tuning).
+- The GNNs share an identical configuration list, so tuning is equal across variants.
+- The limited search is a named threat (T09). Increasing it is the first item of the extended scope.
+
+## 4. Experiment groups
+
+| ID | RQ | M/O | Model variant(s) | FS | Folds | Sel. seeds | Final seeds | HPO trials | Training fits | Inference-only evals (dev) | Perturbation (type / levels / seeds) | Reusable checkpoint | Depends on | Justification |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PIL | n/a | M | 8 models (1 each) + determinism repeat (sage, ra) | LOCAL | F3 | 1 | n/a | n/a | 8 + 2 = **10** | 2 (perturbation pipeline dry run) | P1 + P2 / 0.25 / 1 | none (pilot artifacts isolated) | Phase 5 | Feasibility, timing, memory, determinism |
+| HPO-B | RQ1 | M | rf, xgb, mlp | LOCAL | 3 | 1 | n/a | 6/8/6 | **60** | 0 | none | F3 seed-42 checkpoints | PIL | Baseline selection |
+| HPO-G | RQ1–3 | M | sage, dirsage, dirsage_g, ra_dirsage | LOCAL | 3 | 1 | n/a | 6 each (shared) | **72** | 0 | none | F3 seed-42 checkpoints | PIL | GNN selection |
+| E1-L | RQ1, RQ2, RQ3, RQ5 | M | rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage | LOCAL | F3 | n/a | 5 | inherited | 7 × 4 = **28** | 0 | none | +7 seed-42 reused | HPO-B, HPO-G | Main comparison (primary feature set) |
+| E1-F | RQ1, RQ5 | M | rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage | FULL | F3 | n/a | 5 | inherited from LOCAL | 7 × 5 = **35** | 0 | none | none | HPO-B, HPO-G | LOCAL vs FULL; "beyond precomputed features" |
+| E2-TOPO | RQ1 | M | sage, dirsage trained **and** evaluated on maximally rewired graphs (P2, target ρ = 1.0) | LOCAL | F3 | n/a | 5 | inherited | 2 × 5 = **10** | 0 | P2 / max / 1 graph realisation per training seed | none | E1-L | Is the *real* topology useful, at fixed degree sequence and capacity? (cf. L10) |
+| E3-AGG | RQ2 | M | sage vs dirsage vs dirsage_g | LOCAL | F3 | n/a | 5 | n/a | **0** | 0 | none | E1-L | E1-L | Direction and gating ablation by reuse |
+| E4-REL | RQ3 | M | ri_dirsage_g (C7), plus reuse of ra_dirsage and dirsage_g | LOCAL | F3 | n/a | 5 | inherited (RA) | **5** | 0 | none | E1-L | E1-L | Proxies as features vs proxies in the gate |
+| E5-ROB | RQ4 | M | sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g | LOCAL | F3 | n/a | 5 | n/a | **0** | 5 × 5 × 6 × 3 = **450** | P1 and P2 / {0.10, 0.25, 0.50} / 3 | E1-L, E4-REL | E1-L, E4-REL | Inference-time structural robustness |
+| E6-TEMP | RQ5 | M | all final checkpoints | both | n/a | n/a | n/a | n/a | **0** | 0 (Phase 9 predictions) | none | Phase 9 predictions | Phase 9 | Per-step, pre/post-43 analysis, shift |
+| S-COST | support | M | 8 LOCAL models | LOCAL | n/a | n/a | 1 timing run each | n/a | **0** | **8** (timed inference benchmark) | none | E1-L | E1-L | Efficiency; training cost logged during every fit |
+| S-GATE | support | M | dirsage_g, ra_dirsage | LOCAL | n/a | n/a | 5 | n/a | **0** | 0 (gates exported during the evaluations above) | clean + E5-ROB | E1-L, E5-ROB | E1-L | Descriptive gate behaviour |
+
+### Optional groups (not counted in the core budget)
+
+| ID | Content | Training fits | Inference evals |
+|---|---|---|---|
+| O-LR | Logistic regression, 4-point grid × 3 folds (LOCAL) + FULL (deterministic: 1 run) | 13 | 0 |
+| O-GCN | GCN: HPO 6 × 3 + 4 LOCAL + 5 FULL | 27 | 0 |
+| O-UNI | Uniform directional fusion (inherits Dir-SAGE-G) | 5 | 0 |
+| O-PM | Parameter-matched Dir-SAGE (gate overhead ≈ 5%) | 5 | 0 |
+| O-DISP | RA-DirSAGE + dispersion proxy | 5 | 0 |
+| O-LOSS | BCE and focal (γ = 2) for mlp, dirsage_g, ra_dirsage | 30 | 0 |
+| O-DEPTH | L ∈ {1, 3} for sage and ra_dirsage | 20 | 0 |
+| O-UNK | Unknown nodes removed: sage, ra_dirsage | 10 | 0 |
+| O-TIME | Time index included: rf, xgb, ra_dirsage | 15 | 0 |
+| O-FROB | FULL inference-time robustness (sage, dirsage, dirsage_g, ra_dirsage, ri) | 0 | 450 |
+| O-HPO+ | Separate HPO on FULL (all 7 tuned families) | 132 | 0 |
+| O-SEED+ | 10 seeds for the four GNN variants (LOCAL) | 20 | 0 |
+| O-DATA2 | Second dataset | out of scope | n/a |
+
+## 5. Budget summary (core, recommended)
+
+| Category | Training fits |
+|---|---|
+| Pilot training | 10 |
+| Baseline HPO (rf, xgb, mlp) | 60 |
+| GNN HPO (4 variants) | 72 |
+| Main development training (E1-L 28 + E1-F 35) | 63 |
+| Controlled ablation training (E4-REL 5 + E2-TOPO 10) | 15 |
+| **Total training runs** | **220** |
+
+| Checkpoints and evaluations | Count |
+|---|---|
+| Final eligible checkpoints | LOCAL 8 × 5 = 40 (7 reused from HPO) + FULL 7 × 5 = 35 + TOPO 2 × 5 = 10 → **85** |
+| Inference-only evaluations, development | robustness 450 + cost benchmark 8 = **458** |
+| Inference-only evaluations, Phase 9 test | clean 85 + perturbed 450 = **535** |
+
+**Comparison with Phase 0:** 1,416 training runs (MVP) + about 46 pilot → **220** training runs, about an 85%
+reduction. Main levers:
+- HPO on LOCAL only, with 6–8 configurations instead of 20 per model × feature set.
+- No multi-seed runs on F1/F2.
+- No separately trained ablation variants where reuse suffices.
+- Robustness evaluated by inference only.
+
+### Alternatives
+
+| Scope | Training fits | What changes |
 |---|---|---|
-| Models tuned | all 8 families | all 8 |
-| Feature sets | 2 | 2 |
-| Trials per model × FS | 20 | 40 |
-| Folds per trial | 3 | 3 |
-| Seeds per trial | 1 (42) | 1 |
-| **Fits** | 8 × 2 × 20 × 3 = **960** | **1,920** |
+| Lean | ~183 | FULL only for rf, xgb, mlp, sage, ra (−10); E2-TOPO only sage (−5); 4 shared GNN configs (−24) |
+| **Core (recommended)** | **220** | as above |
+| Core+ | ~314 | XGB 12 configs (+12), GNN 10 shared configs (+48), O-GCN (+27), O-UNI (+5) |
 
-Controls (`dirsage_uniform`, `dirsage_pm`, `sage_in`, `sage_out`) are **not tuned separately**. They inherit the
-frozen optimiser hyperparameters of their parent (`dirsage_gated` for E4, `dirsage` for E3), so only the factor
-of interest changes. Validity note: the inherited hyperparameters may favour the parent model. Reported in THREATS T09.
+**Scientific adequacy.** Under the time-step bootstrap, the unit of statistical inference is the test time step
+(n = 15), not the number of fits. More seeds or fits do not raise that ceiling. The core budget provides:
+- 5 final seeds per compared model;
+- identical tuning opportunities across GNN variants;
+- every pre-registered primary contrast (STATISTICAL_ANALYSIS_PLAN §7).
 
-## 3. Development experiment groups
+The main remaining weakness is the small HPO budget (T09).
 
-| ID | RQ | Models | Feature sets | Seeds | Folds | Training fits | Reuses | Depends on | Status | Justification |
-|---|---|---|---|---|---|---|---|---|---|---|
-| E1 | RQ1 | 8 families | LOCAL*, FULL* | 5 (lr: 1) | 3 | (7×5+1)×2×3 = **216** | n/a | HPO | **Mandatory** | Main comparison |
-| E2 | RQ2 | sage, dirsage, dirsage_gated on a **randomised** graph | LOCAL*, FULL* | 5 | 3 | 3×2×5×3 = **90** | real-graph and MLP runs from E1 | E1 configs | **Mandatory** | Real versus randomised topology at fixed features; LOCAL primary, FULL for the interaction |
-| E3 | RQ3 | sage_in, sage_out | LOCAL* | 5 | 3 | 2×5×3 = **30** | sage (undirected), dirsage from E1 | E1 configs | **Mandatory** | Direction ablation |
-| E4 | RQ4 | dirsage_uniform, dirsage_pm | LOCAL* | 5 | 3 | 2×5×3 = **30** | dirsage, dirsage_gated from E1 | E1 configs | **Mandatory** | Gating versus capacity |
-| E5 | RQ6 | mlp, sage, dirsage_gated × {BCE, Focal} | LOCAL* | 5 | 3 | 3×2×5×3 = **90** | WBCE runs from E1 | E1 configs | **Mandatory** | Loss comparison on a small pre-specified model set |
-| E6 | RQ5 | all frozen models | as frozen | n/a | n/a | **0** | Phase 9 test predictions | Phase 9 | **Mandatory** | Analysis only |
-| E7 | RQ7 | all 8 families | LOCAL* | 1 seed for the timing benchmark | n/a | **0 extra** (instrumentation in all runs plus an inference benchmark on saved checkpoints) | checkpoints | E1 | **Mandatory** | Cost |
-| E8 | C4 | dirsage_gated | LOCAL*, FULL* | 5 | n/a | **0** | saved gate weights | E1, Phase 9 | **Mandatory** | Descriptive gate analysis |
-| E9a | sens. | sage, dirsage, dirsage_gated with unknown nodes **removed** | LOCAL* | 5 | 3 | **45** | n/a | E1 | Optional | Unknown-node dependence |
-| E9b | sens. | rf, xgb, mlp, sage, dirsage_gated with the **alternative** time-feature choice | LOCAL | 5 | 3 | **75** | n/a | E1 | Optional (becomes mandatory if D-03 picks no-time as primary, to quantify the effect of the time index) | Time-index effect |
-| E9c | sens. | sage, dirsage_gated with depth ∈ {1, 3} | LOCAL* | 5 | 3 | **60** | 2-layer runs from E1 | E1 | Optional | Depth sensitivity |
-| E10 | ext. | calibration (temperature / isotonic) | as frozen | n/a | n/a | **0** (post-hoc on validation predictions) | predictions | E1 | Optional | Calibration |
+## 6. Duplicate-configuration check
 
-**Development totals**
-- MVP (mandatory): 216 + 90 + 30 + 30 + 90 = **456 fits** + 960 HPO fits = **1,416 fits**.
-- Extended (+ E9a, b, c, + E4 on FULL (30), + HPO at 40 trials): 456 + 45 + 75 + 60 + 30 = 666 fits + 1,920 HPO = **2,586 fits**.
-
-Validation evaluations: one per development fit (the validation fold), plus the training-range evaluation for diagnostics.
-
-## 4. Pilot (Phase 6)
-
-| Pilot | Fits |
-|---|---|
-| One F3 run per family × 2 FS (seed 42), recording time, memory and convergence | 16 |
-| HPO feasibility: 3 trials × 8 families on LOCAL*, F3 only | 24 |
-| Determinism check: 2 identical runs for mlp, sage, dirsage_gated (GPU) | 6 |
-| **Total** | **≈ 46** |
-
-Pilot artifacts are written to `artifacts/pilots/` and are never used in results.
-
-## 5. Final locked-test campaign (Phase 9; separate approval)
-
-Option A: evaluate the saved F3 checkpoints of every frozen mandatory configuration.
-
-| Group | Test evals |
-|---|---|
-| E1 | (7×5 + 1) × 2 = 72 |
-| E2 | 3×2×5 = 30 |
-| E3 | 2×5 = 10 |
-| E4 | 2×5 = 10 |
-| E5 | 3×2×5 = 30 |
-| Optional E9 (if run) | up to 45 + 75 + 60 = 180 / 3 folds → 60 |
-| **Mandatory total** | **152 test evaluations, 0 retraining fits** |
-
-## 6. Scope recommendation
-
-**Minimum viable academic scope (recommended for the course):** HPO at 20 trials; E1–E8 mandatory; E9 optional,
-in priority order E9b (time index), then E9a (unknown nodes), then E9c (depth).
-
-**Extended scope:** 40-trial HPO, E4 and E5 on FULL, all of E9, calibration (E10), and possibly 10 seeds for the
-gated model and Dir-SAGE if the seed variance is large relative to ΔAP.
+- HPO F3 seed-42 runs and E1-L seed 42 are the **same** runs (reused, not retrained).
+- E3-AGG and S-GATE introduce no fits.
+- E2-TOPO graphs differ from E1-L (rewired), so these are not duplicates.
+- E1-F differs from E1-L in its feature set.
+- The machine check (`scripts/validate_docs.py`) asserts that no two training groups share an identical
+  (model, feature set, fold, seed, graph variant, loss, depth) key.
 
 ## 7. Known hardware risks
 
-- 4 GB VRAM: expected to fit full-snapshot training (ENVIRONMENT_REPORT §3). Verified in the pilot.
-- The installed PyTorch is CPU-only. A CUDA build in a venv is required (Phase 1).
-- Nondeterministic CUDA scatter operations (used for mean aggregation) can make GPU runs non-bit-reproducible.
-  Measured in the pilot. If the variance is material, the deterministic algorithms flag or CPU training is used for GNNs.
-- Laptop thermal throttling and WDDM noise in the timing measurements.
-
-## 8. Not yet estimable
-
-Wall-clock per fit, total campaign duration, and the HPO wall-clock: all wait for the Phase 6 measurements.
+See ENVIRONMENT_REPORT §3:
+- CPU-only torch installed now; a CUDA venv is planned for Phase 1.
+- 4 GB VRAM (full-snapshot training expected to fit).
+- Nondeterministic CUDA scatter operations.
+- WDDM timing noise.
