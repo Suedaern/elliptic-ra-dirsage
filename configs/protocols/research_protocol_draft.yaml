@@ -1,0 +1,123 @@
+# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md
+status: PENDING_APPROVAL
+version: 0.1.0-draft
+date: "2026-11-25"
+frozen: false
+
+task:
+  type: supervised_binary_node_classification
+  positive_class: illicit
+  negative_class: licit
+  unknown_nodes:
+    in_loss: false
+    in_metrics: false
+    in_message_passing: true
+    pseudo_labels: false
+  claim_scope: snapshot_level_retrospective   # not real-time
+
+dataset:
+  name: elliptic_bitcoin
+  source: "kaggle:ellipticco/elliptic-data-set"
+  license_verified: false
+  expected:
+    nodes: 203769
+    edges: 234355
+    feature_columns: 166        # L10 reports 165; verify in Phase 2
+    time_steps: 49
+    licit: 42019
+    illicit: 4545
+    unknown: 157205
+    cross_time_edges: 0
+
+feature_sets:
+  decision_ref: D-03
+  definitions:
+    LOCAL: {includes_time: true, columns: "time + 93 local", count_expected: 94}
+    LOCAL_NO_TIME: {includes_time: false, columns: "93 local", count_expected: 93}
+    FULL: {includes_time: true, columns: "time + 93 local + aggregated", count_expected: 166}
+    FULL_NO_TIME: {includes_time: false, columns: "93 local + aggregated", count_expected: 165, proposed_addition: true}
+  primary_option_a: [LOCAL, FULL]                    # as in master instruction
+  primary_option_b: [LOCAL_NO_TIME, FULL_NO_TIME]    # recommended
+  topology_primary: local_variant
+
+splits:
+  development_steps: [1, 34]
+  test_steps: [35, 49]
+  test_locked: true
+  folds:
+    - {id: F1, train: [1, 16], val: [17, 22]}
+    - {id: F2, train: [1, 22], val: [23, 28]}
+    - {id: F3, train: [1, 28], val: [29, 34]}
+  final_training:
+    decision_ref: D-04
+    option_a: {train: [1, 28], early_stopping_and_threshold: [29, 34], retrain: false}
+    option_b: {train: [1, 34], epochs: fixed_from_folds, threshold_from: F3_val, retrain: true}
+    recommended: option_a
+
+test_lock:
+  mechanism: token_required_fail_closed
+  authorization_file: artifacts/manifests/test_authorization.json
+  allowed_before_phase9:
+    - structural_integrity_checks
+    - aggregate_label_counts_per_step   # D-07
+  forbidden_before_phase9:
+    - hpo
+    - model_selection
+    - early_stopping
+    - threshold_selection
+    - feature_selection
+    - architecture_development
+    - calibration_fit
+    - scaler_fit
+    - class_weight_fit
+    - model_scoring
+  campaigns_allowed: 1
+
+preprocessing:
+  scaler: standard
+  scaler_fit_scope: fold_train_snapshots_all_nodes   # D-06
+  class_weight_scope: fold_train_labelled_nodes
+  undirected_construction: {symmetrize: true, deduplicate: true, self_loops: only_if_required}
+
+training:
+  seeds: [42, 123, 2026, 3407, 5678]
+  deterministic_models_single_run: [lr]
+  early_stopping: {metric: val_ap, patience: 30, max_epochs: 300, restore_best: true, to_be_frozen_in: phase6}
+  default_loss: weighted_bce
+  mixed_precision: false
+
+hpo:
+  objective: mean_val_ap_over_folds
+  seed: 42
+  trials_per_model_featureset: 20     # D-10
+  sampler: optuna_tpe_seeded
+  log_failed_trials: true
+  space_frozen_in: phase6
+
+thresholds:
+  - {name: default, value: 0.5}
+  - {name: f1_opt, source: validation}
+  - {name: low_fpr, source: validation, target_fpr: 0.01}   # D-08
+
+metrics:
+  primary: average_precision_stepwise
+  not_reported: trapezoidal_pr_auc
+  secondary: [f1_illicit, precision, recall, roc_auc, mcc, balanced_accuracy, fpr, confusion_matrix]
+  operational: [recall_at_low_fpr, test_fpr_at_frozen_threshold, fp_per_1000_licit]
+  aggregation: [pooled, timestep_macro, per_timestep]
+  undefined_policy: nan_excluded_and_counted
+
+statistics:
+  resampling_unit: time_step
+  bootstrap: {type: paired_timestep, B: 10000, ci: 0.95}
+  robustness: {type: moving_block, block_length: 3}
+  seed_handling: probability_average_ensemble
+  multiple_comparison: holm
+  primary_family: [P1, P2, P3, P4, P5, P6]
+  stratification: {pre: [35, 42], post: [43, 49]}
+
+profiling:
+  gpu_warmup_iters: 10
+  gpu_sync: true
+  repetitions: 30
+  report: [train_wallclock, inference_wallclock, latency, throughput, peak_rss, peak_gpu_allocated, peak_gpu_reserved, params, checkpoint_size]

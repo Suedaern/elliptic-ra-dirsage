@@ -1,0 +1,72 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+.conda/
+
+# ---- Credentials / environment files ----
+.env
+.env.*
+*.pem
+*.key
+kaggle.json
+.kaggle/
+credentials*.json
+secrets*.yaml
+
+# ---- Data (raw and processed datasets are never committed) ----
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# data/manifests/ (hashes, split manifests) IS committed.
+
+# ---- Generated artifacts ----
+artifacts/checkpoints/
+artifacts/predictions/
+artifacts/pilots/
+artifacts/**/*.pt
+artifacts/**/*.pth
+artifacts/**/*.ckpt
+artifacts/**/*.npy
+artifacts/**/*.npz
+artifacts/**/*.parquet
+artifacts/**/*.pkl
+artifacts/**/*.joblib
+# artifacts/manifests, metrics, tables, figures are small and committed
+# unless a file exceeds the size policy in docs/REPRODUCIBILITY.md.
+
+# ---- Logs / temp ----
+*.log
+logs/
+tmp/
+*.tmp
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- LaTeX build ----
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.synctex.gz
+paper/*.fdb_latexmk
+paper/*.fls

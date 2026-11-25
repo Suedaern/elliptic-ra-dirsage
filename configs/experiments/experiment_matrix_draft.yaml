@@ -1,0 +1,157 @@
+# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md
+status: PENDING_APPROVAL
+version: 0.1.0-draft
+date: "2026-11-25"
+frozen: false
+
+conventions:
+  seeds: 5
+  folds: 3
+  primary_feature_sets: 2
+  deterministic_models: [lr]
+  final_campaign_retraining: false   # Option A (D-04)
+
+models:
+  families: [lr, rf, xgb, mlp, gcn, sage, dirsage, dirsage_gated]
+  controls: [dirsage_uniform, dirsage_pm, sage_in, sage_out]
+
+research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5, RQ6, RQ7, C4]
+
+hpo:
+  mvp: {trials: 20, models: 8, feature_sets: 2, folds: 3, fits: 960}
+  extended: {trials: 40, models: 8, feature_sets: 2, folds: 3, fits: 1920}
+
+experiments:
+  - id: E1
+    rq: [RQ1]
+    models: [lr, rf, xgb, mlp, gcn, sage, dirsage, dirsage_gated]
+    feature_sets: [LOCAL_STAR, FULL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 216
+    test_evals: 72
+    reuses: []
+    depends_on: [hpo]
+    mandatory: true
+  - id: E2
+    rq: [RQ2]
+    models: [sage, dirsage, dirsage_gated]
+    variant: degree_preserving_randomized_directed_per_snapshot
+    feature_sets: [LOCAL_STAR, FULL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 90
+    test_evals: 30
+    reuses: [E1]
+    depends_on: [E1]
+    mandatory: true
+  - id: E3
+    rq: [RQ3]
+    models: [sage_in, sage_out]
+    feature_sets: [LOCAL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 30
+    test_evals: 10
+    reuses: [E1]
+    depends_on: [E1]
+    mandatory: true
+  - id: E4
+    rq: [RQ4]
+    models: [dirsage_uniform, dirsage_pm]
+    feature_sets: [LOCAL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 30
+    test_evals: 10
+    reuses: [E1]
+    depends_on: [E1]
+    mandatory: true
+  - id: E5
+    rq: [RQ6]
+    models: [mlp, sage, dirsage_gated]
+    losses: [bce, focal]
+    feature_sets: [LOCAL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 90
+    test_evals: 30
+    reuses: [E1]
+    depends_on: [E1]
+    mandatory: true
+  - id: E6
+    rq: [RQ5]
+    analysis_only: true
+    training_fits: 0
+    test_evals: 0
+    reuses: [phase9_predictions]
+    depends_on: [phase9]
+    mandatory: true
+  - id: E7
+    rq: [RQ7]
+    analysis_only: true
+    training_fits: 0
+    test_evals: 0
+    reuses: [E1_checkpoints, run_instrumentation]
+    depends_on: [E1]
+    mandatory: true
+  - id: E8
+    rq: [C4]
+    analysis_only: true
+    models: [dirsage_gated]
+    training_fits: 0
+    test_evals: 0
+    reuses: [E1_gate_weights, phase9_predictions]
+    depends_on: [E1, phase9]
+    mandatory: true
+  - id: E9a
+    rq: [sensitivity]
+    models: [sage, dirsage, dirsage_gated]
+    variant: unknown_nodes_removed
+    feature_sets: [LOCAL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 45
+    test_evals: 15
+    depends_on: [E1]
+    mandatory: false
+  - id: E9b
+    rq: [sensitivity]
+    models: [rf, xgb, mlp, sage, dirsage_gated]
+    variant: alternative_time_feature_choice
+    feature_sets: [LOCAL_ALT]
+    seeds: 5
+    folds: 3
+    training_fits: 75
+    test_evals: 25
+    depends_on: [E1]
+    mandatory: conditional_on_D03
+  - id: E9c
+    rq: [sensitivity]
+    models: [sage, dirsage_gated]
+    variant: depth_1_and_3
+    depths: [1, 3]
+    feature_sets: [LOCAL_STAR]
+    seeds: 5
+    folds: 3
+    training_fits: 60
+    test_evals: 20
+    depends_on: [E1]
+    mandatory: false
+  - id: E10
+    rq: [calibration]
+    analysis_only: true
+    training_fits: 0
+    test_evals: 0
+    depends_on: [E1]
+    mandatory: false
+
+pilot:
+  fits: 46
+  artifacts_dir: artifacts/pilots
+  mixed_with_results: false
+
+totals:
+  mvp: {dev_fits: 456, hpo_fits: 960, all_fits: 1416, test_evals: 152}
+  extended: {dev_fits: 666, hpo_fits: 1920, all_fits: 2586}
+  runtime_estimate: not_available_until_phase6
