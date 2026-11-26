@@ -65,3 +65,28 @@ here: date, phase, description, impact, action, affected runs.
   different random topologies, so it failed for a reason unrelated to the models. The fixture now builds the
   LOCAL fold on the same graph; the check passes. No model or generator code was changed for this.
 - **Docstrings** in modules touched in Phase 5 were re-wrapped to the 110-column limit (text only).
+
+## Phase 6A notes
+- E-06 and E-07 are kept unchanged.
+- **Phase 5 procedure deviation corrected:** in Phase 6A the initial verification (git, manifests, feature mapping,
+  partitions, 616 graph artifacts, 37 sentinels, 505 regression tests, test lock) ran **before** any modification.
+- **Existing tests updated because the approved budget changed (D-69/D-75), assertions only:**
+  `tests/integration/test_cli.py::test_protocol_validate` (260 → 265 and the corresponding negative-edit string),
+  `tests/integration/test_validate_docs.py` (two negative edits replace `training_runs: 265` instead of 260, otherwise
+  the edits would silently not apply), `tests/unit/test_protocol_documents.py` (265 runs, 130 final checkpoints),
+  `tests/unit/test_r1_protocol.py` (ablation 20, total 265, final checkpoints 130, test evaluations 670) and
+  `tests/unit/test_directional_phase5.py` (the uniform model's status text now names E-UNI instead of "not in the
+  260-run budget").
+- Further assertion updates for the approved budget and policy: `tests/unit/test_protocol_documents.py::
+  test_matrix_mutations_rejected` (the negative mutation of `ablation_training` uses 25, because 20 is now the correct
+  value), `::test_cross_validation_feature_set_and_pm` (its derived totals after removing E4-SP are 260/125/665 instead of
+  255/120/660), and `tests/unit/test_models_phase4.py::test_real_data_fit_and_inference_are_denied`
+  (`AUTHORIZED_REQUESTS` now also contains `adapter_validation`, D-76; real fit and inference are still denied in the
+  same test).
+- `Totals` gained the optional field `previous_phase1r1_training` (260) to keep the history next to the new total.
+- **Calibration campaign seeding:** the first draft of the campaign runner seeded scenarios with Python's `hash(name)`,
+  which is randomised per process; it was replaced by CRC32 before any campaign run.
+- **HPO candidate generator:** the first balanced design contained two identical configurations; the generator now
+  redraws deterministically until all rows are distinct (before the proposal file was written).
+- **S11 tuning residual:** the numerically tuned equal-AP scenario has a residual E[Δ] = −0.0028 (SE 0.0005); it is an
+  approximate, not exact, null (STATISTICAL_CALIBRATION_REPORT).

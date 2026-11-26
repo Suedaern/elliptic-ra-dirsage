@@ -140,7 +140,7 @@ def _describe_directional(model_id: str) -> dict[str, Any]:
         "proxy_route": net.proxy_route,
         "proxy_dim": 4 if net.uses_proxies else 0,
         "status": (
-            "optional control mode (O-UNI); not in the 260-run budget"
+            "masked-uniform fusion control (E-UNI, D-69): 5 final-seed runs in the 265-run budget"
             if model_id == "dirsage_uniform"
             else "implemented (Phase 5); synthetic validation only"
         ),

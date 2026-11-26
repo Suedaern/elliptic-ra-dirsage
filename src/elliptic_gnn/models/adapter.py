@@ -112,11 +112,17 @@ class AdapterRequest:
     perturbation: tuple[Literal["P1", "P2"], float, int] | None = None
     sp_model_seed: int | None = None
     similarity_atol: float = 1e-4
+    purpose: Literal["training", "adapter_validation"] = "training"
+    float64_atol: float = 1e-6
 
 
-def _authorise(source: ArtifactSource) -> None:
+def _authorise(source: ArtifactSource, purpose: str) -> None:
+    """Synthetic fixtures: synthetic test. Development sources: ``adapter_validation`` (artifact checks
+    only; the resulting development fold is still refused by every fit/predict) or ``real_fit``."""
     if source.provenance == "synthetic":
         assert_authorized("synthetic_test")
+    elif purpose == "adapter_validation":
+        assert_authorized("adapter_validation")
     else:
         assert_authorized("real_fit")
 
@@ -131,7 +137,13 @@ def _steps(source: ArtifactSource, req: AdapterRequest) -> tuple[list[int], list
 
 
 def _check_proxies(
-    step: int, rec: ProxyRecord, topo: TopologyRecord, x: np.ndarray, scaler: ProxyScaler, atol: float
+    step: int,
+    rec: ProxyRecord,
+    topo: TopologyRecord,
+    x: np.ndarray,
+    scaler: ProxyScaler,
+    atol: float,
+    x64: np.ndarray | None = None,
 ) -> np.ndarray:
     n = topo.tx_ids.size
     if rec.r.shape != (n, 4):
@@ -147,7 +159,8 @@ def _check_proxies(
     deg = (np.log1p(np.stack([indeg, outdeg], 1).astype(np.float64)) - scaler.mean[:2]) / scaler.std[:2]
     if not np.allclose(rec.r[:, :2], deg, atol=1e-5):
         raise IntegrityError(f"step {step}: degree proxies do not match the graph and the proxy scaler")
-    recomputed = scaler.transform(compute_raw_proxies(x.astype(np.float64), ei, n))
+    source_x = x64 if x64 is not None else x.astype(np.float64)
+    recomputed = scaler.transform(compute_raw_proxies(np.asarray(source_x, dtype=np.float64), ei, n))
     if not np.allclose(rec.r[:, 2:], recomputed[:, 2:], atol=atol):
         raise IntegrityError(f"step {step}: similarity proxies do not match the stored features")
     out: np.ndarray = rec.r.astype(np.float32)
@@ -159,7 +172,8 @@ def replace_proxies(snap: SnapshotData, r: np.ndarray, edge_index: np.ndarray) -
 
 
 def build_fold(source: ArtifactSource, req: AdapterRequest, expected: ExpectedIdentity) -> FoldData:
-    _authorise(source)  # before any artifact is touched
+    _authorise(source, req.purpose)  # before any artifact is touched
+    f64 = getattr(source, "standardized_features64", None)
     if source.dataset_manifest_sha256 != expected.dataset_manifest_sha256:
         raise IntegrityError("dataset manifest hash differs from the expected provenance")
     if req.feature_set not in ALLOWED_FEATURE_SETS.get(req.fold, ()):
@@ -184,9 +198,11 @@ def build_fold(source: ArtifactSource, req: AdapterRequest, expected: ExpectedId
         x = np.asarray(source.features(req.fold, req.feature_set, step), dtype=np.float32)
         split: Literal["train", "val"] = "train" if step in train else "val"
         snap = SnapshotData(step, split, topo.tx_ids, x, topo.edge_index, topo.labels.astype(np.int8))
+        x64 = f64(req.fold, req.feature_set, step) if (f64 is not None and scaler is not None) else None
         if scaler is not None:
+            atol = req.float64_atol if x64 is not None else req.similarity_atol
             r = _check_proxies(
-                step, source.proxies(req.fold, req.feature_set, step), topo, x, scaler, req.similarity_atol
+                step, source.proxies(req.fold, req.feature_set, step), topo, x, scaler, atol, x64
             )
             snap = replace_proxies(snap, r, topo.edge_index)
         if req.perturbation is not None and split == "val":
@@ -196,7 +212,7 @@ def build_fold(source: ArtifactSource, req: AdapterRequest, expected: ExpectedId
                 raise IntegrityError(f"step {step}: perturbed edge index differs from its recorded hash")
             if ei.size and ei.max() >= snap.n_nodes:
                 raise IntegrityError(f"step {step}: perturbed graph changes the node set")
-            snap = with_active_graph(snap, ei, scaler)
+            snap = with_active_graph(snap, ei, scaler, x64=x64)
         if req.sp_model_seed is not None:
             perm, recorded = source.sp_permutation(req.sp_model_seed, step)
             if perm.size != snap.n_nodes or permutation_hash(perm) != recorded:

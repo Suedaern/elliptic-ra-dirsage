@@ -87,3 +87,9 @@ stated. No experiment was added and the 260-run budget is unchanged.
 | RA vs RI (PF6) | gate conditioning vs input features | input dimension (+4), parameters (+232 for RI), indirect proxy paths (T39) |
 | Dir-SAGE-G vs uniform (optional) | adaptive vs uniform weights | +1,158 gate parameters |
 | Dir-SAGE-G vs Dir-SAGE (PF4) | adaptive normalised weights vs sum fusion | normalisation (the uniform mode isolates it) and gate parameters |
+
+## 6. Phase 6A note
+
+Option A was approved (D-69): the masked-uniform control is the mandatory group E-UNI (5 fits, TX, F3, five final seeds,
+Dir-SAGE-G's selected configuration, descriptive RQ2 analysis outside PF1–PF8). Gate-specific parameters and adaptive
+gate diagnostics are marked not applicable for this model. Budget: 265 runs (EXPERIMENT_MATRIX §9).

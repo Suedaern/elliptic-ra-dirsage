@@ -330,3 +330,40 @@ scenario; it does not describe Elliptic.
 3. Keep the bootstrap with t₁₄ studentisation: still liberal (0.078) in this study.
 
 No alternative was implemented as a primary analysis; the existing code is unchanged in what it pre-registers.
+
+## 14. Phase 6A status (synthetic calibration; nothing frozen)
+
+- Implemented and validated against sklearn: vectorised AP (`statistics.fast_ap`), Method A (exhaustive step-level
+  randomization with complement symmetry; Monte-Carlo variant), Method B (contiguous blocks L = 2, 3, 5; remainder as one
+  shorter final block), Method C (paired moving-block bootstrap L = 1, 2, 3, 5, identical to `paired_bootstrap` on the
+  same draws), PF7 variants of A and C (one swap/draw applied jointly to clean and all perturbed conditions, same
+  perturbation identities, seeds and grid; NOT_ESTIMABLE under FAILED_REWIRING; nominal vs realised comparisons still
+  refused).
+- Non-estimable PF hypotheses: raw p NOT_ESTIMABLE, Holm bookkeeping p = 1, no significance claim (D-66, unchanged).
+- Calibration (STATISTICAL_CALIBRATION_REPORT, criteria pre-specified in commit `7a0346e`): no candidate test is
+  calibrated for the process-level null of equal expected pooled AP across the scenarios; Method A is calibrated only
+  for its sharp null; block tests lack p-value resolution; bootstrap intervals under-cover (0.70–0.92).
+- Method status: Method A **VALIDATED_CANDIDATE (sharp-null interpretation only)**; Methods B and C **not recommended
+  as confirmatory tests**; Method D **PROPOSED as primary** (§15). None is APPROVED_PRIMARY; the user decides before the
+  Phase 6C freeze (D-73, D-82). The pre-registered SAP percentile p-value (§7) is liberal in every scenario and should not
+  support confirmatory language.
+
+## 15. Alternative SAP: estimation-focused analysis (Method D; PROPOSED, user approval required)
+
+Applies if the user accepts the D-82 recommendation; it replaces the confirmatory reading of §7, not the estimands.
+
+1. **Primary family kept.** PF1–PF8 stay the pre-registered contrasts with the same estimands (pooled-AP seed-mean
+   contrasts; PF7 −ΔRDA on the nominal grid). No hypothesis is added, removed or redirected; α = 0.05 is not used for
+   significance claims.
+2. **Reported per contrast:** the paired effect Δ; the five per-seed effects with SD, range and sign agreement (seed
+   variability, §4); a temporal uncertainty interval from the paired step bootstrap (L = 1, B = 10,000), labelled
+   "nominal 95 %; synthetic coverage 0.84–0.92 without strong dependence, lower with dependence"; per-step performance
+   of both models and per-step differences; for PF7 additionally Δ clean AP and Δ mean perturbed AP (§6.1 rule).
+3. **Sensitivity analyses (pre-specified):** block bootstrap L = 2 and 3; exhaustive step-level randomization p-value
+   with the explicit sharp-null interpretation ("the two models' predictions are not exchangeable within steps"), with
+   Holm adjustment over PF1–PF8 reported descriptively; pre/post-step-43 strata; macro AP (labelled, never substituted).
+4. **Language:** "the point estimate favours A by Δ; the temporal interval [l, u] includes/excludes 0; the effect is
+   consistent/inconsistent across seeds and steps". No statement of statistical significance; all inference is
+   exploratory. Differences whose interval includes 0 are "not distinguishable at this sample size".
+5. **Unchanged:** RDA definitions, FAILED_REWIRING handling, D-48 comparability, the robustness interpretation rule, the
+   seed policy, the test lock and the single test campaign.

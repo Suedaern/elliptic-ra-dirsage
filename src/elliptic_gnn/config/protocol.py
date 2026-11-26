@@ -601,6 +601,7 @@ class Totals(StrictModel):
     previous_phase0_mvp_training: int
     previous_phase0r1_training: int
     previous_phase1_training: int
+    previous_phase1r1_training: int | None = None
     runtime_estimate: Literal["not_available_until_phase6"]
 
 

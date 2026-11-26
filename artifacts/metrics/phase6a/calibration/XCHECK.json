@@ -1,0 +1,7 @@
+{
+  "repetitions": 100,
+  "max_abs_p_diff": 0.043828124999999996,
+  "mean_abs_p_diff": 0.011261328125,
+  "decision_agreement_0.05": 0.97,
+  "seconds": 1330.088843345642
+}

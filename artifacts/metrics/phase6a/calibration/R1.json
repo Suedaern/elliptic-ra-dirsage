@@ -1,0 +1,234 @@
+{
+  "scenario": "R1",
+  "spec": {
+    "name": "S3",
+    "description": "weak temporal dependence",
+    "n_steps": 15,
+    "nodes": 60,
+    "lognormal_sizes": false,
+    "prev_low": 0.03,
+    "prev_high": 0.2,
+    "prev_trend": false,
+    "tau": 0.6,
+    "phi_d": 0.3,
+    "phi_s": 0.3,
+    "sigma_sh": 0.5,
+    "sigma_id": 0.5,
+    "sigma_seed": 0.15,
+    "seeds": 3,
+    "offsets_sd_a": 0.0,
+    "boost_a": 0.0,
+    "null_type": "equal expected AP (symmetry)"
+  },
+  "synthetic": true,
+  "null": {
+    "repetitions": 200,
+    "true_delta": 0.0,
+    "seconds": 2661.0246577998623,
+    "seconds_per_rep": 13.305123288999312,
+    "tests": {
+      "A_step_randomization": {
+        "reject_rate": 0.08,
+        "reject_wilson95": [
+          0.049840585704871626,
+          0.12598948869705723
+        ],
+        "reject_rate_holm_first_step": 0.01,
+        "mean_p": 0.46582,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "B_block2_randomization": {
+        "reject_rate": 0.065,
+        "reject_wilson95": [
+          0.0383763544916145,
+          0.10801907971038324
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.4630078125,
+        "min_observed_p": 0.0078125,
+        "not_estimable": 0
+      },
+      "C_block1_sap_percentile": {
+        "reject_rate": 0.11,
+        "reject_wilson95": [
+          0.07377244436816724,
+          0.16092691043362384
+        ],
+        "reject_rate_holm_first_step": 0.04,
+        "mean_p": 0.45130260521042087,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block1_centered": {
+        "reject_rate": 0.07,
+        "reject_wilson95": [
+          0.04215217166140097,
+          0.11405480927390715
+        ],
+        "reject_rate_holm_first_step": 0.02,
+        "mean_p": 0.44636000000000003,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block3_sap_percentile": {
+        "reject_rate": 0.175,
+        "reject_wilson95": [
+          0.1286051503455461,
+          0.23364431198927976
+        ],
+        "reject_rate_holm_first_step": 0.055,
+        "mean_p": 0.42198396793587173,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block3_centered": {
+        "reject_rate": 0.11,
+        "reject_wilson95": [
+          0.07377244436816724,
+          0.16092691043362384
+        ],
+        "reject_rate_holm_first_step": 0.02,
+        "mean_p": 0.43244,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      }
+    },
+    "intervals": {
+      "C_block1_bootstrap": {
+        "coverage": 0.89,
+        "coverage_wilson95": [
+          0.8390730895663762,
+          0.9262275556318328
+        ],
+        "mean_width": 0.056646409292352845,
+        "insufficient": 0
+      },
+      "C_block3_bootstrap": {
+        "coverage": 0.82,
+        "coverage_wilson95": [
+          0.7608852492032754,
+          0.8670537417285882
+        ],
+        "mean_width": 0.05160589412211283,
+        "insufficient": 0
+      }
+    },
+    "invalid_replicates_total": {
+      "C_block1": 0,
+      "C_block3": 0
+    },
+    "p_value_resolution": {
+      "A_step_randomization (Monte-Carlo R)": null,
+      "B_block2_randomization": 0.0078125,
+      "B_block3_randomization": 0.0625,
+      "B_block5_randomization": 0.25,
+      "A_step_randomization (exhaustive)": 6.103515625e-05
+    }
+  },
+  "alternative": {
+    "repetitions": 150,
+    "true_delta": 0.052137795709627295,
+    "seconds": 1955.9801766998135,
+    "seconds_per_rep": 13.039867844665423,
+    "tests": {
+      "A_step_randomization": {
+        "reject_rate": 0.8666666666666667,
+        "reject_wilson95": [
+          0.8030198249305082,
+          0.9120019955845712
+        ],
+        "reject_rate_holm_first_step": 0.52,
+        "mean_p": 0.028826666666666667,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "B_block2_randomization": {
+        "reject_rate": 0.8066666666666666,
+        "reject_wilson95": [
+          0.7361371412143287,
+          0.8618811086710103
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.044947916666666664,
+        "min_observed_p": 0.0078125,
+        "not_estimable": 0
+      },
+      "C_block1_sap_percentile": {
+        "reject_rate": 0.9133333333333333,
+        "reject_wilson95": [
+          0.857371775736057,
+          0.9486528219354871
+        ],
+        "reject_rate_holm_first_step": 0.6866666666666666,
+        "mean_p": 0.0185437541750167,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block1_centered": {
+        "reject_rate": 0.9133333333333333,
+        "reject_wilson95": [
+          0.857371775736057,
+          0.9486528219354871
+        ],
+        "reject_rate_holm_first_step": 0.6333333333333333,
+        "mean_p": 0.022240000000000003,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block3_sap_percentile": {
+        "reject_rate": 0.92,
+        "reject_wilson95": [
+          0.8653786357295553,
+          0.9536463586786267
+        ],
+        "reject_rate_holm_first_step": 0.7666666666666667,
+        "mean_p": 0.016673346693386774,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block3_centered": {
+        "reject_rate": 0.9066666666666666,
+        "reject_wilson95": [
+          0.8494360681892847,
+          0.9435881327456215
+        ],
+        "reject_rate_holm_first_step": 0.7133333333333334,
+        "mean_p": 0.01946666666666667,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      }
+    },
+    "intervals": {
+      "C_block1_bootstrap": {
+        "coverage": 0.9266666666666666,
+        "coverage_wilson95": [
+          0.8734642061213284,
+          0.9585611850234913
+        ],
+        "mean_width": 0.05969281596148503,
+        "insufficient": 0
+      },
+      "C_block3_bootstrap": {
+        "coverage": 0.8466666666666667,
+        "coverage_wilson95": [
+          0.7804201676905895,
+          0.8956004626145764
+        ],
+        "mean_width": 0.055617101643413755,
+        "insufficient": 0
+      }
+    },
+    "invalid_replicates_total": {
+      "C_block1": 0,
+      "C_block3": 0
+    },
+    "p_value_resolution": {
+      "A_step_randomization (Monte-Carlo R)": null,
+      "B_block2_randomization": 0.0078125,
+      "B_block3_randomization": 0.0625,
+      "B_block5_randomization": 0.25,
+      "A_step_randomization (exhaustive)": 6.103515625e-05
+    }
+  }
+}

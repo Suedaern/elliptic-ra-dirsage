@@ -31,8 +31,8 @@ def test_real_documents_validate(repo_root: Path) -> None:
     matrix = load_matrix(repo_root / MATRIX)
     assert cross_validate(proto, matrix) == []
     assert proto.frozen is False
-    assert matrix.totals.training_runs == 260
-    assert matrix.totals.final_eligible_checkpoints == 125
+    assert matrix.totals.training_runs == 265  # Phase 6A: D-69 (+5 uniform-fusion runs)
+    assert matrix.totals.final_eligible_checkpoints == 130
     tp = proto.temporal_protocol()
     assert tp.test.start == 35
     assert {f.name for f in proto.feature_set_specs()} == {"TX", "LOCAL", "FULL", "LOCAL_T", "FULL_T"}
@@ -118,7 +118,7 @@ def test_matrix_mutations_rejected(matrix_data: dict[str, Any]) -> None:
         (mutate(matrix_data, ["totals", "training_runs"], 225), "training_runs"),
         (mutate(matrix_data, ["totals", "final_eligible_checkpoints"], 85), "final_eligible_checkpoints"),
         (mutate(matrix_data, ["totals", "inference_only_dev"], 1), "inference_only_dev"),
-        (mutate(matrix_data, ["totals", "ablation_training"], 20), "ablation"),
+        (mutate(matrix_data, ["totals", "ablation_training"], 25), "ablation"),  # 20 is correct since D-69
         (mutate(matrix_data, ["phase9_test_evals", "clean"], 85), "phase9"),
         (
             mutate(matrix_data, ["optional_groups", "E4-REL"], {"training_fits": 0}),
@@ -179,10 +179,10 @@ def test_cross_validation_feature_set_and_pm(matrix_data: dict[str, Any], proto_
     pil["train_keys"][0]["models"] = [x for x in pil["train_keys"][0]["models"] if x != "sp_dirsage"]
     pil["train_keys"][1]["models"] = ["ra_dirsage", "sage"]
     m["totals"]["shuffled_proxy_training"] = 0
-    m["totals"]["training_runs"] = 255
-    m["totals"]["final_eligible_checkpoints"] = 120
-    m["phase9_test_evals"]["clean"] = 120
-    m["totals"]["inference_only_test_phase9"] = 660
+    m["totals"]["training_runs"] = 260  # 265 - 5 (Phase 6A totals, D-69)
+    m["totals"]["final_eligible_checkpoints"] = 125
+    m["phase9_test_evals"]["clean"] = 125
+    m["totals"]["inference_only_test_phase9"] = 665
     m["conventions"]["primary_feature_set"] = "LOCAL"
     primary_only = {"baseline_hpo", "gnn_hpo", "primary_main", "ablation", "shuffled_proxy_control"}
     for g in m["groups"]:

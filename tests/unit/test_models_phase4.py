@@ -458,7 +458,8 @@ def test_neural_baselines_fit_and_predict(fold: FoldData) -> None:
 # ---------------------------------------------------------------- authorisation
 def test_real_data_fit_and_inference_are_denied(fold: FoldData) -> None:
     dev = dev_fold(fold)
-    assert frozenset({"synthetic_test"}) == AUTHORIZED_REQUESTS
+    # Phase 6A (D-76): adapter validation added; it grants no model execution (checked below and by R5)
+    assert frozenset({"synthetic_test", "adapter_validation"}) == AUTHORIZED_REQUESTS
     for req in ("real_fit", "real_inference", "hpo", "pilot", "main_experiment", "final_test"):
         with pytest.raises(TrainingNotAuthorizedError):
             assert_authorized(req)  # type: ignore[arg-type]

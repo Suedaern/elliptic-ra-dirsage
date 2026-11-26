@@ -1,4 +1,4 @@
-# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1, Phase 1 and Phase 1-R1)
+# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1, Phase 1, Phase 1-R1 and Phase 6A: D-69)
 # Validated by elliptic_gnn.config.protocol.ExperimentMatrixDocument (`elliptic-gnn protocol validate`).
 status: PENDING_APPROVAL
 version: 0.4.0-draft
@@ -20,10 +20,10 @@ research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5, RQ6]
 supporting_analyses: [S-COST, S-GATE]
 
 models:
-  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage]
-  optional: [lr, gcn, dirsage_uniform, ra_dirsage_disp]
+  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage, dirsage_uniform]
+  optional: [lr, gcn, ra_dirsage_disp]
   tuned: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage]
-  inherits_config: {ri_dirsage_g: ra_dirsage, sp_dirsage: ra_dirsage}
+  inherits_config: {ri_dirsage_g: ra_dirsage, sp_dirsage: ra_dirsage, dirsage_uniform: dirsage_g}
 
 perturbations:
   P1: {name: random_directed_edge_deletion, levels: [0.10, 0.25, 0.50], realizations: 3}
@@ -110,6 +110,18 @@ groups:
     training_fits: 5
     inference_evals: 0
 
+  # D-69 (approved in Phase 6A): masked-uniform fusion control; descriptive RQ2 comparison with Dir-SAGE-G,
+  # outside the PF1-PF8 family; Dir-SAGE-G's selected configuration transferred; clean training, no HPO.
+  - id: E-UNI
+    rq: [RQ2]
+    mandatory: true
+    category: ablation
+    train_keys:
+      - {models: [dirsage_uniform], feature_sets: [TX], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+    reuses: [E1-TX]
+    training_fits: 5
+    inference_evals: 0
+
   - id: E5-ROB
     rq: [RQ4]
     mandatory: true
@@ -156,7 +168,6 @@ groups:
 optional_groups:
   O-LR: {training_fits: 13}
   O-GCN: {training_fits: 27}
-  O-UNI: {training_fits: 5}
   O-DISP: {training_fits: 5}
   O-LOSS: {training_fits: 30}
   O-DEPTH: {training_fits: 20}
@@ -173,17 +184,18 @@ totals:
   gnn_hpo: 72
   primary_main_training: 28
   secondary_benchmark_training: 70
-  ablation_training: 15
+  ablation_training: 20
   shuffled_proxy_training: 5
-  training_runs: 260
-  final_eligible_checkpoints: 125
+  training_runs: 265
+  previous_phase1r1_training: 260
+  final_eligible_checkpoints: 130
   inference_only_dev: 549
-  inference_only_test_phase9: 665
+  inference_only_test_phase9: 670
   previous_phase0_mvp_training: 1416
   previous_phase0r1_training: 220
   previous_phase1_training: 225
   runtime_estimate: not_available_until_phase6
 
 phase9_test_evals:
-  clean: 125
+  clean: 130
   perturbed: 540

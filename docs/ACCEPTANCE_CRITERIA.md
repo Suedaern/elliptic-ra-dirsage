@@ -70,6 +70,12 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] Parameter counts reported for all models; gate export per node and per layer works
 - [x] Synthetic CPU/CUDA training, checkpoint round trip and gate diagnostics pass for the four models and the uniform mode; architecture sentinels A1–A12 pass
 
+## Phase 6A: Pre-pilot readiness (status after Phase 6A: see PHASE_6A_REPORT)
+- [x] Initial verification before any modification; existing artifacts preserved
+- [x] Real development adapter implemented and validated without model execution; proxy consistency resolved (D-74)
+- [x] Execution plan for 265 runs; machine-readable pilot plan; pilot-authorisation mechanism validated with synthetic fixtures
+- [x] Statistical alternatives implemented and calibrated (bounded campaign); D-73 recommendation documented; readiness sentinels R1–R14 pass
+
 ## Phase 6: Pilot and freeze
 - [ ] 10 pilot fits and the perturbation dry run complete; pilot artifacts isolated
 - [ ] Time and memory per family measured; total runtime estimate computed from the measurements

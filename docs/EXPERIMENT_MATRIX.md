@@ -70,6 +70,7 @@ The small budget is threat T09.
 | E3-AGG | RQ2 | reuse | sage vs dirsage vs dirsage_g | TX | F3 | 5 | **0** | 0 | from E1-TX |
 | E4-REL | RQ3 | ablation | ri_dirsage_g (input-feature control) | TX | F3 | 5 | **5** | 0 | inherits RA |
 | E4-SP | RQ3 | shuffled-proxy control | sp_dirsage | TX | F3 | 5 | **5** | 0 | inherits RA; permutation manifests |
+| E-UNI | RQ2 (descriptive) | uniform-fusion control (D-69, Phase 6A) | dirsage_uniform | TX | F3 | 5 | **5** | 0 | inherits Dir-SAGE-G's selected configuration; no HPO; outside PF1–PF8; gate parameters not applicable |
 | E5-ROB | RQ4 | inference only | sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage | TX | F3 | 5 | **0** | 6 × 5 × 2 × 3 × 3 = **540** | P1 + P2, levels 0.10/0.25/0.50, 3 realisations |
 | E6-TEMP | RQ5 | analysis | all final checkpoints | all | n/a | n/a | **0** | 0 | Phase 9 predictions; descriptive |
 | E7-FS | RQ6 | secondary benchmark | rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage | LOCAL, FULL | F3 | 5 | 7 × 2 × 5 = **70** | 0 | TX configurations transferred; no controls, robustness or HPO |
@@ -85,7 +86,6 @@ statistics and rank comparisons. They get no HPO, no RI/SP controls, no topology
 |---|---|---|---|
 | O-LR | Logistic regression (TX HPO + secondary) | 13 | 0 |
 | O-GCN | GCN | 27 | 0 |
-| O-UNI | Uniform directional fusion | 5 | 0 |
 | O-DISP | RA-DirSAGE + dispersion proxy | 5 | 0 |
 | O-LOSS | BCE and focal loss for mlp, dirsage_g, ra_dirsage | 30 | 0 |
 | O-DEPTH | L ∈ {1, 3} for sage and ra_dirsage | 20 | 0 |
@@ -106,15 +106,15 @@ statistics and rank comparisons. They get no HPO, no RI/SP controls, no topology
 | GNN HPO (4 variants; TX) | 72 |
 | Primary TX experiments (E1-TX) | 28 |
 | Secondary LOCAL/FULL experiments (E7-FS) | 70 |
-| Ablations (E2-TOPO 10 + E4-REL 5) | 15 |
+| Ablations (E2-TOPO 10 + E4-REL 5 + E-UNI 5) | 20 |
 | Shuffled-proxy controls (E4-SP) | 5 |
-| **Total training runs** | **260** |
+| **Total training runs** | **265** |
 
 | Checkpoints and evaluations | Count |
 |---|---|
-| Final eligible checkpoints | TX: 7 × 5 = 35 (7 reused) + RI 5 + SP 5 + TOPO 10 = 55; LOCAL/FULL: 70 → **125** |
+| Final eligible checkpoints | TX: 7 × 5 = 35 (7 reused) + RI 5 + SP 5 + UNI 5 + TOPO 10 = 60; LOCAL/FULL: 70 → **130** |
 | Development inference-only evaluations | robustness 540 + cost benchmark 9 = **549** |
-| Locked-test inference-only evaluations (Phase 9) | clean 125 + perturbed 540 = **665** |
+| Locked-test inference-only evaluations (Phase 9) | clean 130 + perturbed 540 = **670** |
 
 **Comparison:**
 
@@ -124,7 +124,8 @@ statistics and rank comparisons. They get no HPO, no RI/SP controls, no topology
 | Phase 0-R1 | 220 | superseded |
 | Phase 1 | 225 | LOCAL primary, parameter-matched control; superseded |
 | Phase 1 proposal (D-37 option B) | 260 | TX secondary; not applied |
-| **Phase 1-R1 (this)** | **260** | **TX primary**; LOCAL/FULL secondary |
+| Phase 1-R1 | 260 | TX primary; LOCAL/FULL secondary |
+| **Phase 6A (this; D-69)** | **265** | + 5 uniform-fusion control runs (E-UNI) |
 
 The 260 runs fall in the 250–300 target. The final compute budget is approved after the Phase 6 pilot measurements.
 
@@ -154,3 +155,16 @@ the optional `dirsage_uniform` (group O-UNI, 5 fits, not in the core budget). It
 CONTROLLED_ABLATION_MODELS §4.1 (option A: +5 fits on TX/F3 with the 5 final seeds and Dir-SAGE-G's selected
 configuration, RQ2, descriptive; option B: 0 fits, inference-only uniform-gate evaluation of the Dir-SAGE-G
 checkpoints). It needs user approval before Phase 6.
+
+## 9. Phase 6A update (D-69 approved): 265 training runs
+
+- **E-UNI** (5 fits): `dirsage_uniform`, TX, F3, the five final seeds, Dir-SAGE-G's selected configuration transferred
+  (no independent HPO), clean training, same objective and checkpoint selection. Descriptive RQ2 comparison with
+  Dir-SAGE-G; no new primary hypothesis (PF1–PF8 unchanged). Gate-specific quantities (gate parameters, gate
+  diagnostics of adaptive weights) are not applicable to the uniform model; its fixed weights m / Σm are reported only
+  for completeness. `dirsage_uniform` moved from optional to mandatory models; group O-UNI removed from the optional list.
+- Inference: its clean F3 validation scoring is part of each fit (not counted); no development robustness evaluation and
+  no S-COST entry are added (both unchanged at 540 and 9). Its 5 final checkpoints add 5 clean locked-test evaluations.
+- Counts: training 260 → **265**; final eligible checkpoints 125 → **130**; development inference **549** (unchanged);
+  locked-test inference 665 → **670** (clean 130 + perturbed 540). The machine-readable plan (RESEARCH_EXECUTION_POLICY)
+  reproduces these numbers. The previous 260 runs are unchanged; the optional secondary HPO (O-SEC-HPO) stays unauthorised.

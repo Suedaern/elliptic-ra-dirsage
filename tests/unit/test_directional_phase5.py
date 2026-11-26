@@ -216,7 +216,7 @@ def test_parameter_accounting() -> None:
     assert b["total"] == 27_359
     d = describe_model("ri-dirsage-g")
     assert d["proxy_route"] == "input" and d["trainable_parameters"]["TX_d64"]["total"] == 27_591
-    assert "not in the 260-run budget" in describe_model("dirsage_uniform")["status"]
+    assert "E-UNI" in describe_model("dirsage_uniform")["status"]  # Phase 6A: D-69 approved (265-run budget)
     assert describe_model("mlp")["model_id"] == "mlp"
 
 

@@ -444,7 +444,7 @@ MODEL_STATUS = {
     "ra_dirsage": "implemented (Phase 5; proposed model)",
     "ri_dirsage_g": "implemented (Phase 5; reliability-input control)",
     "sp_dirsage": "implemented (Phase 5; shuffled-proxy control)",
-    "dirsage_uniform": "implemented (Phase 5; optional masked-uniform fusion control, not in the budget)",
+    "dirsage_uniform": "implemented (Phase 5; masked-uniform fusion control, E-UNI, D-69)",
 }
 
 
@@ -606,6 +606,215 @@ def cmd_statistics_validate(args: argparse.Namespace) -> int:
     return EXIT_OK if ok else EXIT_FAILED
 
 
+# ---------------------------------------------------------------- research (Phase 6A: plan, dry run)
+PILOT_AUTHORIZATION_FILE = Path("configs") / "authorizations" / "pilot_authorization.json"
+
+
+def cmd_research_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot import load_pilot_plan
+    from elliptic_gnn.experiments.plan import load_plan
+
+    root = _root(args)
+    plan = load_plan(root)
+    pilot = load_pilot_plan(root)
+    problems = pilot.check_against(plan)
+    summary = {**plan.summary(), "pilot_plan_sha256": pilot.plan_sha256, "problems": problems}
+    text = (
+        f"plan {summary['plan_sha256'][:12]}: {summary['training_jobs']} training, "
+        f"{summary['reuse_jobs']} reuse, "
+        f"{summary['inference_jobs_development']} development inference jobs; pilot plan "
+        f"{pilot.plan_sha256[:12]} {'consistent' if not problems else 'INCONSISTENT'}"
+    )
+    _emit(args, summary, text)
+    return EXIT_OK if not problems else EXIT_FAILED
+
+
+def cmd_research_expand(args: argparse.Namespace) -> int:
+    from dataclasses import asdict
+
+    from elliptic_gnn.experiments.plan import load_plan
+
+    plan = load_plan(_root(args))
+    payload = {"summary": plan.summary(), "jobs": [asdict(j) for j in plan.jobs]}
+    if args.out:
+        Path(args.out).write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    _emit(args, payload["summary"], json.dumps(payload["summary"], indent=2))
+    return EXIT_OK
+
+
+def cmd_research_pilot_plan(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot import load_pilot_plan
+
+    pilot = load_pilot_plan(_root(args))
+    nd = pilot.neural_defaults
+    lines = [
+        f"pilot plan {pilot.plan_sha256} ({pilot.status}); "
+        f"{pilot.data_scope.fold}/{pilot.data_scope.feature_set}"
+    ]
+    for r in pilot.runs:
+        cfg = r.config or {k: nd[k] for k in ("hidden_dim", "lr", "dropout", "weight_decay")}
+        cap = (
+            "trees 500"
+            if r.model == "rf"
+            else ("rounds <= 2000" if r.model == "xgb" else f"epochs <= {nd['max_epochs']}")
+        )
+        lines.append(f"  {r.run:2} {r.model:13} {r.tag:12} {r.device:4} seed {pilot.seed} {cap}  {cfg}")
+    _emit(args, pilot.model_dump(mode="json") | {"plan_sha256": pilot.plan_sha256}, "\n".join(lines))
+    return EXIT_OK
+
+
+def _sha256_file(path: Path) -> str:
+    from elliptic_gnn.infrastructure.artifacts import sha256_file
+
+    return sha256_file(path)
+
+
+def _pilot_guard(root: Path) -> Any:
+    from elliptic_gnn.training.pilot_authorization import PilotAuthorization, PilotContext, PilotGuard
+
+    path = root / PILOT_AUTHORIZATION_FILE
+    if not path.is_file():
+        return None
+    auth = PilotAuthorization.model_validate_json(path.read_text(encoding="utf-8"))
+    from elliptic_gnn.experiments.pilot import load_pilot_plan
+    from elliptic_gnn.graphs.pipeline import GraphPipeline
+
+    pipe = GraphPipeline(root)
+    ctx = PilotContext(
+        load_pilot_plan(root).plan_sha256,
+        pipe.upstream["dataset_manifest_sha256"],
+        f"artifacts/graphs/{pipe.store.root_hash}",
+        _sha256_file(pipe.store.index_path),
+        0,
+        0,
+    )
+    return PilotGuard(auth, ctx)  # pragma: no cover - no pilot authorisation exists in Phase 6A
+
+
+def cmd_research_dry_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.executor import dry_run
+    from elliptic_gnn.experiments.plan import load_plan
+
+    root = _root(args)
+    rep = dry_run(load_plan(root), stage=args.stage, guard=_pilot_guard(root))
+    rep.pop("rows")
+    _emit(args, rep, f"dry run: {rep['jobs']} jobs, would execute {rep['would_execute']}; {rep['decisions']}")
+    return EXIT_OK
+
+
+def cmd_research_adapter_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.models.adapter_validation import validate_development_adapter
+
+    root = _root(args)
+    rep = validate_development_adapter(root, measure_device=not args.no_device)
+    out = root / "artifacts" / "manifests" / "phase6a" / "adapter_validation.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(rep, indent=2, default=str), encoding="utf-8")
+    lines = [
+        ("PASSED" if rep["passed"] else "FAILED") + f" ({rep['artifact_reads']} artifact reads, no model)"
+    ]
+    lines += [f"  {k}: {v}" for k, v in rep["checks"].items()]
+    pc = rep["proxy_consistency"]
+    lines.append(f"  proxy float64 path vs stored: max |diff| = {pc['max_abs_float64_path_vs_stored']}")
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_authorization_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.training.authorization import AUTHORIZED_REQUESTS
+
+    root = _root(args)
+    present = (root / PILOT_AUTHORIZATION_FILE).is_file()
+    payload = {
+        "authorized_requests": sorted(AUTHORIZED_REQUESTS),
+        "denied": [
+            "real_fit",
+            "real_inference",
+            "pilot (without an approved pilot authorisation)",
+            "hpo",
+            "main_experiment",
+            "final_test",
+        ],
+        "pilot_authorization_file": str(PILOT_AUTHORIZATION_FILE),
+        "pilot_authorization_present": present,
+    }
+    text = (
+        f"authorised: {payload['authorized_requests']}; pilot authorisation present: {present}; "
+        "real-data training/inference, HPO, main experiments and the final test are denied"
+    )
+    _emit(args, payload, text)
+    return EXIT_OK
+
+
+def cmd_research_resources(args: argparse.Namespace) -> int:
+    import os
+
+    import psutil
+    import torch
+
+    root = _root(args)
+    rep: dict[str, Any] = {
+        "cpu": platform.processor(),
+        "logical_cpus": os.cpu_count(),
+        "ram_bytes": int(psutil.virtual_memory().total),
+        "cuda": torch.cuda.is_available(),
+        "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+        "gpu_total_bytes": int(torch.cuda.get_device_properties(0).total_memory)
+        if torch.cuda.is_available()
+        else None,
+        "planned_devices": {"rf": "cpu", "xgb": "cpu", "neural": "cuda"},
+        "note": "no training-time estimate: real timings are measured in the Phase 6B pilot",
+    }
+    av = root / "artifacts" / "manifests" / "phase6a" / "adapter_validation.json"
+    if av.is_file():
+        folds = json.loads(av.read_text(encoding="utf-8"))["folds"]
+        rep["development_fold_array_bytes"] = {
+            k: v.get("array_bytes") for k, v in folds.items() if "array_bytes" in v
+        }
+        rep["f3_tx_cuda_transfer"] = folds.get("F3/TX", {}).get("device_transfer")
+    _emit(args, rep, json.dumps(rep, indent=2, default=str))
+    return EXIT_OK
+
+
+def cmd_research_readiness_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.training.readiness_sentinels import readiness_sentinels
+
+    res = readiness_sentinels(_root(args))
+    ok = all(r["passed"] for r in res.values())
+    _emit(
+        args,
+        res,
+        ("PASSED" if ok else "FAILED")
+        + "\n"
+        + "\n".join(f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in res.items()),
+    )
+    return EXIT_OK if ok else EXIT_FAILED
+
+
+def cmd_statistics_calibration_report(args: argparse.Namespace) -> int:
+    root = _root(args)
+    d = root / "artifacts" / "metrics" / "phase6a" / "calibration"
+    rows = {}
+    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+        rows[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    lines = []
+    for name, r in rows.items():
+        for part in ("null", "alternative"):
+            if part in r:
+                t = r[part]["tests"]
+                lines.append(
+                    f"{name:6} {part:11} n={r[part]['repetitions']:4} "
+                    + " ".join(
+                        f"{k.split('_')[0]}{k.split('_')[1][-1] if 'block' in k else ''}:"
+                        f"{v['reject_rate']:.3f}"
+                        for k, v in t.items()
+                        if "centered" not in k
+                    )
+                )
+    _emit(args, rows, "\n".join(lines) or "no calibration results")
+    return EXIT_OK if rows else EXIT_FAILED
+
+
 def _deferred(name: str) -> Callable[[argparse.Namespace], int]:
     def run(args: argparse.Namespace) -> int:
         print(f"NOT IMPLEMENTED: '{name}' belongs to {DEFERRED[name]}. Nothing was done.", file=sys.stderr)
@@ -763,6 +972,47 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--seed", type=int, default=0)
             json_flag(p)
             p.set_defaults(func=cmd_statistics_calibrate)
+            p = gp.add_parser(
+                "calibration-report", help="summary of the Phase 6A synthetic calibration campaign"
+            )
+            json_flag(p)
+            p.set_defaults(func=cmd_statistics_calibration_report)
+
+    research = sub.add_parser(
+        "research", help="research plan, dry run and readiness (Phase 6A; no execution)"
+    )
+    rs = research.add_subparsers(dest="research_cmd", required=True)
+    p = rs.add_parser("plan-validate", help="expand the matrix and check it against the pilot plan")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_plan_validate)
+    p = rs.add_parser("expand", help="machine-readable execution plan (all jobs)")
+    p.add_argument("--out", help="write the full job list as JSON")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_expand)
+    p = rs.add_parser("pilot-plan", help="inspect the pilot plan")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_plan)
+    p = rs.add_parser("dry-run", help="authorisation decision per job; trains and predicts nothing")
+    p.add_argument("--stage", choices=["pilot", "hpo", "dev"])
+    json_flag(p)
+    p.set_defaults(func=cmd_research_dry_run)
+    p = rs.add_parser(
+        "adapter-validate", help="development adapter integrity validation (no model execution)"
+    )
+    p.add_argument("--no-device", action="store_true", help="skip the CUDA transfer measurement")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_adapter_validate)
+    p = rs.add_parser(
+        "authorization-status", help="current authorisation policy and pilot authorisation state"
+    )
+    json_flag(p)
+    p.set_defaults(func=cmd_research_authorization_status)
+    p = rs.add_parser("resources", help="hardware and development-artifact memory footprint")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_resources)
+    p = rs.add_parser("readiness-validate", help="readiness sentinels R1-R14 (synthetic fixtures)")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_readiness_validate)
 
     for name in DEFERRED:
         p = sub.add_parser(name, help=f"not implemented: {DEFERRED[name]}")

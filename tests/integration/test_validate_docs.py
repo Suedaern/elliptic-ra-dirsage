@@ -34,7 +34,7 @@ def test_main_exit_codes(repo_root: Path, repo_copy: Path, capsys: pytest.Captur
     assert v.main(["--root", str(repo_root)]) == 0
     p = repo_copy / "configs/experiments/experiment_matrix_draft.yaml"
     p.write_text(
-        p.read_text(encoding="utf-8").replace("training_runs: 260", "training_runs: 999"), encoding="utf-8"
+        p.read_text(encoding="utf-8").replace("training_runs: 265", "training_runs: 999"), encoding="utf-8"
     )
     assert v.main(["--root", str(repo_copy), "--skip-git"]) == 1
     assert "FAILED" in capsys.readouterr().out
@@ -59,7 +59,7 @@ NEGATIVE_CASES = {
         "training_fits",
     ),
     "total_runs": (
-        edit(MATRIX, lambda t: t.replace("training_runs: 260", "training_runs: 225")),
+        edit(MATRIX, lambda t: t.replace("training_runs: 265", "training_runs: 225")),
         "training_runs",
     ),
     "duplicate_group": (

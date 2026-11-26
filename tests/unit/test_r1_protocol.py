@@ -171,12 +171,13 @@ def test_matrix_budget_categories(matrix: dict[str, Any]) -> None:
     t = doc.totals
     assert (t.pilot_training, t.baseline_hpo, t.gnn_hpo) == (10, 60, 72)
     assert (t.primary_main_training, t.secondary_benchmark_training) == (28, 70)
-    assert (t.ablation_training, t.shuffled_proxy_training, t.training_runs) == (15, 5, 260)
+    # Phase 6A (D-69): +5 uniform-fusion runs (ablation), +5 final checkpoints and clean test evaluations
+    assert (t.ablation_training, t.shuffled_proxy_training, t.training_runs) == (20, 5, 265)
     assert 250 <= t.training_runs <= 300
     assert (t.final_eligible_checkpoints, t.inference_only_dev, t.inference_only_test_phase9) == (
-        125,
+        130,
         549,
-        665,
+        670,
     )
     assert doc.research_questions == ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5", "RQ6"]
 

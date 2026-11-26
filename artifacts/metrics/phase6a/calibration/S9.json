@@ -1,0 +1,407 @@
+{
+  "scenario": "S9",
+  "spec": {
+    "name": "S9",
+    "description": "strongly correlated predictions",
+    "n_steps": 15,
+    "nodes": 60,
+    "lognormal_sizes": false,
+    "prev_low": 0.03,
+    "prev_high": 0.2,
+    "prev_trend": false,
+    "tau": 0.6,
+    "phi_d": 0.3,
+    "phi_s": 0.3,
+    "sigma_sh": 1.0,
+    "sigma_id": 0.25,
+    "sigma_seed": 0.15,
+    "seeds": 3,
+    "offsets_sd_a": 0.0,
+    "boost_a": 0.0,
+    "null_type": "equal expected AP (symmetry)"
+  },
+  "effect": 0.3,
+  "synthetic": true,
+  "null": {
+    "repetitions": 500,
+    "true_delta": 0.0,
+    "seconds": 823.7863058000803,
+    "seconds_per_rep": 1.6475726116001606,
+    "tests": {
+      "A_step_randomization": {
+        "reject_rate": 0.118,
+        "reject_wilson95": [
+          0.09259300807308093,
+          0.149231988130738
+        ],
+        "reject_rate_holm_first_step": 0.028,
+        "mean_p": 0.430604,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "B_block2_randomization": {
+        "reject_rate": 0.088,
+        "reject_wilson95": [
+          0.06620598432582234,
+          0.11607647231285151
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.460359375,
+        "min_observed_p": 0.0078125,
+        "not_estimable": 0
+      },
+      "B_block3_randomization": {
+        "reject_rate": 0.0,
+        "reject_wilson95": [
+          4.336808689942018e-19,
+          0.007624340580914839
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.50825,
+        "min_observed_p": 0.0625,
+        "not_estimable": 0
+      },
+      "B_block5_randomization": {
+        "reject_rate": 0.0,
+        "reject_wilson95": [
+          4.336808689942018e-19,
+          0.007624340580914839
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.633,
+        "min_observed_p": 0.25,
+        "not_estimable": 0
+      },
+      "C_block1_sap_percentile": {
+        "reject_rate": 0.166,
+        "reject_wilson95": [
+          0.1359577430142233,
+          0.20113531649382788
+        ],
+        "reject_rate_holm_first_step": 0.078,
+        "mean_p": 0.4,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block1_centered": {
+        "reject_rate": 0.17,
+        "reject_wilson95": [
+          0.139620365884346,
+          0.20541169889905786
+        ],
+        "reject_rate_holm_first_step": 0.066,
+        "mean_p": 0.392976,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block2_sap_percentile": {
+        "reject_rate": 0.178,
+        "reject_wilson95": [
+          0.14696488648220932,
+          0.21394518885189986
+        ],
+        "reject_rate_holm_first_step": 0.092,
+        "mean_p": 0.4058597194388777,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block2_centered": {
+        "reject_rate": 0.162,
+        "reject_wilson95": [
+          0.13230178817593125,
+          0.19685226605676726
+        ],
+        "reject_rate_holm_first_step": 0.072,
+        "mean_p": 0.406148,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block3_sap_percentile": {
+        "reject_rate": 0.194,
+        "reject_wilson95": [
+          0.1617264664076395,
+          0.23093963002788043
+        ],
+        "reject_rate_holm_first_step": 0.106,
+        "mean_p": 0.39443687374749503,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block3_centered": {
+        "reject_rate": 0.164,
+        "reject_wilson95": [
+          0.1341289201005179,
+          0.1989946367698569
+        ],
+        "reject_rate_holm_first_step": 0.082,
+        "mean_p": 0.40848399999999996,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block5_sap_percentile": {
+        "reject_rate": 0.256,
+        "reject_wilson95": [
+          0.2197077079214847,
+          0.29601297028200185
+        ],
+        "reject_rate_holm_first_step": 0.168,
+        "mean_p": 0.3529298597194389,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block5_centered": {
+        "reject_rate": 0.192,
+        "reject_wilson95": [
+          0.15987621836155638,
+          0.22882037543628722
+        ],
+        "reject_rate_holm_first_step": 0.122,
+        "mean_p": 0.40424799999999994,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      }
+    },
+    "intervals": {
+      "C_block1_bootstrap": {
+        "coverage": 0.834,
+        "coverage_wilson95": [
+          0.7988646835061722,
+          0.8640422569857767
+        ],
+        "mean_width": 0.19280950348536333,
+        "insufficient": 0
+      },
+      "C_block2_bootstrap": {
+        "coverage": 0.818,
+        "coverage_wilson95": [
+          0.7817973643668829,
+          0.8493535550236552
+        ],
+        "mean_width": 0.19791494321174632,
+        "insufficient": 0
+      },
+      "C_block3_bootstrap": {
+        "coverage": 0.8,
+        "coverage_wilson95": [
+          0.7627108943838626,
+          0.8327145012675886
+        ],
+        "mean_width": 0.19470716238736346,
+        "insufficient": 0
+      },
+      "C_block5_bootstrap": {
+        "coverage": 0.744,
+        "coverage_wilson95": [
+          0.7039870297179982,
+          0.7802922920785154
+        ],
+        "mean_width": 0.17247873097849148,
+        "insufficient": 0
+      }
+    },
+    "invalid_replicates_total": {
+      "C_block1": 0,
+      "C_block2": 0,
+      "C_block3": 0,
+      "C_block5": 0
+    },
+    "p_value_resolution": {
+      "A_step_randomization (Monte-Carlo R)": null,
+      "B_block2_randomization": 0.0078125,
+      "B_block3_randomization": 0.0625,
+      "B_block5_randomization": 0.25,
+      "A_step_randomization (exhaustive)": 6.103515625e-05
+    }
+  },
+  "alternative": {
+    "repetitions": 300,
+    "true_delta": 0.09434574854852695,
+    "seconds": 425.1942352000624,
+    "seconds_per_rep": 1.4173141173335413,
+    "tests": {
+      "A_step_randomization": {
+        "reject_rate": 0.3333333333333333,
+        "reject_wilson95": [
+          0.2823934469112944,
+          0.3884875435625311
+        ],
+        "reject_rate_holm_first_step": 0.13,
+        "mean_p": 0.2497066666666667,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "B_block2_randomization": {
+        "reject_rate": 0.2733333333333333,
+        "reject_wilson95": [
+          0.22600557248814482,
+          0.3263925745562579
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.27661458333333333,
+        "min_observed_p": 0.0078125,
+        "not_estimable": 0
+      },
+      "B_block3_randomization": {
+        "reject_rate": 0.0,
+        "reject_wilson95": [
+          8.673617379884035e-19,
+          0.012642971421476655
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.329375,
+        "min_observed_p": 0.0625,
+        "not_estimable": 0
+      },
+      "B_block5_randomization": {
+        "reject_rate": 0.0,
+        "reject_wilson95": [
+          8.673617379884035e-19,
+          0.012642971421476655
+        ],
+        "reject_rate_holm_first_step": 0.0,
+        "mean_p": 0.4716666666666667,
+        "min_observed_p": 0.25,
+        "not_estimable": 0
+      },
+      "C_block1_sap_percentile": {
+        "reject_rate": 0.44,
+        "reject_wilson95": [
+          0.38493919456182957,
+          0.4965779620087476
+        ],
+        "reject_rate_holm_first_step": 0.25666666666666665,
+        "mean_p": 0.21971943887775552,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block1_centered": {
+        "reject_rate": 0.44333333333333336,
+        "reject_wilson95": [
+          0.38818691714167175,
+          0.499912619619429
+        ],
+        "reject_rate_holm_first_step": 0.23333333333333334,
+        "mean_p": 0.2179333333333333,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block2_sap_percentile": {
+        "reject_rate": 0.41333333333333333,
+        "reject_wilson95": [
+          0.35904872975468016,
+          0.4698093852917091
+        ],
+        "reject_rate_holm_first_step": 0.24666666666666667,
+        "mean_p": 0.23043420173680695,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block2_centered": {
+        "reject_rate": 0.41,
+        "reject_wilson95": [
+          0.3558239493860987,
+          0.4664517854697671
+        ],
+        "reject_rate_holm_first_step": 0.22333333333333333,
+        "mean_p": 0.22828666666666664,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block3_sap_percentile": {
+        "reject_rate": 0.43333333333333335,
+        "reject_wilson95": [
+          0.37845131772450524,
+          0.48990107846502506
+        ],
+        "reject_rate_holm_first_step": 0.28,
+        "mean_p": 0.2334669338677355,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block3_centered": {
+        "reject_rate": 0.42,
+        "reject_wilson95": [
+          0.3655060249639651,
+          0.47651685046347114
+        ],
+        "reject_rate_holm_first_step": 0.24,
+        "mean_p": 0.23403999999999997,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      },
+      "C_block5_sap_percentile": {
+        "reject_rate": 0.5166666666666667,
+        "reject_wilson95": [
+          0.4602663133518703,
+          0.5726455876007472
+        ],
+        "reject_rate_holm_first_step": 0.41333333333333333,
+        "mean_p": 0.21688710754843019,
+        "min_observed_p": 0.0,
+        "not_estimable": 0
+      },
+      "C_block5_centered": {
+        "reject_rate": 0.48333333333333334,
+        "reject_wilson95": [
+          0.4273544123992528,
+          0.5397336866481298
+        ],
+        "reject_rate_holm_first_step": 0.3233333333333333,
+        "mean_p": 0.23068666666666662,
+        "min_observed_p": 0.002,
+        "not_estimable": 0
+      }
+    },
+    "intervals": {
+      "C_block1_bootstrap": {
+        "coverage": 0.8566666666666667,
+        "coverage_wilson95": [
+          0.8124994224672467,
+          0.8918152579187667
+        ],
+        "mean_width": 0.20525434861554112,
+        "insufficient": 0
+      },
+      "C_block2_bootstrap": {
+        "coverage": 0.8733333333333333,
+        "coverage_wilson95": [
+          0.8309188295790445,
+          0.9063077517595862
+        ],
+        "mean_width": 0.2099387309246459,
+        "insufficient": 0
+      },
+      "C_block3_bootstrap": {
+        "coverage": 0.8466666666666667,
+        "coverage_wilson95": [
+          0.801533942552592,
+          0.8830335972618508
+        ],
+        "mean_width": 0.20515466879137223,
+        "insufficient": 0
+      },
+      "C_block5_bootstrap": {
+        "coverage": 0.7833333333333333,
+        "coverage_wilson95": [
+          0.7332901509561295,
+          0.826212165238367
+        ],
+        "mean_width": 0.18137675801877234,
+        "insufficient": 0
+      }
+    },
+    "invalid_replicates_total": {
+      "C_block1": 0,
+      "C_block2": 0,
+      "C_block3": 0,
+      "C_block5": 0
+    },
+    "p_value_resolution": {
+      "A_step_randomization (Monte-Carlo R)": null,
+      "B_block2_randomization": 0.0078125,
+      "B_block3_randomization": 0.0625,
+      "B_block5_randomization": 0.25,
+      "A_step_randomization (exhaustive)": 6.103515625e-05
+    }
+  }
+}

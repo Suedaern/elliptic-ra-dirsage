@@ -65,3 +65,25 @@ of the gate and of the proxy computation; that the training loss changes with la
 | A10 | Active graph–proxy consistency | proxies paired with another edge index refused; P2 keeps degree proxies exactly; P1 changes them | PASS |
 | A11 | Real-data execution denied | fit / predict / gate diagnostics on a development fold and the adapter on a development source denied (4/4); no artifact accessed | PASS |
 | A12 | Final-test execution denied | final-test authorisation, a `test` split and a test-period adapter request refused | PASS |
+
+## Readiness sentinels R1–R14 (Phase 6A, synthetic fixtures)
+
+`elliptic-gnn research readiness-validate` (`training/readiness_sentinels.py`). All 14 PASS. Existing S1–S12, M1–M13
+and A1–A12 also PASS (51 sentinels in total).
+
+| ID | Property | Check | Result |
+|---|---|---|---|
+| R1 | Unauthorised pilot execution denied | no authorisation → `NO_PILOT_AUTHORIZATION`; dry run executes 0 pilot jobs; expired → `EXPIRED`; edited → `TAMPERED` | PASS |
+| R2 | Pilot authorisation cannot authorise HPO | HPO job → `SCOPE` | PASS |
+| R3 | … nor main experiments | E1-TX job → `SCOPE` | PASS |
+| R4 | … nor the final test | `authorize_request("final_test")` → `SCOPE`; global policy denies `final_test` | PASS |
+| R5 | Adapter validation cannot authorise a model forward | development fold built with `adapter_validation`; fit and predict refused | PASS |
+| R6 | Invalid dataset or graph hash denied | `DATASET_HASH`, `GRAPH_HASH` | PASS |
+| R7 | Wrong fold denied | `FOLD` | PASS |
+| R8 | Wrong feature set denied | `FEATURE_SET` | PASS |
+| R9 | Wrong seed denied | `SEED` | PASS |
+| R10 | Duplicate execution denied | guard `DUPLICATE`; ledger refuses a second synthetic execution | PASS |
+| R11 | Unauthorised training count denied | 10/10 consumed → `TRAINING_COUNT` | PASS |
+| R12 | Dry run produces no training records | 821 jobs; no ledger file created or changed | PASS |
+| R13 | Clean/perturbed proxy computation consistency | common path reproduces stored proxies; P2 keeps degree proxies | PASS |
+| R14 | Shared model and perturbation identities | all 6 robustness models share the identical (seed, perturbation) set; 540 evaluations | PASS |

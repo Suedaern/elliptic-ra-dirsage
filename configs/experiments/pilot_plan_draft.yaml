@@ -1,0 +1,47 @@
+# Phase 6B pilot plan (DRAFT; machine-readable). Validated by elliptic_gnn.experiments.pilot.PilotPlan and bound by hash
+# into any future pilot authorisation (PILOT_AUTHORIZATION_POLICY.md). Nothing here authorises execution.
+schema_id: pilot-plan/v1
+status: DRAFT
+phase: FAZ_6B
+matrix_group: PIL
+data_scope:
+  fold: F3
+  feature_set: TX
+  train_steps: [1, 28]
+  validation_steps: [29, 34]
+  test_access: none
+seed: 42
+training_budget: 10
+inference_budget: 2
+provisional_configs_note: >-
+  Provisional pilot configurations (D-56 not frozen). Neural: Adam with coupled L2 weight decay (current convention;
+  AdamW is not used). Results of the pilot are not research results and are not used for model selection.
+neural_defaults:
+  hidden_dim: 64
+  lr: 0.001
+  dropout: 0.2
+  weight_decay: 0.0005
+  max_epochs: 200
+  patience: 20
+  batch_snapshots: 4
+  min_delta: 0.0
+runs:
+  - {run: 1, model: rf, device: cpu, tag: pilot, config: {n_estimators: 500, max_features: sqrt, min_samples_leaf: 1, class_weight: null}}
+  - {run: 2, model: xgb, device: cpu, tag: pilot, config: {n_estimators: 2000, early_stopping_rounds: 50, max_depth: 6, learning_rate: 0.05, subsample: 1.0, colsample_bytree: 1.0, scale_pos_weight_policy: none, eval_metric: sklearn_ap}}
+  - {run: 3, model: mlp, device: cuda, tag: pilot}
+  - {run: 4, model: sage, device: cuda, tag: pilot}
+  - {run: 5, model: dirsage, device: cuda, tag: pilot}
+  - {run: 6, model: dirsage_g, device: cuda, tag: pilot}
+  - {run: 7, model: ra_dirsage, device: cuda, tag: pilot}
+  - {run: 8, model: ri_dirsage_g, device: cuda, tag: pilot}
+  - {run: 9, model: sp_dirsage, device: cuda, tag: pilot}
+  - {run: 10, model: ra_dirsage, device: cuda, tag: pilot_repeat, purpose: determinism repeat of run 7 (same seed and configuration)}
+inference:
+  - {eval: 1, model: ra_dirsage, source_run: 7, perturbation: [P2, 0.25, 101], purpose: perturbation dry run (primary type)}
+  - {eval: 2, model: ra_dirsage, source_run: 7, perturbation: [P1, 0.25, 101], purpose: perturbation dry run (secondary type)}
+limits:
+  max_wall_seconds_per_run: 7200
+  gpu_device_memory_bytes: 4294639616
+  on_out_of_memory: record FAILED with reason and GPU diagnostics; keep partial artifacts; no retry, no batch change, no CPU fallback
+  retries: 0
+measurements: [data_loading_s, graph_preparation_s, proxy_preparation_s, training_wall_s, seconds_per_epoch, best_epoch, epochs_run, cpu_time_s, peak_rss_bytes, gpu_peak_allocated_bytes, gpu_peak_reserved_bytes, model_only_inference_latency_s, end_to_end_inference_latency_s, checkpoint_bytes]

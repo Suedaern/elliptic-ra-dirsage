@@ -66,8 +66,14 @@ def attach_proxies(fold: FoldData, *, scaler: ProxyScaler | None = None) -> Fold
     return replace(fold, snapshots=snaps, proxy_scaler=scaler)
 
 
-def with_active_graph(snap: SnapshotData, edge_index: np.ndarray, scaler: ProxyScaler | None) -> SnapshotData:
-    """Snapshot on another active graph; proxies (if any) recomputed there with the given training scaler."""
+def with_active_graph(
+    snap: SnapshotData, edge_index: np.ndarray, scaler: ProxyScaler | None, *, x64: np.ndarray | None = None
+) -> SnapshotData:
+    """Snapshot on another active graph; proxies (if any) recomputed there with the given training scaler.
+
+    ``x64``: float64 standardised features (the Phase 3 proxy path, D-74); without it the snapshot's own
+    features (cast to float64) are used.
+    """
     edge_index = np.ascontiguousarray(edge_index, dtype=np.int64)
     if snap.proxies is None:
         return replace(snap, edge_index=edge_index)
@@ -76,7 +82,11 @@ def with_active_graph(snap: SnapshotData, edge_index: np.ndarray, scaler: ProxyS
     return replace(
         snap,
         edge_index=edge_index,
-        proxies=_normalised_proxies(snap, edge_index, scaler),
+        proxies=(
+            scaler.transform(compute_raw_proxies(np.asarray(x64, dtype=np.float64), edge_index, snap.n_nodes))
+            if x64 is not None
+            else _normalised_proxies(snap, edge_index, scaler)
+        ),
         proxy_source_sha256=edge_index_sha256(edge_index),
     )
 
