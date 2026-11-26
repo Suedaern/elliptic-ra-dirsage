@@ -99,3 +99,88 @@ Maximum epochs (200), patience (20), XGBoost maximum rounds (2000) and early-sto
 - Neural models: total and message-passing parameters, hidden width, layers, graph input.
 
 Checkpoint sizes, inference latency and peak memory are recorded by the synthetic runner (RESOURCE_PROFILING §6).
+
+## 8. Per-model formulation, references, known limitations and differences from published architectures
+
+References are only the verified entries of LITERATURE_REVIEW.md and the library implementations. The original RF
+and XGBoost papers are not yet entries in the literature review. They are cited here by library only, and will be
+added with verification in the paper phase.
+
+### 8.1 Random Forest (`rf`)
+
+- **Formulation:** an ensemble of T = 500 CART trees, each grown on a bootstrap sample with `max_features`
+  candidate features per split. ŷ(x) = (1/T) Σ_t p_t(class 1 | x), where p_t is the class-1 fraction in the leaf
+  of tree t.
+- **Reference:** scikit-learn `RandomForestClassifier` (pinned version, ENVIRONMENT_REPORT.md). L04 is the
+  Elliptic-context motivation for tree models.
+- **Known limitations:**
+  - no graph information;
+  - leaf-fraction probabilities are not calibrated (AP is rank-based and unaffected, but thresholded metrics are
+    affected);
+  - pickle checkpoints (T35);
+  - `class_weight` is a tuned dimension, so its effect is confounded with other HPO choices.
+- **Differences from common use:** none in the algorithm. Elliptic-specific choices are the TX feature set,
+  labelled-only fit and fold-local data.
+
+### 8.2 XGBoost (`xgb`)
+
+- **Formulation:** additive boosted trees F_M(x) = Σ_m f_m(x) fitted to the logistic loss with second-order
+  updates; p = σ(F_M(x)). `scale_pos_weight` multiplies the loss of positive examples. Early stopping keeps the
+  round with the best validation `aucpr`.
+- **Reference:** XGBoost `XGBClassifier` (pinned 3.4.1). L04 motivates gradient-boosted trees on Elliptic.
+- **Known limitations:**
+  - XGBoost's `aucpr` is its own precision–recall area estimate and is **not identical** to scikit-learn AP, so
+    the early-stopping criterion differs slightly from the project's primary metric;
+  - validation data are reused for early stopping, model selection and thresholds (the same reuse applies to every
+    model);
+  - **CPU only in this environment** (§6, T36);
+  - the value lists are PROPOSED (D-56).
+- **Differences:** none in the algorithm. `hist` tree method; no sample weights.
+
+### 8.3 MLP (`mlp`)
+
+- **Formulation:** h⁰ = ReLU(W₀x + b₀); h^l = ReLU(W_l · Dropout(h^{l−1}) + b_l) for l = 1, 2;
+  logit = w·Dropout(h²) + c.
+- **Reference:** the graph-free control of MODEL_DESIGN §2. It has the same skeleton as the GNNs, with each
+  message-passing layer replaced by a Linear layer.
+- **Known limitations:** no graph information (by design); epochs and patience are placeholders (D-56).
+- **Differences:** none intended. The MLP is defined by this project as a matched control, not taken from a
+  publication.
+
+### 8.4 GraphSAGE (`sage`)
+
+- **Formulation:** h_v^l = ReLU(W_self^l · h_v^{l−1} + W_nb^l · mean_{u ∈ N(v)} h_u^{l−1} + b^l), with N(v) the
+  neighbours in the undirected view. Empty neighbourhoods give a zero mean.
+- **Reference:** L13 (Hamilton, Ying & Leskovec, 2017), mean aggregator; implemented with PyG `SAGEConv`.
+- **Differences from the published architecture:**
+  - **full neighbourhoods**, no neighbour sampling (snapshots are small);
+  - **no L2 normalisation** of the embeddings;
+  - a separate sum of the self and neighbour transforms (`root_weight`), which is equivalent to the paper's
+    concatenation followed by one linear map;
+  - an extra input projection Linear(d_in, d_h) and a linear output head;
+  - transductive training per snapshot union rather than the paper's inductive minibatch setting;
+  - the undirected view (direction discarded, D-53).
+- **Known limitations:**
+  - direction information is lost;
+  - the mean aggregator is degree-insensitive;
+  - isolated nodes behave like an MLP on their own features (no neighbour signal).
+
+### 8.5 Dir-SAGE (`dirsage`)
+
+- **Formulation:** h_v^l = ReLU(W_self h_v + b + W_in · mean_{u→v} h_u + W_out · mean_{v→w} h_w), the
+  row-normalised form of L17's `X Ω + D_out⁻¹ A X W_out + D_in⁻¹ Aᵀ X W_in`.
+- **Reference:** L17 (Rossi et al., 2023, Dir-GNN / Dir-SAGE); own `DirSAGEConv` built on PyG `scatter`.
+- **Differences from the published architecture:**
+  - **fixed sum fusion**: L17 combines the directions with a scalar α grid-searched over {0, 0.5, 1}; here both
+    channels have free weights, so the relative scale is learned. This equals α = 0.5 up to reparametrisation,
+    though not exactly under weight decay;
+  - **no jumping knowledge**;
+  - no bias in W_in/W_out (D-09);
+  - input projection and output head as in §2;
+  - L = 2 and the shared hyperparameter grid.
+- **Known limitations:**
+  - a node without in- (or out-) neighbours receives a zero channel, which the model cannot distinguish from a
+    neighbour mean that happens to be 0. There is no availability mask; masks are what the Phase 5 reliability
+    models add;
+  - about 1.5× the message-passing parameters of GraphSAGE (§3);
+  - no adaptive per-node weighting (by design: that is RA-DirSAGE's contribution, MODEL_DESIGN §4).
