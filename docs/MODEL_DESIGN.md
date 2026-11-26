@@ -1,6 +1,7 @@
 # Model Design
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1). No model implementation exists.
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1). Phase 4 implemented the
+baselines and Phase 5 the directional models (§9); both are exercised on synthetic data only.
 
 ## 1. Model set
 
@@ -54,7 +55,8 @@ RA-DirSAGE  : g = W_g [z_self ‖ z_in ‖ z_out ‖ r_v] + b_g ;  α, h'_v as i
 ```
 
 `masked_softmax` sets the logits of masked channels to −1e9 before the softmax. α ≥ 0 and Σα = 1. An isolated node
-gets α = (1, 0, 0).
+gets α = (1, 0, 0). (Phase 5 implementation: masked weights are exactly 0 by construction rather than by
+underflow of −1e9; identical weights, no −inf/NaN; D-68, MASKED_DIRECTIONAL_GATING §3.)
 
 GraphSAGE (mean, undirected): `h'_v = σ(W_self h_v + W_nb mean_{u∈N_und(v)} h_u + b)`.
 
@@ -195,6 +197,11 @@ The gate overhead is about 4.7% (Dir-SAGE-G: 579 / 12,352) and 4.8% (RA-DirSAGE:
 parameters. That is an intrinsic property of directional aggregation (also noted in L17): it is reported and is a
 named threat (T08). Exact counts are produced by code in Phase 5 and reported for every model.
 
+**Phase 5 actual counts (TX, d_h = 64, L = 2, whole network):** Dir-SAGE 26,177; Dir-SAGE-G 27,335 (gate 579 per
+layer, as above); RA-DirSAGE 27,359 (gate 591 per layer; +24 = 2 × 4 × 3 vs Dir-SAGE-G); SP-DirSAGE 27,359 (= RA);
+RI-DirSAGE-G 27,591 (+256 = 4 · d_h in the input projection vs Dir-SAGE-G); masked-uniform 26,177. Layer-by-layer
+breakdown: PROPOSED_ARCHITECTURE §6; `elliptic-gnn models parameters`.
+
 ## 7. Correctness tests (Phase 5; specification)
 
 - 3-node chain a→b→c: for b, N_in = {a} and N_out = {c}. The undirected builder gives b two neighbours.
@@ -207,3 +214,18 @@ named threat (T08). Exact counts are produced by code in Phase 5 and reported fo
 
 Default: weighted BCE, pos_weight = n_licit / n_illicit from the training fold.
 Optional: BCE and focal loss (γ = 2, no α).
+
+## 9. Phase 5 implementation status (synthetic data only)
+
+| Item | Where | Status |
+|---|---|---|
+| Shared directional layer (self/in/out, bias-free transforms, one bias after fusion) | `models/gnn/directional.py`; MASKED_DIRECTIONAL_GATING §1 | implemented; equals Phase 4 Dir-SAGE with `fusion="sum"` |
+| Dir-SAGE-G, RA-DirSAGE, SP-DirSAGE, RI-DirSAGE-G | `models/proposed.py`; PROPOSED_ARCHITECTURE, CONTROLLED_ABLATION_MODELS | implemented |
+| Masked-uniform fusion (optional `dirsage_uniform`) | same layer, `fusion="uniform"` | implemented; not in the budget (CONTROLLED_ABLATION_MODELS §4.1) |
+| §7 correctness tests | `elliptic-gnn models math-check`; `tests/unit/test_directional_phase5.py` | all pass (CPU and CUDA) |
+| Gate export per node and layer | GATE_DIAGNOSTICS | implemented |
+| Static proxies, same r_v in every layer's gate | §4.4; `models/proxy_inputs.py` | implemented |
+
+No conflict between this document, RESEARCH_PROTOCOL and EXPERIMENT_MATRIX was found that required a design change.
+Two refinements are recorded: exact-zero masking instead of −1e9 (D-68) and hyphenated aliases of the model IDs at the
+CLI (canonical IDs unchanged, D-71).

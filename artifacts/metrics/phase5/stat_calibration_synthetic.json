@@ -1,0 +1,65 @@
+{
+  "note": "synthetic calibration of the paired temporal bootstrap tests; not a research result",
+  "conditions": [
+    {
+      "trials": 400,
+      "n_resamples": 499,
+      "effect": 0.0,
+      "alpha": 0.05,
+      "reject_sap": 0.105,
+      "reject_centered": 0.1,
+      "mean_p_sap": 0.46824649298597193,
+      "mean_p_centered": 0.46535,
+      "monte_carlo_se": 0.010897247358851683,
+      "mean_rejection_rate_of_draws": 0.0,
+      "skipped_trials": 0,
+      "condition": "null",
+      "seconds": 443.6396749019623
+    },
+    {
+      "trials": 200,
+      "n_resamples": 499,
+      "effect": 0.25,
+      "alpha": 0.05,
+      "reject_sap": 0.595,
+      "reject_centered": 0.605,
+      "mean_p_sap": 0.10977955911823647,
+      "mean_p_centered": 0.10717,
+      "monte_carlo_se": 0.015411035007422441,
+      "mean_rejection_rate_of_draws": 0.0,
+      "skipped_trials": 0,
+      "condition": "alt_0.25",
+      "seconds": 241.3233404159546
+    },
+    {
+      "trials": 200,
+      "n_resamples": 499,
+      "effect": 0.5,
+      "alpha": 0.05,
+      "reject_sap": 0.975,
+      "reject_centered": 0.975,
+      "mean_p_sap": 0.007715430861723447,
+      "mean_p_centered": 0.009200000000000002,
+      "monte_carlo_se": 0.015411035007422441,
+      "mean_rejection_rate_of_draws": 0.0,
+      "skipped_trials": 0,
+      "condition": "alt_0.5",
+      "seconds": 246.54716658592224
+    },
+    {
+      "trials": 300,
+      "n_resamples": 499,
+      "effect": 0.0,
+      "alpha": 0.05,
+      "reject_sap": 0.08,
+      "reject_centered": 0.09333333333333334,
+      "mean_p_sap": 0.5023246492985972,
+      "mean_p_centered": 0.49407333333333325,
+      "monte_carlo_se": 0.012583057392117916,
+      "mean_rejection_rate_of_draws": 0.0,
+      "skipped_trials": 0,
+      "condition": "null_sparse_nodes20",
+      "seconds": 400.35985946655273
+    }
+  ]
+}

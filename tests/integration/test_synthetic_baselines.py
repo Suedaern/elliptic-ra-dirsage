@@ -100,7 +100,7 @@ def test_model_layer_sentinels_all_pass() -> None:
 
 def test_cli_models_metrics_statistics(capsys: pytest.CaptureFixture[str]) -> None:
     code, out = run(capsys, "models", "list", "--json")
-    assert code == EXIT_OK and json.loads(out)["ra_dirsage"].startswith("Phase 5")
+    assert code == EXIT_OK and json.loads(out)["ra_dirsage"].startswith("implemented (Phase 5")
     code, out = run(capsys, "models", "describe", "sage")
     assert code == EXIT_OK and "trainable_parameters" in out
     for args in (("metrics", "validate"), ("statistics", "validate")):

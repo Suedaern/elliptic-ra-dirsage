@@ -1,7 +1,8 @@
-# Shared Neural Training Engine (Phase 4)
+# Shared Neural Training Engine (Phases 4–5)
 
-Code: `src/elliptic_gnn/training/engine.py`. It is used by MLP, GraphSAGE and Dir-SAGE, and is designed to be
-reused unchanged by the Phase 5 models. It has been exercised on synthetic data only.
+Code: `src/elliptic_gnn/training/engine.py`. It is used by MLP, GraphSAGE, Dir-SAGE and, since Phase 5, by
+Dir-SAGE-G, RA-DirSAGE, SP-DirSAGE, RI-DirSAGE-G and the masked-uniform mode, with no separate training loop. It
+has been exercised on synthetic data only.
 
 ## 1. Snapshot batching
 
@@ -10,6 +11,11 @@ reused unchanged by the Phase 5 models. It has been exercised on synthetic data 
   edge raises `IntegrityError`.
 - GraphSAGE receives the undirected view per snapshot (D-53), Dir-SAGE the directed edges, and the MLP no edges.
 - Each node carries its snapshot index, so predictions are split back per snapshot.
+- **Proxies (Phase 5):** a network that declares `uses_proxies = True` (RA, SP, RI) receives the snapshots'
+  normalised proxy matrices stacked in the same disjoint-union order (`Batch.proxies`); a snapshot without
+  proxies is refused. All other networks are called exactly as in Phase 4. SP-DirSAGE's permutation is applied
+  to the model inputs before batching (`DirectionalModel.model_inputs`), so the engine never sees labels or
+  permutation logic.
 
 ## 2. Loss and its reduction (D-57)
 
@@ -74,3 +80,13 @@ Runs go to a **separate synthetic ledger** (`ledger_synthetic.sqlite` in the wor
 runs. On any exception the attempt is marked FAILED with the reason and the location of partial artifacts, and the
 exception is re-raised. CLI: `elliptic-gnn models synthetic-check [--device cpu|cuda] [--model ID]` runs in a
 temporary directory.
+
+## 7. Gradient accumulation and full-batch equivalence (Phase 5 note)
+
+With N_lab labelled training nodes in the fold and groups G_1..G_K, the accumulated gradient is
+Σ_k ∇(Σ_{i ∈ G_k} ℓ_i / N_lab) = ∇((1/N_lab) Σ_i ℓ_i), the gradient of the full-batch node-level mean, because no edge
+crosses snapshots and each node's logit depends only on its own snapshot. One optimizer step per epoch then equals one
+full-batch step. The equivalence is mathematical, not bitwise: dropout masks are drawn per group (a different random
+stream than one full-batch pass), CUDA scatter reductions are nondeterministic, and floating-point summation order
+depends on the grouping. Tests therefore compare with tolerances (1e-5 relative). The same holds for the Phase 5
+models; the training-authorisation guard still denies every real-data fit.

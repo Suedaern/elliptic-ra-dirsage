@@ -44,3 +44,24 @@ make it fail.
 | M11 | Shared perturbation graphs | perturbation keys independent of model, fold and feature set | PASS |
 | M12 | Synthetic-only authorisation | real fit/inference/HPO/final test denied (4/4); a "synthetic" fold carrying a dataset hash is refused | PASS |
 | M13 | Training artifacts isolated | training population hash and class weights unchanged after a validation-label mutation | PASS |
+
+## Architecture sentinels A1–A12 (Phase 5, synthetic data)
+
+`elliptic-gnn models validate` runs M1–M13 and A1–A12 (`training/architecture_sentinels.py`). All 25 PASS; the
+graph-layer sentinels S1–S12 also PASS (`elliptic-gnn graph leakage-check`). Label mutations are applied to the inputs
+of the gate and of the proxy computation; that the training loss changes with labels is expected and is not leakage.
+
+| ID | Property | Check | Result |
+|---|---|---|---|
+| A1 | No labels in the gate | forward signatures contain no label argument; flipping every label leaves all fusion weights of a fitted RA model unchanged | PASS |
+| A2 | No labels in the proxies | flipping every label leaves all proxies and the proxy-scaler hash unchanged | PASS |
+| A3 | Feature-set isolation | TX config with 93 or 25 inputs refused; a TX model refuses a LOCAL fold (fit and predict) | PASS |
+| A4 | Proxy scaler fitted on clean training snapshots only | changing validation features/edges or perturbing validation graphs leaves the scaler hash unchanged | PASS |
+| A5 | No future-snapshot access | changing the last snapshot leaves every other snapshot's proxies unchanged | PASS |
+| A6 | Correct availability masking | network masks equal `graphs.snapshot.availability_masks`; masked weights exactly 0; isolated nodes (1, 0, 0) | PASS |
+| A7 | SP permutation scope | rows jointly permuted within each snapshot; `derive_seed(seed, "sp", t)`; label-independent; identical on clean and perturbed graphs; edges (hence masks) untouched | PASS |
+| A8 | Equal RA/SP parameters | identical counts (synthetic config) and identical parameter names and shapes | PASS |
+| A9 | Shared perturbation graph identity | same snapshot graph + (type, level, base seed) gives identical perturbed edge sets for TX and LOCAL inputs | PASS |
+| A10 | Active graph–proxy consistency | proxies paired with another edge index refused; P2 keeps degree proxies exactly; P1 changes them | PASS |
+| A11 | Real-data execution denied | fit / predict / gate diagnostics on a development fold and the adapter on a development source denied (4/4); no artifact accessed | PASS |
+| A12 | Final-test execution denied | final-test authorisation, a `test` split and a test-period adapter request refused | PASS |

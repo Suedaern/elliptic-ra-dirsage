@@ -1,14 +1,16 @@
-"""Shared neural training engine (MLP, GraphSAGE, Dir-SAGE; reused by Phase 5 models).
+"""Shared neural training engine (MLP, GraphSAGE, Dir-SAGE and the Phase 5 directional models).
+
+Phase 5: networks with ``uses_proxies = True`` receive the snapshots' normalised proxy matrices, stacked in
+the same disjoint-union order as the features (``Batch.proxies``); every other network is called exactly as in
+Phase 4.
 
 Loss reduction (TRAINING_ENGINE.md): full-batch semantics over the disjoint union of the fold's training
-snapshots.
-Snapshots are processed in groups of ``batch_snapshots`` (disjoint unions with node offsets, no cross-snapshot
-edges); each group contributes ``sum(weighted BCE over its labelled nodes) / N_labelled_train`` and gradients
-are
-accumulated, so one optimizer step per epoch equals the gradient of the node-level mean over all labelled
-training
-nodes. A group without labelled nodes contributes nothing. A fold without labelled training nodes is an error.
-Epoch loss is reported as the same node-level mean (never an unweighted mean of snapshot means).
+snapshots. Snapshots are processed in groups of ``batch_snapshots`` (disjoint unions with node offsets, no
+cross-snapshot edges); each group contributes ``sum(weighted BCE over its labelled nodes) / N_labelled_train``
+and gradients are accumulated, so one optimizer step per epoch equals the gradient of the node-level mean over
+all labelled training nodes. A group without labelled nodes contributes nothing. A fold without labelled
+training nodes is an error. Epoch loss is reported as the same node-level mean (never an unweighted mean of
+snapshot means).
 
 Early stopping: validation AP pooled over the labelled nodes of all validation snapshots (unknown excluded).
 Improvement means AP > best + min_delta; ties keep the earlier epoch. The best state dict is restored at the
@@ -37,10 +39,12 @@ __all__ = [
     "TrainingFailureError",
     "TrainingResult",
     "compute_pos_weight",
+    "forward_batch",
     "iter_batches",
     "predict_logits",
     "resolve_device",
     "train_network",
+    "uses_proxies",
 ]
 
 
@@ -93,14 +97,26 @@ class Batch:
     labels: Tensor
     snapshot_of_node: Tensor
     steps: list[int]
+    proxies: Tensor | None = None
+
+
+def uses_proxies(net: nn.Module) -> bool:
+    return bool(getattr(net, "uses_proxies", False))
 
 
 def iter_batches(
-    snaps: tuple[SnapshotData, ...], group: int, graph: str, device: torch.device
+    snaps: tuple[SnapshotData, ...],
+    group: int,
+    graph: str,
+    device: torch.device,
+    *,
+    with_proxies: bool = False,
 ) -> Iterator[Batch]:
     """Disjoint unions of ``group`` snapshots; verifies that every edge stays inside one snapshot."""
     for i in range(0, len(snaps), group):
         part = snaps[i : i + group]
+        if with_proxies and any(s.proxies is None for s in part):
+            raise IntegrityError("this network needs proxies, but a snapshot has none")
         xs, eis, ys, sid = [], [], [], []
         offset = 0
         for k, s in enumerate(part):
@@ -121,12 +137,25 @@ def iter_batches(
             labels=torch.from_numpy(np.concatenate(ys).astype(np.int64)).to(device),
             snapshot_of_node=torch.from_numpy(node_snap).to(device),
             steps=[s.step for s in part],
+            proxies=(
+                torch.from_numpy(np.vstack([s.proxies for s in part if s.proxies is not None])).to(device)
+                if with_proxies
+                else None
+            ),
         )
 
 
-def _forward(net: nn.Module, batch: Batch, graph: str) -> Tensor:
-    out: Tensor = net(batch.x) if graph == "none" else net(batch.x, batch.edge_index)
+def forward_batch(net: nn.Module, batch: Batch, graph: str) -> Tensor:
+    if graph == "none":
+        out: Tensor = net(batch.x)
+    elif batch.proxies is not None:
+        out = net(batch.x, batch.edge_index, batch.proxies)
+    else:
+        out = net(batch.x, batch.edge_index)
     return out
+
+
+_forward = forward_batch
 
 
 @torch.no_grad()
@@ -135,7 +164,7 @@ def predict_logits(
 ) -> list[np.ndarray]:
     net.eval()
     out: list[np.ndarray] = []
-    for b in iter_batches(snaps, group, graph, device):
+    for b in iter_batches(snaps, group, graph, device, with_proxies=uses_proxies(net)):
         logits = _forward(net, b, graph).detach().cpu().numpy().astype(np.float64)
         sizes = [s.n_nodes for s in snaps if s.step in b.steps]
         out.extend(np.split(logits, np.cumsum(sizes)[:-1]))
@@ -177,7 +206,7 @@ def train_network(
         net.train()
         opt.zero_grad(set_to_none=True)
         total = 0.0
-        for b in iter_batches(train, cfg.batch_snapshots, graph, device):
+        for b in iter_batches(train, cfg.batch_snapshots, graph, device, with_proxies=uses_proxies(net)):
             mask = b.labels >= 0
             if not bool(mask.any()):
                 continue

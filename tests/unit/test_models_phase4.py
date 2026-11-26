@@ -80,7 +80,9 @@ def snap(step: int = 1, split: str = "train", n: int = 3, **kw: object) -> Snaps
 def test_config_validation_and_search_space() -> None:
     assert config_for("rf").model_id == "rf"
     assert isinstance(config_for("sage", in_dim=4), GNNConfig)
-    with pytest.raises(ValueError, match="Phase 5"):
+    with pytest.raises(ValueError, match="unknown model ID"):  # Phase 5: ra_dirsage is now implemented
+        config_for("not_a_model")
+    with pytest.raises(ValidationError):  # Phase 5 configs need an explicit input dimension
         config_for("ra_dirsage")
     with pytest.raises(ValidationError):
         RFConfig(max_features=1.5)
@@ -95,9 +97,11 @@ def test_config_validation_and_search_space() -> None:
         check_in_search_space("mlp", {"num_layers": 3})
     with pytest.raises(ValueError, match="outside the approved values"):
         check_in_search_space("sage", {"hidden_dim": 256})
-    with pytest.raises(ValueError, match="no approved search space"):
-        check_in_search_space("ra_dirsage", {})
-    assert set(SEARCH_SPACES) == {"rf", "xgb", "mlp", "sage", "dirsage"}
+    with pytest.raises(
+        ValueError, match="no approved search space"
+    ):  # Phase 5: RI/SP inherit RA's configuration
+        check_in_search_space("ri_dirsage_g", {})
+    assert set(SEARCH_SPACES) == {"rf", "xgb", "mlp", "sage", "dirsage", "dirsage_g", "ra_dirsage"}
     a, b = MLPConfig(in_dim=4), MLPConfig(in_dim=4, dropout=0.5)
     assert a.config_hash() == MLPConfig(in_dim=4).config_hash() != b.config_hash()
 

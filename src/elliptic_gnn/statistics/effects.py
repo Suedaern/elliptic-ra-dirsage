@@ -9,7 +9,19 @@ import numpy as np
 
 from elliptic_gnn.errors import IntegrityError
 
-__all__ = ["PRIMARY_FAMILY", "PairedEffect", "SeedSummary", "holm_adjust", "paired_effect", "seed_summary"]
+__all__ = [
+    "NOT_ESTIMABLE",
+    "PRIMARY_FAMILY",
+    "FamilyResult",
+    "PairedEffect",
+    "SeedSummary",
+    "holm_adjust",
+    "holm_family",
+    "paired_effect",
+    "seed_summary",
+]
+
+NOT_ESTIMABLE = "NOT_ESTIMABLE"
 
 PRIMARY_FAMILY = tuple(f"PF{i}" for i in range(1, 9))
 
@@ -69,3 +81,41 @@ def holm_adjust(
         running = max(running, min(1.0, (m - i) * p))
         adjusted[k] = running
     return adjusted
+
+
+@dataclass(frozen=True)
+class FamilyResult:
+    """Holm over the full pre-registered family (O-STAT-3, D-66).
+
+    A non-estimable hypothesis keeps ``raw[k] == "NOT_ESTIMABLE"``; for the multiplicity bookkeeping only it
+    is represented by p = 1 (conservative: the family size stays 8 and that hypothesis is never rejected).
+    """
+
+    raw: dict[str, float | str]
+    bookkeeping: dict[str, float]
+    adjusted: dict[str, float]
+    rejected: dict[str, bool]
+    non_estimable: tuple[str, ...]
+    family_size: int
+    alpha: float
+
+
+def holm_family(
+    p_values: dict[str, float | None], *, alpha: float = 0.05, family: tuple[str, ...] = PRIMARY_FAMILY
+) -> FamilyResult:
+    if set(p_values) != set(family):
+        raise IntegrityError(f"the pre-registered family is {list(family)}; got {sorted(p_values)}")
+    non_est = tuple(
+        sorted(k for k, v in p_values.items() if v is None or (isinstance(v, float) and math.isnan(v)))
+    )
+    book = {k: (1.0 if k in non_est else float(v)) for k, v in p_values.items()}  # type: ignore[arg-type]
+    adjusted = holm_adjust(book, family=family)
+    return FamilyResult(
+        raw={k: (NOT_ESTIMABLE if k in non_est else float(v)) for k, v in p_values.items()},  # type: ignore[arg-type]
+        bookkeeping=book,
+        adjusted=adjusted,
+        rejected={k: (k not in non_est and adjusted[k] <= alpha) for k in family},
+        non_estimable=non_est,
+        family_size=len(family),
+        alpha=alpha,
+    )

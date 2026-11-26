@@ -1,1 +1,1 @@
-"""Training engine, authorisation guard, checkpoints, synthetic runner and model sentinels (Phase 4)."""
+"""Training engine, authorisation guard, checkpoints, synthetic runner and sentinels (Phases 4-5)."""

@@ -2,13 +2,11 @@
 
 * Every fit/predict call first passes the training-authorisation guard (Phase 4: synthetic folds only).
 * Tabular models (RF, XGBoost) fit on labelled training nodes only; neural models keep unknown nodes as graph
-  context
-  but compute the loss on labelled training nodes only.
+  context but compute the loss on labelled training nodes only.
 * Positive class = illicit (1). Probabilities for tabular models come from the ``classes_`` column of class 1.
 * Imbalance: RF uses the HPO dimension ``class_weight`` (None or balanced_subsample) and no sample weights;
   XGBoost uses ``scale_pos_weight`` (1 or n_neg/n_pos from training labels) and no sample weights; neural
-  models use
-  BCEWithLogits with pos_weight = n_neg/n_pos from training labels. No double weighting.
+  models use BCEWithLogits with pos_weight = n_neg/n_pos from training labels. No double weighting.
 """
 
 from __future__ import annotations
@@ -21,14 +19,17 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 import torch
+import xgboost as xgb
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import average_precision_score
+from torch import nn
 from xgboost import XGBClassifier
 
 from elliptic_gnn.errors import IntegrityError
 from elliptic_gnn.infrastructure.seeds import seed_everything
-from elliptic_gnn.models.config import GNNConfig, MLPConfig, RFConfig, XGBConfig
-from elliptic_gnn.models.data import FoldData, PredictionSet, Split
-from elliptic_gnn.models.gnn.networks import BaselineNet, build_network, count_parameters
+from elliptic_gnn.models.config import DirectionalConfig, GNNConfig, MLPConfig, RFConfig, XGBConfig
+from elliptic_gnn.models.data import FoldData, PredictionSet, SnapshotData, Split
+from elliptic_gnn.models.gnn.networks import build_network, count_parameters
 from elliptic_gnn.training.authorization import assert_fold_allowed
 from elliptic_gnn.training.engine import (
     TrainingFailureError,
@@ -38,7 +39,14 @@ from elliptic_gnn.training.engine import (
     train_network,
 )
 
-__all__ = ["NeuralBaseline", "RFBaseline", "XGBBaseline", "booster_device", "make_baseline"]
+__all__ = [
+    "ExactAPEarlyStopping",
+    "NeuralBaseline",
+    "RFBaseline",
+    "XGBBaseline",
+    "booster_device",
+    "make_baseline",
+]
 
 
 def _positive_column(classes: npt.NDArray[Any]) -> int:
@@ -149,6 +157,47 @@ def booster_device(model: XGBClassifier) -> str:
     return str(cfg["learner"]["generic_param"].get("device", "cpu"))
 
 
+class ExactAPEarlyStopping(xgb.callback.TrainingCallback):
+    """Early stopping on the exact scikit-learn AP of the validation set (D-63).
+
+    XGBoost evaluates :meth:`metric` once per boosting round on its cached validation predictions (the
+    transformed probability of label 1 for ``binary:logistic``) and stores the value rounded to 6 significant
+    digits in its evaluation log. Early stopping therefore uses the exact values kept here: improvement means
+    AP > best + min_delta (ties keep the earlier round, as in the neural engine); training stops after
+    ``rounds`` rounds without improvement. ``best_iteration`` / ``best_score`` are written as booster
+    attributes, so prediction uses the trees up to the best round and the values survive UBJSON serialisation.
+    """
+
+    def __init__(self, rounds: int, min_delta: float = 0.0) -> None:
+        super().__init__()
+        self.rounds = rounds
+        self.min_delta = min_delta
+        self.values: list[float] = []
+        self.best_score = -np.inf
+        self.best_iteration = -1
+
+    def metric(self, y_true: npt.NDArray[Any], y_score: npt.NDArray[Any]) -> float:
+        value = float(average_precision_score(y_true, y_score))
+        self.values.append(value)
+        return value
+
+    def after_iteration(self, model: Any, epoch: int, evals_log: Any) -> bool:
+        if len(self.values) != epoch + 1:
+            raise TrainingFailureError("exact-AP early stopping: metric and boosting rounds out of step")
+        value = self.values[-1]
+        if value > self.best_score + self.min_delta:
+            self.best_score, self.best_iteration = value, epoch
+        model.set_attr(best_iteration=str(self.best_iteration), best_score=repr(self.best_score))
+        return bool(epoch - self.best_iteration >= self.rounds)
+
+
+def _sklearn_ap_metric(cb: ExactAPEarlyStopping) -> Any:
+    def sklearn_ap(y_true: npt.NDArray[Any], y_score: npt.NDArray[Any]) -> float:
+        return cb.metric(y_true, y_score)
+
+    return sklearn_ap
+
+
 class XGBBaseline:
     family = "tabular"
 
@@ -176,16 +225,21 @@ class XGBBaseline:
         n_pos, n_neg = int((y == 1).sum()), int((y == 0).sum())
         spw = n_neg / n_pos if self.config.scale_pos_weight_policy == "neg_pos_ratio" else 1.0
         c = self.config
+        exact = ExactAPEarlyStopping(c.early_stopping_rounds) if c.eval_metric == "sklearn_ap" else None
+        stopping: dict[str, Any] = (
+            {"eval_metric": _sklearn_ap_metric(exact), "callbacks": [exact]}
+            if exact is not None
+            else {"eval_metric": c.eval_metric, "early_stopping_rounds": c.early_stopping_rounds}
+        )
         self.model = XGBClassifier(
             objective=c.objective,
             n_estimators=c.n_estimators,
-            early_stopping_rounds=c.early_stopping_rounds,
             max_depth=c.max_depth,
             learning_rate=c.learning_rate,
             subsample=c.subsample,
             colsample_bytree=c.colsample_bytree,
             scale_pos_weight=spw,
-            eval_metric=c.eval_metric,
+            **stopping,
             tree_method=c.tree_method,
             device=self._device(),
             random_state=c.seed,
@@ -209,7 +263,13 @@ class XGBBaseline:
             "scale_pos_weight": spw,
             "sample_weights": None,
             "best_iteration": int(self.model.best_iteration),
-            "early_stopping_metric": f"validation {c.eval_metric}",
+            "best_validation_score": (
+                exact.best_score if exact is not None else float(self.model.best_score)
+            ),
+            "boosting_rounds_run": int(self.model.get_booster().num_boosted_rounds()),
+            "early_stopping_metric": (
+                "validation scikit-learn AP (exact)" if exact is not None else f"validation {c.eval_metric}"
+            ),
             "device": c.device,
             "device_actual": actual,
             "seconds": time.perf_counter() - t0,
@@ -240,29 +300,48 @@ class XGBBaseline:
 
 
 class NeuralBaseline:
+    """MLP / GraphSAGE / Dir-SAGE; the Phase 5 directional models subclass it (``models.proposed``)."""
+
     family = "neural"
 
-    def __init__(self, config: MLPConfig | GNNConfig) -> None:
+    def __init__(self, config: MLPConfig | GNNConfig | DirectionalConfig) -> None:
         self.config = config
         seed_everything(config.seed)
-        self.net: BaselineNet = build_network(
-            config.model_id, config.in_dim, config.hidden_dim, config.num_layers, config.dropout
-        )
+        self.net: nn.Module = self._build()
         self.fit_info: dict[str, Any] = {}
+
+    def _build(self) -> nn.Module:
+        c = self.config
+        return build_network(c.model_id, c.in_dim, c.hidden_dim, c.num_layers, c.dropout)
+
+    @property
+    def graph(self) -> str:
+        return str(getattr(self.net, "graph", "none"))
 
     @property
     def model_id(self) -> str:
         return self.config.model_id
 
-    def fit(self, fold: FoldData) -> dict[str, Any]:
-        assert_fold_allowed(fold)
+    def _check_fold(self, fold: FoldData) -> None:
         if fold.in_dim != self.config.in_dim:
             raise IntegrityError(
                 f"feature dimension {fold.in_dim} differs from the model input {self.config.in_dim}"
             )
+
+    def model_inputs(self, fold: FoldData, split: Split) -> tuple[SnapshotData, ...]:
+        """Snapshots fed to the network for a split (Phase 5 models check or shuffle proxies here)."""
+        return fold.split(split)
+
+    def fit(self, fold: FoldData) -> dict[str, Any]:
+        assert_fold_allowed(fold)
+        self._check_fold(fold)
         seed_everything(self.config.seed)
         result = train_network(
-            self.net, fold.split("train"), fold.split("val"), self.config.training, self.net.graph
+            self.net,
+            self.model_inputs(fold, "train"),
+            self.model_inputs(fold, "val"),
+            self.config.training,
+            self.graph,
         )
         self.fit_info = {
             **describe_training(result),
@@ -271,16 +350,20 @@ class NeuralBaseline:
         }
         return self.fit_info
 
+    def _meta(self, fold: FoldData) -> dict[str, str]:
+        return {"graph": self.graph}
+
     def predict(self, fold: FoldData, split: Split) -> PredictionSet:
         assert_fold_allowed(fold, inference=True)
+        self._check_fold(fold)
         device = resolve_device(self.config.training.device)
         self.net.to(device)
         logits = predict_logits(
-            self.net, fold.split(split), self.net.graph, device, self.config.training.batch_snapshots
+            self.net, self.model_inputs(fold, split), self.graph, device, self.config.training.batch_snapshots
         )
         probs = [1.0 / (1.0 + np.exp(-z)) for z in logits]
         return _prediction(
-            self.model_id, self.config.seed, fold, split, probs, "probability", {"graph": self.net.graph}
+            self.model_id, self.config.seed, fold, split, probs, "probability", self._meta(fold)
         )
 
     def complexity(self) -> dict[str, Any]:
@@ -288,16 +371,21 @@ class NeuralBaseline:
             **count_parameters(self.net),
             "hidden_dim": self.config.hidden_dim,
             "num_layers": self.config.num_layers,
-            "graph_input": self.net.graph,
+            "graph_input": self.graph,
         }
 
 
 Baseline = RFBaseline | XGBBaseline | NeuralBaseline
 
 
-def make_baseline(config: RFConfig | XGBConfig | MLPConfig | GNNConfig) -> Baseline:
+def make_baseline(config: RFConfig | XGBConfig | MLPConfig | GNNConfig | DirectionalConfig) -> Baseline:
+    """Model factory for every implemented model (Phase 4 baselines and Phase 5 directional models)."""
     if isinstance(config, RFConfig):
         return RFBaseline(config)
     if isinstance(config, XGBConfig):
         return XGBBaseline(config)
+    if isinstance(config, DirectionalConfig):
+        from elliptic_gnn.models.proposed import DirectionalModel  # subclass module imports this one
+
+        return DirectionalModel(config)
     return NeuralBaseline(config)

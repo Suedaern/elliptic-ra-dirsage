@@ -64,10 +64,11 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] AP equals sklearn on known inputs; undefined-metric policy tested; the bootstrap and RDA give known values on synthetic data
 - [x] Model-layer sentinels M1–M13 pass; real-data training and the final test are denied by the authorisation guard
 
-## Phase 5: Directional models
-- [ ] Gate properties (α ≥ 0, Σ = 1, masked channels at exactly 0 with zero gradient, isolated node → (1, 0, 0), no NaN/Inf)
-- [ ] Constant-logit gate equals uniform fusion; no label reaches a gate input (test)
-- [ ] Parameter counts reported for all models; gate export per node and per layer works
+## Phase 5: Directional models (status after Phase 5: see PHASE_5_REPORT)
+- [x] Gate properties (α ≥ 0, Σ = 1, masked channels at exactly 0 with zero gradient, isolated node → (1, 0, 0), no NaN/Inf)
+- [x] Constant-logit gate equals uniform fusion; no label reaches a gate input (test)
+- [x] Parameter counts reported for all models; gate export per node and per layer works
+- [x] Synthetic CPU/CUDA training, checkpoint round trip and gate diagnostics pass for the four models and the uniform mode; architecture sentinels A1–A12 pass
 
 ## Phase 6: Pilot and freeze
 - [ ] 10 pilot fits and the perturbation dry run complete; pilot artifacts isolated

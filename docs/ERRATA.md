@@ -47,3 +47,21 @@ here: date, phase, description, impact, action, affected runs.
   used.
 - **P1/P2 wording clarifications (PERTURBATION_GENERATOR_VALIDATION §5):** the isolated-node counts and the "9/9
   ACHIEVED" statement in the Phase 3 report now state their scope. The numbers are unchanged.
+
+## Phase 5 notes
+- E-06 and E-07 are kept unchanged.
+- **Existing tests updated (assertions only, with reasons).** Three Phase 4 assertions stated that the Phase 5
+  models were not implemented and are now outdated: `test_config_validation_and_search_space` expected
+  `config_for("ra_dirsage")` to fail with "Phase 5" and `ra_dirsage` to have no search space (now: an unknown ID
+  fails, an RA config without `in_dim` fails, and `ri_dirsage_g`, which inherits RA's configuration, has no search
+  space; `SEARCH_SPACES` gained `dirsage_g` and `ra_dirsage`, the tuned GNNs of EXPERIMENT_MATRIX §3);
+  `test_cli_models_metrics_statistics` expected the list status to start with "Phase 5" (now "implemented (Phase
+  5"). No other existing test was changed.
+- **XGBoost default early-stopping metric changed** from `aucpr` to the exact scikit-learn AP (D-63). The default
+  XGBoost configuration hash therefore differs from Phase 4. No real-data run exists, so no result is affected.
+- **Masking wording:** MODEL_DESIGN §3 says masked logits are set to −1e9; the implementation gives exactly zero
+  weight by construction (D-68). The weights are identical in float32.
+- **Sentinel A9 fixture:** the first version of A9 compared perturbations of two synthetic folds that had
+  different random topologies, so it failed for a reason unrelated to the models. The fixture now builds the
+  LOCAL fold on the same graph; the check passes. No model or generator code was changed for this.
+- **Docstrings** in modules touched in Phase 5 were re-wrapped to the 110-column limit (text only).

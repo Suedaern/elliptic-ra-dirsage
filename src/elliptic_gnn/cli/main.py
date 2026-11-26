@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import platform
 import shutil
 import subprocess
@@ -431,16 +432,19 @@ def cmd_graph_leakage_check(args: argparse.Namespace) -> int:
     return EXIT_OK if res["status"] == "PASSED" else EXIT_FAILED
 
 
+from elliptic_gnn.models.config import MODEL_ALIASES  # noqa: E402 - light import (pydantic only)
+
 MODEL_STATUS = {
     "rf": "implemented (Phase 4)",
     "xgb": "implemented (Phase 4)",
     "mlp": "implemented (Phase 4)",
     "sage": "implemented (Phase 4)",
     "dirsage": "implemented (Phase 4)",
-    "dirsage_g": "Phase 5 (not implemented)",
-    "ra_dirsage": "Phase 5 (not implemented)",
-    "ri_dirsage_g": "Phase 5 (not implemented)",
-    "sp_dirsage": "Phase 5 (not implemented)",
+    "dirsage_g": "implemented (Phase 5)",
+    "ra_dirsage": "implemented (Phase 5; proposed model)",
+    "ri_dirsage_g": "implemented (Phase 5; reliability-input control)",
+    "sp_dirsage": "implemented (Phase 5; shuffled-proxy control)",
+    "dirsage_uniform": "implemented (Phase 5; optional masked-uniform fusion control, not in the budget)",
 }
 
 
@@ -458,9 +462,10 @@ def cmd_models_describe(args: argparse.Namespace) -> int:
 
 
 def cmd_models_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.training.architecture_sentinels import architecture_sentinels
     from elliptic_gnn.training.sentinels import model_layer_sentinels
 
-    res = model_layer_sentinels()
+    res = {**model_layer_sentinels(), **architecture_sentinels()}
     ok = all(r["passed"] for r in res.values())
     _emit(
         args,
@@ -472,13 +477,34 @@ def cmd_models_validate(args: argparse.Namespace) -> int:
     return EXIT_OK if ok else EXIT_FAILED
 
 
+def json_safe(obj: Any) -> Any:
+    """Non-finite floats as strings ("+inf", "-inf", "nan") for display.
+
+    A NO_FEASIBLE_NONTRIVIAL low-FPR threshold is +inf by design (THRESHOLD_SELECTION); canonical JSON
+    refuses non-finite numbers.
+    """
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return "nan" if math.isnan(obj) else ("+inf" if obj > 0 else "-inf")
+    if isinstance(obj, dict):
+        return {k: json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, list | tuple):
+        return [json_safe(v) for v in obj]
+    return obj
+
+
 def cmd_models_synthetic_check(args: argparse.Namespace) -> int:
     import tempfile
 
+    from elliptic_gnn.models.config import canonical_model_id
     from elliptic_gnn.training.engine import TrainingFailureError
     from elliptic_gnn.training.runner import run_synthetic_check
 
-    models = [args.model] if args.model else ["rf", "xgb", "mlp", "sage", "dirsage"]
+    default = ["rf", "xgb", "mlp", "sage", "dirsage", "dirsage_g", "ra_dirsage", "ri_dirsage_g", "sp_dirsage"]
+    if args.phase == 4:
+        default = default[:5]
+    elif args.phase == 5:
+        default = [*default[5:], "dirsage_uniform"]
+    models = [canonical_model_id(args.model)] if args.model else default
     if args.device == "cuda" and "rf" in models and args.model is None:
         models.remove("rf")  # RF has no GPU path
     results: list[dict[str, Any]] = []
@@ -495,13 +521,59 @@ def cmd_models_synthetic_check(args: argparse.Namespace) -> int:
                 continue
             r.pop("threshold_metrics", None)
             r["status"] = "PASSED"
-            results.append(r)
+            results.append(json_safe(r))
             lines.append(
                 f"{m:8} {args.device:4} synthetic val AP {r['val_pooled_ap']:.3f} (not a research result); "
                 f"reload diff {r['reload_max_abs_score_diff']:.1e}; ledger {r['ledger_status']}"
             )
     _emit(args, results, "\n".join(lines))
     return EXIT_OK if all(r["status"] == "PASSED" for r in results) else EXIT_FAILED
+
+
+def cmd_models_math_check(args: argparse.Namespace) -> int:
+    from elliptic_gnn.models.gnn.selfcheck import architecture_math_checks
+
+    res = architecture_math_checks()
+    ok = all(r["passed"] for r in res.values())
+    _emit(
+        args,
+        res,
+        ("PASSED" if ok else "FAILED")
+        + "\n"
+        + "\n".join(f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in res.items()),
+    )
+    return EXIT_OK if ok else EXIT_FAILED
+
+
+def cmd_models_parameters(args: argparse.Namespace) -> int:
+    from elliptic_gnn.models.describe import parameter_table
+
+    table = parameter_table(args.feature_set, args.hidden)
+    text = "\n".join(
+        (
+            f"{m:16} total {r['total']:>7,}  message-passing {r['message_passing_layers']:>7,} "
+            f" gates {r['gates']:>4}"
+        )
+        for m, r in table.items()
+    )
+    _emit(args, table, text)
+    return EXIT_OK
+
+
+def cmd_statistics_calibrate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.statistics.calibration import simulate_calibration
+
+    r = simulate_calibration(
+        trials=args.trials, n_resamples=args.resamples, effect=args.effect, seed=args.seed
+    ).as_dict()
+    _emit(
+        args,
+        r,
+        f"synthetic calibration (not a research result): effect {r['effect']}, {r['trials']} trials, "
+        f"B = {r['n_resamples']}: reject SAP {r['reject_sap']:.3f}, centred {r['reject_centered']:.3f} "
+        f"(MC SE {r['monte_carlo_se']:.3f})",
+    )
+    return EXIT_OK
 
 
 def cmd_metrics_validate(args: argparse.Namespace) -> int:
@@ -648,22 +720,32 @@ def build_parser() -> argparse.ArgumentParser:
         json_flag(p)
         p.set_defaults(func=func)
 
-    models = sub.add_parser("models", help="baseline models (Phase 4; synthetic checks only)").add_subparsers(
+    models = sub.add_parser("models", help="models (Phases 4-5; synthetic checks only)").add_subparsers(
         dest="models_cmd", required=True
     )
+    model_ids = [*MODEL_STATUS, *MODEL_ALIASES]
     p = models.add_parser("list", help="model IDs and implementation status")
     json_flag(p)
     p.set_defaults(func=cmd_models_list)
     p = models.add_parser("describe", help="architecture and parameter accounting")
-    p.add_argument("model_id", choices=["rf", "xgb", "mlp", "sage", "dirsage"])
+    p.add_argument("model_id", choices=model_ids)
     json_flag(p)
     p.set_defaults(func=cmd_models_describe)
-    p = models.add_parser("validate", help="model/evaluation-layer sentinels M1-M13 (synthetic)")
+    p = models.add_parser("validate", help="sentinels M1-M13 and architecture sentinels A1-A12 (synthetic)")
     json_flag(p)
     p.set_defaults(func=cmd_models_validate)
+    p = models.add_parser("math-check", help="synthetic mathematical checks of the directional layers")
+    json_flag(p)
+    p.set_defaults(func=cmd_models_math_check)
+    p = models.add_parser("parameters", help="actual trainable parameters of every neural model")
+    p.add_argument("--feature-set", choices=["TX", "LOCAL", "FULL"], default="TX")
+    p.add_argument("--hidden", type=int, default=64)
+    json_flag(p)
+    p.set_defaults(func=cmd_models_parameters)
     p = models.add_parser("synthetic-check", help="synthetic end-to-end check (no real data)")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    p.add_argument("--model", choices=["rf", "xgb", "mlp", "sage", "dirsage"])
+    p.add_argument("--model", choices=model_ids)
+    p.add_argument("--phase", type=int, choices=[4, 5], help="only the Phase 4 or the Phase 5 models")
     json_flag(p)
     p.set_defaults(func=cmd_models_synthetic_check)
     for group, func in (("metrics", cmd_metrics_validate), ("statistics", cmd_statistics_validate)):
@@ -673,6 +755,14 @@ def build_parser() -> argparse.ArgumentParser:
         p = gp.add_parser("validate", help=f"known-value checks of the {group} utilities")
         json_flag(p)
         p.set_defaults(func=func)
+        if group == "statistics":
+            p = gp.add_parser("calibrate", help="synthetic size/power study of the bootstrap tests")
+            p.add_argument("--trials", type=int, default=200)
+            p.add_argument("--resamples", type=int, default=499)
+            p.add_argument("--effect", type=float, default=0.0)
+            p.add_argument("--seed", type=int, default=0)
+            json_flag(p)
+            p.set_defaults(func=cmd_statistics_calibrate)
 
     for name in DEFERRED:
         p = sub.add_parser(name, help=f"not implemented: {DEFERRED[name]}")

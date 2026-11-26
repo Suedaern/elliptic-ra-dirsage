@@ -18,8 +18,10 @@ EXPERIMENT_MATRIX §3.
 | `sage` | PyTorch + PyG `SAGEConv` | node features + edges | undirected (D-53) | BCE `pos_weight` | validation AP |
 | `dirsage` | PyTorch + `DirSAGEConv` | node features + edges | directed | BCE `pos_weight` | validation AP |
 
-Phase 5 models (`dirsage_g`, `ra_dirsage`, `ri_dirsage_g`, `sp_dirsage`) are **not implemented**;
-`config_for()` refuses them.
+Phase 5 models (`dirsage_g`, `ra_dirsage`, `ri_dirsage_g`, `sp_dirsage`, optional `dirsage_uniform`) are
+implemented in Phase 5 (PROPOSED_ARCHITECTURE.md, CONTROLLED_ABLATION_MODELS.md); `config_for()` builds a
+`DirectionalConfig` for them. The Phase 4 baselines below are unchanged, except XGBoost's early-stopping metric
+(§4, D-63).
 
 ## 2. Shared neural skeleton (MODEL_DESIGN §2)
 
@@ -60,6 +62,14 @@ counts.
   assumed, so it is correct even if the class order changes.
 - **XGBoost:**
   - `eval_set` is the fold's labelled validation nodes, and never test nodes.
+  - **Early stopping (Phase 5, D-63):** default `eval_metric = "sklearn_ap"`. A custom metric computes the
+    exact scikit-learn AP of the transformed probability of label 1 on the validation set, and the
+    `ExactAPEarlyStopping` callback stops on the exact values (XGBoost's own log rounds custom metrics to 6
+    significant digits). Improvement means AP > best (ties keep the earlier round); `best_iteration` and
+    `best_score` are booster attributes, so `predict_proba` uses trees 0..best_iteration and the values survive
+    UBJSON. Verified on synthetic data: maximisation, positive-class semantics, exact agreement of the recorded
+    best score with sklearn AP of the predictions, best iteration, prediction range and checkpoint round trip.
+    `eval_metric = "aucpr"` (Phase 4 behaviour) stays selectable.
   - `best_iteration` is recorded.
   - The device is explicit (`cpu` or `cuda`). If CUDA was requested and the fitted booster reports another device,
     the fit fails (§6).
@@ -129,8 +139,8 @@ added with verification in the paper phase.
   round with the best validation `aucpr`.
 - **Reference:** XGBoost `XGBClassifier` (pinned 3.4.1). L04 motivates gradient-boosted trees on Elliptic.
 - **Known limitations:**
-  - XGBoost's `aucpr` is its own precision–recall area estimate and is **not identical** to scikit-learn AP, so
-    the early-stopping criterion differs slightly from the project's primary metric;
+  - XGBoost's `aucpr` is its own precision–recall area estimate and is **not identical** to scikit-learn AP. Since
+    Phase 5 the default early-stopping metric is the exact scikit-learn AP (§4, D-63); `aucpr` remains an option;
   - validation data are reused for early stopping, model selection and thresholds (the same reuse applies to every
     model);
   - **CPU only in this environment** (§6, T36);

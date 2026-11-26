@@ -145,3 +145,12 @@ on TX, and every pre-registered primary contrast (PF1–PF8).
 
 See ENVIRONMENT_REPORT: 4 GB VRAM (full-snapshot training is expected to fit), nondeterministic CUDA scatter
 operations, WDDM timing noise.
+
+## 8. Phase 5 note: models implemented, budget unchanged
+
+The four mandatory Phase 5 models are implemented (synthetic validation only). No group was added, no Cartesian
+expansion was generated, and the total stays **260** training runs. The masked-uniform fusion mode is implemented as
+the optional `dirsage_uniform` (group O-UNI, 5 fits, not in the core budget). Its minimum-cost use is proposed in
+CONTROLLED_ABLATION_MODELS §4.1 (option A: +5 fits on TX/F3 with the 5 final seeds and Dir-SAGE-G's selected
+configuration, RQ2, descriptive; option B: 0 fits, inference-only uniform-gate evaluation of the Dir-SAGE-G
+checkpoints). It needs user approval before Phase 6.

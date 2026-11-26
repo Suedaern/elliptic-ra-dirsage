@@ -1,17 +1,15 @@
 """Checkpoint serialisation with integrity metadata (CHECKPOINT_MANAGEMENT.md).
 
-* PyTorch: ``state_dict`` saved with ``torch.save``; loaded with ``torch.load(weights_only=True)`` (restricted
-  unpickler) and ``load_state_dict(strict=True)`` into a network rebuilt from the stored configuration.
+* PyTorch (Phase 4 neural baselines and the Phase 5 directional models): ``state_dict`` saved with
+  ``torch.save``; loaded with ``torch.load(weights_only=True)`` (restricted unpickler) and
+  ``load_state_dict(strict=True)`` into a network rebuilt from the stored configuration.
 * XGBoost: native UBJSON model format (``save_model``/``load_model``).
 * Random Forest: scikit-learn has no pickle-free format in the pinned environment (``skops`` is not installed
-  and
-  not added without approval). It is serialised with ``pickle`` and **only locally generated, trusted** files
-  are
-  loaded: the SHA-256 recorded at save time is verified **before** unpickling.
+  and not added without approval). It is serialised with ``pickle`` and **only locally generated, trusted**
+  files are loaded: the SHA-256 recorded at save time is verified **before** unpickling.
 * Every checkpoint has a metadata file with model ID, config hash, feature set, fold, seed, fit status,
-  training
-  population hash, preprocessing hash, git commit, environment fingerprint and the artifact SHA-256. Files are
-  never overwritten; wrong model/feature set/fold/config or a tampered file is refused.
+  training population hash, preprocessing hash, git commit, environment fingerprint and the artifact SHA-256.
+  Files are never overwritten; wrong model/feature set/fold/config or a tampered file is refused.
 """
 
 from __future__ import annotations
@@ -31,8 +29,15 @@ from xgboost import XGBClassifier
 from elliptic_gnn.config.schema import Hex64, StrictModel
 from elliptic_gnn.errors import IntegrityError
 from elliptic_gnn.infrastructure.atomic import atomic_write_bytes, atomic_write_json
-from elliptic_gnn.models.baselines import Baseline, NeuralBaseline, RFBaseline, XGBBaseline
-from elliptic_gnn.models.config import GNNConfig, MLPConfig, RFConfig, XGBConfig
+from elliptic_gnn.models.baselines import Baseline, NeuralBaseline, RFBaseline, XGBBaseline, make_baseline
+from elliptic_gnn.models.config import (
+    DIRECTIONAL_IDS,
+    DirectionalConfig,
+    GNNConfig,
+    MLPConfig,
+    RFConfig,
+    XGBConfig,
+)
 
 __all__ = ["CheckpointMetadata", "CheckpointMismatchError", "load_checkpoint", "save_checkpoint"]
 
@@ -136,10 +141,18 @@ def load_checkpoint(meta_path: Path, *, expected: dict[str, Any]) -> tuple[Basel
         raise CheckpointMismatchError("checkpoint file hash mismatch (modified or corrupted)")
     cfg = meta.config
     if meta.format == "torch-state-dict":
-        conf: MLPConfig | GNNConfig = MLPConfig(**cfg) if cfg["model_id"] == "mlp" else GNNConfig(**cfg)
+        conf: MLPConfig | GNNConfig | DirectionalConfig
+        if cfg["model_id"] == "mlp":
+            conf = MLPConfig(**cfg)
+        elif cfg["model_id"] in DIRECTIONAL_IDS:
+            conf = DirectionalConfig(**cfg)
+        else:
+            conf = GNNConfig(**cfg)
         if conf.config_hash() != meta.config_hash:
             raise CheckpointMismatchError("stored configuration does not match its hash")
-        model = NeuralBaseline(conf)
+        model = make_baseline(conf)
+        if not isinstance(model, NeuralBaseline):  # pragma: no cover - neural configs build neural models
+            raise CheckpointMismatchError("configuration does not describe a neural model")
         state = torch.load(io.BytesIO(data), map_location="cpu", weights_only=True)
         try:
             model.net.load_state_dict(state, strict=True)

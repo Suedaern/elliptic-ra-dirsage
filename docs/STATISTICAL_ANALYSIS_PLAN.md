@@ -279,3 +279,54 @@ Code: `src/elliptic_gnn/statistics/` and `src/elliptic_gnn/evaluation/`. `ellipt
   deferred to Phase 10.
 - **O-STAT-5 (test-step count):** §5 assumes 15 test steps; the code uses the number of steps present in the
   aligned predictions.
+
+## 13. Phase 5 status of the open questions (synthetic only; no hypothesis test has been run on real data)
+
+| Item | Decision / implementation | Status |
+|---|---|---|
+| O-STAT-1 p-value form | `centered_p_value`: p = (1 + #{\|Δ*_b − Δ̂\| ≥ \|Δ̂\|}) / (B + 1), reported next to the SAP percentile p-value by `paired_bootstrap` and `paired_rda_bootstrap`. Synthetic study below: **too liberal to be the primary test** (D-64); alternatives proposed (D-73) | **OPEN (user decision before the Phase 6 freeze)** |
+| O-STAT-2 invalid replicates | a replicate lacking either class is invalid and redrawn; attempts ≤ 10 · B; valid/invalid counts, attempts and rejection rate recorded; fewer than B valid replicates → INSUFFICIENT_VALID_REPLICATES, no CI or p-value (D-65) | APPLIED (user direction) |
+| O-STAT-3 non-estimable PF | `holm_family`: raw value NOT_ESTIMABLE, bookkeeping p = 1, family size 8, never rejected (D-66) | APPLIED (user direction) |
+| O-STAT-4 PF7 wrapper | `statistics.rda_bootstrap.paired_rda_bootstrap` (D-67), validated against a direct computation on synthetic data | APPLIED |
+| O-STAT-5 test steps | `FINAL_TEST_STEPS = 35..49` (15); `expected_n_steps` refuses a bundle with another step count | APPLIED |
+
+**Method assumptions (centred test).** The time step is the exchangeable resampling unit; the bootstrap distribution
+of Δ* − Δ̂ approximates the sampling distribution of Δ̂ − Δ under the null Δ = 0; the +1 terms count the observed
+statistic as one replicate (p ≥ 1/(B + 1)). With 15 dependent test steps none of this is exact; the step bootstrap also
+ignores entity overlap (§4). Redrawing one-class replicates makes the bootstrap conditional on both classes being
+present in a replicate (D-65).
+
+**Synthetic size and power study** (`statistics.calibration`, `scripts/stat_alternatives_study.py`; results in
+`artifacts/metrics/phase5/stat_calibration_synthetic.json` and `stat_alternatives_synthetic.json`). 15 steps, 60 nodes
+per step, per-step prevalence U(0.02, 0.25), shared per-step signal N(1, 0.4), correlated model scores, one seed,
+B = 499. Rejection rates at α = 0.05:
+
+| Test | Null (400 trials; MC SE 0.011) | Null, sparse (20 nodes/step, 300 trials) | Effect 0.25 (200 trials) | Effect 0.5 (200 trials) |
+|---|---|---|---|---|
+| SAP percentile bootstrap (pre-registered) | 0.105 / 0.100 | 0.080 | 0.595 / 0.605 | 0.975 |
+| Centred-null bootstrap (candidate) | 0.100 / 0.093 | 0.093 | 0.605 / 0.610 | 0.975 |
+| Bootstrap SE with t₁₄ quantiles | 0.078 | – | 0.560 | – |
+| Exact sign-flip test, per-step ΔAP (macro estimand) | 0.063 | – | 0.415 | – |
+| Wilcoxon signed-rank, per-step ΔAP | 0.060 | – | 0.435 | – |
+| Step-level randomization test, pooled ΔAP | 0.065 | – | 0.465 | – |
+
+(Two numbers = two independent synthetic runs.) **Reading:** with 15 steps both bootstrap p-values reject a true null
+about twice as often as nominal in this synthetic design; the percentile CI is correspondingly expected to under-cover.
+The pre-registered SAP p-value has the same problem, so the issue is not specific to the centring. Tests that condition
+on the observed steps (randomization / sign-flip) are close to nominal size, at lower power. The synthetic design is one
+scenario; it does not describe Elliptic.
+
+**Proposed alternatives (D-73; chosen without seeing any real result; user approval required):**
+1. **Recommended:** primary p-values from a **step-level paired randomization test** of the pooled-AP contrast: for
+   each of the 2¹⁵ = 32,768 swap patterns (exact enumeration, no Monte-Carlo error), swap the two models' predictions
+   (all seeds together) within the selected test steps and recompute Δ = mean_s AP_A,s − mean_s AP_B,s;
+   p = share of patterns with \|Δ\| ≥ \|Δ_obs\|. It keeps the primary estimand (pooled AP, single-model seed mean)
+   and tests the sharp null that the two models' predictions are exchangeable within each step; it is exact under that
+   null regardless of dependence between steps. Caveats: it tests a sharp null, not "equal expected AP"; pooled AP of a
+   swapped set mixes the two models' score scales. PF7 would swap all levels and realisations of a step jointly. The
+   bootstrap percentile CI stays the effect-size interval, labelled as possibly too narrow. Cost: about 330,000 AP
+   evaluations per contrast (minutes).
+2. Exact sign-flip test on per-step ΔAP: near-nominal size, but changes the estimand to macro AP.
+3. Keep the bootstrap with t₁₄ studentisation: still liberal (0.078) in this study.
+
+No alternative was implemented as a primary analysis; the existing code is unchanged in what it pre-registers.

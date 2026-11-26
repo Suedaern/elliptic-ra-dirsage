@@ -1,0 +1,51 @@
+{
+  "note": "synthetic comparison of candidate hypothesis tests (scripts/stat_alternatives_study.py); not a research result; no real data",
+  "conditions": [
+    {
+      "note": "synthetic scratch comparison of candidate tests; not a research result",
+      "trials": 400,
+      "effect": 0.0,
+      "reject_at_0.05": {
+        "sap_percentile": 0.1,
+        "centered_bootstrap": 0.0925,
+        "bootstrap_se_t14": 0.0775,
+        "signflip_macro_exact": 0.0625,
+        "wilcoxon_macro": 0.06,
+        "randomization_pooled": 0.065
+      },
+      "mean_p": {
+        "sap_percentile": 0.47303607214428856,
+        "centered_bootstrap": 0.46457,
+        "bootstrap_se_t14": 0.4721630416072697,
+        "signflip_macro_exact": 0.4805906677246094,
+        "wilcoxon_macro": 0.5084914065430975,
+        "randomization_pooled": 0.498275
+      },
+      "monte_carlo_se": 0.010897247358851683,
+      "seconds": 1127.8408558368683
+    },
+    {
+      "note": "synthetic scratch comparison of candidate tests; not a research result",
+      "trials": 200,
+      "effect": 0.25,
+      "reject_at_0.05": {
+        "sap_percentile": 0.605,
+        "centered_bootstrap": 0.61,
+        "bootstrap_se_t14": 0.56,
+        "signflip_macro_exact": 0.415,
+        "wilcoxon_macro": 0.435,
+        "randomization_pooled": 0.465
+      },
+      "mean_p": {
+        "sap_percentile": 0.11813627254509018,
+        "centered_bootstrap": 0.12017,
+        "bootstrap_se_t14": 0.12774836117683347,
+        "signflip_macro_exact": 0.203509521484375,
+        "wilcoxon_macro": 0.20140831930230785,
+        "randomization_pooled": 0.15002000000000001
+      },
+      "monte_carlo_se": 0.015411035007422441,
+      "seconds": 650.562130689621
+    }
+  ]
+}
