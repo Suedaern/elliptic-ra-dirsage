@@ -1,6 +1,6 @@
 # Acceptance Criteria (all phases)
 
-Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). A phase is PASSED only when every criterion is met. Otherwise it is
+Status: **DRAFT** (revised in Phase 0-R1, Phase 1 and Phase 1-R1). A phase is PASSED only when every criterion is met. Otherwise it is
 PARTIAL, BLOCKED or FAILED, with the reasons stated.
 
 ## Phase 0 / 0-R1: Research design
@@ -27,13 +27,24 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 ## Phase 1: Academic gates (Phase 2 readiness)
 - [x] Seed-vs-ensemble protocol revised (D-28); capacity control planned (D-29); robustness metrics defined (D-30); budget recomputed (D-31)
 - [x] L09 assessed from the full text (LEAKAGE_PAPER_ASSESSMENT)
-- [ ] **D-37 decided by the user** (claim scope and feature-set option); until then Phase 2 is BLOCKED
+- [x] **D-37 decided by the user** (Phase 1-R1: TX primary; R1–R4 approved)
 - [x] Critical literature methods verified (L01, L09, L10, L17, L21, L32, L33, L37); SimP-GCN (L34) and DEDGAT (L42) still abstract-level
 - [x] Licence evidence recorded (template, API metadata); [ ] official-page confirmation (required before Phase 2)
 
+## Phase 1-R1: Leakage-conscious protocol revision
+- [x] TX primary, LOCAL/FULL secondary, in the protocol, matrix, typed schema and documents
+- [x] TX index mapping documented (published ↔ CSV ↔ zero-based) and schema-checked; marked provisional
+- [x] M1 equivalence shown mathematically with assumptions A1–A5; synthetic test (positive and negative cases)
+- [x] RQ1–RQ6 revised; PF family aligned with TX (PF1–PF8)
+- [x] SP-DirSAGE permutation policy pre-registered; RI kept
+- [x] RDA definition verified (synthetic test against `numpy.trapezoid`); realised-ratio policy defined
+- [x] Budget 250–300 (260) with category totals recomputed; duplicate check passes
+- [x] All earlier tests still pass; new tests for the changed configuration fields
+- [ ] Licence screenshot from the official Kaggle page (required before Phase 2)
+
 ## Phase 2: Dataset
 - [ ] Licence record (screenshot + `license_record.json`, schema `elliptic_gnn.config.license.LicenseRecord`, status CONFIRMED_OFFICIAL_PAGE + APPROVED) exists **before** download
-- [ ] D-37 decided; if option B, the TX column indices verified against the CSV header
+- [ ] TX column indices verified against the CSV header and the L09 numbering (DATASET_SPECIFICATION §5); corrections recorded in ERRATA before training
 - [ ] Files obtained from the official source; SHA-256 manifest committed; no raw data committed
 - [ ] Every integrity check run and reported; feature count and time column resolved; presence or absence of entity identifiers documented
 - [ ] Feature sets defined from verified indices; split manifests hashed; fold class counts reported (D-05 check)

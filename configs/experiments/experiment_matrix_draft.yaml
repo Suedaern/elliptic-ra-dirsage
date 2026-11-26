@@ -1,10 +1,10 @@
-# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1 and Phase 1)
+# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1, Phase 1 and Phase 1-R1)
 # Validated by elliptic_gnn.config.protocol.ExperimentMatrixDocument (`elliptic-gnn protocol validate`).
 status: PENDING_APPROVAL
-version: 0.3.0-draft
+version: 0.4.0-draft
 date: "2026-11-26"
 frozen: false
-supersedes: "0.2.0-draft (commit d0d548d)"
+supersedes: "0.3.0-draft (commit 50d7339)"
 
 conventions:
   selection_seeds: [42]
@@ -13,15 +13,17 @@ conventions:
   final_fold: F3
   reuse_seed42_from_hpo: true
   seed_handling: per_seed_primary_ensemble_secondary
+  primary_feature_set: TX
+  secondary_config_policy: controlled_transfer_from_primary
 
-research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5]
+research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5, RQ6]
 supporting_analyses: [S-COST, S-GATE]
 
 models:
-  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, dirsage_g_pm]
+  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage]
   optional: [lr, gcn, dirsage_uniform, ra_dirsage_disp]
   tuned: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage]
-  inherits_config: {ri_dirsage_g: ra_dirsage, dirsage_g_pm: ra_dirsage}
+  inherits_config: {ri_dirsage_g: ra_dirsage, sp_dirsage: ra_dirsage}
 
 perturbations:
   P1: {name: random_directed_edge_deletion, levels: [0.10, 0.25, 0.50], realizations: 3}
@@ -35,8 +37,8 @@ groups:
     mandatory: true
     category: pilot
     train_keys:
-      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g], feature_sets: [LOCAL], folds: [F3], seeds: [42], configs: 1, graph: clean, tag: pilot}
-      - {models: [sage, ra_dirsage], feature_sets: [LOCAL], folds: [F3], seeds: [42], configs: 1, graph: clean, tag: pilot_repeat}
+      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage], feature_sets: [TX], folds: [F3], seeds: [42], configs: 1, graph: clean, tag: pilot}
+      - {models: [ra_dirsage], feature_sets: [TX], folds: [F3], seeds: [42], configs: 1, graph: clean, tag: pilot_repeat}
     training_fits: 10
     inference_evals: 2
     pilot_artifacts_isolated: true
@@ -46,9 +48,9 @@ groups:
     mandatory: true
     category: baseline_hpo
     train_keys:
-      - {models: [rf], feature_sets: [LOCAL], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
-      - {models: [xgb], feature_sets: [LOCAL], folds: [F1, F2, F3], seeds: [42], configs: 8, graph: clean, tag: hpo}
-      - {models: [mlp], feature_sets: [LOCAL], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
+      - {models: [rf], feature_sets: [TX], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
+      - {models: [xgb], feature_sets: [TX], folds: [F1, F2, F3], seeds: [42], configs: 8, graph: clean, tag: hpo}
+      - {models: [mlp], feature_sets: [TX], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
     training_fits: 60
     inference_evals: 0
 
@@ -57,27 +59,18 @@ groups:
     mandatory: true
     category: gnn_hpo
     train_keys:
-      - {models: [sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [LOCAL], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
+      - {models: [sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [TX], folds: [F1, F2, F3], seeds: [42], configs: 6, graph: clean, tag: hpo}
     training_fits: 72
     inference_evals: 0
 
-  - id: E1-L
-    rq: [RQ1, RQ2, RQ3, RQ5]
+  - id: E1-TX
+    rq: [RQ1, RQ2, RQ3, RQ5, RQ6]
     mandatory: true
-    category: main_dev
+    category: primary_main
     train_keys:
-      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [LOCAL], folds: [F3], seeds: [123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [TX], folds: [F3], seeds: [123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
     reused_checkpoints: {from: [HPO-B, HPO-G], seed: 42, count: 7}
     training_fits: 28
-    inference_evals: 0
-
-  - id: E1-F
-    rq: [RQ1, RQ5]
-    mandatory: true
-    category: main_dev
-    train_keys:
-      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [FULL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
-    training_fits: 35
     inference_evals: 0
 
   - id: E2-TOPO
@@ -85,7 +78,7 @@ groups:
     mandatory: true
     category: ablation
     train_keys:
-      - {models: [sage, dirsage], feature_sets: [LOCAL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: p2_max_rewired, tag: final}
+      - {models: [sage, dirsage], feature_sets: [TX], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: p2_max_rewired, tag: final}
     training_fits: 10
     inference_evals: 0
 
@@ -93,7 +86,7 @@ groups:
     rq: [RQ2]
     mandatory: true
     category: reuse
-    reuses: [E1-L]
+    reuses: [E1-TX]
     training_fits: 0
     inference_evals: 0
 
@@ -102,21 +95,29 @@ groups:
     mandatory: true
     category: ablation
     train_keys:
-      - {models: [ri_dirsage_g], feature_sets: [LOCAL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
-      # capacity-matched control (D-29): identical parameter count to ra_dirsage, node-permuted proxies
-      - {models: [dirsage_g_pm], feature_sets: [LOCAL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
-    reuses: [E1-L]
-    training_fits: 10
+      - {models: [ri_dirsage_g], feature_sets: [TX], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+    reuses: [E1-TX]
+    training_fits: 5
+    inference_evals: 0
+
+  - id: E4-SP
+    rq: [RQ3]
+    mandatory: true
+    category: shuffled_proxy_control
+    train_keys:
+      - {models: [sp_dirsage], feature_sets: [TX], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+    reuses: [E1-TX]
+    training_fits: 5
     inference_evals: 0
 
   - id: E5-ROB
     rq: [RQ4]
     mandatory: true
     category: inference_only
-    eval_factors: {models: 5, seeds: 5, perturbation_types: 2, levels: 3, realizations: 3}
-    reuses: [E1-L, E4-REL]
+    eval_factors: {models: 6, seeds: 5, perturbation_types: 2, levels: 3, realizations: 3}
+    reuses: [E1-TX, E4-REL, E4-SP]
     training_fits: 0
-    inference_evals: 450
+    inference_evals: 540
 
   - id: E6-TEMP
     rq: [RQ5]
@@ -126,12 +127,21 @@ groups:
     training_fits: 0
     inference_evals: 0
 
+  - id: E7-FS
+    rq: [RQ6]
+    mandatory: true
+    category: secondary_benchmark
+    train_keys:
+      - {models: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage], feature_sets: [LOCAL, FULL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+    training_fits: 70
+    inference_evals: 0
+
   - id: S-COST
     rq: [S-COST]
     mandatory: true
     category: inference_only
     eval_factors: {models: 9, seeds: 1, perturbation_types: 1, levels: 1, realizations: 1}
-    reuses: [E1-L, E4-REL]
+    reuses: [E1-TX, E4-REL, E4-SP]
     training_fits: 0
     inference_evals: 9
 
@@ -139,7 +149,7 @@ groups:
     rq: [S-GATE]
     mandatory: true
     category: analysis
-    reuses: [E1-L, E5-ROB]
+    reuses: [E1-TX, E5-ROB]
     training_fits: 0
     inference_evals: 0
 
@@ -152,7 +162,8 @@ optional_groups:
   O-DEPTH: {training_fits: 20}
   O-UNK: {training_fits: 10}
   O-TIME: {training_fits: 15}
-  O-FROB: {training_fits: 0, inference_evals: 450}
+  O-SECROB: {training_fits: 0, inference_evals: 540}
+  O-SEC-HPO: {training_fits: 42}
   O-HPO-PLUS: {training_fits: 132}
   O-SEED-PLUS: {training_fits: 20}
 
@@ -160,16 +171,19 @@ totals:
   pilot_training: 10
   baseline_hpo: 60
   gnn_hpo: 72
-  main_dev_training: 63
-  ablation_training: 20
-  training_runs: 225
-  final_eligible_checkpoints: 90
-  inference_only_dev: 459
-  inference_only_test_phase9: 540
+  primary_main_training: 28
+  secondary_benchmark_training: 70
+  ablation_training: 15
+  shuffled_proxy_training: 5
+  training_runs: 260
+  final_eligible_checkpoints: 125
+  inference_only_dev: 549
+  inference_only_test_phase9: 665
   previous_phase0_mvp_training: 1416
   previous_phase0r1_training: 220
+  previous_phase1_training: 225
   runtime_estimate: not_available_until_phase6
 
 phase9_test_evals:
-  clean: 90
-  perturbed: 450
+  clean: 125
+  perturbed: 540

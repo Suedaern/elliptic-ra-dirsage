@@ -81,7 +81,7 @@ The draft files were validated as they were. Then the following changes were mad
   (per-seed primary, ensemble secondary; D-28).
 - `thresholds.source` became per-seed. The ensemble thresholds were moved to `ensemble_source_secondary`.
 - `metrics.robustness_reported` and the `metrics.rda` definition were added (D-30).
-- The `capacity_control` section was added. In the matrix, `dirsage_g_pm` became mandatory, `O-PM` was removed and the
+- The `capacity_control` section was added (renamed in 0.4.0, see §4a). In the matrix, the parameter-matched control became mandatory, `O-PM` was removed and the
   totals were recomputed (D-29, D-31).
 - `test_lock`: the mechanism became `hmac_signed_authorization_fail_closed`, and the authorisation file moved from the
   tracked `artifacts/manifests/test_authorization.json` to the git-ignored `artifacts/test_access/` (D-33).
@@ -89,6 +89,28 @@ The draft files were validated as they were. Then the following changes were mad
   were made explicit.
 
 Both documents remain `PENDING_APPROVAL` with `frozen: false`. Freezing happens before Phase 6.
+
+## 4a. Migration from 0.3.0-draft to 0.4.0-draft (Phase 1-R1, D-37)
+
+- `TX` was added to the feature-set registry. `feature_sets` gained a `secondary` block: TX is primary, and LOCAL and
+  FULL are secondary. `proxy_source: active_feature_set` was added.
+- A new `tx_feature_mapping` section (`TxFeatureMapping`) records the provisional correspondence between the published
+  numbering, the zero-based CSV columns and the array indices. It checks internal consistency, rejects overlap with the
+  excluded address aggregates, and encodes `leakage_free_claimed: false`.
+- `capacity_control` was replaced by `shuffled_proxy_control` (`ShuffledProxyControl`, model `sp_dirsage`). The
+  permutation policy is encoded as literals: within-snapshot, joint over all four dimensions, no cross-snapshot or
+  label-conditioned permutation, recompute-then-permute on perturbed graphs, separate manifests, no test-driven
+  selection, and no pure-causal-isolation claim.
+- `model_selection`: `hpo_feature_set: TX`, `secondary_config_policy: controlled_transfer_from_primary`,
+  `secondary_optimality_claimed: false`.
+- `reliability_proxies`: `computed_on: active_feature_set_on_active_graph`, `cross_feature_set_proxies: false`.
+- Primary family: PF1–PF8.
+- Matrix:
+  - new categories: `primary_main`, `secondary_benchmark`, `shuffled_proxy_control`;
+  - new totals fields; `conventions.primary_feature_set: TX`;
+  - RQ6;
+  - cross-checks that all HPO runs use the protocol HPO feature set and that the matrix and protocol agree on the
+    primary feature set.
 
 ## 5. CLI
 

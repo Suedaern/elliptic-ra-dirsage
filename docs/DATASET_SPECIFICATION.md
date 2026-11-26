@@ -66,8 +66,9 @@ metadata. The user's own confirmation from the rendered page is still to be reco
 
 | Name | Columns | Use |
 |---|---|---|
-| `LOCAL` | the 93 non-time local features (L01's 94 local minus the time step) | primary |
-| `FULL` | `LOCAL` + aggregated features (72 per L01, or 71) | primary |
+| `TX` | the 21 transaction-specific features (L09 Features 2–22; provisional) | **primary** (Phase 1-R1) |
+| `LOCAL` | the 93 non-time local features (L01's 94 local minus the time step); **contains the 72 reported future address aggregates** | secondary benchmark |
+| `FULL` | `LOCAL` + aggregated features (72 per L01, or 71); future-information and precomputed-neighbourhood limitations | secondary benchmark |
 | `LOCAL_T`, `FULL_T` | as above + the time step | optional sensitivity only (O-TIME) |
 
 - **txId** is never an input.
@@ -80,7 +81,25 @@ metadata. The user's own confirmation from the rendered page is still to be reco
   - Features 23–94 = address-level aggregates at block height 575,059 (after the test period).
   - Features 95–166 = aggregated neighbourhood features.
   - So LOCAL = 21 transaction-scoped + 72 address-level features. See LEAKAGE_PAPER_ASSESSMENT §5.
-- **Proposed sensitivity set `TX`** (features 2–22): pending the user's decision (D-37). It is not part of the current protocol.
+- **TX feature set (primary since Phase 1-R1, D-37).** It holds the 21 features that L09 describes as
+  transaction-specific: Features 2–22. The indices are **provisional** and must be verified in Phase 2 against the
+  real CSV schema and the paper's numbering. TX is not called leakage-free (M3 and M4 remain).
+
+  **Index correspondence (assumed; Phase 2 must confirm every row):**
+
+  | Item | Published numbering (L09) | Zero-based CSV column (`elliptic_txs_features.csv`, no header) | Zero-based index after dropping txId | Zero-based index after dropping txId and time step |
+  |---|---|---|---|---|
+  | Transaction ID | (none) | 0 | n/a | n/a |
+  | Time step | Feature 1 | 1 | 0 | n/a |
+  | **TX** | Features 2–22 | 2–22 | 1–21 | **0–20** |
+  | Address aggregates (excluded from TX) | Features 23–94 | 23–94 | 22–93 | 21–92 |
+  | Aggregated neighbourhood features | Features 95–166 | 95–166 | 94–165 | 93–164 |
+
+  The rule assumed is: the CSV column k (zero-based) equals published Feature k. The typed schema
+  (`tx_feature_mapping` in the protocol YAML, `TxFeatureMapping`) checks the internal consistency of this table. Phase 2
+  must check the column count (167 or 166), the position of the time-step column (integer values 1–49), and that
+  columns 2–22 have the distributional signatures that L09 describes (e.g. counts of inputs and outputs). If the real
+  layout differs, the mapping is corrected and recorded in ERRATA before any training.
 
 ## 6. Aggregated-feature caveat
 

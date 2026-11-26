@@ -110,13 +110,13 @@ def test_config_validate_and_hash(
 def test_protocol_validate(capsys: pytest.CaptureFixture[str], repo_root: Path, tmp_path: Path) -> None:
     code, out, _ = run(capsys, "--root", str(repo_root), "protocol", "validate", "--json")
     payload = json.loads(out)
-    assert code == EXIT_OK and payload["ok"] and payload["training_runs"] == 225
+    assert code == EXIT_OK and payload["ok"] and payload["training_runs"] == 260
     m = (repo_root / "configs/experiments/experiment_matrix_draft.yaml").read_text()
     bad = tmp_path / "m.yaml"
     bad.write_text(m.replace("final_fold: F3", "final_fold: F2", 1))
     code, out, _ = run(capsys, "--root", str(repo_root), "protocol", "validate", "--matrix", str(bad))
     assert code == EXIT_FAILED and "final fold differ" in out
-    bad.write_text(m.replace("training_runs: 225", "training_runs: 200"))
+    bad.write_text(m.replace("training_runs: 260", "training_runs: 200"))
     code, _, err = run(capsys, "--root", str(repo_root), "protocol", "validate", "--matrix", str(bad))
     assert code == EXIT_FAILED and "training_runs" in err
 

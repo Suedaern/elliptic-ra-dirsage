@@ -74,13 +74,20 @@ MODEL_REGISTRY: dict[str, Literal["tabular", "neural", "gnn"]] = {
     "dirsage_g": "gnn",
     "ra_dirsage": "gnn",
     "ri_dirsage_g": "gnn",
-    "dirsage_g_pm": "gnn",
+    "sp_dirsage": "gnn",
     "dirsage_uniform": "gnn",
     "ra_dirsage_disp": "gnn",
 }
 
 #: feature set name -> whether the explicit time-step column is included (D-03).
-FEATURE_SET_REGISTRY: dict[str, bool] = {"LOCAL": False, "FULL": False, "LOCAL_T": True, "FULL_T": True}
+#: TX = transaction-specific features (Phase 1-R1 primary, D-37); LOCAL/FULL = secondary benchmark sets.
+FEATURE_SET_REGISTRY: dict[str, bool] = {
+    "TX": False,
+    "LOCAL": False,
+    "FULL": False,
+    "LOCAL_T": True,
+    "FULL_T": True,
+}
 
 ROBUSTNESS_METRICS = (
     "clean_ap",

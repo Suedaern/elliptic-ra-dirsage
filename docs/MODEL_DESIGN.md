@@ -1,6 +1,6 @@
 # Model Design
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1 and Phase 1). No model implementation exists.
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1). No model implementation exists.
 
 ## 1. Model set
 
@@ -16,7 +16,7 @@ Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1 and Phase 1). No mod
 | `dirsage_g` | **Dir-SAGE-G** | directed | node-specific gated directional aggregation (ACM-style mixing, L21, over direction channels) |
 | `ra_dirsage` | **RA-DirSAGE** | directed | reliability-aware gated candidate (working name; §4) |
 | `ri_dirsage_g` | **RI-DirSAGE-G** (control C7) | directed | reliability proxies as *input features* to Dir-SAGE-G, *not* as gate inputs (§5) |
-| `dirsage_g_pm` | **PM-Dir-SAGE-G** (capacity control; mandatory since Phase 1, D-29) | directed | Dir-SAGE-G with the same gate input width as RA-DirSAGE, fed node-permuted proxies: identical parameter count, no node-specific proxy information (§5.1) |
+| `sp_dirsage` | **SP-DirSAGE** (shuffled-proxy control; mandatory, D-29 as revised in Phase 1-R1) | directed | RA-DirSAGE architecture and parameter count, fed proxy vectors jointly permuted across nodes within each snapshot: same capacity, no true proxy–node alignment (§5.1) |
 
 ### 1.2 Optional (not run unless approved)
 
@@ -66,7 +66,7 @@ learns how, or whether, to use them.
 
 ### 4.1 Core set (4 dims; D-15)
 
-Computed on the *input* features x̃ (fold-standardised model input features, i.e. LOCAL or FULL without time),
+Computed on the *input* features x̃ of the **active feature set** (fold-standardised; TX in all primary experiments, LOCAL or FULL only in the secondary benchmark; never across feature sets),
 for each snapshot graph (clean or perturbed):
 
 | Proxy | Definition | Empty-neighbourhood value | Cost |
@@ -126,40 +126,60 @@ This is then fed to the **unchanged Dir-SAGE-G**, whose gate sees only [z_self �
 - **Hyperparameters:** inherited from RA-DirSAGE's selected configuration (D-11 revised), so only the injection point changes.
 - **Parameters:** RI adds about 4·d_h (input projection). RA adds 3·4 = 12 per layer (gate). Both are reported.
 
-## 5.1 Capacity-matched control: PM-Dir-SAGE-G (D-29)
+## 5.1 Shuffled-proxy control: SP-DirSAGE (D-29, revised in Phase 1-R1)
 
-**Gap to close.** RA-DirSAGE differs from Dir-SAGE-G only in the gate's input width (3·d_h + 4 instead of 3·d_h), so
-it has 3·4 = **12 extra parameters per layer** (24 for L = 2; §6). The control must match this exactly without
-adding a new architectural component.
+**Purpose.** SP-DirSAGE is **not only a parameter-matched control.** Under equal capacity, it tests whether the
+**correct alignment between each node and its own proxy vector** matters. The capacity question is part of it:
+RA-DirSAGE has 3·4 = 12 more parameters per layer than Dir-SAGE-G (24 for L = 2; §6), and SP-DirSAGE matches
+RA-DirSAGE exactly.
+
+**Why permutation, not other matching methods (Phase 1 assessment):**
 
 | Matching method | Parameter difference to RA-DirSAGE | New confound? | Verdict |
 |---|---|---|---|
-| Widen Dir-SAGE-G's hidden size d_h | the smallest step (64 → 65) adds ≈ +880 parameters, about 37× the gap; it cannot hit 24 | yes: it changes the capacity of every layer, not the gate | rejected |
-| Add 4 constant gate inputs | 0 | no confound, but constant inputs only duplicate the gate bias, so the function class equals Dir-SAGE-G | rejected (an uninformative control) |
-| **Feed RA-DirSAGE's gate node-permuted proxies** | **0** (identical architecture) | permuted proxies are structured noise with the true marginal distribution; the model may learn to ignore them (→ Dir-SAGE-G) or be regularised or harmed by them | **chosen** |
+| Widen Dir-SAGE-G's hidden size d_h | the smallest step (64 → 65) adds ≈ +880 parameters, about 37× the gap | yes: changes every layer | rejected |
+| Add 4 constant gate inputs | 0 | function class equals Dir-SAGE-G (constant = bias) | rejected (uninformative) |
+| **Shuffled proxy vectors (SP-DirSAGE)** | **0** (identical architecture) | shuffled proxies are structured noise with the true marginal distribution; see limits below | **chosen** |
 
-**Definition.** The architecture and configuration are those of RA-DirSAGE (inherited, D-11R). In every snapshot t,
-the proxy rows are permuted across nodes with a fixed permutation π_{s,t}. π_{s,t} is derived from the training seed
-s and t with `derive_seed(s, "pm", t)`, and the same permutation is used in training and evaluation. Permutation
-within a snapshot preserves each snapshot's proxy distribution, so the fold-fitted proxy scaler is unchanged. Only the
-node-to-proxy association is broken.
+**Definition and permutation policy (pre-registered; protocol YAML `shuffled_proxy_control`):**
+- **Architecture, configuration and optimizer policy** are identical to RA-DirSAGE (inherited, D-11R).
+- **Within-snapshot permutation.** For each snapshot t, the rows of the proxy matrix R_t (all nodes, labelled and
+  unknown) are permuted by π_{s,t}.
+- **Joint permutation of all four proxy dimensions.** A node receives another node's complete vector
+  [d_in, d_out, s_in, s_out], so the joint distribution of the proxies is preserved.
+- **No cross-snapshot permutation** and **no label-conditioned permutation** (π ignores labels).
+- **Deterministic and recorded seeds:** π_{s,t} = `default_rng(derive_seed(s, "sp", t)).permutation(|V_t|)`, where s is
+  the model seed.
+- **Training and evaluation use the same rule.** Every training, validation and (Phase 9) test snapshot gets its own
+  π_{s,t}, derived the same way. Nothing is chosen by looking at results (no test-driven permutation selection).
+- **Perturbed graphs:** the proxies are first **recomputed on the perturbed graph** (from TX features), and then the
+  **same** π_{s,t} as on the clean snapshot is applied. P1/P2 do not change the node set, so the clean-to-perturbed
+  difference reflects only the proxy values.
+- **Separate permutation manifests:** `artifacts/manifests/sp_permutations.json`, one entry per (seed, t), with the
+  SHA-256 of π. They are separate from the perturbation manifest.
+- **Scaling:** within-snapshot permutation preserves each snapshot's proxy distribution, so the fold-fitted proxy scaler
+  is unchanged.
 
-**Interpretation** (secondary contrast ra_dirsage vs dirsage_g_pm, STATISTICAL_ANALYSIS_PLAN §7):
+**Interpretation (PF8, ra_dirsage vs sp_dirsage; plus PF5 ra vs dirsage_g):**
 
 | Pattern | Reading |
 |---|---|
-| RA > PM and RA > G | the gain requires node-specific proxy information, not the extra parameters or inputs |
-| RA ≈ PM > G | the extra gate inputs act as a regulariser or noise; no evidence that the proxies inform the gate |
-| RA ≈ PM ≈ G | no detectable effect of proxy conditioning |
+| RA > SP and RA > G | the gain needs correctly aligned proxies, not just extra parameters or inputs |
+| RA ≈ SP > G | the extra gate inputs act as a regulariser or noise; no evidence that the aligned proxies inform the gate |
+| RA ≈ SP ≈ G | no detectable effect of proxy conditioning |
 
-PM is trained on LOCAL, F3, with the 5 final seeds and the same loss, early stopping and evaluation protocol. It is not
-evaluated under perturbation. **RI-DirSAGE-G is kept.** Its known limitation (the gate sees the proxies indirectly via
-z_self, §5) means that RA vs RI separates "explicit gate conditioning" from "proxies available as features", not
-"gate" from "no gate".
+**Limits.** Pure causal isolation is **not** claimed. Shuffled proxies keep the marginal distribution but inject
+structured noise, and the model may learn to suppress the gate's proxy weights (approaching Dir-SAGE-G), to use the
+noise as regularisation, or be harmed by it. Each of these differs from "no proxies".
+
+SP-DirSAGE is trained on TX, F3, with the 5 final seeds and the same loss, early stopping and evaluation protocol. It is
+evaluated on clean graphs and under perturbation (E5-ROB). **RI-DirSAGE-G is kept.** Its known limitation (the gate
+sees the proxies indirectly via z_self, §5) means that RA vs RI separates "explicit gate conditioning" from "proxies
+available as features", not "gate" from "no gate".
 
 ## 6. Parameter fairness
 
-For d_in = 93 (LOCAL), d_h = 64, L = 2, counting the message-passing layers only (the shared input and output
+For d_h = 64, L = 2 (independent of d_in: TX has d_in = 21, LOCAL 93), counting the message-passing layers only (the shared input and output
 layers are identical across models):
 
 | Model | Transform params per layer | Gate params per layer |
@@ -168,7 +188,7 @@ layers are identical across models):
 | Dir-SAGE | 3·d_h² + d_h | 0 |
 | Dir-SAGE-G | 3·d_h² + d_h | 3·(3·d_h) + 3 = 9·d_h + 3 |
 | RA-DirSAGE | 3·d_h² + d_h | 3·(3·d_h + 4) + 3 |
-| PM-Dir-SAGE-G | 3·d_h² + d_h | 3·(3·d_h + 4) + 3 (identical to RA-DirSAGE) |
+| SP-DirSAGE | 3·d_h² + d_h | 3·(3·d_h + 4) + 3 (identical to RA-DirSAGE) |
 
 The gate overhead is about 4.7% (Dir-SAGE-G: 579 / 12,352) and 4.8% (RA-DirSAGE: 591 / 12,352) of a directional layer at d_h = 64. Dir-SAGE has 1.5× GraphSAGE's transform
 parameters. That is an intrinsic property of directional aggregation (also noted in L17): it is reported and is a

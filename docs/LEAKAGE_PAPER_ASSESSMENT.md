@@ -1,6 +1,17 @@
 # Leakage Paper Assessment: Šafář et al. 2026 (L09)
 
-Status: **ASSESSMENT COMPLETE; PROTOCOL DECISION PENDING (D-37)**. Phase 1, 2026-11-26.
+Status: **ASSESSMENT COMPLETE; D-37 DECIDED (Phase 1-R1, 2026-11-26): TX-primary protocol.** Written in Phase 1;
+clarified in Phase 1-R1 (§0, §4, §9).
+
+## 0. Mechanism-by-mechanism status after Phase 1-R1
+
+| Mechanism | Our handling | Resolved? |
+|---|---|---|
+| **M1** dataset-wide z-score | fold-local re-standardisation (mandatory, R4) | **Removed exactly, under the assumptions A1–A5 of §4.** Not claimed unconditionally. |
+| **M2** future address aggregates (Features 23–94) | excluded from the primary **TX** feature set (Features 2–22) | **Targeted for the primary analyses only.** TX addresses only this reported feature-construction mechanism. LOCAL and FULL (secondary) still contain it. TX is not called leakage-free. |
+| **M3** address/entity overlap across splits | none possible: the anonymised release has no entity identifiers | **Not resolved.** Chronological splitting, bootstrap resampling and feature removal do not solve it. Label coupling through entities remains even in TX. No entity-disjoint claim. |
+| **M4** truncated per-snapshot neighbourhoods | stated as a research limitation | **Not resolved.** Synthetic edge deletion (P1) is not a validated simulation of this mechanism. |
+
 
 **Source.** M. Šafář, J. Pluskal, V. Veselý, O. Ryšavý, "The enemy of reproducibility is opacity: What's inside
 the Elliptic bitcoin dataset (and why it is wrong)", *Forensic Science International: Digital Investigation* 57
@@ -74,20 +85,47 @@ Our analysis of how the mechanisms carry over:
 - Our folds F1–F3 and the locked test range 35–49 therefore **inherit M2 and M3**. This holds for the LOCAL and FULL
   feature sets alike.
 
-**M1 is neutralised by our protocol (our analysis, not from the paper).** Our protocol re-standardises every feature
-with the training-fold mean and standard deviation (D-06). For any affine per-feature transform:
+**M1 and fold-local re-standardisation (our analysis, not from the paper; conditional result).**
+
+*Assumptions:*
+- **A1** The release transformed each feature j by an affine map g_j(x) = a_j·x + b_j with a_j ≠ 0. The global
+  z-score is a_j = 1/σ_all,j and b_j = −μ_all,j/σ_all,j (reported in L09 §3.2).
+- **A2** No clipping, winsorising or other non-linear preprocessing was applied.
+- **A3** No information-destroying rounding or quantisation beyond floating-point precision.
+- **A4** The same transform g_j was applied to every row (all time steps and splits).
+- **A5** The feature has non-zero variance in the training fold, or a constant feature is handled explicitly.
+
+*Derivation.* Let T be the training-fold rows, and let m_T(·) and s_T(·) be the training mean and standard deviation.
+For y = a x + b:
+- m_T(y) = a·m_T(x) + b;
+- s_T(y) = |a|·s_T(x).
+
+Therefore:
 
 ```
-x_g = (x − μ_all) / σ_all
-(x_g − mean_train(x_g)) / sd_train(x_g) = (x − μ_train) / σ_train
+(y − m_T(y)) / s_T(y) = (a x + b − a m_T(x) − b) / (|a| s_T(x)) = sign(a) · (x − m_T(x)) / s_T(x)
 ```
 
-So the fold-standardised inputs are **identical** to inputs standardised from the raw values with training statistics
-alone. The dataset-wide μ_all and σ_all cancel out exactly, up to floating-point rounding.
+For the z-score, a = 1/σ_all > 0, so sign(a) = +1. Fold-local standardisation of the released values then equals
+fold-local standardisation of the original values, and μ_all and σ_all cancel exactly, up to floating-point rounding.
 
-This holds only if the release used a pure per-feature affine z-score, which is what §3.2 reports. Tree models are
-invariant to monotone per-feature transforms anyway, so M1 cannot affect RF or XGBoost. **M1 is therefore not a
-residual risk for this protocol, but it remains a property of the release that the paper must mention.**
+*When an assumption fails:*
+- If A2 or A3 fails (clipping, rounding), the composition is no longer affine and the equality breaks.
+- If A4 fails, different rows had different (a, b).
+- If A5 fails (s_T(x) = 0), both sides are undefined. Policy: a feature that is constant in the training fold is
+  mapped to 0 and flagged in the Phase 2 report (it carries no training information).
+- With a < 0 the result is only sign-flipped, which is irrelevant for linear and neural models; it does not occur for
+  z-scores.
+- Tree models (RF, XGBoost) are invariant to strictly monotone per-feature maps, so they are unaffected by M1 under
+  A1–A4 even without re-standardisation.
+
+*Verification.* `tests/unit/test_r1_protocol.py` checks on synthetic data that a global z-score followed by fold-local
+z-scoring equals direct fold-local z-scoring within 1e-10. It also shows that the equivalence **fails** when clipping or
+coarse rounding is inserted, and that a constant feature is handled explicitly.
+
+**Conclusion.** M1 is removed for our inputs **if A1–A5 hold**. A1–A3 rest on L09's report. They cannot be fully
+verified from the release, because the raw values are unknown. Phase 2 checks the visible consequences: zero mean and
+unit variance over the whole dataset, and no visible clipping boundaries.
 
 ## 5. Is there leakage from feature construction?
 
@@ -152,7 +190,11 @@ scope**: no blockchain node, no new labels, and licence restrictions on derived 
 
 The protocol is **not changed unilaterally**. These are proposals for the user (DECISION_LOG D-37).
 
-**Assessment.**
+**Decision (Phase 1-R1, D-37).** The user accepted option B with one change: **TX becomes the primary feature set**,
+not a secondary sensitivity analysis. R1–R4 are approved. LOCAL and FULL remain secondary benchmark sets (RQ6). The
+table below is kept as the record of the Phase 1 proposal.
+
+**Assessment (Phase 1).**
 - The pipeline itself introduces no leakage. Folds are disjoint, scalers and proxies are fold-scoped, and the test
   period is locked.
 - However, the **released features** contain look-ahead information (M2) and entity coupling (M3) that no
@@ -210,6 +252,6 @@ classifies them as transaction-scoped (§3.2, p. 3).
 
 - The magnitude of M2 and M3 is unknown, and the CSVs do not allow it to be measured.
 - The TX index mapping still needs verification (Phase 2).
-- Even under option B, label coupling through entities remains (§4.3).
+- Even with TX as the primary set, label coupling through entities remains (§4.3).
 - Because the authors identified all transactions (§3.2), the dataset is effectively de-anonymisable. This is an
   ethics consideration for any appendix that discusses individual transactions: none is planned.

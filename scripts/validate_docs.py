@@ -113,8 +113,25 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
     check(fits_by_cat.get("pilot", 0) == t["pilot_training"], "pilot total mismatch")
     check(fits_by_cat.get("baseline_hpo", 0) == t["baseline_hpo"], "baseline HPO total mismatch")
     check(fits_by_cat.get("gnn_hpo", 0) == t["gnn_hpo"], "GNN HPO total mismatch")
-    check(fits_by_cat.get("main_dev", 0) == t["main_dev_training"], "main dev total mismatch")
+    check(fits_by_cat.get("primary_main", 0) == t["primary_main_training"], "primary main total mismatch")
+    check(
+        fits_by_cat.get("secondary_benchmark", 0) == t["secondary_benchmark_training"],
+        "secondary benchmark total mismatch",
+    )
     check(fits_by_cat.get("ablation", 0) == t["ablation_training"], "ablation total mismatch")
+    check(
+        fits_by_cat.get("shuffled_proxy_control", 0) == t["shuffled_proxy_training"],
+        "shuffled-proxy total mismatch",
+    )
+    # TX is the primary feature set (D-37): HPO and every ablation/control/robustness group use TX only
+    primary_fs = matrix["conventions"]["primary_feature_set"]
+    for g in groups:
+        if g["category"] in {"baseline_hpo", "gnn_hpo", "primary_main", "ablation", "shuffled_proxy_control"}:
+            for k in g.get("train_keys", []):
+                check(k["feature_sets"] == [primary_fs], f"{g['id']}: must use only the primary feature set")
+    check(
+        proto["feature_sets"]["topology_and_robustness_primary"] == primary_fs, "primary feature set mismatch"
+    )
     check(
         sum(fits_by_cat.values()) == t["training_runs"],
         f"training_runs {t['training_runs']} != {sum(fits_by_cat.values())}",
@@ -139,7 +156,7 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
     check(p9["perturbed"] == rob["inference_evals"], "phase9 perturbed evals must mirror E5-ROB")
     check(p9["clean"] + p9["perturbed"] == t["inference_only_test_phase9"], "phase9 total mismatch")
     # reuse requires the seed-42 HPO checkpoint for every tuned model
-    reuse = next(g for g in groups if g["id"] == "E1-L")["reused_checkpoints"]["count"]
+    reuse = next(g for g in groups if g["id"] == "E1-TX")["reused_checkpoints"]["count"]
     check(
         reuse == len(matrix["models"]["tuned"]),
         "reused seed-42 checkpoints must equal number of tuned models",
@@ -166,6 +183,8 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
         r"\bdirsage_gated\b",
         r"\bdirsage_pm\b",
         r"20 trials per",
+        r"PM-Dir-SAGE-G",
+        r"\bdirsage_g_pm\b",
     ]
     exempt = {
         "DECISION_LOG.md",
@@ -174,6 +193,8 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
         "NOVELTY_ASSESSMENT.md",
         "MODEL_DESIGN.md",
         "PHASE_0_R1_REPORT.md",
+        "PHASE_1_REPORT.md",
+        "PHASE_1_R1_REPORT.md",
     }
     for p in [*sorted(docs.glob("*.md")), root / "README.md"]:
         if p.name in exempt:

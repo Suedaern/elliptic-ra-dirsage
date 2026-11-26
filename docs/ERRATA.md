@@ -19,3 +19,9 @@ here: date, phase, description, impact, action, affected runs.
 - The primary evaluation became single-model (per-seed metrics, mean over seeds); the seed ensemble became secondary (D-28).
 - The capacity-matched control became mandatory (D-29); robustness metrics were extended (D-30); the budget is 225 runs (D-31).
 - The test-lock authorisation file moved from `artifacts/manifests/` (tracked) to `artifacts/test_access/` (git-ignored) (D-33).
+
+## Phase 1-R1 notes (design revisions requested by the user before any data access; not deviations)
+- TX became the primary feature set and LOCAL/FULL secondary (D-37 approved with modification). The primary family moved to TX; PF8 was proposed (D-39).
+- The parameter-matched control `dirsage_g_pm` (PM-Dir-SAGE-G) was renamed and re-specified as `sp_dirsage` (SP-DirSAGE), with a pre-registered permutation policy (D-29).
+- The budget changed from 225 to 260 training runs (D-31R).
+- The Phase 1 statement that fold re-standardisation removes M1 "exactly" is now stated with explicit assumptions A1–A5 (LEAKAGE_PAPER_ASSESSMENT §4) and a synthetic test.

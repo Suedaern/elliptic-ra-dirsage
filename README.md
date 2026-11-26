@@ -1,11 +1,11 @@
 # elliptic-adaptive-gnn
 
-**Research focus (fixed in Phase 1):** Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
-Classification under Temporal and Structural Distribution Shifts
-**Çalışma başlığı (TR):** Zamansal ve Yapısal Dağılım Kaymaları Altında Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi
+**Working title (Phase 1-R1):** Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
+Classification: A Leakage-Conscious Evaluation of Structural Robustness
+**Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
-> **Status: PHASE 1 (research infrastructure) complete; Phase 2 BLOCKED** pending the user's decision on the L09
-> leakage findings (DECISION_LOG D-37) and the official licence confirmation.
+> **Status: PHASE 1-R1 (leakage-conscious protocol revision) complete.** Phase 2 is not authorised. It needs the user's
+> approval and the official licence screenshot.
 > No dataset has been downloaded, and no model has been implemented or trained. All protocols are drafts.
 
 ## What this project is
@@ -19,13 +19,15 @@ A graduate AI course project, to be written up as an IEEE-format conference pape
   - **RQ2** directional and gated aggregation;
   - **RQ3** reliability-conditioned gating versus input and capacity controls;
   - **RQ4** inference-time structural robustness;
-  - **RQ5** temporal robustness.
-- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE, and the RI-DirSAGE-G and PM-Dir-SAGE-G
+  - **RQ5** chronological benchmark performance (descriptive);
+  - **RQ6** feature-set sensitivity (TX / LOCAL / FULL; descriptive).
+- **Feature sets:** **TX** (21 transaction-specific features) is primary. LOCAL and FULL are secondary benchmark sets.
+- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE, and the RI-DirSAGE-G and SP-DirSAGE
   controls.
 - **Novelty position:** RA-DirSAGE is an incremental architectural adaptation inside a controlled empirical study
   (docs/NOVELTY_ASSESSMENT.md).
-- **Validity caveat:** L09 reports look-ahead address features and addresses shared across splits in the released
-  Elliptic features (docs/LEAKAGE_PAPER_ASSESSMENT.md).
+- **Validity caveat:** L09 reports look-ahead address features (excluded from TX) and addresses shared across splits
+  (not resolvable) in the released features. The evaluation is not leakage-free (docs/LEAKAGE_PAPER_ASSESSMENT.md).
 
 ## Setup and verification (Windows PowerShell)
 
@@ -107,11 +109,11 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/NOVELTY_ASSESSMENT.md` · `docs/RELATED_METHODS_COMPARISON.md` | Novelty and the closest methods |
 | `docs/RESEARCH_PROTOCOL.md` · `docs/DATASET_SPECIFICATION.md` | Protocol, dataset facts, licence |
 | `docs/MODEL_DESIGN.md` · `docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md` | Models, controls, perturbation protocol |
-| `docs/EXPERIMENT_MATRIX.md` · `docs/STATISTICAL_ANALYSIS_PLAN.md` | Budget (225 runs) and statistics (single-model primary) |
+| `docs/EXPERIMENT_MATRIX.md` · `docs/STATISTICAL_ANALYSIS_PLAN.md` | Budget (260 runs, TX primary) and statistics (single-model primary, PF1–PF8) |
 | `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
 | `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` | Phase reports (Turkish) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` | Phase reports (Turkish) |
 
 ## Ground rules
 

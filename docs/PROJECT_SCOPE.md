@@ -1,14 +1,16 @@
 # Project Scope
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1).
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1).
 
-## Research direction (D-01R)
+## Working title (Phase 1-R1)
 
-**Reliability-aware directional message passing under temporal distribution shift and structural perturbations.**
+**Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction Classification: A Leakage-Conscious
+Evaluation of Structural Robustness.**
 
-Central question (a hypothesis): can reliability-conditioned directional aggregation reduce harmful neighbourhood
-reliance in illicit transaction classification, under temporal distribution shift and synthetic structural
-perturbations? Neither the harmfulness of the real topology nor the success of the proposed model is assumed.
+Central question (a hypothesis): using transaction-specific features that exclude the reported future address
+aggregates, does reliability-conditioned directional aggregation improve classification and retain performance under
+controlled structural perturbations? Neither the harmfulness of the real topology nor the success of the proposed model
+is assumed.
 
 ## In scope
 
@@ -20,30 +22,46 @@ perturbations? Neither the harmfulness of the real topology nor the success of t
   - Dir-SAGE (directional reference);
   - Dir-SAGE-G (gated reference);
   - RA-DirSAGE (reliability-aware candidate);
-  - RI-DirSAGE-G (reliability-input control).
-- **Feature sets:** LOCAL (93 local features) and FULL (local + aggregated). No time index and no txId as inputs.
-- **Evaluation:** chronological, with rolling-origin model selection (F1–F3). Final checkpoints are the F3 models; the test set (35–49) is locked.
+  - RI-DirSAGE-G (reliability-input control);
+  - SP-DirSAGE (shuffled-proxy control).
+- **Feature sets (D-37):**
+  - **TX (primary)**, the 21 transaction-specific features;
+  - LOCAL and FULL (secondary benchmark).
+
+  No time index and no txId as inputs.
+- **Evaluation:** chronological partition performance on the published benchmark, with rolling-origin model selection
+  (F1–F3). Final checkpoints are the F3 models; the test set (35–49) is locked.
 - **Mandatory experiment groups** (EXPERIMENT_MATRIX.md):
-  - LOCAL/FULL comparison;
-  - topology-utility control (E2-TOPO);
-  - controlled aggregation ablation (E3-AGG, E4-REL);
+  - TX HPO and main comparison;
+  - topology utility (E2-TOPO);
+  - aggregation and reliability ablations (E3-AGG, E4-REL, E4-SP);
   - inference-time structural robustness (E5-ROB);
-  - temporal robustness (E6-TEMP);
+  - chronological benchmark analysis (E6-TEMP);
+  - feature-set sensitivity (E7-FS);
   - computational efficiency (S-COST);
   - descriptive gate analysis (S-GATE).
-- **Core budget:** 225 training runs, including pilot, HPO and the capacity-matched control (Phase 1, D-31). Final approval follows the Phase 6 pilot measurements.
+- **Core budget:** 260 training runs (Phase 1-R1, D-31R). Final approval follows the Phase 6 pilot measurements.
 
-## Contributions (wording PENDING approval; NOVELTY_ASSESSMENT §3)
+## Contributions (Phase 1-R1, D-37)
 
-1. A controlled, test-locked empirical study of topology utility, direction, gating and reliability conditioning under temporal shift and structural perturbation (primary).
-2. RA-DirSAGE as an **incremental** architectural combination (Dir-SAGE + node-wise channel mixing + label-free direction-specific proxies), tested against a reliability-input control.
-3. An inference-time directed perturbation protocol and step-level statistics.
-4. A descriptive analysis of gate behaviour.
+1. Reliability-conditioned directional aggregation as an **incremental** architectural adaptation.
+2. A controlled evaluation of reliability-proxy placement and alignment (gate vs input; true vs shuffled alignment).
+3. A structural robustness evaluation under synthetic graph perturbations.
+4. A feature-set sensitivity analysis motivated by documented future-information leakage in Elliptic.
+
+**Prohibited claims:**
+- leakage-free evaluation, or complete elimination of dataset leakage;
+- entity-disjoint generalisation;
+- strict temporal generalisation;
+- real-time AML detection;
+- a first-ever architecture;
+- state-of-the-art performance without comparable evidence;
+- a causal interpretation of gate weights.
 
 ## Optional (only with approval)
 
-Logistic Regression, GCN, uniform fusion, parameter-matched control, dispersion proxy, loss comparison, depth,
-unknown-node removal, time-index sensitivity, FULL robustness, larger HPO, more seeds.
+Logistic Regression, GCN, uniform fusion, dispersion proxy, loss comparison, depth, unknown-node removal,
+time-index sensitivity, LOCAL robustness, equal-budget secondary tuning, larger HPO, more seeds.
 
 ## Out of scope
 
@@ -51,11 +69,11 @@ unknown-node removal, time-index sensitivity, FULL robustness, larger HPO, more 
 - Methods: pseudo-labelling; SMOTE in the GNN experiments; training-time corruption and adversarial training (unless approved).
 - Other datasets: Elliptic++, Elliptic2, AMLworld, or any second dataset.
 - Software: any frontend, API, dashboard or database; paid compute.
-- Claims: real-time or entity-disjoint claims.
+- Claims: see the prohibited-claims list above.
 - Redistribution of dataset-derived artifacts (CC BY-NC-ND 4.0).
 
 ## Constraints
 
 - **Hardware:** GTX 1650 (4 GB), i5-10300H, 16 GB RAM.
-- **Environment:** a project-local venv will be created in Phase 1; not before.
+- **Environment:** project-local venv (Phase 1; ENVIRONMENT_SETUP).
 - **Priorities:** academic correctness over speed or scores. Negative results are results.

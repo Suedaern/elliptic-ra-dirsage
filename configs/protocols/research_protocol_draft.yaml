@@ -1,24 +1,30 @@
-# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md (revised in Phase 0-R1 and Phase 1)
+# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md (revised in Phase 0-R1, Phase 1 and Phase 1-R1)
 # Validated by the typed schema elliptic_gnn.config.protocol.ProtocolDocument
 # (`elliptic-gnn protocol validate`). Unknown keys are rejected.
 status: PENDING_APPROVAL
-version: 0.3.0-draft
+version: 0.4.0-draft
 date: "2026-11-26"
 frozen: false
-supersedes: "0.2.0-draft (commit d0d548d)"
+supersedes: "0.3.0-draft (commit 50d7339)"
 
 task:
   type: supervised_binary_node_classification
   positive_class: illicit
   negative_class: licit
   unknown_nodes: {in_loss: false, in_metrics: false, in_message_passing: true, in_proxies: true, pseudo_labels: false}
-  research_direction: reliability_aware_directional_message_passing_under_temporal_shift_and_structural_perturbation
+  research_direction: reliability_aware_directional_graph_learning_leakage_conscious_structural_robustness
   claim_scope:
-    - chronological_snapshot_generalization
+    - chronological_partition_performance_on_published_elliptic_benchmark
     - retrospective_transaction_classification
   excluded_claims:
+    - leakage_free_evaluation
+    - complete_elimination_of_dataset_leakage
     - entity_disjoint_generalization
-    - strict_real_time_detection
+    - strict_temporal_generalization
+    - real_time_aml_detection
+    - first_ever_architecture
+    - state_of_the_art_without_comparable_evidence
+    - causal_interpretation_of_gate_weights
 
 dataset:
   name: elliptic_bitcoin
@@ -34,15 +40,18 @@ dataset:
   entity_identifiers_available: unknown_expected_false
 
 feature_sets:
-  decision_ref: D-03
+  decision_ref: D-37
   model_inputs_exclude: [txId, time_step]
   primary:
-    LOCAL: {columns: "93 non-time local features", count_expected: 93}
-    FULL: {columns: "93 local + aggregated", count_expected: 165}
+    TX: {columns: "21 transaction-specific features (L09 Features 2-22; provisional, verify in Phase 2)", count_expected: 21}
+  secondary:
+    LOCAL: {columns: "93 non-time local features (includes 72 reported future address aggregates)", count_expected: 93}
+    FULL: {columns: "93 local + 72 aggregated neighbourhood features", count_expected: 165}
   optional_sensitivity:
     LOCAL_T: {columns: "LOCAL + time_step", count_expected: 94}
     FULL_T: {columns: "FULL + time_step", count_expected: 166}
-  topology_and_robustness_primary: LOCAL
+  topology_and_robustness_primary: TX
+  proxy_source: active_feature_set
 
 splits:
   test_steps: [35, 49]
@@ -61,9 +70,9 @@ model_selection:
   objective: mean_pooled_val_ap_over_F1_F2_F3
   tie_rule: {tolerance: 0.002, prefer: [fewer_params, lower_lr]}
   reuse_seed42_f3_checkpoint: true
-  hpo_feature_set: LOCAL
-  full_inherits_local_config: true
-  full_config_optimality_claimed: false
+  hpo_feature_set: TX
+  secondary_config_policy: controlled_transfer_from_primary
+  secondary_optimality_claimed: false
   shared_gnn_config_list: true
   per_architecture_selection: true
 
@@ -88,22 +97,52 @@ reliability_proxies:
   decision_ref: D-15
   core: [log1p_in_degree, log1p_out_degree, mean_cosine_in, mean_cosine_out]
   optional: [dispersion_in, dispersion_out]
-  computed_on: standardized_model_input_features
+  computed_on: active_feature_set_on_active_graph
+  cross_feature_set_proxies: false
   label_free: true
   static_precomputed: true
   recompute_on_perturbation: true
   empty_neighborhood_value: 0
   cosine_eps: 1.0e-8
 
-capacity_control:
+tx_feature_mapping:
+  status: provisional_unverified
+  source: "L09 companion repository README (Feature 1 = time step; Features 2-22 transaction-scoped)"
+  verify_in: phase2
+  published_numbering: feature_1_is_time_step
+  published_feature_numbers: [2, 22]
+  # assumed layout of elliptic_txs_features.csv (no header): col 0 = txId, col 1 = time step, col k = Feature k
+  csv_txid_column: 0
+  csv_time_step_column: 1
+  csv_column_minus_published_number: 0
+  zero_based_csv_columns: [2, 22]
+  zero_based_after_dropping_txid: [1, 21]
+  zero_based_after_dropping_txid_and_time: [0, 20]
+  count_expected: 21
+  excluded_published_numbers: [23, 94]
+  leakage_free_claimed: false
+
+shuffled_proxy_control:
   decision_ref: D-29
-  model: dirsage_g_pm
-  method: node_permuted_proxy_gate_inputs
+  model: sp_dirsage
+  architecture: identical_to_ra_dirsage
   parameter_difference_vs_ra_dirsage: 0
   inherits_config_from: ra_dirsage
-  feature_set: LOCAL
+  optimizer_policy: identical_to_ra_dirsage
+  feature_set: TX
   seeds: [42, 123, 2026, 3407, 5678]
-  permutation: within_snapshot_fixed_per_seed
+  permutation:
+    scope: within_snapshot
+    dimensions: joint_all_four
+    cross_snapshot: false
+    label_conditioned: false
+    seed_derivation: "derive_seed(model_seed, 'sp', time_step)"
+    same_permutation_train_and_eval: true
+    same_permutation_clean_and_perturbed: true
+    perturbed_graphs: recompute_proxies_then_permute
+    manifests: separate_hashed_manifest
+    test_driven_selection: false
+  pure_causal_isolation_claimed: false
 
 training:
   default_loss: weighted_bce
@@ -147,7 +186,7 @@ statistics:
     ensemble: secondary
   perturbation_realization_handling: metric_average_fixed_replicates
   multiple_comparison: holm
-  primary_family: [PF1, PF2, PF3, PF4, PF5, PF6, PF7]
+  primary_family: [PF1, PF2, PF3, PF4, PF5, PF6, PF7, PF8]
 
 profiling:
   during_training: [wallclock, cpu_process_time, peak_sampled_rss, peak_gpu_allocated, peak_gpu_reserved]

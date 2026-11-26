@@ -31,11 +31,11 @@ def test_real_documents_validate(repo_root: Path) -> None:
     matrix = load_matrix(repo_root / MATRIX)
     assert cross_validate(proto, matrix) == []
     assert proto.frozen is False
-    assert matrix.totals.training_runs == 225
-    assert matrix.totals.final_eligible_checkpoints == 90
+    assert matrix.totals.training_runs == 260
+    assert matrix.totals.final_eligible_checkpoints == 125
     tp = proto.temporal_protocol()
     assert tp.test.start == 35
-    assert {f.name for f in proto.feature_set_specs()} == {"LOCAL", "FULL", "LOCAL_T", "FULL_T"}
+    assert {f.name for f in proto.feature_set_specs()} == {"TX", "LOCAL", "FULL", "LOCAL_T", "FULL_T"}
     assert proto.seed_config([101, 202, 303]).perturbation_base_seeds == [101, 202, 303]
     ev = proto.evaluation_config()
     assert ev.seed_aggregation == "mean_over_seeds"
@@ -67,7 +67,7 @@ DELETE = object()
         (["splits", "folds", 0, "val"], [16, 22], "overlap"),
         (["splits", "test_locked"], False, "Input should be True"),
         (["feature_sets", "model_inputs_exclude"], ["txId"], "time_step must be excluded"),
-        (["feature_sets", "primary", "LOCAL_T"], {"columns": "x", "count_expected": 94}, "both primary"),
+        (["feature_sets", "primary", "LOCAL_T"], {"columns": "x", "count_expected": 94}, "only one of"),
         (["model_selection", "selection_seed"], 7, "selection seed"),
         (["metrics", "rda", "trapezoid_weights_normalised"], [0.25, 0.25, 0.25, 0.25], "trapezoid weights"),
         (["metrics", "robustness_reported"], ["rda"], "robustness metrics"),
@@ -114,11 +114,11 @@ def group_index(matrix_data: dict[str, Any], gid: str) -> int:
 def test_matrix_mutations_rejected(matrix_data: dict[str, Any]) -> None:
     e4 = group_index(matrix_data, "E4-REL")
     cases = [
-        (mutate(matrix_data, ["groups", e4, "training_fits"], 5), "training_fits"),
-        (mutate(matrix_data, ["totals", "training_runs"], 220), "training_runs"),
+        (mutate(matrix_data, ["groups", e4, "training_fits"], 6), "training_fits"),
+        (mutate(matrix_data, ["totals", "training_runs"], 225), "training_runs"),
         (mutate(matrix_data, ["totals", "final_eligible_checkpoints"], 85), "final_eligible_checkpoints"),
         (mutate(matrix_data, ["totals", "inference_only_dev"], 1), "inference_only_dev"),
-        (mutate(matrix_data, ["totals", "ablation_training"], 15), "ablation"),
+        (mutate(matrix_data, ["totals", "ablation_training"], 20), "ablation"),
         (mutate(matrix_data, ["phase9_test_evals", "clean"], 85), "phase9"),
         (
             mutate(matrix_data, ["optional_groups", "E4-REL"], {"training_fits": 0}),
@@ -147,13 +147,13 @@ def test_cross_validation_errors(
 ) -> None:
     proto = ProtocolDocument.model_validate(proto_data)
     m = copy.deepcopy(matrix_data)
-    e1 = group_index(m, "E1-F")
+    e1 = group_index(m, "E7-FS")
     m["groups"][e1]["train_keys"][0]["seeds"] = [42, 123, 2026, 3407, 9999]
     m["groups"][e1]["train_keys"][0]["folds"] = ["F7"]
     m["conventions"]["final_fold"] = "F2"
     m["conventions"]["final_seeds"] = [42]
     m["research_questions"] = ["RQ1", "RQ1"]
-    m["models"]["inherits_config"] = {"ri_dirsage_g": "ra_dirsage", "dirsage_g_pm": "dirsage_g"}
+    m["models"]["inherits_config"] = {"ri_dirsage_g": "ra_dirsage", "sp_dirsage": "dirsage_g"}
     errors = cross_validate(proto, ExperimentMatrixDocument.model_validate(m))
     joined = " | ".join(errors)
     for expected in (
@@ -171,18 +171,27 @@ def test_cross_validation_feature_set_and_pm(matrix_data: dict[str, Any], proto_
     p = copy.deepcopy(proto_data)
     del p["feature_sets"]["optional_sensitivity"]["FULL_T"]
     m = copy.deepcopy(matrix_data)
-    m["groups"][group_index(m, "E1-F")]["train_keys"][0]["feature_sets"] = ["FULL_T"]
-    m["models"]["mandatory"] = [x for x in m["models"]["mandatory"] if x != "dirsage_g_pm"]
-    m["models"]["optional"] = [*m["models"]["optional"], "dirsage_g_pm"]
-    e4 = group_index(m, "E4-REL")
-    m["groups"][e4]["train_keys"] = m["groups"][e4]["train_keys"][:1]
-    m["groups"][e4]["training_fits"] = 5
-    m["totals"]["ablation_training"] = 15
-    m["totals"]["training_runs"] = 220
-    m["totals"]["final_eligible_checkpoints"] = 85
-    m["phase9_test_evals"]["clean"] = 85
-    m["totals"]["inference_only_test_phase9"] = 535
+    m["groups"][group_index(m, "E7-FS")]["train_keys"][0]["feature_sets"] = ["LOCAL", "FULL_T"]
+    m["models"]["mandatory"] = [x for x in m["models"]["mandatory"] if x != "sp_dirsage"]
+    m["models"]["optional"] = [*m["models"]["optional"], "sp_dirsage"]
+    m["groups"] = [g for g in m["groups"] if g["id"] != "E4-SP"]
+    pil = m["groups"][group_index(m, "PIL")]
+    pil["train_keys"][0]["models"] = [x for x in pil["train_keys"][0]["models"] if x != "sp_dirsage"]
+    pil["train_keys"][1]["models"] = ["ra_dirsage", "sage"]
+    m["totals"]["shuffled_proxy_training"] = 0
+    m["totals"]["training_runs"] = 255
+    m["totals"]["final_eligible_checkpoints"] = 120
+    m["phase9_test_evals"]["clean"] = 120
+    m["totals"]["inference_only_test_phase9"] = 660
+    m["conventions"]["primary_feature_set"] = "LOCAL"
+    primary_only = {"baseline_hpo", "gnn_hpo", "primary_main", "ablation", "shuffled_proxy_control"}
+    for g in m["groups"]:
+        if g["category"] in primary_only:
+            for k in g["train_keys"]:
+                k["feature_sets"] = ["LOCAL"]
     errors = cross_validate(ProtocolDocument.model_validate(p), ExperimentMatrixDocument.model_validate(m))
     joined = " | ".join(errors)
     assert "FULL_T not defined" in joined
     assert "must be a mandatory model" in joined
+    assert "matrix primary feature set must be TX" in joined
+    assert "HPO feature sets" in joined

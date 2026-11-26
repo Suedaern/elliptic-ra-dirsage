@@ -34,7 +34,7 @@ def test_main_exit_codes(repo_root: Path, repo_copy: Path, capsys: pytest.Captur
     assert v.main(["--root", str(repo_root)]) == 0
     p = repo_copy / "configs/experiments/experiment_matrix_draft.yaml"
     p.write_text(
-        p.read_text(encoding="utf-8").replace("training_runs: 225", "training_runs: 999"), encoding="utf-8"
+        p.read_text(encoding="utf-8").replace("training_runs: 260", "training_runs: 999"), encoding="utf-8"
     )
     assert v.main(["--root", str(repo_copy), "--skip-git"]) == 1
     assert "FAILED" in capsys.readouterr().out
@@ -59,11 +59,11 @@ NEGATIVE_CASES = {
         "training_fits",
     ),
     "total_runs": (
-        edit(MATRIX, lambda t: t.replace("training_runs: 225", "training_runs: 220")),
+        edit(MATRIX, lambda t: t.replace("training_runs: 260", "training_runs: 225")),
         "training_runs",
     ),
     "duplicate_group": (
-        edit(MATRIX, lambda t: t.replace("  O-LR: {training_fits: 13}", "  E1-L: {training_fits: 13}")),
+        edit(MATRIX, lambda t: t.replace("  O-LR: {training_fits: 13}", "  E1-TX: {training_fits: 13}")),
         "duplicate experiment IDs",
     ),
     "fold_touches_test": (
@@ -106,11 +106,11 @@ NEGATIVE_CASES = {
         edit(
             MATRIX,
             lambda t: t.replace(
-                "research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5]",
                 "research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5, RQ6]",
+                "research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5, RQ6, RQ7]",
             ),
         ),
-        "RQ6",
+        "RQ7",
     ),
 }
 

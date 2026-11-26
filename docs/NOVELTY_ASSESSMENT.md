@@ -97,6 +97,27 @@ If ACM-GNN's (L21) gate turns out to take node descriptors as inputs, or a close
   architecture is held fixed and the contribution rests on N10–N14.
 - No further architectural invention is planned without user approval.
 
+## 4a. Phase 1-R1 contribution boundaries (D-41, approved by the user)
+
+1. Reliability-conditioned directional aggregation as an incremental architectural adaptation.
+2. A controlled evaluation of reliability-proxy placement (gate vs input: RA vs RI) and alignment (true vs shuffled:
+   RA vs SP).
+3. A structural robustness evaluation under synthetic graph perturbations (TX).
+4. A feature-set sensitivity analysis (TX / LOCAL / FULL) motivated by documented future-information leakage (L09).
+
+**Prohibited claims:**
+- leakage-free evaluation, or complete elimination of dataset leakage;
+- entity-disjoint generalisation;
+- strict temporal generalisation;
+- real-time AML detection;
+- a first-ever architecture;
+- state-of-the-art performance without comparable evidence;
+- a causal interpretation of gate weights.
+
+Chronological results are described as *chronological partition performance on the published Elliptic benchmark*.
+Comparisons with published Elliptic numbers (L01, L10, L32) are context only. Those works use LOCAL/FULL-type
+features, other splits, or both.
+
 ## 5. Open uncertainties
 - **Resolved in Phase 1 (full text read):**
   - ACM-GNN's (L21) gate takes only channel representations (sigmoid scores, W_Mix, temperature). It does not take

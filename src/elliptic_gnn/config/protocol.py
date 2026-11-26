@@ -9,7 +9,7 @@ Purely documentary leaves (e.g. free-text column descriptions) are typed as stri
 from __future__ import annotations
 
 from itertools import pairwise
-from typing import Literal, Self
+from typing import Any, Literal, Self
 
 from pydantic import Field, model_validator
 
@@ -58,6 +58,31 @@ class TaskSection(StrictModel):
     excluded_claims: list[str]
 
 
+class IndexRange(StrictModel):
+    """Inclusive integer index range ``[start, end]`` (accepts ``[a, b]`` lists)."""
+
+    start: int = Field(ge=0, le=200, strict=True)
+    end: int = Field(ge=0, le=200, strict=True)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _from_list(cls, data: Any) -> Any:
+        if isinstance(data, list | tuple):
+            if len(data) != 2:
+                raise ValueError("an index range needs exactly two elements [start, end]")
+            return {"start": data[0], "end": data[1]}
+        return data
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        if self.start > self.end:
+            raise ValueError("index range start > end")
+        return self
+
+    def overlaps(self, other: IndexRange) -> bool:
+        return self.start <= other.end and other.start <= self.end
+
+
 class FeatureSetEntry(StrictModel):
     columns: str
     count_expected: int = Field(ge=1, le=166)
@@ -67,20 +92,73 @@ class FeatureSetsSection(StrictModel):
     decision_ref: str
     model_inputs_exclude: list[str]
     primary: dict[FeatureSetName, FeatureSetEntry] = Field(min_length=1)
+    secondary: dict[FeatureSetName, FeatureSetEntry] = Field(default_factory=dict)
     optional_sensitivity: dict[FeatureSetName, FeatureSetEntry] = Field(default_factory=dict)
     topology_and_robustness_primary: FeatureSetName
+    proxy_source: Literal["active_feature_set"]
 
     @model_validator(mode="after")
     def _exclusions(self) -> Self:
         for col in ("txId", "time_step"):
             if col not in self.model_inputs_exclude:
                 raise ValueError(f"{col} must be excluded from primary model inputs (D-03)")
-        if set(self.primary) & set(self.optional_sensitivity):
-            raise ValueError("a feature set cannot be both primary and optional")
-        if any(FEATURE_SET_REGISTRY[n] for n in self.primary):
-            raise ValueError("primary feature sets must not include the time step (D-03)")
+        groups = (set(self.primary), set(self.secondary), set(self.optional_sensitivity))
+        if any(a & b for i, a in enumerate(groups) for b in groups[i + 1 :]):
+            raise ValueError("a feature set can be in only one of primary, secondary and optional")
+        if any(FEATURE_SET_REGISTRY[n] for n in (*self.primary, *self.secondary)):
+            raise ValueError("primary and secondary feature sets must not include the time step (D-03)")
         if self.topology_and_robustness_primary not in self.primary:
             raise ValueError("topology/robustness feature set must be a primary feature set")
+        return self
+
+    def all_entries(self) -> dict[str, FeatureSetEntry]:
+        return {**self.primary, **self.secondary, **self.optional_sensitivity}
+
+
+class TxFeatureMapping(StrictModel):
+    """Provisional mapping of the TX features (L09 numbering) to CSV columns and array indices.
+
+    Assumed layout of ``elliptic_txs_features.csv`` (no header): zero-based column 0 = txId, column 1 =
+    time step (= published Feature 1), column k = published Feature k. To be verified in Phase 2.
+    """
+
+    status: Literal["provisional_unverified", "verified"]
+    source: str
+    verify_in: Literal["phase2"]
+    published_numbering: Literal["feature_1_is_time_step"]
+    published_feature_numbers: IndexRange
+    csv_txid_column: int = Field(ge=0)
+    csv_time_step_column: int = Field(ge=0)
+    csv_column_minus_published_number: int
+    zero_based_csv_columns: IndexRange
+    zero_based_after_dropping_txid: IndexRange
+    zero_based_after_dropping_txid_and_time: IndexRange
+    count_expected: int = Field(ge=1)
+    excluded_published_numbers: IndexRange
+    leakage_free_claimed: Literal[False]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Self:
+        pub = self.published_feature_numbers
+        if pub.end - pub.start + 1 != self.count_expected:
+            raise ValueError("published feature range does not match count_expected")
+        off = self.csv_column_minus_published_number
+        if (self.zero_based_csv_columns.start, self.zero_based_csv_columns.end) != (
+            pub.start + off,
+            pub.end + off,
+        ):
+            raise ValueError("zero-based CSV columns inconsistent with the published numbers and offset")
+        if self.csv_time_step_column != 1 + off or self.csv_txid_column != 0:
+            raise ValueError("txId / time-step column positions inconsistent with the offset")
+        drop1 = self.zero_based_after_dropping_txid
+        drop2 = self.zero_based_after_dropping_txid_and_time
+        csv = self.zero_based_csv_columns
+        if (drop1.start, drop1.end) != (csv.start - 1, csv.end - 1):
+            raise ValueError("indices after dropping txId must be CSV columns minus 1")
+        if (drop2.start, drop2.end) != (csv.start - 2, csv.end - 2):
+            raise ValueError("indices after dropping txId and time step must be CSV columns minus 2")
+        if self.excluded_published_numbers.overlaps(pub):
+            raise ValueError("excluded (address-aggregate) features overlap the TX features")
         return self
 
 
@@ -119,8 +197,8 @@ class ModelSelectionSection(StrictModel):
     tie_rule: TieRule
     reuse_seed42_f3_checkpoint: bool
     hpo_feature_set: FeatureSetName
-    full_inherits_local_config: bool
-    full_config_optimality_claimed: Literal[False]
+    secondary_config_policy: Literal["controlled_transfer_from_primary"]
+    secondary_optimality_claimed: Literal[False]
     shared_gnn_config_list: bool
     per_architecture_selection: Literal[True]
 
@@ -162,7 +240,8 @@ class ProxySection(StrictModel):
     decision_ref: str
     core: list[str] = Field(min_length=1)
     optional: list[str]
-    computed_on: str
+    computed_on: Literal["active_feature_set_on_active_graph"]
+    cross_feature_set_proxies: Literal[False]
     label_free: Literal[True]
     static_precomputed: bool
     recompute_on_perturbation: bool
@@ -170,15 +249,30 @@ class ProxySection(StrictModel):
     cosine_eps: float = Field(gt=0.0)
 
 
-class CapacityControlSection(StrictModel):
+class PermutationPolicy(StrictModel):
+    scope: Literal["within_snapshot"]
+    dimensions: Literal["joint_all_four"]
+    cross_snapshot: Literal[False]
+    label_conditioned: Literal[False]
+    seed_derivation: str
+    same_permutation_train_and_eval: Literal[True]
+    same_permutation_clean_and_perturbed: Literal[True]
+    perturbed_graphs: Literal["recompute_proxies_then_permute"]
+    manifests: Literal["separate_hashed_manifest"]
+    test_driven_selection: Literal[False]
+
+
+class ShuffledProxyControl(StrictModel):
     decision_ref: str
     model: ModelId
-    method: str
-    parameter_difference_vs_ra_dirsage: int = Field(ge=0)
+    architecture: Literal["identical_to_ra_dirsage"]
+    parameter_difference_vs_ra_dirsage: Literal[0]
     inherits_config_from: ModelId
+    optimizer_policy: Literal["identical_to_ra_dirsage"]
     feature_set: FeatureSetName
     seeds: list[SeedValue] = Field(min_length=1)
-    permutation: str
+    permutation: PermutationPolicy
+    pure_causal_isolation_claimed: Literal[False]
 
 
 class EarlyStopping(StrictModel):
@@ -310,7 +404,8 @@ class ProtocolDocument(StrictModel):
     test_lock: TestLockSection
     preprocessing: PreprocessingSection
     reliability_proxies: ProxySection
-    capacity_control: CapacityControlSection
+    tx_feature_mapping: TxFeatureMapping
+    shuffled_proxy_control: ShuffledProxyControl
     training: TrainingSection
     thresholds: ThresholdsSection
     metrics: MetricsSection
@@ -325,6 +420,16 @@ class ProtocolDocument(StrictModel):
         self.temporal_protocol()
         if self.model_selection.selection_seed not in self.model_selection.final_seeds:
             raise ValueError("selection seed must be a final seed")
+        fs = self.feature_sets
+        if self.model_selection.hpo_feature_set not in fs.primary:
+            raise ValueError("HPO must run on a primary feature set")
+        if (
+            "TX" in fs.all_entries()
+            and fs.all_entries()["TX"].count_expected != self.tx_feature_mapping.count_expected
+        ):
+            raise ValueError("TX count_expected differs between feature_sets and tx_feature_mapping")
+        if self.shuffled_proxy_control.feature_set != fs.topology_and_robustness_primary:
+            raise ValueError("the shuffled-proxy control must use the primary feature set")
         return self
 
     # ---------------------------------------------------------------- typed views
@@ -334,7 +439,7 @@ class ProtocolDocument(StrictModel):
         )
 
     def feature_set_specs(self) -> list[FeatureSetSpec]:
-        entries = {**self.feature_sets.primary, **self.feature_sets.optional_sensitivity}
+        entries = self.feature_sets.all_entries()
         return [
             FeatureSetSpec(
                 name=name,
@@ -373,6 +478,8 @@ class Conventions(StrictModel):
     final_fold: FoldId
     reuse_seed42_from_hpo: bool
     seed_handling: Literal["per_seed_primary_ensemble_secondary"]
+    primary_feature_set: FeatureSetName
+    secondary_config_policy: Literal["controlled_transfer_from_primary"]
 
 
 class ModelsSection(StrictModel):
@@ -443,7 +550,16 @@ class Group(StrictModel):
     rq: list[str] = Field(min_length=1)
     mandatory: bool
     category: Literal[
-        "pilot", "baseline_hpo", "gnn_hpo", "main_dev", "ablation", "reuse", "inference_only", "analysis"
+        "pilot",
+        "baseline_hpo",
+        "gnn_hpo",
+        "primary_main",
+        "secondary_benchmark",
+        "ablation",
+        "shuffled_proxy_control",
+        "reuse",
+        "inference_only",
+        "analysis",
     ]
     train_keys: list[TrainKey] = Field(default_factory=list)
     reused_checkpoints: ReusedCheckpoints | None = None
@@ -474,14 +590,17 @@ class Totals(StrictModel):
     pilot_training: int
     baseline_hpo: int
     gnn_hpo: int
-    main_dev_training: int
+    primary_main_training: int
+    secondary_benchmark_training: int
     ablation_training: int
+    shuffled_proxy_training: int
     training_runs: int
     final_eligible_checkpoints: int
     inference_only_dev: int
     inference_only_test_phase9: int
     previous_phase0_mvp_training: int
     previous_phase0r1_training: int
+    previous_phase1_training: int
     runtime_estimate: Literal["not_available_until_phase6"]
 
 
@@ -514,10 +633,13 @@ class ExperimentMatrixDocument(StrictModel):
         if len(ids) != len(set(ids)):
             raise ValueError(f"duplicate experiment ids: {sorted({i for i in ids if ids.count(i) > 1})}")
         mandatory = set(self.models.mandatory)
+        primary_only = {"baseline_hpo", "gnn_hpo", "primary_main", "ablation", "shuffled_proxy_control"}
         for g in self.groups:
             for k in g.train_keys:
                 if g.mandatory and not set(k.models) <= mandatory:
                     raise ValueError(f"{g.id}: non-mandatory model in a mandatory group")
+                if g.category in primary_only and k.feature_sets != [self.conventions.primary_feature_set]:
+                    raise ValueError(f"{g.id}: {g.category} groups must use only the primary feature set")
         by_cat: dict[str, int] = {}
         for g in self.groups:
             by_cat[g.category] = by_cat.get(g.category, 0) + g.training_fits
@@ -526,8 +648,10 @@ class ExperimentMatrixDocument(StrictModel):
             "pilot": t.pilot_training,
             "baseline_hpo": t.baseline_hpo,
             "gnn_hpo": t.gnn_hpo,
-            "main_dev": t.main_dev_training,
+            "primary_main": t.primary_main_training,
+            "secondary_benchmark": t.secondary_benchmark_training,
             "ablation": t.ablation_training,
+            "shuffled_proxy_control": t.shuffled_proxy_training,
         }
         for cat, value in expected.items():
             if by_cat.get(cat, 0) != value:
@@ -577,7 +701,7 @@ def cross_validate(protocol: ProtocolDocument, matrix: ExperimentMatrixDocument)
     """Consistency checks that span both documents. Returns a list of error messages (empty = OK)."""
     errors: list[str] = []
     fold_ids = {f.id for f in protocol.splits.folds}
-    known_fs = set(protocol.feature_sets.primary) | set(protocol.feature_sets.optional_sensitivity)
+    known_fs = set(protocol.feature_sets.all_entries())
     final_seeds = set(protocol.model_selection.final_seeds)
     for g in matrix.groups:
         for k in g.train_keys:
@@ -597,11 +721,17 @@ def cross_validate(protocol: ProtocolDocument, matrix: ExperimentMatrixDocument)
         set(matrix.research_questions), key=matrix.research_questions.index
     ):
         errors.append("duplicate research questions")
-    pm = protocol.capacity_control
-    if pm.model not in matrix.models.mandatory:
-        errors.append(f"capacity control {pm.model} must be a mandatory model")
-    if matrix.models.inherits_config.get(pm.model) != pm.inherits_config_from:
-        errors.append(f"capacity control {pm.model} must inherit from {pm.inherits_config_from}")
+    sp = protocol.shuffled_proxy_control
+    if sp.model not in matrix.models.mandatory:
+        errors.append(f"shuffled-proxy control {sp.model} must be a mandatory model")
+    if matrix.models.inherits_config.get(sp.model) != sp.inherits_config_from:
+        errors.append(f"shuffled-proxy control {sp.model} must inherit from {sp.inherits_config_from}")
+    primary = protocol.feature_sets.topology_and_robustness_primary
+    if matrix.conventions.primary_feature_set != primary:
+        errors.append(f"matrix primary feature set must be {primary}")
+    hpo_fs = {fs for g in matrix.groups for k in g.train_keys if k.tag == "hpo" for fs in k.feature_sets}
+    if hpo_fs and hpo_fs != {protocol.model_selection.hpo_feature_set}:
+        errors.append(f"HPO feature sets {sorted(hpo_fs)} differ from the protocol HPO feature set")
     unknown_models = (set(matrix.models.mandatory) | set(matrix.models.optional)) - set(MODEL_REGISTRY)
     if unknown_models:  # pragma: no cover - ModelId validation already rejects these
         errors.append(f"unknown models {sorted(unknown_models)}")

@@ -1,6 +1,6 @@
 # Statistical Analysis Plan
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1 and Phase 1: single-model primary evaluation, robustness metric set, capacity control). Pre-registered before test unlock. Every later
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1: TX-primary family PF1–PF8, shuffled-proxy control, RQ6, RDA definition and realised-ratio policy). Pre-registered before test unlock. Every later
 change is an ERRATA entry.
 
 ## 1. Metrics
@@ -69,6 +69,12 @@ perturbation realisation k (3; Monte-Carlo replicates of a synthetic process, NO
 
 Seeds, realisations and steps are never stacked into one sample as if they were independent observations.
 
+**Limitation (Phase 1-R1).** The snapshot bootstrap treats time steps as the units. It cannot remove the dependence
+created by addresses and entities that recur across snapshots and splits (L09 M3), and the release has no identifiers
+to model it. Confidence intervals are therefore conditional on that unmodelled dependence and may be too narrow. The
+moving-block bootstrap (ℓ = 3) is a sensitivity check for serial dependence between neighbouring steps. Neither
+bootstrap solves entity overlap.
+
 ## 5. Confidence intervals: paired time-step bootstrap
 
 - B = 10,000.
@@ -106,10 +112,10 @@ seed, then averaged over seeds:
 |---|---|
 | Clean AP | AP(0) on the unperturbed graph |
 | AP per corruption level | AP(ρ) = mean over the 3 realisations, for ρ = 0.10, 0.25, 0.50 |
-| Mean perturbed AP | (1/3) Σ over ρ ∈ {0.10, 0.25, 0.50} of AP(ρ): the unweighted mean over the non-zero levels |
+| Mean perturbed AP | (1/3) Σ over ρ ∈ {0.10, 0.25, 0.50} of AP(ρ), **per perturbation type**: the unweighted mean over the three non-zero nominal levels (each level already averaged over the 3 realisations). It deliberately uses equal weights per tested level, not the trapezoid weights; RDA supplies the range-weighted view. Reported separately for P1 and P2; P2 is the primary companion. |
 | Worst-condition AP | min of AP(ρ) over the 6 conditions (2 types × 3 levels). The worst single realisation is reported descriptively. |
 | Absolute AP degradation | ΔAP(ρ) = AP(0) − AP(ρ), per level |
-| **RDA** (primary, P2) | AP(0) − AUPC, with AUPC = (1/0.5) ∫₀^0.5 AP(ρ) dρ by the trapezoidal rule |
+| **RDA** (primary, P2) | normalised trapezoidal integral of absolute AP degradation over [0, 0.50]: (1/0.5) ∫₀^0.5 ΔAP(ρ) dρ, with ΔAP(0) = 0 |
 | Performance–corruption curve | AP(ρ) against ρ, with realisation and seed bands, for both perturbation types |
 
 **Trapezoidal weights.** The interval widths 0.10, 0.15 and 0.25, normalised by the range 0.5, give
@@ -122,10 +128,36 @@ RDA = AP(0) − [0.10·AP(0) + 0.25·AP(0.10) + 0.40·AP(0.25) + 0.25·AP(0.50)]
 
 The level 0.25 carries the largest weight because it sits between the two widest intervals. RDA can be negative.
 
+**Verification of the two forms.** With AUPC = Σ_j w_j AP(ρ_j) and Σ_j w_j = 1:
+AP(0) − AUPC = Σ_j w_j (AP(0) − AP(ρ_j)) = Σ_j w_j ΔAP(ρ_j). Because ΔAP(0) = 0, the weight 0.10 on ρ = 0 drops out,
+leaving 0.25·ΔAP(0.10) + 0.40·ΔAP(0.25) + 0.25·ΔAP(0.50). The remaining weights sum to 0.90, not 1, because the
+first half of the first interval contributes zero degradation. A synthetic test checks that the weighted sum equals
+`numpy.trapezoid(ΔAP, ρ) / 0.5` and that both forms agree (`tests/unit/test_r1_protocol.py`).
+
+**Nominal vs realised perturbation ratios.** RDA uses the nominal grid ρ ∈ {0, 0.10, 0.25, 0.50}. The realised ratios
+are recorded per snapshot in the perturbation manifest (STRUCTURAL_ROBUSTNESS_PROTOCOL §4).
+- P1 realises ρ up to rounding (k_t = round(ρ|E_t|)).
+- For P2, each condition (type, level, realisation) is classified before any metric is computed:
+  - **ACHIEVED:** every evaluated snapshot reaches its target;
+  - **PARTIAL:** some snapshots miss, but the edge-weighted pooled realised ratio is ≥ ρ − 0.02;
+  - **FAILED_REWIRING:** the pooled realised ratio is < ρ − 0.02.
+- Snapshots are never dropped, because that would change the evaluation set. PARTIAL conditions are flagged with
+  their snapshot list.
+- The primary nominal-grid RDA is reported only if no P2 condition is FAILED_REWIRING. Otherwise PF7 is reported as
+  "not estimable on the nominal grid". The realised-ratio RDA (trapezoid over the mean realised ratios, normalised by
+  their range) is then given, clearly labelled as a sensitivity result.
+- The realised-ratio RDA is always reported next to the nominal one.
+- Failed conditions are never silently included. Attainability is checked on validation snapshots in the Phase 6 dry
+  run. Any change of levels needs an ERRATA entry before Phase 9.
+
 **Interpretation rule (pre-registered).** A low RDA can simply reflect a low clean AP: a model with little to lose
 loses little.
-- A model is described as *more robust* than another only if (i) its RDA is lower (PF7, Holm) **and** (ii) its mean
-  perturbed AP is not lower (point estimate).
+- A model is described as *more robust* than another only if all of the following hold. A lower RDA alone is never
+  evidence of superiority.
+  - (i) Its RDA is lower (PF7, Holm).
+  - (ii) Its mean perturbed AP is not lower (point estimate).
+  - The paired effect sizes (ΔRDA, Δ clean AP, Δ mean perturbed AP) and their bootstrap CIs are reported and read
+    together.
 - If (i) holds but (ii) does not, the text says "degrades less from a lower clean level" and makes no robustness claim.
 - Clean AP, mean perturbed AP and worst-condition AP are always reported next to RDA.
 - Relative degradation ΔAP(ρ)/AP(0) is reported only if AP(0) ≥ 2× the illicit prevalence.
@@ -136,26 +168,26 @@ Descriptive extras: AP(ρ) curves with bands across realisations and seeds, P1 r
 
 | ID | RQ | Contrast | FS | Statistic |
 |---|---|---|---|---|
-| PF1 | RQ1 | best GNN vs best tabular, each chosen by **mean per-seed F3 validation AP** among {sage, dirsage, dirsage_g, ra_dirsage} and {rf, xgb} | FULL | ΔAP |
-| PF2 | RQ1 | sage (real graph) vs sage (E2-TOPO rewired) | LOCAL | ΔAP |
-| PF3 | RQ2 | dirsage vs sage | LOCAL | ΔAP |
-| PF4 | RQ2 | dirsage_g vs dirsage | LOCAL | ΔAP |
-| PF5 | RQ3 | ra_dirsage vs dirsage_g | LOCAL | ΔAP |
-| PF6 | RQ3 | ra_dirsage vs ri_dirsage_g | LOCAL | ΔAP |
-| PF7 | RQ4 | ra_dirsage vs dirsage_g | LOCAL | −ΔRDA (P2) |
+| PF1 | RQ1 | best GNN vs best tabular, each chosen by **mean per-seed F3 validation AP** among {sage, dirsage, dirsage_g, ra_dirsage} and {rf, xgb} | TX | ΔAP |
+| PF2 | RQ1 | sage (real graph) vs sage (E2-TOPO rewired) | TX | ΔAP |
+| PF3 | RQ2 | dirsage vs sage | TX | ΔAP |
+| PF4 | RQ2 | dirsage_g vs dirsage | TX | ΔAP |
+| PF5 | RQ3 | ra_dirsage vs dirsage_g | TX | ΔAP |
+| PF6 | RQ3 | ra_dirsage vs ri_dirsage_g | TX | ΔAP |
+| PF7 | RQ4 | ra_dirsage vs dirsage_g | TX | −ΔRDA (P2), with the §6.1 interpretation rule |
+| PF8 | RQ3 | ra_dirsage vs sp_dirsage (shuffled-proxy control) | TX | ΔAP |
 
 - The p-value is twice the smaller bootstrap tail proportion.
-- Holm correction is applied over the 7 tests.
+- Holm correction is applied over the **8** tests (Phase 1-R1; previously 7 on LOCAL/FULL). PF8 was added because
+  RQ3 now names the shuffled-proxy control explicitly (D-29, PROPOSED as part of D-37).
 - Only these contrasts support confirmatory language.
 
 All PF statistics are single-model contrasts: the mean over the 5 seeds of the per-seed metric (§4, §5).
 
 **Secondary (exploratory, unadjusted CIs, labelled as such):**
-- **capacity control (D-29):** ra_dirsage vs dirsage_g_pm (LOCAL, ΔAP), with the per-seed paired differences;
-- the seed-ensemble versions of PF1–PF7;
-- the same contrasts on the other feature set;
+- the seed-ensemble versions of PF1–PF8;
+- the PF contrasts that are estimable on LOCAL and FULL (PF1, PF3, PF4, PF5), labelled secondary benchmark;
 - every other pairwise contrast;
-- LOCAL vs FULL per model;
 - P1 robustness;
 - pre/post-43 strata;
 - macro AP;
@@ -173,13 +205,25 @@ and the CI excludes 0. Otherwise the text says: "no detectable difference at thi
 - Cohen's d over seeds is not used for practical significance.
 - Per-seed paired differences and the seed SD are reported with every contrast (§4).
 
-## 9. Temporal analysis (RQ5, descriptive)
+## 8a. Feature-set sensitivity (RQ6, descriptive)
+
+- Per model: ΔAP(TX − LOCAL), ΔAP(TX − FULL) and ΔAP(LOCAL − FULL), with paired time-step bootstrap CIs and
+  unadjusted, descriptive per-seed differences.
+- Rankings: the order of the 7 main models by mean per-seed AP in each feature set, with Kendall's τ between feature
+  sets and a bootstrap distribution of τ over time-step draws.
+- **Not a leakage-inflation estimate.** Feature dimensionality (21 / 93 / 165), information content and the
+  configuration transfer change together with M2. The text says "performance changes when the address aggregates are
+  included", not "leakage inflates performance by X".
+
+## 9. Chronological benchmark analysis (RQ5, descriptive)
 
 - Per-step AP and F1 with seed bands.
 - Degradation = mean AP(35–42) − mean AP(43–49), pre-registered.
 - Theil–Sen slope over steps.
 
-**Shift measures** (computed only after unlock, for test steps), each relative to the training range of F3 (1–28):
+**Shift measures** (computed only after unlock, for test steps), each relative to the training range of F3 (1–28).
+They describe the released feature values. They do not describe the information available at prediction time
+(L09 M2):
 - PSI per feature (10 training-quantile bins, ε-smoothing): median and 90th percentile across features.
 - 1-D Wasserstein distance per standardised feature.
 - Illicit prevalence per step.

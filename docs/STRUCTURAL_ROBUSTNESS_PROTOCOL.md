@@ -1,6 +1,6 @@
 # Structural Robustness Protocol (synthetic, inference-time)
 
-Status: **DRAFT / PENDING_APPROVAL** (added in Phase 0-R1). Serves RQ4. Experiment ID: **E5-ROB**.
+Status: **DRAFT / PENDING_APPROVAL** (added in Phase 0-R1; revised in Phase 1 and Phase 1-R1). Serves RQ4. Experiment ID: **E5-ROB**.
 
 ## 1. Scope
 
@@ -18,9 +18,15 @@ These perturbations are synthetic. They are not adversarial attacks and are not 
 
 ## 2. Feature set
 
-The primary experiment uses **LOCAL** features only (time index excluded, D-03). FULL features contain statistics
-pre-aggregated over the *original* neighbourhood (L01). Perturbing the graph while keeping those statistics would
-mix clean and corrupted structural information. FULL robustness runs are **optional** and inference-only (no extra training).
+The experiment uses **TX** features only (Phase 1-R1, D-37). The reliability proxies are recomputed on each
+perturbed graph **from TX features**. Computing proxies from LOCAL or FULL features is forbidden here.
+
+FULL features contain statistics pre-aggregated over the *original* neighbourhood (L01). Perturbing the graph while
+keeping those statistics would mix clean and corrupted structural information. LOCAL robustness (O-SECROB) is optional
+and inference-only.
+
+**Not a simulation of truncated neighbourhoods.** Synthetic deletion (P1) is **not** a validated simulation of the
+real missing-neighbourhood mechanism in Elliptic (L09 M4, time-window truncation).
 
 ## 3. Perturbation types
 
@@ -60,7 +66,8 @@ the snapshot (labelled and unknown) can be an endpoint, because unknown nodes ar
 - The original graphs are never modified in place. The clean edge index is read-only, and a test checks it is
   unchanged after perturbation.
 - Manifest `artifacts/manifests/perturbations.json`, one entry per (type, ρ, seed, t), with fields:
-  `edge_hash` (SHA-256 of the sorted int64 edge array), `n_edges`, `realised_ratio`, `target_reached`,
+  `edge_hash` (SHA-256 of the sorted int64 edge array), `n_edges`, `target_ratio`, `realised_ratio`, `target_reached`,
+  `condition_status` (ACHIEVED / PARTIAL / FAILED_REWIRING, at the condition level),
   `degree_check` (P2), `self_loops = 0`, `duplicates = 0`.
 - Perturbed **test** graphs (steps 35–49) are generated only after Phase 9 authorisation. The generator code and the
   seeds are frozen beforehand.
@@ -78,7 +85,7 @@ range are **not** clipped; their range is reported.
 
 ## 6. Models evaluated
 
-GNNs trained on clean LOCAL F3 graphs, with all 5 seeds each:
+GNNs trained on clean TX F3 graphs, with all 5 seeds each:
 
 | Model | Description |
 |---|---|
@@ -87,6 +94,7 @@ GNNs trained on clean LOCAL F3 graphs, with all 5 seeds each:
 | Dir-SAGE-G | node-specific gated directional aggregation |
 | RA-DirSAGE | reliability-aware gated candidate |
 | RI-DirSAGE-G | reliability-input control |
+| SP-DirSAGE | shuffled-proxy control: proxies are recomputed on the perturbed graph first, then the fixed per-snapshot permutation π_{s,t} (the same as on the clean graph) is applied (MODEL_DESIGN §5.1) |
 
 MLP, RF and XGBoost do not use the graph, so they are **flat reference lines**. They are not re-evaluated.
 
@@ -132,5 +140,6 @@ See STATISTICAL_ANALYSIS_PLAN §6.
 ## 10. Cost
 
 0 additional training runs. Inference-only evaluations (development, on validation):
-5 models × 5 seeds × 6 conditions × 3 realisations = **450**. The same number again on test in Phase 9.
+6 models × 5 seeds × 6 conditions × 3 realisations = **540**. The same number again on test in Phase 9.
+Realised ratios and the ACHIEVED / PARTIAL / FAILED_REWIRING classification follow STATISTICAL_ANALYSIS_PLAN §6.1.
 Graph generation: 6 conditions × 3 realisations × 6 validation snapshots (development).
