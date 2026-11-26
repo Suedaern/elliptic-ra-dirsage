@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 
 from elliptic_gnn.config.hashing import config_hash
 from elliptic_gnn.errors import IntegrityError
@@ -70,7 +71,8 @@ class FeatureScaler:
         z[:, self.constant] = 0.0
         if not np.isfinite(z).all():
             raise IntegrityError("non-finite feature values after scaling")
-        return z.astype(np.float32)
+        out: npt.NDArray[np.float32] = z.astype(np.float32)
+        return out
 
     def transform64(self, x: np.ndarray) -> np.ndarray:
         """float64 output, used for proxy similarities (same statistics as :meth:`transform`)."""
@@ -78,7 +80,8 @@ class FeatureScaler:
         std = np.where(self.constant, 1.0, self.std)
         z = (x - self.mean) / std
         z[:, self.constant] = 0.0
-        return z
+        out: npt.NDArray[np.float64] = z
+        return out
 
     def summary(self, *, include_hash: bool = True) -> dict[str, Any]:
         out: dict[str, Any] = {

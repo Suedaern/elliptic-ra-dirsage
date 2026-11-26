@@ -37,3 +37,13 @@ here: date, phase, description, impact, action, affected runs.
 - E-07 is handled by a separate verification record at a clean commit (D-54); the original manifest was not rewritten.
 - During the initial verification, an ad-hoc check script reported a partition self-hash mismatch because it opened the UTF-8 manifest with the platform default encoding (cp1252); re-reading as UTF-8 confirmed the hash. No artifact was affected; all project code reads JSON as UTF-8.
 - The proxy normalisation policy changed relative to the earlier design text (D-49); the difference is documented in RELIABILITY_PROXY_SPECIFICATION §2.
+
+## Phase 4 notes
+- E-06 and E-07 are kept unchanged.
+- **XGBoost CUDA results from the first synthetic run were CPU results.** During development, a first synthetic
+  check with `device="cuda"` reported "XGBoost CUDA passed". The fitted booster had in fact switched to CPU, with
+  only a warning (the wheel targets CUDA 13.3; the driver supports 12.4). The check now reads the device from the
+  booster and fails closed (BASELINE_MODELS §6, D-60). No research result was affected; only synthetic data was
+  used.
+- **P1/P2 wording clarifications (PERTURBATION_GENERATOR_VALIDATION §5):** the isolated-node counts and the "9/9
+  ACHIEVED" statement in the Phase 3 report now state their scope. The numbers are unchanged.

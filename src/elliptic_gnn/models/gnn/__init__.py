@@ -1,4 +1,1 @@
-"""Graph models: GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE and controls (Phases 4-5).
-
-Package boundary only. No implementation exists in Phase 1; see docs/PHASE_PLAN.md.
-"""
+"""Graph networks: MLP/GraphSAGE/Dir-SAGE in ``networks.py`` (Phase 4); Phase 5 models not implemented."""

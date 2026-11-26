@@ -431,6 +431,109 @@ def cmd_graph_leakage_check(args: argparse.Namespace) -> int:
     return EXIT_OK if res["status"] == "PASSED" else EXIT_FAILED
 
 
+MODEL_STATUS = {
+    "rf": "implemented (Phase 4)",
+    "xgb": "implemented (Phase 4)",
+    "mlp": "implemented (Phase 4)",
+    "sage": "implemented (Phase 4)",
+    "dirsage": "implemented (Phase 4)",
+    "dirsage_g": "Phase 5 (not implemented)",
+    "ra_dirsage": "Phase 5 (not implemented)",
+    "ri_dirsage_g": "Phase 5 (not implemented)",
+    "sp_dirsage": "Phase 5 (not implemented)",
+}
+
+
+def cmd_models_list(args: argparse.Namespace) -> int:
+    _emit(args, MODEL_STATUS, "\n".join(f"{k:14} {v}" for k, v in MODEL_STATUS.items()))
+    return EXIT_OK
+
+
+def cmd_models_describe(args: argparse.Namespace) -> int:
+    from elliptic_gnn.models.describe import describe_model
+
+    info = describe_model(args.model_id)
+    _emit(args, info, json.dumps(info, indent=2, sort_keys=True))
+    return EXIT_OK
+
+
+def cmd_models_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.training.sentinels import model_layer_sentinels
+
+    res = model_layer_sentinels()
+    ok = all(r["passed"] for r in res.values())
+    _emit(
+        args,
+        res,
+        ("PASSED" if ok else "FAILED")
+        + "\n"
+        + "\n".join(f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in res.items()),
+    )
+    return EXIT_OK if ok else EXIT_FAILED
+
+
+def cmd_models_synthetic_check(args: argparse.Namespace) -> int:
+    import tempfile
+
+    from elliptic_gnn.training.engine import TrainingFailureError
+    from elliptic_gnn.training.runner import run_synthetic_check
+
+    models = [args.model] if args.model else ["rf", "xgb", "mlp", "sage", "dirsage"]
+    if args.device == "cuda" and "rf" in models and args.model is None:
+        models.remove("rf")  # RF has no GPU path
+    results: list[dict[str, Any]] = []
+    lines: list[str] = []
+    with tempfile.TemporaryDirectory() as d:
+        for m in models:
+            try:
+                r = run_synthetic_check(m, Path(d), device=args.device)
+            except (
+                TrainingFailureError
+            ) as exc:  # recorded as FAILED in the synthetic ledger; reported, never hidden
+                results.append({"model_id": m, "device": args.device, "status": "FAILED", "reason": str(exc)})
+                lines.append(f"{m:8} {args.device:4} FAILED: {exc}")
+                continue
+            r.pop("threshold_metrics", None)
+            r["status"] = "PASSED"
+            results.append(r)
+            lines.append(
+                f"{m:8} {args.device:4} synthetic val AP {r['val_pooled_ap']:.3f} (not a research result); "
+                f"reload diff {r['reload_max_abs_score_diff']:.1e}; ledger {r['ledger_status']}"
+            )
+    _emit(args, results, "\n".join(lines))
+    return EXIT_OK if all(r["status"] == "PASSED" for r in results) else EXIT_FAILED
+
+
+def cmd_metrics_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.evaluation.selfcheck import metric_checks
+
+    res = metric_checks()
+    ok = all(r["passed"] for r in res.values())
+    _emit(
+        args,
+        res,
+        ("PASSED" if ok else "FAILED")
+        + "\n"
+        + "\n".join(f"  {k}: {'PASS' if v['passed'] else 'FAIL'}" for k, v in res.items()),
+    )
+    return EXIT_OK if ok else EXIT_FAILED
+
+
+def cmd_statistics_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.evaluation.selfcheck import statistics_checks
+
+    res = statistics_checks()
+    ok = all(r["passed"] for r in res.values())
+    _emit(
+        args,
+        res,
+        ("PASSED" if ok else "FAILED")
+        + "\n"
+        + "\n".join(f"  {k}: {'PASS' if v['passed'] else 'FAIL'}" for k, v in res.items()),
+    )
+    return EXIT_OK if ok else EXIT_FAILED
+
+
 def _deferred(name: str) -> Callable[[argparse.Namespace], int]:
     def run(args: argparse.Namespace) -> int:
         print(f"NOT IMPLEMENTED: '{name}' belongs to {DEFERRED[name]}. Nothing was done.", file=sys.stderr)
@@ -542,6 +645,32 @@ def build_parser() -> argparse.ArgumentParser:
             action="store_true",
             help="refused: final-test graph preparation is not authorised before Phase 9",
         )
+        json_flag(p)
+        p.set_defaults(func=func)
+
+    models = sub.add_parser("models", help="baseline models (Phase 4; synthetic checks only)").add_subparsers(
+        dest="models_cmd", required=True
+    )
+    p = models.add_parser("list", help="model IDs and implementation status")
+    json_flag(p)
+    p.set_defaults(func=cmd_models_list)
+    p = models.add_parser("describe", help="architecture and parameter accounting")
+    p.add_argument("model_id", choices=["rf", "xgb", "mlp", "sage", "dirsage"])
+    json_flag(p)
+    p.set_defaults(func=cmd_models_describe)
+    p = models.add_parser("validate", help="model/evaluation-layer sentinels M1-M13 (synthetic)")
+    json_flag(p)
+    p.set_defaults(func=cmd_models_validate)
+    p = models.add_parser("synthetic-check", help="synthetic end-to-end check (no real data)")
+    p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    p.add_argument("--model", choices=["rf", "xgb", "mlp", "sage", "dirsage"])
+    json_flag(p)
+    p.set_defaults(func=cmd_models_synthetic_check)
+    for group, func in (("metrics", cmd_metrics_validate), ("statistics", cmd_statistics_validate)):
+        gp = sub.add_parser(group, help=f"{group} utilities").add_subparsers(
+            dest=f"{group}_cmd", required=True
+        )
+        p = gp.add_parser("validate", help=f"known-value checks of the {group} utilities")
         json_flag(p)
         p.set_defaults(func=func)
 

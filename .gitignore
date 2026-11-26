@@ -54,6 +54,10 @@ artifacts/**/*.npz
 artifacts/**/*.parquet
 artifacts/**/*.pkl
 artifacts/**/*.joblib
+artifacts/**/*.ubj
+# Phase 4 synthetic checks (normally written to temporary directories) and any local SQLite state
+artifacts/synthetic/
+artifacts/**/*.sqlite
 # Ledger database is local state; its deterministic JSONL export is committed (D-32).
 artifacts/manifests/*.sqlite
 artifacts/manifests/*.sqlite-*

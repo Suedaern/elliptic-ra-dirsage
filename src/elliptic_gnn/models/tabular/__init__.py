@@ -1,4 +1,1 @@
-"""Tabular baselines: Random Forest, XGBoost, MLP (Phase 4).
-
-Package boundary only. No implementation exists in Phase 1; see docs/PHASE_PLAN.md.
-"""
+"""Tabular baselines. RF and XGBoost are implemented in ``elliptic_gnn.models.baselines`` (Phase 4)."""

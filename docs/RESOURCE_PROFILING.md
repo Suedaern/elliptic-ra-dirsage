@@ -49,3 +49,22 @@ every ledger attempt.
 - A CPU block with a NumPy matrix product: positive times, peak ≥ start and end, GPU fields `None`.
 - A GPU block with a 16 MiB allocation: synchronised; peak allocated ≥ 16 MiB; peak reserved ≥ peak allocated.
 - Error paths: an invalid interval, an unsupported device, CUDA unavailable, and reading the report before the block ends.
+
+## 6. Phase 4: training and inference profiling (synthetic)
+
+The synthetic runner (`training/runner.py`) records the following.
+
+- **Fit:** wall time, CPU process time and peak sampled RSS from `ResourceMonitor`. For CUDA neural runs it also
+  records the peak allocated and reserved GPU memory. For XGBoost, GPU memory is not sampled; the field is `None`.
+- **Inference (`benchmark_inference`):**
+  - 2 warm-up passes, which are discarded;
+  - 5 timed repetitions, reported as the median;
+  - `torch.cuda.synchronize()` before and after each timed region on CUDA;
+  - **end-to-end latency** (`model.predict`, including batching, host–device transfer and probability conversion)
+    and, for neural models, **model-only latency** (forward passes on pre-built device tensors);
+  - throughput in nodes per second.
+- **Checkpoints:** size and load time.
+- **Complexity:** see BASELINE_MODELS §7.
+
+These numbers describe a tiny synthetic fold and are **not** performance or efficiency results. Real-data profiling
+starts with authorised training (Phase 6 onwards).

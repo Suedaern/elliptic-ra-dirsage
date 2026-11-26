@@ -1,4 +1,1 @@
-"""Training loops and early stopping (Phases 4-6).
-
-Package boundary only. No implementation exists in Phase 1; see docs/PHASE_PLAN.md.
-"""
+"""Training engine, authorisation guard, checkpoints, synthetic runner and model sentinels (Phase 4)."""

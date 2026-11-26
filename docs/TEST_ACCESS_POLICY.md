@@ -121,3 +121,25 @@ The raw files physically contain the test data. The application-level lock is no
 - a valid synthetic authorisation (grant issued; state becomes `LOCKED_CAMPAIGN_LIMIT_REACHED`).
 
 CLI: `elliptic-gnn test-lock status [--json]`.
+
+## 8. Training authorisation guard (Phase 4)
+
+`src/elliptic_gnn/training/authorization.py`. `AUTHORIZED_REQUESTS = {"synthetic_test"}`.
+
+| Request | Phase 4 |
+|---|---|
+| synthetic tests | allowed |
+| real-data fit | **denied** |
+| real-data inference | **denied** |
+| HPO | **denied** |
+| pilot | **denied** |
+| main experiments | **denied** |
+| final-test evaluation | **denied** (also blocked by the HMAC test lock) |
+
+- **Enforcement:** every baseline `fit` and `predict` calls `assert_fold_allowed(fold)`. Non-synthetic folds raise
+  `TrainingNotAuthorizedError`. A fold declared synthetic must not reference the dataset manifest or graph artifacts
+  (MODEL_INTERFACE §2).
+- **Changing the policy:** the policy is a module constant. Later phases change it only through a recorded
+  decision.
+- **Limits:** as with the test lock (§1), this is an application-level control. Code that bypasses the research
+  entry points, for example by calling scikit-learn on arrays loaded by hand, is not prevented.

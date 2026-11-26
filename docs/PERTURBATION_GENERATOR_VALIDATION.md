@@ -75,3 +75,17 @@ only in the protocol's condition-level PARTIAL rule (STATISTICAL_ANALYSIS_PLAN �
 - **Limitation (T33):** this creates a possible proxy–mask inconsistency. For example, a node can carry a proxy vector
   with d_in = 0 while its incoming channel is available. It is part of the control's design.
 - The SP model itself is not implemented (Phase 5).
+
+## 5. Clarifications (Phase 4 follow-up; numbers unchanged)
+
+- **Scope of all P1/P2 numbers:** F3 validation snapshots 29–34 only (D-52). No training, F1/F2 or test snapshot
+  was perturbed.
+- **P1 "Isolated nodes after (mean per condition)":** for each condition (ρ, seed), the number of isolated nodes
+  after deletion is **summed over the 6 validation snapshots**. The table reports the mean of these sums over the
+  3 seeds; each row covers 18 records = 6 snapshots × 3 seeds. The clean graphs have no isolated nodes
+  (GRAPH_CONSTRUCTION.md).
+- **P2 "9/9 ACHIEVED":** the 9 conditions are (3 levels × 3 seeds), each pooled over the 6 validation snapshots.
+  ACHIEVED is a condition-level status. Here it also holds at snapshot level: every one of the 54 snapshot records
+  reached its target (`target_reached = true`), so no condition relied on pooling.
+- **E2-TOPO:** topology-ablation training graphs (PF2) are **not** materialised. They are deferred until training
+  is authorised (D-52, D-61).

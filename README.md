@@ -4,10 +4,10 @@
 Classification: A Leakage-Conscious Evaluation of Structural Robustness
 **Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
-> **Status: PHASE 3 (graph construction and leakage prevention) complete.** Development graphs (steps 1–34),
-> fold-local scalers, reliability proxies, P1/P2 perturbations and SP permutations are built and validated; leakage
-> sentinels S1–S12 pass. Phase 4 is not authorised yet.
-> No dataset has been downloaded, and no model has been implemented or trained. All protocols are drafts.
+> **Status: PHASE 4 (baselines and evaluation infrastructure) complete.** RF, XGBoost, MLP, GraphSAGE and
+> Dir-SAGE, the shared training engine, metrics, thresholds, statistics and checkpoints are implemented and tested
+> **on synthetic data only**. No model has been trained or evaluated on the Elliptic dataset; real-data training
+> is denied by the authorisation guard. Phase 5 is not authorised yet. All protocols are drafts.
 
 ## What this project is
 
@@ -69,6 +69,8 @@ comes from PyPI at the versions in `requirements/lock-win-py312-cu124.txt`.
 | `elliptic-gnn test-lock status` | locked-test guard state |
 | `elliptic-gnn data status · download · validate · manifest [--verify] · feature-mapping · split-validate · eda` | Phase 2 dataset commands (licence gate first; integrity-only access audited) |
 | `elliptic-gnn graph status · build · validate · manifest · proxies · perturb · leakage-check` | Phase 3 development graph commands (steps 1–34 only; `--include-test` is refused) |
+| `elliptic-gnn models list · describe <id> · validate · synthetic-check [--device cpu\|cuda] [--model ID]` | Phase 4 baselines: status, architecture/parameters, sentinels M1–M13, synthetic end-to-end check (no real data) |
+| `elliptic-gnn metrics validate` · `statistics validate` | known-value checks of the metric and statistics code |
 | `train`, `optimize`, `evaluate` | **not implemented**: exit code 3, nothing is done |
 
 Exit codes: 0 success, 1 check failed, 2 usage error, 3 not implemented, 4 internal error.
@@ -110,7 +112,9 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/FEATURE_MAPPING.md` · `docs/TEMPORAL_PARTITION_REPORT.md` · `docs/DEVELOPMENT_EDA_REPORT.md` | Feature sets, partitions, development-only EDA |
 | `docs/GRAPH_CONSTRUCTION.md` · `docs/GRAPH_REPRESENTATIONS.md` · `docs/FOLD_LOCAL_PREPROCESSING.md` | Snapshot graphs, views, scalers |
 | `docs/RELIABILITY_PROXY_SPECIFICATION.md` · `docs/PERTURBATION_GENERATOR_VALIDATION.md` | Proxies; P1/P2 and SP permutations |
-| `docs/LEAKAGE_SENTINELS.md` · `docs/GRAPH_ARTIFACT_MANAGEMENT.md` | Sentinels S1–S12; artifact store and caching |
+| `docs/LEAKAGE_SENTINELS.md` · `docs/GRAPH_ARTIFACT_MANAGEMENT.md` | Sentinels S1–S12 and M1–M13; artifact store and caching |
+| `docs/BASELINE_MODELS.md` · `docs/MODEL_INTERFACE.md` · `docs/TRAINING_ENGINE.md` | Phase 4 baselines, data contract, shared training engine |
+| `docs/CLASS_IMBALANCE_POLICY.md` · `docs/EVALUATION_METRICS.md` · `docs/THRESHOLD_SELECTION.md` · `docs/CHECKPOINT_MANAGEMENT.md` | Imbalance, metrics, thresholds, checkpoints |
 | `docs/PROJECT_SCOPE.md` | Scope, contributions, optional and out-of-scope items |
 | `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the installed environment |
 | `docs/LITERATURE_REVIEW.md` | 44 sources with verification levels |
@@ -121,7 +125,7 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
 | `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` | Phase reports (Turkish) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` | Phase reports (Turkish) |
 
 ## Ground rules
 

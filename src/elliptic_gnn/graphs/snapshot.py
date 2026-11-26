@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from functools import cached_property
 
 import numpy as np
+import numpy.typing as npt
 
 from elliptic_gnn.data.access import TEST_START, DevelopmentView
 from elliptic_gnn.errors import IntegrityError, TestAccessDenied
@@ -54,16 +55,16 @@ class SnapshotGraph:
         return self.labels >= 0
 
     @property
-    def unknown_mask(self) -> np.ndarray:
-        return self.labels == -1
+    def unknown_mask(self) -> npt.NDArray[np.bool_]:
+        return np.asarray(self.labels == -1, dtype=np.bool_)
 
     @property
-    def positive_mask(self) -> np.ndarray:
-        return self.labels == 1
+    def positive_mask(self) -> npt.NDArray[np.bool_]:
+        return np.asarray(self.labels == 1, dtype=np.bool_)
 
     @property
-    def negative_mask(self) -> np.ndarray:
-        return self.labels == 0
+    def negative_mask(self) -> npt.NDArray[np.bool_]:
+        return np.asarray(self.labels == 0, dtype=np.bool_)
 
     def availability(self) -> dict[str, np.ndarray]:
         return availability_masks(self.edge_index, self.n_nodes)

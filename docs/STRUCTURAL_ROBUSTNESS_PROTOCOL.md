@@ -157,3 +157,18 @@ See STATISTICAL_ANALYSIS_PLAN §6.
 6 models × 5 seeds × 6 conditions × 3 realisations = **540**. The same number again on test in Phase 9.
 Realised ratios and the ACHIEVED / PARTIAL / FAILED_REWIRING classification follow STATISTICAL_ANALYSIS_PLAN §6.1.
 Graph generation: 6 conditions × 3 realisations × 6 validation snapshots (development).
+
+## 11. Phase 4 implementation status
+
+- The RDA, realisation-averaging and comparability rules (§8–§9) are implemented in
+  `src/elliptic_gnn/statistics/robustness.py` and unit-tested on synthetic values:
+  - RDA example = 0.18;
+  - negative RDA allowed;
+  - nominal RDA withheld under FAILED_REWIRING (`NOT_ESTIMABLE_NOMINAL`);
+  - realised-ratio RDA on the nominal grid reproduces the nominal weights;
+  - nominal vs realised comparison refused.
+- Thresholds for perturbed evaluation are those frozen on clean validation (§7; THRESHOLD_SELECTION.md).
+- Sentinel M11 checks that perturbation keys do not depend on model, fold or feature set, so all models are
+  evaluated on the same perturbed graphs.
+- No model has been evaluated under perturbation. The E2-TOPO training graphs are still not materialised (deferred,
+  D-52, D-61).

@@ -24,3 +24,23 @@ make it fail.
 - The sentinels test the pipeline's own behaviour. They cannot detect leakage that is built into the released features
   (L09 M2/M3), which is handled by the TX policy and the claim scope.
 - The application-level controls do not stop a user who reads the raw files directly (TEST_ACCESS_POLICY §1).
+
+## Model/evaluation-layer sentinels M1–M13 (Phase 4, synthetic data)
+
+`elliptic-gnn models validate` (`training/sentinels.py`). All 13 PASS.
+
+| ID | Property | Check | Result |
+|---|---|---|---|
+| M1 | Unknown labels excluded from the loss | RF and MLP fits identical when unknown-node features change | PASS |
+| M2 | Unknown labels excluded from metrics | AP unchanged when unknown-node scores change | PASS |
+| M3 | Training-only class weights | `pos_weight` and `scale_pos_weight` unchanged when validation labels change | PASS |
+| M4 | Validation-only thresholds | threshold selection refuses non-validation predictions | PASS |
+| M5 | Validation-only checkpoint selection | best epoch = first maximum of validation AP | PASS |
+| M6 | No test access | a `test` split cannot be constructed | PASS |
+| M7 | Same evaluation population | all five baselines predict the same (snapshot, node) population | PASS |
+| M8 | Positive-class semantics | probabilities refer to class 1 (illicit); AP above chance on a learnable task | PASS |
+| M9 | Prediction alignment | missing rows are detected | PASS |
+| M10 | Fold-specific checkpoints | loading under another fold is refused | PASS |
+| M11 | Shared perturbation graphs | perturbation keys independent of model, fold and feature set | PASS |
+| M12 | Synthetic-only authorisation | real fit/inference/HPO/final test denied (4/4); a "synthetic" fold carrying a dataset hash is refused | PASS |
+| M13 | Training artifacts isolated | training population hash and class weights unchanged after a validation-label mutation | PASS |

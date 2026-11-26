@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 
 import numpy as np
+import numpy.typing as npt
 
 from elliptic_gnn.infrastructure.seeds import derive_seed
 
@@ -29,7 +30,8 @@ def sp_permutation(model_seed: int, step: int, n_nodes: int) -> tuple[np.ndarray
 def apply_permutation(proxies: np.ndarray, perm: np.ndarray) -> np.ndarray:
     if proxies.shape[0] != perm.size:
         raise ValueError("permutation length differs from the node count")
-    return proxies[perm]
+    out: npt.NDArray[np.float32] = np.asarray(proxies[perm], dtype=proxies.dtype)
+    return out
 
 
 def permutation_hash(perm: np.ndarray) -> str:

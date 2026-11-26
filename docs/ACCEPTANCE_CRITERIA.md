@@ -59,9 +59,10 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] Test-period access impossible without a grant (S8); no final-test graph artifacts
 - [x] Leakage sentinels S1–S12 pass; quality gates pass; no model code or training
 
-## Phase 4: Baselines and evaluation code
-- [ ] RF, XGBoost, MLP and GraphSAGE run through the unified interface on synthetic or tiny data
-- [ ] AP equals sklearn on known inputs; undefined-metric policy tested; the bootstrap and RDA give known values on synthetic data
+## Phase 4: Baselines and evaluation code (status after Phase 4: see PHASE_4_REPORT)
+- [x] RF, XGBoost, MLP, GraphSAGE and Dir-SAGE run through the unified interface on synthetic data (CPU; neural models also on CUDA; XGBoost CUDA fails closed in this environment)
+- [x] AP equals sklearn on known inputs; undefined-metric policy tested; the bootstrap and RDA give known values on synthetic data
+- [x] Model-layer sentinels M1–M13 pass; real-data training and the final test are denied by the authorisation guard
 
 ## Phase 5: Directional models
 - [ ] Gate properties (α ≥ 0, Σ = 1, masked channels at exactly 0 with zero gradient, isolated node → (1, 0, 0), no NaN/Inf)

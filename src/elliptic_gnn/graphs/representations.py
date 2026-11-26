@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import numpy as np
+import numpy.typing as npt
 
 __all__ = ["incoming_view", "outgoing_view", "undirected_corruption", "undirected_stats", "undirected_view"]
 
@@ -28,7 +29,8 @@ def undirected_view(edge_index: np.ndarray) -> np.ndarray:
     both = np.hstack([edge_index, edge_index[::-1]])
     pairs = np.unique(both.T, axis=0)  # sorted lexicographically, duplicates removed
     pairs = pairs[pairs[:, 0] != pairs[:, 1]]
-    return pairs.T.astype(np.int64)
+    out: npt.NDArray[np.int64] = pairs.T.astype(np.int64)
+    return out
 
 
 def undirected_stats(edge_index: np.ndarray) -> dict[str, int]:

@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 
 from elliptic_gnn.config.hashing import config_hash
 from elliptic_gnn.errors import IntegrityError
@@ -86,7 +87,8 @@ class ProxyScaler:
         z[~raw.outgoing_available, 3] = 0.0
         if not np.isfinite(z).all():
             raise IntegrityError("non-finite normalised proxies")
-        return z.astype(np.float32)
+        out: npt.NDArray[np.float32] = z.astype(np.float32)
+        return out
 
     def summary(self, *, include_hash: bool = True) -> dict[str, Any]:
         out: dict[str, Any] = {

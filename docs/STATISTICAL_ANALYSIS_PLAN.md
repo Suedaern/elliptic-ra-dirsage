@@ -245,3 +245,37 @@ The association with per-step AP is measured by Spearman ρ, with a step-bootstr
 
 numpy, scipy.stats and sklearn.metrics, with versions recorded. The bootstrap and RDA code is unit-tested on
 synthetic inputs with known values (Phase 1/4).
+
+## 12. Phase 4 implementation status (synthetic only; no hypothesis test has been run)
+
+Code: `src/elliptic_gnn/statistics/` and `src/elliptic_gnn/evaluation/`. `elliptic-gnn statistics validate` runs
+7 known-value checks. No real-data p-value, CI or effect has been computed.
+
+| Plan item | Implementation |
+|---|---|
+| §4 per-seed metrics, seed summaries | `seed_summary` (n, mean, SD with ddof = 1, median, min, max; NaN values excluded and counted) |
+| §4/§8 paired per-seed effects | `paired_effect` (pairs share the seed value only; mean, SD, median, sign agreement) |
+| §5 paired time-step bootstrap | `paired_bootstrap(variant="iid")`: one step draw per replicate, shared by both models and every seed; AP recomputed from the drawn steps' labelled rows with multiplicity (a step drawn k times contributes k times; the multiplicity is held in the draw index, so prediction IDs stay unique); Δ = mean_s AP_A,s − mean_s AP_B,s; percentile CI; redraws counted |
+| §5 sensitivity | `variant="block"` (moving blocks, default length 3) and `variant="hierarchical"` (also resamples seeds, independently per model) |
+| §6.1 RDA | `rda_nominal`, `robustness_summary`, `seed_mean_summary` (realisation mean → per-seed RDA → seed mean), `rda_realised` (separately labelled), `compare_rda` (refuses nominal vs realised) |
+| §7 Holm | `holm_adjust` over exactly PF1–PF8 (step-down, monotone, capped at 1; raw values kept) |
+
+**Implementation choices to confirm (open questions for the Phase 6 freeze; nothing was decided silently):**
+
+- **O-STAT-1 (p-value form):** §7 defines p = 2 · min(P(Δ* ≤ 0), P(Δ* ≥ 0)) over the bootstrap distribution. This
+  is implemented as written. It is a percentile-interval inversion, not a test under an explicitly centred null.
+  The alternative is to centre (Δ* − Δ̂) before computing tail proportions. Decide before Phase 6 freezes the plan.
+- **O-STAT-2 (redraw rule):** §5 redraws draws with zero illicit nodes. The implementation also redraws draws with
+  zero licit nodes, because AP is undefined then. Both are counted in the single `redraws` figure. Confirm, or
+  restrict to the illicit rule.
+- **O-STAT-3 (incomplete family):** `holm_adjust` refuses a family other than PF1–PF8. The plan does not yet say
+  what happens if a PF statistic is not estimable:
+  - PF7 when the nominal RDA is NOT_ESTIMABLE_NOMINAL (FAILED_REWIRING);
+  - PF2 if the E2-TOPO graphs are not built.
+  Options are (a) the test counts as not rejected with p = 1 inside the family of 8, or (b) Holm over the
+  remaining tests with the omission reported. This needs a decision.
+- **O-STAT-4 (PF7 statistic):** the bootstrap of −ΔRDA needs the per-step perturbed predictions of both models on
+  the same realisations. The paired machinery supports this, but the RDA-specific wrapper is not written; it is
+  deferred to Phase 10.
+- **O-STAT-5 (test-step count):** §5 assumes 15 test steps; the code uses the number of steps present in the
+  aligned predictions.
