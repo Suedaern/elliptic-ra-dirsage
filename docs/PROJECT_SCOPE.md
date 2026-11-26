@@ -31,7 +31,7 @@ perturbations? Neither the harmfulness of the real topology nor the success of t
   - temporal robustness (E6-TEMP);
   - computational efficiency (S-COST);
   - descriptive gate analysis (S-GATE).
-- **Core budget:** about 220 training runs, including pilot and HPO.
+- **Core budget:** 225 training runs, including pilot, HPO and the capacity-matched control (Phase 1, D-31). Final approval follows the Phase 6 pilot measurements.
 
 ## Contributions (wording PENDING approval; NOVELTY_ASSESSMENT §3)
 

@@ -1,0 +1,373 @@
+"""``elliptic-gnn`` command-line interface (Phase 1 skeleton).
+
+Exit codes
+----------
+0  success
+1  a check, validation or integrity verification failed
+2  usage error (invalid arguments)
+3  command belongs to a later phase and is not implemented (nothing was done)
+4  unexpected internal error
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import shutil
+import subprocess
+import sys
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any
+
+from elliptic_gnn import __version__
+from elliptic_gnn.config.hashing import canonicalize, config_hash
+from elliptic_gnn.config.loader import load_matrix, load_protocol, load_research_config, load_yaml
+from elliptic_gnn.config.protocol import cross_validate
+from elliptic_gnn.config.schema import ResearchConfig
+from elliptic_gnn.errors import ConfigError, EllipticGNNError
+
+EXIT_OK = 0
+EXIT_FAILED = 1
+EXIT_USAGE = 2
+EXIT_NOT_IMPLEMENTED = 3
+EXIT_INTERNAL = 4
+
+DEFAULT_CONFIG = Path("configs/project.yaml")
+
+#: commands that exist in the plan but are deliberately not runnable in Phase 1
+DEFERRED = {
+    "data": "dataset download and validation (Phase 2; needs the licence record first)",
+    "train": "model training (Phases 6-8; needs the frozen protocol)",
+    "optimize": "hyperparameter optimisation (Phase 7; needs the frozen protocol)",
+    "evaluate": "evaluation (Phases 7-9; test evaluation needs Phase 9 authorisation)",
+}
+
+
+def find_repo_root(start: Path | None = None) -> Path:
+    here = (start or Path.cwd()).resolve()
+    for candidate in (here, *here.parents):
+        if (candidate / "pyproject.toml").is_file() and (candidate / DEFAULT_CONFIG).is_file():
+            return candidate
+    raise ConfigError(f"repository root not found from {here} (needs pyproject.toml and {DEFAULT_CONFIG})")
+
+
+def _root(args: argparse.Namespace) -> Path:
+    return Path(args.root).resolve() if args.root else find_repo_root()
+
+
+def _project_config(args: argparse.Namespace) -> tuple[Path, ResearchConfig]:
+    root = _root(args)
+    return root, load_research_config(root / DEFAULT_CONFIG)
+
+
+def _emit(args: argparse.Namespace, payload: Any, text: str) -> None:
+    if getattr(args, "json", False):
+        print(json.dumps(canonicalize(payload), indent=2, sort_keys=True))
+    else:
+        print(text)
+
+
+# ---------------------------------------------------------------- commands
+def cmd_version(args: argparse.Namespace) -> int:
+    print(f"elliptic-gnn {__version__}")
+    return EXIT_OK
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    checks: list[dict[str, str]] = []
+
+    def add(name: str, status: str, detail: str) -> None:
+        checks.append({"check": name, "status": status, "detail": detail})
+
+    py = platform.python_version()
+    add("python", "OK" if py.startswith("3.12.") else "FAIL", py)
+    in_venv = sys.prefix != sys.base_prefix
+    add("virtualenv", "OK" if in_venv else "FAIL", sys.prefix)
+    root: Path | None = None
+    try:
+        root, cfg = _project_config(args)
+        add("project_config", "OK", str(root / DEFAULT_CONFIG))
+    except EllipticGNNError as exc:
+        cfg = None
+        add("project_config", "FAIL", str(exc).splitlines()[0])
+    from elliptic_gnn.infrastructure.environment import package_versions
+
+    versions = package_versions()
+    missing = sorted(k for k, v in versions.items() if v is None)
+    add(
+        "packages",
+        "FAIL" if missing else "OK",
+        f"missing: {missing}" if missing else "all tracked packages present",
+    )
+    if cfg is not None:
+        for pkg, want in (
+            ("torch", cfg.environment.torch_version),
+            ("torch-geometric", cfg.environment.torch_geometric_version),
+        ):
+            got = versions.get(pkg)
+            add(f"version:{pkg}", "OK" if got == want else "FAIL", f"installed {got}, configured {want}")
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            props = torch.cuda.get_device_properties(0)
+            arch = f"sm_{props.major}{props.minor}"
+            supported = arch in torch.cuda.get_arch_list()
+            add(
+                "cuda",
+                "OK" if supported else "FAIL",
+                f"{props.name}, {arch}, torch CUDA {torch.version.cuda}, arch supported: {supported}",
+            )
+        else:
+            add(
+                "cuda",
+                "FAIL" if args.require_gpu else "WARN",
+                f"CUDA not available (torch {torch.__version__})",
+            )
+    except Exception as exc:
+        add("cuda", "FAIL", f"torch import or CUDA query failed: {exc}")
+    git = shutil.which("git")
+    if git and root is not None:
+        ignored = (
+            subprocess.run([git, "check-ignore", "-q", ".venv/x"], cwd=root, check=False).returncode == 0
+        )
+        add(
+            "git_ignore_venv",
+            "OK" if ignored else "FAIL",
+            ".venv is git-ignored" if ignored else ".venv NOT ignored",
+        )
+    else:
+        add("git", "WARN", "git or repository not available")
+    if args.smoke:
+        from elliptic_gnn.infrastructure.gpu_smoke import run_gpu_smoke
+
+        for c in run_gpu_smoke()["checks"]:
+            add(f"smoke:{c['check']}", "OK" if c["ok"] else "FAIL", c["detail"])
+    failed = any(c["status"] == "FAIL" for c in checks)
+    text = "\n".join(f"[{c['status']:<4}] {c['check']}: {c['detail']}" for c in checks)
+    _emit(args, {"ok": not failed, "checks": checks}, text + ("\nRESULT: FAIL" if failed else "\nRESULT: OK"))
+    return EXIT_FAILED if failed else EXIT_OK
+
+
+def cmd_config_validate(args: argparse.Namespace) -> int:
+    path = Path(args.path) if args.path else _root(args) / DEFAULT_CONFIG
+    cfg = load_research_config(path)
+    _emit(
+        args,
+        {"ok": True, "path": str(path), "config_hash": config_hash(cfg)},
+        f"OK: {path} is a valid project configuration (config_hash {config_hash(cfg)})",
+    )
+    return EXIT_OK
+
+
+def cmd_config_hash(args: argparse.Namespace) -> int:
+    path = Path(args.path)
+    obj: Any
+    if args.kind == "project":
+        obj = load_research_config(path)
+    elif args.kind == "protocol":
+        obj = load_protocol(path)
+    elif args.kind == "matrix":
+        obj = load_matrix(path)
+    else:
+        obj = load_yaml(path)
+    digest = config_hash(obj)
+    _emit(args, {"path": str(path), "kind": args.kind, "sha256": digest}, digest)
+    return EXIT_OK
+
+
+def cmd_protocol_validate(args: argparse.Namespace) -> int:
+    root, cfg = _project_config(args)
+    proto_path = Path(args.protocol) if args.protocol else root / cfg.protocol_file
+    matrix_path = Path(args.matrix) if args.matrix else root / cfg.experiment_matrix_file
+    proto = load_protocol(proto_path)
+    matrix = load_matrix(matrix_path)
+    errors = cross_validate(proto, matrix)
+    suite = matrix.experiment_suite()
+    payload = {
+        "ok": not errors,
+        "protocol_version": proto.version,
+        "matrix_version": matrix.version,
+        "status": proto.status,
+        "frozen": proto.frozen,
+        "training_runs": matrix.totals.training_runs,
+        "experiment_specs": len(suite.experiments),
+        "errors": errors,
+    }
+    text = (
+        f"protocol {proto.version} ({proto.status}, frozen={proto.frozen}); matrix {matrix.version}; "
+        f"{matrix.totals.training_runs} training runs; {len(suite.experiments)} experiment specs"
+    )
+    if errors:
+        text += "\nFAILED:\n" + "\n".join(f"  - {e}" for e in errors)
+    else:
+        text += "\nOK"
+    _emit(args, payload, text)
+    return EXIT_FAILED if errors else EXIT_OK
+
+
+def cmd_ledger_status(args: argparse.Namespace) -> int:
+    root, cfg = _project_config(args)
+    db = Path(args.db) if args.db else root / cfg.artifacts.ledger_db
+    if not db.is_file():
+        _emit(
+            args,
+            {"initialised": False, "db": str(db), "counts": {}},
+            f"ledger not initialised: {db} does not exist (no runs recorded)",
+        )
+        return EXIT_OK
+    from elliptic_gnn.infrastructure.ledger import Ledger
+
+    with Ledger(db) as ledger:
+        counts = ledger.status_counts()
+    text = f"ledger {db}\n" + "\n".join(f"  {k:<10} {v}" for k, v in counts.items())
+    _emit(args, {"initialised": True, "db": str(db), "counts": counts}, text)
+    return EXIT_OK
+
+
+def cmd_artifacts_verify(args: argparse.Namespace) -> int:
+    from elliptic_gnn.infrastructure.artifacts import ArtifactStore
+
+    run_dir = Path(args.run_dir)
+    if not run_dir.is_dir():
+        print(f"FAILED: run directory not found: {run_dir}", file=sys.stderr)
+        return EXIT_FAILED
+    report = ArtifactStore(run_dir.parent).verify(run_dir)
+    payload = {
+        "ok": report.ok,
+        "checked": report.checked,
+        "missing": report.missing,
+        "hash_mismatch": report.hash_mismatch,
+        "size_mismatch": report.size_mismatch,
+        "unlisted": report.unlisted,
+        "error": report.error,
+    }
+    lines = [f"{'OK' if report.ok else 'FAILED'}: {report.checked} file(s) checked in {run_dir}"]
+    for name in ("missing", "hash_mismatch", "size_mismatch", "unlisted"):
+        for item in getattr(report, name):
+            lines.append(f"  {name}: {item}")
+    if report.error:
+        lines.append(f"  error: {report.error}")
+    _emit(args, payload, "\n".join(lines))
+    return EXIT_OK if report.ok else EXIT_FAILED
+
+
+def cmd_test_lock_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.infrastructure.test_access import TestAccessGuard
+
+    root, cfg = _project_config(args)
+    policy = cfg.test_access
+    guard = TestAccessGuard(
+        root,
+        root / policy.audit_log,
+        root / policy.campaign_registry,
+        campaigns_allowed=policy.campaigns_allowed,
+    )
+    st = guard.status()
+    text = (
+        f"state: {st['state']}\nrequired phase: {st['required_phase']}\n"
+        f"campaigns executed: {st['campaigns_executed']} / {st['campaigns_allowed']}\n"
+        f"audit entries: {st['audit_entries']}"
+    )
+    _emit(args, st, text)
+    return EXIT_OK
+
+
+def _deferred(name: str) -> Callable[[argparse.Namespace], int]:
+    def run(args: argparse.Namespace) -> int:
+        print(f"NOT IMPLEMENTED: '{name}' belongs to {DEFERRED[name]}. Nothing was done.", file=sys.stderr)
+        return EXIT_NOT_IMPLEMENTED
+
+    return run
+
+
+# ---------------------------------------------------------------- parser
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="elliptic-gnn", description=__doc__.splitlines()[0])
+    parser.add_argument("--root", help="repository root (default: search upwards from the current directory)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def json_flag(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--json", action="store_true", help="machine-readable output")
+
+    p = sub.add_parser("version", help="print the package version")
+    p.set_defaults(func=cmd_version)
+
+    p = sub.add_parser("doctor", help="check the environment")
+    p.add_argument("--require-gpu", action="store_true", help="treat an unavailable GPU as failure")
+    p.add_argument("--smoke", action="store_true", help="also run synthetic GPU/PyG smoke checks")
+    json_flag(p)
+    p.set_defaults(func=cmd_doctor)
+
+    cfg = sub.add_parser("config", help="project configuration").add_subparsers(
+        dest="config_cmd", required=True
+    )
+    p = cfg.add_parser("validate", help="validate the project configuration")
+    p.add_argument("path", nargs="?", help="default: configs/project.yaml")
+    json_flag(p)
+    p.set_defaults(func=cmd_config_validate)
+    p = cfg.add_parser("hash", help="canonical SHA-256 of a configuration file")
+    p.add_argument("path")
+    p.add_argument("--kind", choices=["raw", "project", "protocol", "matrix"], default="raw")
+    json_flag(p)
+    p.set_defaults(func=cmd_config_hash)
+
+    proto = sub.add_parser("protocol", help="research protocol").add_subparsers(
+        dest="protocol_cmd", required=True
+    )
+    p = proto.add_parser("validate", help="validate protocol and experiment matrix")
+    p.add_argument("--protocol")
+    p.add_argument("--matrix")
+    json_flag(p)
+    p.set_defaults(func=cmd_protocol_validate)
+
+    led = sub.add_parser("ledger", help="experiment ledger").add_subparsers(dest="ledger_cmd", required=True)
+    p = led.add_parser("status", help="attempt counts per status")
+    p.add_argument("--db")
+    json_flag(p)
+    p.set_defaults(func=cmd_ledger_status)
+
+    art = sub.add_parser("artifacts", help="artifact integrity").add_subparsers(
+        dest="artifacts_cmd", required=True
+    )
+    p = art.add_parser("verify", help="verify a run directory against its manifest")
+    p.add_argument("run_dir")
+    json_flag(p)
+    p.set_defaults(func=cmd_artifacts_verify)
+
+    tl = sub.add_parser("test-lock", help="locked-test guard").add_subparsers(
+        dest="test_lock_cmd", required=True
+    )
+    p = tl.add_parser("status", help="show the test-lock state")
+    json_flag(p)
+    p.set_defaults(func=cmd_test_lock_status)
+
+    for name in DEFERRED:
+        p = sub.add_parser(name, help=f"not implemented in Phase 1: {DEFERRED[name]}")
+        p.set_defaults(func=_deferred(name))
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args, extra = parser.parse_known_args(argv)
+        if extra and args.command not in DEFERRED:
+            parser.error(f"unrecognized arguments: {' '.join(extra)}")
+    except SystemExit as exc:  # argparse: --help -> 0, usage error -> 2
+        return int(exc.code) if isinstance(exc.code, int) else EXIT_USAGE
+    try:
+        result: int = args.func(args)
+    except EllipticGNNError as exc:
+        print(f"FAILED: {exc}", file=sys.stderr)
+        return EXIT_FAILED
+    except Exception as exc:
+        print(f"INTERNAL ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return EXIT_INTERNAL
+    return result
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

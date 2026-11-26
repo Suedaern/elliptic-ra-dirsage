@@ -9,6 +9,8 @@ dist/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
 .ipynb_checkpoints/
 
@@ -50,6 +52,11 @@ artifacts/**/*.npz
 artifacts/**/*.parquet
 artifacts/**/*.pkl
 artifacts/**/*.joblib
+# Ledger database is local state; its deterministic JSONL export is committed (D-32).
+artifacts/manifests/*.sqlite
+artifacts/manifests/*.sqlite-*
+# Test-access authorisation files are never committed; the HMAC key lives outside the repository.
+artifacts/test_access/
 # artifacts/manifests, metrics, tables, figures are small and committed
 # unless a file exceeds the size policy in docs/REPRODUCIBILITY.md.
 
@@ -73,3 +80,7 @@ paper/*.out
 paper/*.synctex.gz
 paper/*.fdb_latexmk
 paper/*.fls
+
+# ---- Publications (copyrighted PDFs are never committed) ----
+*.pdf
+papers/

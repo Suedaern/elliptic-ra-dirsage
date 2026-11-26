@@ -8,7 +8,14 @@ here: date, phase, description, impact, action, affected runs.
 | E-01 | 2026-11-25 | 0 | Phase 0 consistency check: in `experiment_matrix_draft.yaml`, E9c lacked its depth factor (30 vs 60 fits). Found by the check before the Phase 0 commit. | None (fixed before commit) | Added `depths: [1, 3]` | none |
 | E-02 | 2026-11-25 | 0-R1 | The Phase 0 report stated literature counts of 25 V-FULL/META, 3 V-SECONDARY and 3 PARTIAL (of 31). A recount from the entry tags gives 27 / 2 / 2. | Reporting error only; no source was misrepresented | Counts corrected in LITERATURE_REVIEW; the validator now derives counts from the tags | none |
 | E-03 | 2026-11-25 | 0-R1 | An intermediate Phase 0-R1 draft of MODEL_DESIGN understated the gate overhead as 1.4–1.5%. Correct value: about 4.7% of a directional layer at d_h = 64 (579 / 12,352). The Phase 0 version gave only the formula, which was correct. | Affected the justification for making the PM control optional | Corrected before commit | none |
+| E-04 | 2026-11-26 | 1 | Phase 0-R1 described L09's leakage mechanisms as unverified and listed address overlap as an unverified risk. Reading the full text (Phase 1) shows that L09 *reports* look-ahead address aggregates, addresses shared across splits, and dataset-wide normalisation (LEAKAGE_PAPER_ASSESSMENT). | Changes the validity assessment of the temporal claims, not any run | T21 updated; T28–T31 added; D-37 opened; Phase 2 blocked pending the user's decision | none |
+| E-05 | 2026-11-26 | 1 | The Phase 0-R1 report mentioned a validator negative self-test that was not run (denied by the permission classifier). | Gap in Phase 0-R1 quality evidence | Done in Phase 1 with temporary copies (`tests/integration/test_validate_docs.py`, 13 negative cases) | none |
 
 ## Phase 0-R1 notes (design revisions, not deviations; no protocol had been approved)
 - The research direction, RQs, model set, budget and statistics plan were revised at the user's request (DECISION_LOG D-01R … D-27) **before any data access or experiment**.
 - The Phase 0 RQ1–RQ7 are mapped to the new RQ1–RQ5 plus supporting analyses (D-25).
+
+## Phase 1 notes (design revisions requested by the user before any data access; not deviations)
+- The primary evaluation became single-model (per-seed metrics, mean over seeds); the seed ensemble became secondary (D-28).
+- The capacity-matched control became mandatory (D-29); robustness metrics were extended (D-30); the budget is 225 runs (D-31).
+- The test-lock authorisation file moved from `artifacts/manifests/` (tracked) to `artifacts/test_access/` (git-ignored) (D-33).

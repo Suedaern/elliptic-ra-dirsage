@@ -1,6 +1,6 @@
 # Model Design
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1). No implementation exists.
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1 and Phase 1). No model implementation exists.
 
 ## 1. Model set
 
@@ -16,6 +16,7 @@ Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1). No implementation 
 | `dirsage_g` | **Dir-SAGE-G** | directed | node-specific gated directional aggregation (ACM-style mixing, L21, over direction channels) |
 | `ra_dirsage` | **RA-DirSAGE** | directed | reliability-aware gated candidate (working name; §4) |
 | `ri_dirsage_g` | **RI-DirSAGE-G** (control C7) | directed | reliability proxies as *input features* to Dir-SAGE-G, *not* as gate inputs (§5) |
+| `dirsage_g_pm` | **PM-Dir-SAGE-G** (capacity control; mandatory since Phase 1, D-29) | directed | Dir-SAGE-G with the same gate input width as RA-DirSAGE, fed node-permuted proxies: identical parameter count, no node-specific proxy information (§5.1) |
 
 ### 1.2 Optional (not run unless approved)
 
@@ -24,7 +25,6 @@ Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1). No implementation 
 | `lr` | Logistic Regression | Weak baseline. It anchors comparability with L01, but published numbers come from other protocols anyway. Cheap: 13 fits. |
 | `gcn` | GCN | GraphSAGE already covers the undirected GNN. It adds comparability with L01/L10 at about 27 fits. |
 | `dirsage_uniform` | Uniform directional fusion | Dir-SAGE (fixed sum) is the fixed-fusion reference. Uniform fusion only adds a normalisation difference. |
-| `dirsage_g_pm` | Parameter-matched gating control | Gate overhead is 9·d_h + 3 parameters per layer (≈ 4.7% of a directional layer at d_h = 64; §6), so capacity is close to matched; exact counts are reported. |
 | `ra_dirsage_disp` | RA-DirSAGE + dispersion proxy | Keeps the core proxy set minimal (§4.2) |
 
 Renamed in Phase 0-R1: "Direction-Aware GraphSAGE" → Dir-SAGE; "DA-Gated GraphSAGE" → Dir-SAGE-G (D-02 revised).
@@ -126,6 +126,37 @@ This is then fed to the **unchanged Dir-SAGE-G**, whose gate sees only [z_self �
 - **Hyperparameters:** inherited from RA-DirSAGE's selected configuration (D-11 revised), so only the injection point changes.
 - **Parameters:** RI adds about 4·d_h (input projection). RA adds 3·4 = 12 per layer (gate). Both are reported.
 
+## 5.1 Capacity-matched control: PM-Dir-SAGE-G (D-29)
+
+**Gap to close.** RA-DirSAGE differs from Dir-SAGE-G only in the gate's input width (3·d_h + 4 instead of 3·d_h), so
+it has 3·4 = **12 extra parameters per layer** (24 for L = 2; §6). The control must match this exactly without
+adding a new architectural component.
+
+| Matching method | Parameter difference to RA-DirSAGE | New confound? | Verdict |
+|---|---|---|---|
+| Widen Dir-SAGE-G's hidden size d_h | the smallest step (64 → 65) adds ≈ +880 parameters, about 37× the gap; it cannot hit 24 | yes: it changes the capacity of every layer, not the gate | rejected |
+| Add 4 constant gate inputs | 0 | no confound, but constant inputs only duplicate the gate bias, so the function class equals Dir-SAGE-G | rejected (an uninformative control) |
+| **Feed RA-DirSAGE's gate node-permuted proxies** | **0** (identical architecture) | permuted proxies are structured noise with the true marginal distribution; the model may learn to ignore them (→ Dir-SAGE-G) or be regularised or harmed by them | **chosen** |
+
+**Definition.** The architecture and configuration are those of RA-DirSAGE (inherited, D-11R). In every snapshot t,
+the proxy rows are permuted across nodes with a fixed permutation π_{s,t}. π_{s,t} is derived from the training seed
+s and t with `derive_seed(s, "pm", t)`, and the same permutation is used in training and evaluation. Permutation
+within a snapshot preserves each snapshot's proxy distribution, so the fold-fitted proxy scaler is unchanged. Only the
+node-to-proxy association is broken.
+
+**Interpretation** (secondary contrast ra_dirsage vs dirsage_g_pm, STATISTICAL_ANALYSIS_PLAN §7):
+
+| Pattern | Reading |
+|---|---|
+| RA > PM and RA > G | the gain requires node-specific proxy information, not the extra parameters or inputs |
+| RA ≈ PM > G | the extra gate inputs act as a regulariser or noise; no evidence that the proxies inform the gate |
+| RA ≈ PM ≈ G | no detectable effect of proxy conditioning |
+
+PM is trained on LOCAL, F3, with the 5 final seeds and the same loss, early stopping and evaluation protocol. It is not
+evaluated under perturbation. **RI-DirSAGE-G is kept.** Its known limitation (the gate sees the proxies indirectly via
+z_self, §5) means that RA vs RI separates "explicit gate conditioning" from "proxies available as features", not
+"gate" from "no gate".
+
 ## 6. Parameter fairness
 
 For d_in = 93 (LOCAL), d_h = 64, L = 2, counting the message-passing layers only (the shared input and output
@@ -137,6 +168,7 @@ layers are identical across models):
 | Dir-SAGE | 3·d_h² + d_h | 0 |
 | Dir-SAGE-G | 3·d_h² + d_h | 3·(3·d_h) + 3 = 9·d_h + 3 |
 | RA-DirSAGE | 3·d_h² + d_h | 3·(3·d_h + 4) + 3 |
+| PM-Dir-SAGE-G | 3·d_h² + d_h | 3·(3·d_h + 4) + 3 (identical to RA-DirSAGE) |
 
 The gate overhead is about 4.7% (Dir-SAGE-G: 579 / 12,352) and 4.8% (RA-DirSAGE: 591 / 12,352) of a directional layer at d_h = 64. Dir-SAGE has 1.5× GraphSAGE's transform
 parameters. That is an intrinsic property of directional aggregation (also noted in L17): it is reported and is a

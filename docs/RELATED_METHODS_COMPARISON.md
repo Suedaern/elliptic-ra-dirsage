@@ -42,17 +42,40 @@ Columns:
 
 1. **Dir-SAGE (L17).** Same channel structure. The difference is that Dir-SAGE combines channels by a fixed sum
    (a dataset-level α at most). Ours uses node-wise, masked, proxy-conditioned convex weights.
-2. **ACM-GNN (L21).** Same idea of node-wise adaptive channel mixing. The differences: ACM's channels are frequency
-   filters on an undirected graph, ours are direction channels. Our gate is additionally conditioned on explicit
-   label-free neighbourhood proxies. *ACM's exact gate equation has not been read (A-level); if it already takes
-   extra node descriptors as input, the difference narrows.*
-3. **Mowst (L37).** Node-wise gating between "self-only" (MLP) and "neighbourhood" (GNN) computation, conditioned on
-   a dispersion or confidence signal. Conceptually the closest "reliance gate". Differences: an expert-level
-   mixture of two whole models, no direction channels, and the conditioning signal is the weak expert's
-   prediction dispersion, not input-space neighbourhood descriptors.
-4. **GNNGuard (L33) and SimP-GCN (L34).** Similarity used to down-weight unreliable structure. The differences are
-   edge-level weighting (GNNGuard) or graph-vs-kNN balancing (SimP-GCN) instead of a channel-level direction gate.
-   Their evaluation targets adversarial poisoning, not temporal shift.
+2. **ACM-GNN (L21; equations verified from the full text in Phase 1, §4.2, p. 7, and Appendix, p. 17).**
+   - **ACM per layer:**
+     - Step 1: channel features H_L (low-pass), H_H (high-pass) and H_I (identity).
+     - Step 2: per-channel scalar scores α̃_c = Sigmoid(H_c W̃_c), with W̃_c ∈ R^{F×1}.
+     - Mixing weights: [α_L, α_H, α_I] = Softmax(([α̃_L, α̃_H, α̃_I] / T) W_Mix), with a temperature T (set to 3 in the
+       experiments, p. 8) and W_Mix ∈ R^{3×3}.
+     - Step 3: H = ReLU(Σ_c diag(α_c) H_c).
+     - The appendix variant computes each α̃_c from the concatenation [H_L ‖ H_H ‖ H_I] and reports no significant
+       difference (Table 6).
+   - **Differences from Dir-SAGE-G:**
+     - The channels are frequency filters on an undirected graph; ours are directional channels (self / in / out).
+     - Our gate is one linear map on [z_self ‖ z_in ‖ z_out] followed by a masked softmax: no sigmoid score
+       bottleneck, no W_Mix, no temperature, and empty-neighbourhood masking. It is closest to ACM's appendix
+       combined-feature variant.
+   - **Difference from RA-DirSAGE:** ACM's gate inputs are only the channel representations. RA-DirSAGE adds
+     exogenous, precomputed, label-free structural descriptors r_v. This difference is confirmed.
+3. **Mowst (L37; verified from the full text in Phase 1, §2.1–2.5, p. 3–4).**
+   - Two experts, an MLP (weak) and a GNN (strong), run independently up to their predictions p_v and p'_v.
+   - The confidence C(p_v) = G(D(p_v)), where D is a dispersion function of the **MLP's predicted class
+     distribution** (e.g. variance or negative entropy) and G is a monotone, optionally learnable, map.
+   - **Mowst** accepts the MLP prediction with probability C at inference and trains on the expected loss (Eq. 1).
+   - **Mowst\*** uses the soft mixture C·p_v + (1 − C)·p'_v (Eq. 3).
+   - **Differences from RA-DirSAGE:**
+     - a model-level mixture of two experts, not layer-level mixing of three directional channels;
+     - the gate sees only the weak expert's output, with no structural or neighbourhood descriptors and no direction.
+4. **GNNGuard (L33; verified in Phase 1, §4.1–4.2, p. 4–5) and SimP-GCN (L34).**
+   - **GNNGuard:**
+     - computes edge-level cosine similarity of *hidden* representations at each layer (Eq. 3), normalised into
+       importance weights (Eq. 4);
+     - prunes edges whose σ(c W) is below a threshold P_0 (Eq. 5–6);
+     - smooths across layers with a memory coefficient β (Eq. 7).
+   - **Differences:** dynamic edge-level weighting and pruning, versus our static, input-space mean-cosine summaries
+     that feed a node-level channel gate. GNNGuard is evaluated against adversarial poisoning, not temporal shift.
+   - **SimP-GCN** is at abstract level only.
 5. **CARE-GNN / PC-GNN (L35, L36).** Fraud-domain neighbour selection by (label-aware) similarity. We deliberately
    use **no labels** in the gate inputs.
 

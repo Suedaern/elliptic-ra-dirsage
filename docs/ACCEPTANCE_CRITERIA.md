@@ -1,6 +1,6 @@
 # Acceptance Criteria (all phases)
 
-Status: **DRAFT** (revised in Phase 0-R1). A phase is PASSED only when every criterion is met. Otherwise it is
+Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). A phase is PASSED only when every criterion is met. Otherwise it is
 PARTIAL, BLOCKED or FAILED, with the reasons stated.
 
 ## Phase 0 / 0-R1: Research design
@@ -17,14 +17,23 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [ ] `scripts/validate_docs.py` passes
 - [ ] No user files lost; no data downloaded; no experiments run; no dependencies installed; next phase not started
 
-## Phase 1: Infrastructure
-- [ ] `.venv` (Python 3.12.3) inside the repository; global Python, user-site torch and Anaconda untouched
-- [ ] torch 2.6.0+cu124 and torch_geometric 2.7.x installed and locked; `cuda.is_available()`; `get_arch_list()` contains `sm_75`; GPU matmul and SAGEConv forward pass succeed. Otherwise the CPU fallback is documented in ERRATA.
-- [ ] Package skeleton; `ruff check` is clean; `pytest` runs; `scripts/validate_docs.py` still passes
-- [ ] Deterministic config hashing (test); append-only ledger with FAILED status (test); artifact no-overwrite (test); test-access guard raises without a token (test)
+## Phase 1: Infrastructure (status after Phase 1: see PHASE_1_REPORT)
+- [x] `.venv` (Python 3.12.3) inside the repository; global Python, user-site torch and Anaconda untouched
+- [x] torch 2.6.0+cu124 and torch_geometric 2.7.0 installed and locked; `cuda.is_available()`; `get_arch_list()` contains `sm_75`; GPU and PyG smoke checks pass (16/16)
+- [x] Editable install; `ruff check`, `ruff format --check` and `mypy --strict` clean; `pytest` passes; coverage ≥ 90% on implemented modules; `scripts/validate_docs.py` passes
+- [x] Deterministic config hashing; ledger lifecycle with FAILED persistence and duplicate detection; artifact integrity and no-overwrite; path-traversal prevention; test-access guard fail-closed (8 synthetic scenarios); seeding; resource monitor; logging redaction; CLI exit codes (all tested)
+- [x] Validator negative tests run on temporary copies (13 cases)
+
+## Phase 1: Academic gates (Phase 2 readiness)
+- [x] Seed-vs-ensemble protocol revised (D-28); capacity control planned (D-29); robustness metrics defined (D-30); budget recomputed (D-31)
+- [x] L09 assessed from the full text (LEAKAGE_PAPER_ASSESSMENT)
+- [ ] **D-37 decided by the user** (claim scope and feature-set option); until then Phase 2 is BLOCKED
+- [x] Critical literature methods verified (L01, L09, L10, L17, L21, L32, L33, L37); SimP-GCN (L34) and DEDGAT (L42) still abstract-level
+- [x] Licence evidence recorded (template, API metadata); [ ] official-page confirmation (required before Phase 2)
 
 ## Phase 2: Dataset
-- [ ] Licence record (screenshot + `license_record.json`) exists **before** download
+- [ ] Licence record (screenshot + `license_record.json`, schema `elliptic_gnn.config.license.LicenseRecord`, status CONFIRMED_OFFICIAL_PAGE + APPROVED) exists **before** download
+- [ ] D-37 decided; if option B, the TX column indices verified against the CSV header
 - [ ] Files obtained from the official source; SHA-256 manifest committed; no raw data committed
 - [ ] Every integrity check run and reported; feature count and time column resolved; presence or absence of entity identifiers documented
 - [ ] Feature sets defined from verified indices; split manifests hashed; fold class counts reported (D-05 check)

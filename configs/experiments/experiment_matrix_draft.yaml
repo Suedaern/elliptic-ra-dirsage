@@ -1,9 +1,10 @@
-# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1)
+# Machine-readable mirror of docs/EXPERIMENT_MATRIX.md (revised in Phase 0-R1 and Phase 1)
+# Validated by elliptic_gnn.config.protocol.ExperimentMatrixDocument (`elliptic-gnn protocol validate`).
 status: PENDING_APPROVAL
-version: 0.2.0-draft
-date: "2026-11-25"
+version: 0.3.0-draft
+date: "2026-11-26"
 frozen: false
-supersedes: "0.1.0-draft (commit 1096794)"
+supersedes: "0.2.0-draft (commit d0d548d)"
 
 conventions:
   selection_seeds: [42]
@@ -11,15 +12,16 @@ conventions:
   folds_hpo: [F1, F2, F3]
   final_fold: F3
   reuse_seed42_from_hpo: true
+  seed_handling: per_seed_primary_ensemble_secondary
 
 research_questions: [RQ1, RQ2, RQ3, RQ4, RQ5]
 supporting_analyses: [S-COST, S-GATE]
 
 models:
-  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g]
-  optional: [lr, gcn, dirsage_uniform, dirsage_g_pm, ra_dirsage_disp]
+  mandatory: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, dirsage_g_pm]
+  optional: [lr, gcn, dirsage_uniform, ra_dirsage_disp]
   tuned: [rf, xgb, mlp, sage, dirsage, dirsage_g, ra_dirsage]
-  inherits_config: {ri_dirsage_g: ra_dirsage}
+  inherits_config: {ri_dirsage_g: ra_dirsage, dirsage_g_pm: ra_dirsage}
 
 perturbations:
   P1: {name: random_directed_edge_deletion, levels: [0.10, 0.25, 0.50], realizations: 3}
@@ -101,8 +103,10 @@ groups:
     category: ablation
     train_keys:
       - {models: [ri_dirsage_g], feature_sets: [LOCAL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
+      # capacity-matched control (D-29): identical parameter count to ra_dirsage, node-permuted proxies
+      - {models: [dirsage_g_pm], feature_sets: [LOCAL], folds: [F3], seeds: [42, 123, 2026, 3407, 5678], configs: 1, graph: clean, tag: final}
     reuses: [E1-L]
-    training_fits: 5
+    training_fits: 10
     inference_evals: 0
 
   - id: E5-ROB
@@ -126,10 +130,10 @@ groups:
     rq: [S-COST]
     mandatory: true
     category: inference_only
-    eval_factors: {models: 8, seeds: 1, perturbation_types: 1, levels: 1, realizations: 1}
+    eval_factors: {models: 9, seeds: 1, perturbation_types: 1, levels: 1, realizations: 1}
     reuses: [E1-L, E4-REL]
     training_fits: 0
-    inference_evals: 8
+    inference_evals: 9
 
   - id: S-GATE
     rq: [S-GATE]
@@ -143,7 +147,6 @@ optional_groups:
   O-LR: {training_fits: 13}
   O-GCN: {training_fits: 27}
   O-UNI: {training_fits: 5}
-  O-PM: {training_fits: 5}
   O-DISP: {training_fits: 5}
   O-LOSS: {training_fits: 30}
   O-DEPTH: {training_fits: 20}
@@ -158,14 +161,15 @@ totals:
   baseline_hpo: 60
   gnn_hpo: 72
   main_dev_training: 63
-  ablation_training: 15
-  training_runs: 220
-  final_eligible_checkpoints: 85
-  inference_only_dev: 458
-  inference_only_test_phase9: 535
+  ablation_training: 20
+  training_runs: 225
+  final_eligible_checkpoints: 90
+  inference_only_dev: 459
+  inference_only_test_phase9: 540
   previous_phase0_mvp_training: 1416
+  previous_phase0r1_training: 220
   runtime_estimate: not_available_until_phase6
 
 phase9_test_evals:
-  clean: 85
+  clean: 90
   perturbed: 450

@@ -1,0 +1,82 @@
+# Test Access Policy (locked test period, steps 35–49)
+
+Status: **INFRASTRUCTURE APPLIED IN PHASE 1** (D-33). Code: `src/elliptic_gnn/infrastructure/test_access.py`.
+There is no real test data in Phase 1. Data-level isolation is verified in Phases 2–3.
+
+## 1. What the guard is, and is not
+
+The guard is an **application-level research-discipline control**. The project's own code paths cannot read the
+test period without passing it, and every attempt is audited.
+
+It is **not a security boundary**. Anyone with file-system access can read the CSVs directly or edit the code. No
+claim of tamper-proof protection is made.
+
+## 2. Default state and the unlock conditions
+
+The default state is **LOCKED**. `TestAccessGuard.request_access()` issues a `TestAccessGrant` only if all of the
+following hold, in this order:
+
+| # | Condition | Denial code |
+|---|---|---|
+| 1 | Requested phase = `phase9_final_test` | `WRONG_PHASE` |
+| 2 | At least one configuration hash requested | `NO_CONFIGURATIONS` |
+| 3 | The authorisation file exists | `MISSING_AUTHORIZATION` |
+| 4 | It validates against `test-authorization/v1` | `MALFORMED_AUTHORIZATION` |
+| 5 | The key file is **outside the repository**, hex-encoded, ≥ 32 bytes | `KEY_INSIDE_REPOSITORY`, `KEY_UNAVAILABLE` |
+| 6 | The HMAC-SHA256 signature over the canonical authorisation content verifies (constant-time comparison) | `INVALID_SIGNATURE` |
+| 7 | The explicit authorisation statement is present, unaltered | `STATEMENT_MISSING` |
+| 8 | Inside the validity window `authorized_at ≤ now < expires_at` | `AUTHORIZATION_EXPIRED` |
+| 9 | The frozen experiment manifest is readable | `MANIFEST_UNREADABLE` |
+| 10 | Its SHA-256 equals the authorised manifest hash | `MANIFEST_MISMATCH` |
+| 11 | The manifest's frozen configuration hashes equal the authorised set | `CONFIG_SET_MISMATCH` |
+| 12 | Every requested configuration hash is in the frozen set | `CONFIG_HASH_NOT_FROZEN` |
+| 13 | The campaign was not executed before | `CAMPAIGN_ALREADY_EXECUTED` |
+| 14 | The campaign limit (1) is not exhausted | `CAMPAIGN_LIMIT_REACHED` |
+| – | The campaign registry is readable and well-formed | `REGISTRY_CORRUPT` |
+
+An environment variable or a CLI flag alone can never unlock the test period: a valid signature over the exact
+manifest hash and configuration hashes is required (tested).
+
+Future data loaders must call `assert_test_access(grant, config_hash)` before reading any test-period row. It raises
+`UNAUTHORIZED_EVALUATION` without a grant issued by the guard in the same process, and `CONFIG_HASH_NOT_GRANTED` for a
+configuration the grant does not cover.
+
+## 3. Files
+
+| File | Location | Committed? |
+|---|---|---|
+| HMAC key | outside the repository (e.g. `%USERPROFILE%\.elliptic_gnn\test_access.key`), created in Phase 9 with `generate_key_file` (refuses to overwrite) | **never** |
+| Signed authorisation | `artifacts/test_access/authorization.json` | no (git-ignored) |
+| Campaign registry | `artifacts/manifests/test_campaigns.json` | yes (makes reuse visible) |
+| Audit log | `artifacts/manifests/test_access_audit.jsonl`, one line per request with the timestamp, outcome, reason code, campaign ID, manifest hash and number of requested configurations | yes |
+
+The audit log and the logger never record the key or the signature (tested). The structured logger also redacts
+fields whose names look like secrets.
+
+## 4. Phase 9 procedure (planned; not executed)
+
+1. Freeze the experiment manifest, including the frozen configuration hashes.
+2. The user creates the key outside the repository.
+3. The user writes and signs the authorisation (`sign_authorization`) with the explicit statement.
+4. The campaign runs once.
+5. Test-split predictions carry the `campaign_id` (`prediction/v1` schema).
+
+A second campaign is refused. Any rerun needs a new decision and an ERRATA entry.
+
+## 5. Tested scenarios (synthetic manifests)
+
+- missing authorisation;
+- invalid authorisation (malformed; signed with another key; edited after signing);
+- wrong phase;
+- modified experiment manifest;
+- modified configuration hash (not frozen);
+- duplicate campaign execution;
+- campaign limit;
+- expired authorisation;
+- altered statement;
+- key inside the repository, short or garbage;
+- unauthorised evaluation (no grant or a forged grant);
+- corrupt registry;
+- a valid synthetic authorisation (grant issued; state becomes `LOCKED_CAMPAIGN_LIMIT_REACHED`).
+
+CLI: `elliptic-gnn test-lock status [--json]`.

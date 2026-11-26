@@ -1,0 +1,51 @@
+# Resource Profiling
+
+Status: **APPLIED IN PHASE 1**. Code: `src/elliptic_gnn/infrastructure/resources.py`, `environment.py`.
+No benchmark timings or training-time estimates are produced in Phase 1. Those come from the Phase 6 pilot.
+
+## 1. Measurements (`ResourceMonitor` context manager)
+
+| Field | Source | Semantics |
+|---|---|---|
+| `wall_time_s` | `time.perf_counter` | elapsed real time of the block |
+| `cpu_process_time_s` | `time.process_time` | user + system CPU time of the whole process (all threads) |
+| `rss_start_bytes`, `rss_end_bytes` | `psutil.Process().memory_info().rss` | resident set size at the start and end |
+| `peak_sampled_rss_bytes`, `rss_samples` | background thread, every `sample_interval_s` (default 0.05 s) | maximum of the samples: a **lower bound** of the true continuous peak, because spikes between samples are missed |
+| `os_peak_rss_bytes` | Windows `peak_wset` | the OS lifetime peak of the *whole process*, not of the block; `None` where unavailable |
+| `gpu_allocated_start/end_bytes`, `gpu_reserved_end_bytes` | `torch.cuda.memory_allocated` / `memory_reserved` | caching-allocator figures |
+| `gpu_peak_allocated_bytes`, `gpu_peak_reserved_bytes` | `max_memory_allocated` / `max_memory_reserved` after `reset_peak_memory_stats` | peak within the block |
+
+## 2. GPU synchronisation policy
+
+When a CUDA device is monitored, `torch.cuda.synchronize(device)` runs **at the start**, before the peak counters
+are reset, and **at the end**, before the timers stop and the memory is read. Queued kernels are therefore counted in
+both time and memory.
+
+The CUDA context, cuDNN workspaces outside the caching allocator, and other processes are not included. The future
+inference benchmark (S-COST) adds warm-up runs and repetitions (RESEARCH_PROTOCOL §9).
+
+## 3. CPU and GPU are separate; unavailable means `None`
+
+- CPU fields are always measured.
+- GPU fields are `None`, never `0`, when the block is monitored on the CPU.
+- Requesting a CUDA device without CUDA raises an error: there is no silent fallback.
+- `gpu_synchronized` records whether synchronisation was applied.
+
+## 4. Hardware metadata
+
+`hardware_metadata()` records:
+- the platform and CPU model;
+- the logical and physical core counts and the total RAM;
+- CUDA availability, the CUDA runtime and the cuDNN version;
+- the GPU name, count, total memory and compute capability;
+- the torch architecture list;
+- the NVIDIA driver (from `nvidia-smi`; `None` if unavailable).
+
+`environment_fingerprint()` adds the package versions and a SHA-256 over everything. The fingerprint is stored with
+every ledger attempt.
+
+## 5. Tests (synthetic tensors only)
+
+- A CPU block with a NumPy matrix product: positive times, peak ≥ start and end, GPU fields `None`.
+- A GPU block with a 16 MiB allocation: synchronised; peak allocated ≥ 16 MiB; peak reserved ≥ peak allocated.
+- Error paths: an invalid interval, an unsupported device, CUDA unavailable, and reading the report before the block ends.

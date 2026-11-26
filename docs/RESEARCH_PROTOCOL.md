@@ -1,6 +1,6 @@
 # Research Protocol
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1). Nothing is frozen.
+Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1 and Phase 1). Nothing is frozen; the protocol is frozen only before Phase 6.
 Machine-readable mirror: `configs/protocols/research_protocol_draft.yaml`.
 
 ## 1. Problem formulation and claim scope
@@ -26,6 +26,16 @@ the proposed model solves anything.
 - **Retrospective transaction classification.** The whole snapshot (about 3 h of transactions) and forward-neighbour information are available at prediction time.
 - **No claim of entity-disjoint generalisation.** A chronological split is not an entity-disjoint split. The public Elliptic release has no address or entity identifiers (to be confirmed in Phase 2), so entity overlap across splits cannot be audited from the released data. L09 reports that common splits are not properly isolated.
 - **No claim of strict real-time detection.**
+
+**Phase 1 finding: the claim scope is pending a user decision (D-37).** The L09 full text was read in Phase 1
+(LEAKAGE_PAPER_ASSESSMENT). Two reported mechanisms limit what a chronological split of the released features can show:
+- 72 of the 93 LOCAL features are address-level aggregates computed at a reference time after the test period
+  (look-ahead leakage);
+- the same addresses recur across the training and test splits (non-independence).
+
+The minimum proposed wording (R1) replaces "chronological snapshot generalisation" with "chronological benchmark split
+of the released Elliptic features". The bullets above stay in force until the user decides; nothing in the protocol
+was changed unilaterally.
 
 ## 2. Research questions
 
@@ -86,8 +96,15 @@ Unchanged in substance from Phase 0:
 - **Excluded from every development decision:** the test period (35–49) is never used for HPO, selection, early
   stopping, thresholds, feature selection, architecture work, calibration, scalers (feature or proxy scalers),
   class weights, shift references or perturbation generation.
-- **Token-gated loader:** an approval file stores the user's approval text and the hash of the frozen manifest.
-  Without it, the loader raises an error.
+- **Guarded access (implemented in Phase 1; TEST_ACCESS_POLICY):** a test-access grant needs all of the following:
+  - the approved phase (`phase9_final_test`);
+  - an HMAC-signed authorisation file containing the explicit statement, the frozen manifest's SHA-256 and the frozen
+    configuration hashes;
+  - a key stored outside the repository;
+  - an unused campaign.
+
+  Every request is audited. An environment variable or CLI flag alone cannot unlock the test period. This is an
+  application-level discipline control, not a security boundary.
 - **Allowed before Phase 9:** structural integrity checks and aggregate test-label counts per step (D-07).
 - **Perturbed test graphs** are generated only after authorisation, with code and seeds frozen beforehand.
 - **One campaign:** reruns are new runs and get an ERRATA entry. No changes after unlock.
@@ -102,7 +119,10 @@ Unchanged in substance from Phase 0:
   - Class weights: labelled training nodes.
 - **Feature-level:**
   - FULL and the out-direction proxies use forward neighbours, so results are retrospective.
-  - L09 reports that common splits are not properly isolated. See DATASET_SPECIFICATION §8 for what can and cannot be audited.
+  - L09 (full text read in Phase 1) reports that dataset-wide normalisation (M1), look-ahead address aggregates (M2) and
+    addresses shared across splits (M3) are present in the released features. See LEAKAGE_PAPER_ASSESSMENT.
+  - M1 is neutralised exactly by fold-train re-standardisation (LEAKAGE_PAPER_ASSESSMENT §4).
+  - M2 and M3 cannot be removed by any split of the released features; the proposals are under D-37.
 - **Perturbation:** the clean graph is never modified. Perturbed graphs are identical across models and hashed.
 - **Within-snapshot order** is unknown. No real-time claims.
 
@@ -112,15 +132,17 @@ Unchanged in substance from Phase 0:
 - The **shared configuration list** for the four tuned GNN variants gives equal tuning opportunities.
 - The same early-stopping rule for all neural models.
 - Strong tabular baselines (tuned RF and XGBoost).
-- **Controls inherit hyperparameters:** C7 inherits RA-DirSAGE's configuration, so only the injection point changes.
+- **Controls inherit hyperparameters:** C7 (RI-DirSAGE-G) and the capacity control PM-Dir-SAGE-G (D-29) inherit RA-DirSAGE's configuration, so only the factor of interest changes.
+- **Per-architecture selection:** the four tuned GNN variants share one candidate list, but each selects its own configuration from its own validation results. FULL runs reuse the LOCAL-selected configuration as a documented budget choice; optimality on FULL is not claimed (D-17, T09).
 - **Parameter counts** are reported for every model. Dir-SAGE vs GraphSAGE differ by 1.5× in transform parameters,
   which is intrinsic to directionality (T08). The gate overhead is about 5% (MODEL_DESIGN §6).
 - **Undirected construction:** symmetrise, deduplicate, no self-loops for GraphSAGE. Applied identically to clean and perturbed graphs.
 
 ## 8. Threshold selection and calibration
 
-τ = 0.5, τ_F1 and τ_lowFPR (validation FPR ≤ 1%, D-08) are all frozen from the **clean F3 validation** predictions.
-They are applied unchanged to the test set and to every perturbed condition. Calibration is optional
+τ = 0.5, τ_F1 and τ_lowFPR (validation FPR ≤ 1%, D-08) are all frozen from the **clean F3 validation** predictions:
+**per seed** for the primary single-model analysis, and from the seed-ensemble validation predictions for the secondary
+ensemble analysis (D-28). They are applied unchanged to the test set and to every perturbed condition. Calibration is optional
 (temperature or isotonic, fitted on validation only) and reported separately.
 
 ## 9. Computational profiling

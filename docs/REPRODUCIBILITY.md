@@ -1,6 +1,6 @@
 # Reproducibility Requirements
 
-Status: **DRAFT** (revised in Phase 0-R1). These requirements are implemented in Phase 1.
+Status: **IMPLEMENTED IN PHASE 1** (infrastructure), revised from the Phase 0-R1 draft. Details: EXPERIMENT_LEDGER, ARTIFACT_MANAGEMENT, CONFIGURATION_SCHEMA, RESOURCE_PROFILING.
 
 ## 1. Run metadata (one record per run, stored in the ledger and in `run.json` inside the run directory)
 
@@ -14,9 +14,12 @@ Status: **DRAFT** (revised in Phase 0-R1). These requirements are implemented in
 
 ## 2. Experiment ledger
 
-- Append-only JSON Lines file: `artifacts/manifests/ledger.jsonl`, plus a status update record per run (no in-place edits).
-- One row per run attempt. A rerun of the same configuration is a new `run_id`.
-- Aggregation scripts read only `COMPLETED` rows and report the failure count per cell.
+- **Implemented as a local SQLite database** `artifacts/manifests/ledger.sqlite` (git-ignored), with transactions and
+  SQL triggers that forbid deleting rows and editing completed attempts (D-32).
+- The committed, diffable record is the deterministic JSON Lines export `artifacts/manifests/ledger.jsonl`.
+- Run identity (`run_key`) is separate from attempt identity (`attempt_id`). A rerun is a new attempt and needs an
+  explicit reason. Statuses: PLANNED, RUNNING, COMPLETED, FAILED, ABORTED, INVALID.
+- Aggregation scripts read only `COMPLETED` attempts and report the failure count per cell.
 
 ## 3. Artifact policy
 
@@ -34,11 +37,12 @@ Status: **DRAFT** (revised in Phase 0-R1). These requirements are implemented in
   shows that it is feasible. Otherwise the reason is documented.
 - Any remaining nondeterminism (scatter-add on CUDA) is measured in the pilot and reported.
 - Mixed precision: **off** by default. If it is enabled, the reason and the measured effect are recorded.
+- Implemented in `elliptic_gnn.infrastructure.seeds`. Every seeded run records a `SeedReport`, including the known nondeterministic CUDA operations. Bitwise reproducibility is not guaranteed on CUDA.
 
 ## 5. Environment
 
-- Project venv `.venv` with Python 3.12. Dependencies pinned in `pyproject.toml` plus a lock file
-  (`requirements.lock` via `pip freeze` or `uv`/`pip-tools`, decided in Phase 1).
+- Project venv `.venv` with Python 3.12.3. Dependencies are pinned exactly in `pyproject.toml`, and the full resolved
+  environment is in `requirements/lock-win-py312-cu124.txt` (pip freeze; DEPENDENCY_MANAGEMENT).
 - No global or system changes. No Anaconda modification.
 - The exact torch / CUDA / PyG versions are verified by a GPU smoke test in Phase 1.
 

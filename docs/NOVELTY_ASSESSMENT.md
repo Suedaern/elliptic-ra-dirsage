@@ -98,7 +98,16 @@ If ACM-GNN's (L21) gate turns out to take node descriptors as inputs, or a close
 - No further architectural invention is planned without user approval.
 
 ## 5. Open uncertainties
-- ACM-GNN's (L21) gate equations, GNNGuard's (L33) and SimP-GCN's (L34) exact formulations, and DEDGAT (L42) are
-  all at abstract or snippet level only. They must be read before Phase 5 and before the paper.
-- L09's leakage mechanisms are unread (the full text could not be extracted).
-- L10's degree handling in its shuffling and its feature set: not fully read.
+- **Resolved in Phase 1 (full text read):**
+  - ACM-GNN's (L21) gate takes only channel representations (sigmoid scores, W_Mix, temperature). It does not take
+    exogenous node descriptors, so the RA-DirSAGE difference stands.
+  - Mowst's (L37) gate is driven by the weak expert's prediction dispersion only.
+  - GNNGuard (L33) uses dynamic, edge-level, hidden-space cosine similarity.
+  - L10 symmetrises edges, and its shuffle keeps the edge count with random endpoints (not degree-preserving, §7.6).
+    The protocol of its shuffle ablation is not restated in §7.6: the original-graph F1 there (0.290) is close to its
+    transductive figure (0.294), not to the strict-inductive 0.689.
+  - L09's mechanisms are documented in LEAKAGE_PAPER_ASSESSMENT.
+- **Still open:** SimP-GCN (L34) and DEDGAT (L42) are at abstract or snippet level only.
+- **New in Phase 1:** L09 affects the *empirical* contribution. Topology and direction findings concern a benchmark
+  whose local features contain look-ahead address aggregates (T28, T31). The contribution wording must reflect D-37.
+- The architectural verdict is unchanged: an incremental recombination; no "first" or "novel architecture" claims.

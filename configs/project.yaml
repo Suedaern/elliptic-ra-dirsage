@@ -1,0 +1,37 @@
+# Project configuration (typed schema: elliptic_gnn.config.schema.ResearchConfig).
+# Validate with:  elliptic-gnn config validate configs/project.yaml
+project:
+  name: elliptic-adaptive-gnn
+  version: 0.1.0
+  phase: 1
+
+environment:
+  python_version: 3.12.3
+  torch_version: 2.6.0+cu124
+  torch_cuda: "12.4"
+  torch_geometric_version: 2.7.0
+  device_preference: cuda
+  cpu_fallback: explicit_only
+
+artifacts:
+  root: artifacts
+  ledger_db: artifacts/manifests/ledger.sqlite
+  ledger_export: artifacts/manifests/ledger.jsonl
+
+logging:
+  level: INFO
+  json_log: logs/elliptic_gnn.jsonl
+  max_bytes: 5000000
+  backup_count: 3
+
+test_access:
+  default_state: LOCKED
+  required_phase: phase9_final_test
+  campaigns_allowed: 1
+  authorization_file: artifacts/test_access/authorization.json
+  audit_log: artifacts/manifests/test_access_audit.jsonl
+  campaign_registry: artifacts/manifests/test_campaigns.json
+  key_outside_repository: true
+
+protocol_file: configs/protocols/research_protocol_draft.yaml
+experiment_matrix_file: configs/experiments/experiment_matrix_draft.yaml

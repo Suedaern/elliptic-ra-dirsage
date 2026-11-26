@@ -99,6 +99,19 @@ If the GPU smoke test fails, install the same versions with the CPU wheels (`--i
 run on CPU (the data are small). The device is recorded per run; CPU and GPU timings are reported separately; the
 fallback is logged in ERRATA.
 
+## 5.5 Phase 1 result (installed 2026-11-26)
+
+The D-23 combination was installed as planned. Details are in ENVIRONMENT_SETUP and DEPENDENCY_MANAGEMENT.
+
+| Item | Result |
+|---|---|
+| venv | `C:\yz\.venv`, Python 3.12.3 (base `C:\Python312`), user site disabled |
+| torch | 2.6.0+cu124 from download.pytorch.org/whl/cu124; `torch.version.cuda` = 12.4 |
+| GPU | NVIDIA GeForce GTX 1650, compute capability 7.5, 4096 MiB; `sm_75` in the arch list; driver 552.44 (unchanged) |
+| PyG | torch-geometric 2.7.0, no compiled extensions (not needed for the smoke checks) |
+| Smoke checks | 16/16 passed (`elliptic-gnn doctor --smoke`; `tests/integration/test_gpu_smoke.py`) |
+| Global environment | `C:\Python312` user-site torch is still 2.6.0+cpu; no PyG or project package in the global interpreter; no PATH change; no driver, CUDA Toolkit or nvcc installation |
+
 ## 6. Not verified / could not run (Phase 0)
 
 - `nvcc`: not installed (not needed).

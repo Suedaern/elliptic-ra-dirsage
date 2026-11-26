@@ -1,13 +1,13 @@
 # Literature Review (Phase 0.2)
 
-Status: **DRAFT** (revised in Phase 0-R1). Search dates: 2026-11-25 (Phase 0 and Phase 0-R1).
+Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Search dates: 2026-11-25 (Phase 0 and Phase 0-R1). Phase 1 (2026-11-26): full-text methodological verification of L01, L09, L10, L17, L21, L32, L33 and L37 (no new sources added).
 
 ## Method and verification levels
 
 Sources were found by web search and, for the most important ones, by reading the paper text
 (arXiv / ar5iv HTML). Each entry carries a verification level:
 
-- **V-FULL**: paper text read; the facts listed here come from the paper.
+- **V-FULL**: paper text read; the facts listed here come from the paper. In Phase 1 the PDFs (arXiv, or the authors' repository for L09) were extracted with `pypdf` and the method and experiment sections were read. PDFs and extracted text are kept outside the repository.
 - **V-META**: title, authors, venue and DOI/arXiv ID confirmed from the publisher, arXiv or an index;
   content details come from the abstract or a search summary only.
 - **V-SECONDARY**: identified only through citations in another paper; must be checked before citing.
@@ -16,7 +16,7 @@ Sources were found by web search and, for the most important ones, by reading th
 Nothing here was filled in from memory without a source. Entries with no verifiable DOI show the arXiv ID
 or the publisher URL. Gaps are written as "not verified".
 
-**Counts (recounted in Phase 0-R1 from the entry tags).** 44 sources: 3 V-FULL, 38 V-META, 2 V-SECONDARY (L20, L24), 1 PARTIAL (L12). The Phase 0 report stated 25/3/3 for 31 sources; the tag-based recount for those 31 is 27 V-FULL/V-META, 2 V-SECONDARY, 2 PARTIAL (see ERRATA E-02).
+**Counts (recounted in Phase 1 from the entry tags).** 44 sources: 9 V-FULL, 32 V-META, 2 V-SECONDARY (L20, L24), 1 PARTIAL (L12). Phase 1 upgraded L09, L10, L21, L32, L33 and L37 from V-META to V-FULL; L01 and L17 were re-checked. The Phase 0 report stated 25/3/3 for 31 sources; the tag-based recount for those 31 is 27 V-FULL/V-META, 2 V-SECONDARY, 2 PARTIAL (see ERRATA E-02).
 
 ---
 
@@ -24,7 +24,7 @@ or the publisher URL. Gaps are written as "not verified".
 
 ### L01. Weber et al., 2019 [V-FULL]
 - **Title:** Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics
-- **Authors:** M. Weber, G. Domeniconi, J. Chen, …, C. E. Leiserson (seven authors; the names in the middle of the list are to be confirmed from the arXiv page before citing)
+- **Authors (confirmed from the PDF in Phase 1):** Mark Weber, Giacomo Domeniconi, Jie Chen, Daniel Karl I. Weidele, Claudio Bellei, Tom Robinson, Charles E. Leiserson
 - **Venue:** KDD '19 Workshop on Anomaly Detection in Finance. arXiv:1908.02591. <https://arxiv.org/abs/1908.02591>
 - **Dataset:** Introduces Elliptic: about 203k nodes, 234k directed edges, 166 features.
 - **Facts read in the text:**
@@ -78,13 +78,24 @@ or the publisher URL. Gaps are written as "not verified".
 - **Findings (abstract/summary):** large minority-class F1 gains on synthetic AML data. Reverse MP plus port numbering gives most of the gain.
 - **Relevance:** **direction-aware message passing is already established for AML graphs.** Directly limits our novelty claim for C1.
 
-### L09. Šafář, Pluskal, Veselý & Ryšavý, 2026 [V-META; upgraded from PARTIAL in Phase 0-R1; full text not read]
+### L09. Šafář, Pluskal, Veselý & Ryšavý, 2026 [V-FULL; full text read in Phase 1]
 - **Title:** The Enemy of Reproducibility is Opacity: What's Inside the Elliptic Bitcoin Dataset (and Why It Is Wrong)
-- **Venue:** DFRWS USA 2026; Forensic Science International: Digital Investigation 57 (2026) 302124 (bibliographic data from a citing paper and the DFRWS program; DOI not yet confirmed).
-- **Content (from search summaries only; full text returned HTTP 403):** reverse-engineers the meaning of most Elliptic features. Reports that commonly used train/test splits are not properly isolated (temporal leakage, and addresses recurring across splits). Releases a tool that rebuilds a transparent dataset from raw blockchain data.
-- **Relevance: high.** A threat to the validity of any Elliptic study, including this one. **The full text must be read before Phase 2** (the user may need to download it manually).
+- **Venue:** DFRWS USA 2026; Forensic Science International: Digital Investigation 57 (2026) 302124. **DOI 10.1016/j.fsidi.2026.302124** (confirmed from the article's first page). Open access, CC BY-NC-ND.
+- **Facts read in the text** (details and page references in LEAKAGE_PAPER_ASSESSMENT):
+  - The released features are z-scores with dataset-wide statistics (§3.2, §4.1).
+  - Only the first 21 local features are transaction-scoped. The other local features are address-level aggregates
+    computed at block 575,059, after the test period: look-ahead leakage (§3.2, §4.2).
+  - Addresses recur across the training, validation and test splits, and labels are inherited from entities:
+    non-independence (§4.3).
+  - Per-step neighbourhoods are truncated (§4.4).
+  - Semantics were recovered for 91/94 local and 60/72 aggregated features. All transactions were identified.
+  - The paper gives no overlap statistic and no re-training experiment that measures inflation.
+- **Companion repository:** github.com/nesfit/DeanonymizedEllipticBitcoinDataset (feature semantics only, no data).
+  It gives Features 2–22 as transaction-scoped and 23–94 as address-level, at block 575,059.
+- **Relevance: decisive for validity.** It limits the temporal claims of any study on the released features,
+  including this one (T21, T28–T31; D-37).
 
-### L10. Maganti, 2026 [V-META, preprint, not peer-reviewed]
+### L10. Maganti, 2026 [V-FULL, preprint, not peer-reviewed; methods read in Phase 1]
 - **Title:** When Graph Structure Becomes a Liability: A Critical Re-Evaluation of Graph Neural Networks for Bitcoin Fraud Detection under Temporal Distribution Shift
 - **Venue:** arXiv:2604.19514 (April 2026)
 - **Protocol (partly from a model summary of the HTML):** train on steps 1–34, test on 35–49. Edges symmetrised. Strict inductive versus transductive. 10 seeds. Bootstrap CIs over test rows. Welch t-tests.
@@ -93,7 +104,17 @@ or the publisher URL. Gaps are written as "not verified".
   - Transductive versus inductive gap: 39.5 F1 points.
   - **Shuffled edges beat the real graph** by 8.9 F1 points.
   - All models collapse after step 42.
-- **Limitations:** single dataset, undirected only, F1 as primary metric, row-level bootstrap (ignores temporal dependence).
+- **Methods read in the text (Phase 1):**
+  - Edges are treated as undirected ("following prior work").
+  - Strict inductive protocol: the encoder is trained on the step ≤ 34 subgraph; 10 seeds.
+  - 95% bootstrap CIs from 10,000 resamples of the **test-set rows**.
+  - The shuffle ablation (§7.6, Table 9) uses "identical count, random endpoints": not degree-preserving.
+    - Its original-graph GraphSAGE F1 is 0.290, close to the paper's transductive figure (0.294), not the
+      strict-inductive 0.689.
+    - The ablation's protocol is not restated in §7.6, so it is unverified whether the shuffle result holds under the
+      strict-inductive protocol.
+- **Limitations:** single dataset, undirected only, F1 as the primary metric, row-level bootstrap (ignores temporal
+  dependence). Uses the same released features that L09 analyses.
 - **Relevance: very high.** It already covers part of our C2 (edge shuffling) and C3 (temporal shift). Our study must position itself against it: directed and degree-preserving randomisation, AP as primary metric, temporal block statistics, gating.
 
 ### L11. Duy, Chien, Dev & Nijsse, 2026 [V-META]
@@ -159,11 +180,20 @@ or the publisher URL. Gaps are written as "not verified".
 
 ## C. Gating, adaptive aggregation and heterophily
 
-### L21. Luan et al., 2022 [V-META]
+### L21. Luan et al., 2022 [V-FULL; equations read in Phase 1]
 - **Title:** Revisiting Heterophily for Graph Neural Networks (ACM-GNN)
 - **Venue:** NeurIPS 2022. arXiv:2210.07606
 - **Model (abstract):** **Adaptive Channel Mixing**, which mixes aggregation (low-pass), diversification (high-pass) and identity channels "adaptively, node-wisely and locally in each layer".
-- **Relevance: decisive for C1.** A node-wise mixing of an identity channel and neighbourhood channels already exists; we would apply it to direction channels. The exact mixing equation (softmax/temperature) must be read from the paper before Phase 5.
+- **Equations read in the text (§4.2, p. 7; Appendix, p. 17):**
+  - Per channel c ∈ {L, H, I}: α̃_c = Sigmoid(H_c W̃_c).
+  - Mixing weights: [α_L, α_H, α_I] = Softmax(([α̃_L, α̃_H, α̃_I] / T) W_Mix), with T = 3 in the experiments and
+    W_Mix ∈ R^{3×3}.
+  - Output: H = ReLU(Σ_c diag(α_c) H_c).
+  - A combined-feature variant (scores from [H_L ‖ H_H ‖ H_I]) shows no significant difference (Table 6).
+  - Parameters per layer: 3F_{l−1}(F_l + 1) + 9.
+- **Relevance: decisive for C1.** Node-wise mixing of an identity channel and neighbourhood channels already exists;
+  Dir-SAGE-G applies it to direction channels. ACM's gate takes no exogenous node descriptors, which confirms the
+  RA-DirSAGE difference (RELATED_METHODS_COMPARISON §2).
 
 ### L22. Zhu et al., 2020 [V-META]
 - **Title:** Beyond Homophily in Graph Neural Networks: Current Limitations and Effective Designs (H2GCN)
@@ -222,17 +252,27 @@ or the publisher URL. Gaps are written as "not verified".
 
 Search date: 2026-11-25. These sources are V-META unless marked. For most of them only abstracts, search summaries or snippets were read.
 
-### L32. Tang, Hua, Gao, Zhao & Li, 2023 [V-META]
+### L32. Tang, Hua, Gao, Zhao & Li, 2023 [V-FULL; setup read in Phase 1]
 - **Title:** GADBench: Revisiting and Benchmarking Supervised Graph Anomaly Detection
 - **Venue:** NeurIPS 2023 Datasets and Benchmarks. arXiv:2306.12251
 - **Dataset:** 10 datasets **including Elliptic** (confirmed from the repository's dataset list).
 - **Finding:** tree ensembles with simple neighbourhood aggregation outperform GNNs built for graph anomaly detection.
-- **Relevance:** independent support for strong tree baselines on Elliptic; motivates RQ1.
+- **Setup read in the text (Phase 1):**
+  - Elliptic is listed with a 50% training ratio in the fully supervised setting (Table 3).
+  - The text does not describe a temporal (time-step) split for Elliptic.
+  - Metrics: AUROC, AUPRC (computed as average precision) and Rec@K. Ten random splits in the semi-supervised setting.
+  - RF-Graph and XGB-Graph (trees with neighbour aggregation) lead most datasets.
+- **Relevance:** independent support for strong tree baselines on Elliptic, which motivates RQ1. **Not directly
+  comparable** to our chronological protocol.
 
-### L33. Zhang & Zitnik, 2020 [V-META]
+### L33. Zhang & Zitnik, 2020 [V-FULL; method read in Phase 1]
 - **Title:** GNNGuard: Defending Graph Neural Networks against Adversarial Attacks
 - **Venue:** NeurIPS 2020. arXiv:2006.08149
-- **Method:** cosine similarity between incident nodes' hidden representations is used to weight or prune edges, with layer-wise memory.
+- **Method (read in the text, §4.1–4.2):**
+  - Per layer, cosine similarity of the hidden representations of incident nodes (Eq. 3), normalised into importance
+    weights (Eq. 4).
+  - Pruning when σ(c W) < P_0 (Eq. 5–6).
+  - Layer-wise memory ω^k = β ω^{k−1} + (1 − β) α̂^k (Eq. 7).
 - **Relevance:** closest prior work for **similarity-based reliability weighting**. Ours differs: input-space similarity, a channel-level direction gate, and evaluation under temporal shift.
 
 ### L34. Jin, Derr, Wang, Ma, Liu & Tang, 2021 [V-META]
@@ -253,10 +293,15 @@ Search date: 2026-11-25. These sources are V-META unless marked. For most of the
 - **Venue:** WWW 2021, pp. 3168–3177. DOI 10.1145/3442381.3449989
 - **Relevance:** imbalance-aware neighbour selection in fraud graphs.
 
-### L37. Zeng, Lyu, Hu, Xia & Luo, 2024 [V-META]
+### L37. Zeng, Lyu, Hu, Xia & Luo, 2024 [V-FULL; method read in Phase 1]
 - **Title:** Mixture of Weak & Strong Experts on Graphs (Mowst)
 - **Venue:** ICLR 2024. arXiv:2311.05185
-- **Method:** a node-wise gate between an MLP and a GNN, driven by the **dispersion of the MLP's logits**.
+- **Method (read in the text, §2.1–2.5):**
+  - A node-wise mixture of an MLP (weak) and a GNN (strong) expert.
+  - Confidence C(p_v) = G(D(p_v)), where D is the dispersion (e.g. variance or negative entropy) of the **MLP's
+    predicted distribution** and G is monotone and optionally learnable.
+  - Mowst samples the MLP prediction with probability C (expected loss, Eq. 1).
+  - Mowst\* uses the soft mixture C·p + (1 − C)·p′ (Eq. 3).
 - **Relevance:** conceptually closest "neighbourhood-reliance gate". It is expert-level, not direction-channel-level.
 
 ### L38. Liu, Nguyen & Fang, 2021 [V-META]

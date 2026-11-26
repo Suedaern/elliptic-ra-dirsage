@@ -1,9 +1,11 @@
-# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md (revised in Phase 0-R1)
+# Machine-readable mirror of docs/RESEARCH_PROTOCOL.md (revised in Phase 0-R1 and Phase 1)
+# Validated by the typed schema elliptic_gnn.config.protocol.ProtocolDocument
+# (`elliptic-gnn protocol validate`). Unknown keys are rejected.
 status: PENDING_APPROVAL
-version: 0.2.0-draft
-date: "2026-11-25"
+version: 0.3.0-draft
+date: "2026-11-26"
 frozen: false
-supersedes: "0.1.0-draft (commit 1096794)"
+supersedes: "0.2.0-draft (commit d0d548d)"
 
 task:
   type: supervised_binary_node_classification
@@ -26,7 +28,7 @@ dataset:
   license:
     name: "CC BY-NC-ND 4.0"
     evidence: kaggle_public_api_metadata_2026-11-25
-    status: verified_pending_user_confirmation
+    status: verified_pending_official_page_confirmation
     redistribution_allowed: false
   expected: {nodes: 203769, edges: 234355, feature_columns: 166, time_steps: 49, licit: 42019, illicit: 4545, unknown: 157205, cross_time_edges: 0}
   entity_identifiers_available: unknown_expected_false
@@ -49,6 +51,7 @@ splits:
     - {id: F1, train: [1, 16], val: [17, 22], use: [hpo]}
     - {id: F2, train: [1, 22], val: [23, 28], use: [hpo]}
     - {id: F3, train: [1, 28], val: [29, 34], use: [hpo, final_checkpoints, early_stopping, thresholds]}
+  final_fold: F3
   final_policy: {decision_ref: D-04, status: approved, train: [1, 28], val: [29, 34], retrain_on_1_34: false}
   secondary_stratification: {pre: [35, 42], post: [43, 49], source: L01}
 
@@ -60,11 +63,17 @@ model_selection:
   reuse_seed42_f3_checkpoint: true
   hpo_feature_set: LOCAL
   full_inherits_local_config: true
+  full_config_optimality_claimed: false
   shared_gnn_config_list: true
+  per_architecture_selection: true
 
 test_lock:
-  mechanism: token_required_fail_closed
-  authorization_file: artifacts/manifests/test_authorization.json
+  mechanism: hmac_signed_authorization_fail_closed
+  required_phase: phase9_final_test
+  authorization_file: artifacts/test_access/authorization.json
+  audit_log: artifacts/manifests/test_access_audit.jsonl
+  campaign_registry: artifacts/manifests/test_campaigns.json
+  key_location: outside_repository
   allowed_before_phase9: [structural_integrity_checks, aggregate_label_counts_per_step]
   forbidden_before_phase9: [hpo, model_selection, early_stopping, threshold_selection, feature_selection, architecture_development, calibration_fit, scaler_fit, proxy_scaler_fit, class_weight_fit, shift_reference, perturbation_generation, model_scoring]
   campaigns_allowed: 1
@@ -86,13 +95,24 @@ reliability_proxies:
   empty_neighborhood_value: 0
   cosine_eps: 1.0e-8
 
+capacity_control:
+  decision_ref: D-29
+  model: dirsage_g_pm
+  method: node_permuted_proxy_gate_inputs
+  parameter_difference_vs_ra_dirsage: 0
+  inherits_config_from: ra_dirsage
+  feature_set: LOCAL
+  seeds: [42, 123, 2026, 3407, 5678]
+  permutation: within_snapshot_fixed_per_seed
+
 training:
   default_loss: weighted_bce
   early_stopping: {metric: val_ap, to_be_frozen_in: phase6}
   mixed_precision: false
 
 thresholds:
-  source: clean_F3_validation_seed_ensemble
+  source: per_seed_clean_F3_validation
+  ensemble_source_secondary: clean_F3_validation_seed_ensemble
   points:
     - {name: default, value: 0.5}
     - {name: f1_opt}
@@ -102,6 +122,12 @@ thresholds:
 metrics:
   primary: average_precision_stepwise
   robustness_primary: {name: RDA, perturbation: P2}
+  robustness_reported: [clean_ap, ap_per_level, mean_perturbed_ap, worst_condition_ap, absolute_degradation, rda, performance_corruption_curve]
+  rda:
+    levels: [0.0, 0.10, 0.25, 0.50]
+    trapezoid_weights_normalised: [0.10, 0.25, 0.40, 0.25]
+    normalisation: perturbation_range
+    robustness_claim_requires: [lower_rda, mean_perturbed_ap_not_lower]
   not_reported: trapezoidal_pr_auc
   secondary: [f1_illicit, precision, recall, roc_auc, mcc, balanced_accuracy, fpr, confusion_matrix]
   operational: [recall_at_low_fpr, test_fpr_at_frozen_threshold, fp_per_1000_licit]
@@ -112,11 +138,18 @@ statistics:
   resampling_unit: time_step
   bootstrap: {type: paired_timestep, B: 10000, ci: 0.95}
   sensitivity: {type: moving_block, block_length: 3}
-  model_seed_handling: probability_average_ensemble
+  seed_handling:
+    primary: per_seed_metrics
+    aggregation: mean_over_seeds
+    pairing: same_step_draw_for_all_models_and_seeds
+    seed_variability: reported_separately
+    hierarchical_sensitivity: resample_steps_and_seeds
+    ensemble: secondary
   perturbation_realization_handling: metric_average_fixed_replicates
   multiple_comparison: holm
   primary_family: [PF1, PF2, PF3, PF4, PF5, PF6, PF7]
 
 profiling:
-  during_training: [wallclock, peak_rss, peak_gpu_allocated, peak_gpu_reserved]
+  during_training: [wallclock, cpu_process_time, peak_sampled_rss, peak_gpu_allocated, peak_gpu_reserved]
   inference_benchmark: {warmup: 10, sync: true, repetitions: 30}
+  single_model_and_ensemble_costs_separate: true

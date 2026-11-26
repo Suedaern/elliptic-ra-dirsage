@@ -1,61 +1,120 @@
 # elliptic-adaptive-gnn
 
-**Working title (EN):** Temporal Robustness and Direction-Aware Adaptive Graph Learning for Illicit Transaction Detection in Financial Networks
-**Working title (TR):** Finansal Ağlarda Yasa Dışı İşlem Tespiti için Zamansal Dayanıklılık ve Yön Duyarlı Adaptif Çizge Öğrenimi
+**Research focus (fixed in Phase 1):** Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
+Classification under Temporal and Structural Distribution Shifts
+**Çalışma başlığı (TR):** Zamansal ve Yapısal Dağılım Kaymaları Altında Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi
 
-> **Status: PHASE 0-R1 (research design revision), DRAFT / PENDING_APPROVAL.**
-> No dataset, no model code, no experiments yet. All protocols are drafts until the user approves them.
+> **Status: PHASE 1 (research infrastructure) complete; Phase 2 BLOCKED** pending the user's decision on the L09
+> leakage findings (DECISION_LOG D-37) and the official licence confirmation.
+> No dataset has been downloaded, and no model has been implemented or trained. All protocols are drafts.
 
 ## What this project is
 
 A graduate AI course project, to be written up as an IEEE-format conference paper.
 
-- **Task:** supervised binary node classification on the Elliptic Bitcoin transaction graph. The positive class is illicit; unknown nodes are excluded from the loss and the metrics.
-- **Research direction:** reliability-aware directional message passing under temporal distribution shift and structural perturbations.
+- **Task:** supervised binary node classification on the Elliptic Bitcoin transaction graph. The positive class is
+  illicit; unknown nodes are excluded from the loss and the metrics.
 - **Research questions:**
   - **RQ1** topology utility beyond local and precomputed features;
   - **RQ2** directional and gated aggregation;
-  - **RQ3** reliability-conditioned gating versus a reliability-input control;
+  - **RQ3** reliability-conditioned gating versus input and capacity controls;
   - **RQ4** inference-time structural robustness;
   - **RQ5** temporal robustness.
-- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE (working name) and the RI-DirSAGE-G control.
-- **Novelty position:**
-  - Dir-SAGE is an existing method (Rossi et al., 2023).
-  - Dir-SAGE-G and RA-DirSAGE are incremental combinations of existing mechanisms.
-  - The main contribution is the controlled, test-locked evaluation (docs/NOVELTY_ASSESSMENT.md).
+- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE, and the RI-DirSAGE-G and PM-Dir-SAGE-G
+  controls.
+- **Novelty position:** RA-DirSAGE is an incremental architectural adaptation inside a controlled empirical study
+  (docs/NOVELTY_ASSESSMENT.md).
+- **Validity caveat:** L09 reports look-ahead address features and addresses shared across splits in the released
+  Elliptic features (docs/LEAKAGE_PAPER_ASSESSMENT.md).
 
-## Data licence
+## Setup and verification (Windows PowerShell)
 
-The Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0**, according to Kaggle's public API metadata
-(user confirmation pending; docs/DATASET_SPECIFICATION.md §2). Raw data, processed data and dataset-derived
-artifacts are **not** redistributed in this repository. The licence for this repository's source code is a separate
-decision (not yet chosen).
+Requires Python 3.12 and, for GPU use, an NVIDIA driver ≥ 551.61. Nothing global is modified. Full guide:
+docs/ENVIRONMENT_SETUP.md.
+
+```powershell
+& C:\Python312\python.exe -m venv .venv
+& .venv\Scripts\python.exe -m pip install pip==25.3
+& .venv\Scripts\python.exe -m pip install "torch==2.6.0+cu124" --index-url https://download.pytorch.org/whl/cu124
+& .venv\Scripts\python.exe -m pip install -r requirements\lock-win-py312-cu124.txt
+& .venv\Scripts\python.exe -m pip install --no-deps -e .
+
+# verification
+& .venv\Scripts\python.exe -m pip check
+& .venv\Scripts\elliptic-gnn.exe doctor --smoke --require-gpu
+& .venv\Scripts\elliptic-gnn.exe protocol validate
+& .venv\Scripts\python.exe -m pytest --require-gpu --cov
+& .venv\Scripts\ruff.exe check src tests scripts
+& .venv\Scripts\ruff.exe format --check src tests scripts
+& .venv\Scripts\mypy.exe
+& .venv\Scripts\python.exe scripts\validate_docs.py
+```
+
+The CUDA wheel comes **only** from the official PyTorch index (`download.pytorch.org/whl/cu124`). Every other package
+comes from PyPI at the versions in `requirements/lock-win-py312-cu124.txt`.
+
+## CLI
+
+| Command | Purpose |
+|---|---|
+| `elliptic-gnn version` | package version |
+| `elliptic-gnn doctor [--smoke] [--require-gpu] [--json]` | environment checks (+ synthetic GPU/PyG smoke checks) |
+| `elliptic-gnn config validate [path]` · `config hash <file> [--kind]` | typed validation and canonical SHA-256 |
+| `elliptic-gnn protocol validate` | strict validation of the protocol and experiment matrix |
+| `elliptic-gnn ledger status` | experiment-ledger counts |
+| `elliptic-gnn artifacts verify <run_dir>` | manifest and SHA-256 integrity check |
+| `elliptic-gnn test-lock status` | locked-test guard state |
+| `data`, `train`, `optimize`, `evaluate` | **not implemented** in Phase 1: exit code 3, nothing is done |
+
+Exit codes: 0 success, 1 check failed, 2 usage error, 3 not implemented, 4 internal error.
+
+## Licences
+
+- **Code:** MIT (`LICENSE`). It applies to this repository's own source code only.
+- **Data:** the Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0** (per Kaggle's public API
+  metadata; official-page confirmation is required before Phase 2, using the template in
+  `data/manifests/license_record.template.json`).
+- Raw data, processed data and dataset-derived artifacts (perturbed graphs, split ID lists, predictions, checkpoints)
+  are **not** redistributed.
+- The MIT licence does not apply to the dataset, derived data, third-party publications or other external resources.
+
+## Repository layout
+
+```
+src/elliptic_gnn/      config/ (schemas, hashing, loaders) · infrastructure/ (ledger, artifacts, test access,
+                       seeds, resources, logging, environment, GPU smoke) · cli/ · package boundaries for later phases
+tests/                 unit/ · integration/ · leakage/ · reproducibility/   (synthetic fixtures only)
+configs/               project.yaml · protocols/ · experiments/ · data/ · models/
+data/                  raw/ · processed/ (git-ignored) · manifests/
+artifacts/             manifests/ (committed) · checkpoints/ · predictions/ · pilots/ (git-ignored) · metrics/ · figures/ · tables/
+requirements/          lock-win-py312-cu124.txt
+scripts/validate_docs.py
+docs/                  protocols, reports, decisions (map below)
+```
 
 ## Documentation map
 
 | File | Content |
 |---|---|
+| `docs/PHASE_1_INFRASTRUCTURE.md` | What Phase 1 built, and how the parts fit together |
+| `docs/ENVIRONMENT_SETUP.md` · `docs/DEPENDENCY_MANAGEMENT.md` | Installation and dependency policy |
+| `docs/CONFIGURATION_SCHEMA.md` · `docs/EXPERIMENT_LEDGER.md` · `docs/ARTIFACT_MANAGEMENT.md` | Infrastructure specifications |
+| `docs/TEST_ACCESS_POLICY.md` · `docs/RESOURCE_PROFILING.md` | Locked-test guard; resource measurements |
+| `docs/LEAKAGE_PAPER_ASSESSMENT.md` | Full-text assessment of the L09 leakage paper |
 | `docs/PROJECT_SCOPE.md` | Scope, contributions, optional and out-of-scope items |
-| `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the Phase 1 installation plan |
+| `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the installed environment |
 | `docs/LITERATURE_REVIEW.md` | 44 sources with verification levels |
-| `docs/NOVELTY_ASSESSMENT.md` | Novelty matrix and safe contribution claims |
-| `docs/RELATED_METHODS_COMPARISON.md` | Feature-by-feature comparison of RA-DirSAGE with its closest methods |
-| `docs/RESEARCH_PROTOCOL.md` | RQs, hypotheses, splits, test lock, leakage, fairness |
-| `docs/DATASET_SPECIFICATION.md` | Dataset facts, licence, feature sets, entity-overlap limits |
-| `docs/MODEL_DESIGN.md` | Model equations, reliability proxies, controls |
-| `docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md` | Inference-time perturbation protocol (P1, P2) |
-| `docs/EXPERIMENT_MATRIX.md` | Experiment groups and the training/evaluation budget |
-| `docs/STATISTICAL_ANALYSIS_PLAN.md` | Metrics, primary family PF1–PF7, hierarchical bootstrap |
-| `docs/THREATS_TO_VALIDITY.md` | Risk register |
-| `docs/REPRODUCIBILITY.md` | Metadata, ledger, artifact policy |
-| `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and their acceptance criteria |
+| `docs/NOVELTY_ASSESSMENT.md` · `docs/RELATED_METHODS_COMPARISON.md` | Novelty and the closest methods |
+| `docs/RESEARCH_PROTOCOL.md` · `docs/DATASET_SPECIFICATION.md` | Protocol, dataset facts, licence |
+| `docs/MODEL_DESIGN.md` · `docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md` | Models, controls, perturbation protocol |
+| `docs/EXPERIMENT_MATRIX.md` · `docs/STATISTICAL_ANALYSIS_PLAN.md` | Budget (225 runs) and statistics (single-model primary) |
+| `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
+| `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` | Phase reports |
-| `configs/protocols/research_protocol_draft.yaml` · `configs/experiments/experiment_matrix_draft.yaml` | Machine-readable drafts |
-| `scripts/validate_docs.py` | Documentation consistency validator (`python scripts/validate_docs.py`) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` | Phase reports (Turkish) |
 
 ## Ground rules
 
-- The final test set (time steps 35 to 49) stays locked until a separate, explicit user approval (Phase 9).
+- The final test set (time steps 35–49) stays locked until a separate, explicit user approval (Phase 9).
 - Each phase starts only with user approval.
 - No remote Git operations.

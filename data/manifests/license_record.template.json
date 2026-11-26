@@ -1,0 +1,33 @@
+{
+  "schema_id": "license-record/v1",
+  "dataset_name": "Elliptic Data Set (Bitcoin transaction graph)",
+  "dataset_provider": "Elliptic (published on Kaggle as ellipticco/elliptic-data-set)",
+  "official_source_url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+  "dataset_version": null,
+  "license_identifier": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "license_evidence_type": ["kaggle_api_metadata"],
+  "evidence_retrieval_date": "2026-11-25",
+  "evidence_files": [],
+  "verification_status": "API_METADATA_ONLY",
+  "attribution_requirements": [
+    "Credit Elliptic as the dataset provider and link the official Kaggle page",
+    "Cite Weber et al. (2019), arXiv:1908.02591, which introduced the dataset",
+    "Name the licence (CC BY-NC-ND 4.0) and link the licence text"
+  ],
+  "redistribution_restrictions": [
+    "No redistribution of raw or processed data",
+    "No redistribution of modified versions (NoDerivatives)",
+    "Non-commercial use only"
+  ],
+  "derived_artifacts_policy": "Precautionary project policy (not a legal conclusion): perturbed graphs, split ID lists, predictions and checkpoints are not redistributed without explicit user approval.",
+  "reviewer_approval": {
+    "status": "PENDING",
+    "reviewer_role": "project owner",
+    "decided_on": null
+  },
+  "notes": [
+    "Template. Before Phase 2: open the official page, save a screenshot under docs/evidence/kaggle_license_<YYYY-MM-DD>.png, list it in evidence_files, add official_page_screenshot to license_evidence_type, set verification_status to CONFIRMED_OFFICIAL_PAGE and record the reviewer decision. Save the result as data/manifests/license_record.json.",
+    "dataset_version stays null unless the official page shows a version number."
+  ]
+}

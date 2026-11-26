@@ -98,16 +98,25 @@ under every perturbation, so the realised FPR under perturbation is part of the 
 ## 8. Metrics
 
 - **Primary robustness metric (pre-registered): RDA, Robustness Degradation Area, under P2.**
-  - AUPC = (1/0.5) ∫₀^0.5 AP(ρ) dρ, the trapezoidal rule over ρ ∈ {0, 0.1, 0.25, 0.5}, with AP(ρ) averaged over the R realisations.
-  - RDA = AP(0) − AUPC, the average AP lost over the perturbation range. Lower RDA means more robust.
+  - AUPC = (1/0.5) ∫₀^0.5 AP(ρ) dρ, the trapezoidal rule over ρ ∈ {0, 0.1, 0.25, 0.5}, with AP(ρ) averaged over the
+    R realisations.
+  - The normalised weights are w = (0.10, 0.25, 0.40, 0.25), so
+    RDA = 0.25·ΔAP(0.10) + 0.40·ΔAP(0.25) + 0.25·ΔAP(0.50).
+  - RDA is the average AP lost over the perturbation range. A lower RDA means less degradation.
   - **RDA can be negative** if perturbed graphs give higher AP. That is reported as a finding (cf. L10), not as an error.
-- **Secondary:**
+  - RDA is computed **per seed** and then averaged over the 5 seeds (single-model primary; STATISTICAL_ANALYSIS_PLAN §4).
+- **Mandatory companions (Phase 1 revision; definitions in STATISTICAL_ANALYSIS_PLAN §6.1):**
   - clean AP;
-  - perturbed AP per level;
-  - absolute degradation AP(0) − AP(ρ);
+  - AP per corruption level;
+  - mean perturbed AP;
+  - worst-condition AP;
+  - absolute AP degradation;
+  - the performance–corruption curve.
+- **Interpretation rule.** A model with a lower RDA is called more robust only if its mean perturbed AP is not lower
+  as well. A low RDA that comes from a low clean AP is never reported as robustness (STATISTICAL_ANALYSIS_PLAN §6.1).
+- **Secondary:**
   - relative degradation (AP(0) − AP(ρ)) / AP(0), only if AP(0) ≥ 2× the illicit prevalence (otherwise not reported);
-  - worst-condition AP (minimum over the six conditions);
-  - illicit F1 and realised FPR at the frozen thresholds;
+  - illicit F1 and realised FPR at the frozen per-seed thresholds;
   - RDA under P1.
 - **Gate diagnostics (descriptive):** change in mean α_self/α_in/α_out between clean and perturbed graphs, per
   degree bin. **Not evidence of causal robustness.**
@@ -116,7 +125,7 @@ under every perturbation, so the realised FPR under perturbation is part of the 
 ## 9. Statistics
 
 See STATISTICAL_ANALYSIS_PLAN §6.
-- Model seeds: probability-averaged into a seed ensemble.
+- Model seeds: metrics are computed per seed and averaged over seeds (primary). The seed ensemble is a secondary analysis.
 - Perturbation realisations: metrics are averaged over the R = 3 realisations (fixed Monte-Carlo replicates, not independent observations).
 - Inference: paired time-step bootstrap of ΔRDA between models, with identical realisations for both models.
 

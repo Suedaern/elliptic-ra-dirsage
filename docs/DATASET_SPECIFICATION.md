@@ -74,7 +74,13 @@ metadata. The user's own confirmation from the rendered page is still to be reco
 - **The time step** is used only for splitting, snapshot construction, temporal evaluation and approved sensitivity
   analysis. Rationale: test-time values (35–49) lie outside the training range, and the value is constant within a snapshot.
 - **Column positions** are confirmed against L01 and the real schema in Phase 2. Nothing is assumed in code.
-- **Feature meanings:** none are attributed beyond L01, or L09 if its full text becomes available and is read.
+- **Feature meanings (Phase 1, from L09 and its companion repository; to be verified against the CSV header in Phase 2):**
+  - Feature 1 = time step.
+  - Features 2–22 = transaction-scoped (21 features; the meanings of 4, 8 and 16 were not recovered).
+  - Features 23–94 = address-level aggregates at block height 575,059 (after the test period).
+  - Features 95–166 = aggregated neighbourhood features.
+  - So LOCAL = 21 transaction-scoped + 72 address-level features. See LEAKAGE_PAPER_ASSESSMENT §5.
+- **Proposed sensitivity set `TX`** (features 2–22): pending the user's decision (D-37). It is not part of the current protocol.
 
 ## 6. Aggregated-feature caveat
 
@@ -96,17 +102,26 @@ Optional sensitivity analysis: removing them (O-UNK).
 
 ## 8. Split isolation and entity overlap (L09 follow-up)
 
-- **What L09 reports** (abstract on the VUT FIT record and DFRWS page, verified): "the dataset's commonly used
-  training and testing splits are not properly isolated". The authors reverse-engineer "almost all" features.
-  **The specific mechanisms are not verified by us** (the full text was not extractable; see LITERATURE_REVIEW L09).
+- **What L09 reports** (full text read in Phase 1 with pypdf; LEAKAGE_PAPER_ASSESSMENT):
+  - dataset-wide z-score normalisation (M1, §4.1);
+  - look-ahead address-level aggregates in the local features (M2, §4.2);
+  - addresses shared across the training, validation and test splits, with entity-derived labels (M3, §4.3);
+  - truncated per-step neighbourhoods (M4, §4.4).
+
+  The size of M2 and M3 is not reported.
 - **What we can audit:** cross-step edges (Phase 2), and temporal isolation of our own pipeline (Phase 3 tests).
 - **What we cannot audit from the public release:** address or entity overlap between training and test
   transactions. Elliptic transactions are anonymised, and the release (expected) has no address, entity or
   original transaction hash. Confirmed in Phase 2 by inspecting the schema. A third-party "deanonymised" Kaggle
   dataset exists (referenced from the L09 record). Using it would change the data source and its licence status,
   so it is **out of scope** unless the user decides otherwise.
-- **Consequence:** chronological splitting is **not** entity-disjoint evaluation. Entity overlap is treated as an
-  **unverified possible risk** (T21), stated in the paper's threats section, and no entity-disjoint generalisation is claimed.
+- **Consequence:** chronological splitting is **not** entity-disjoint evaluation. Entity overlap is a **reported
+  mechanism of unknown size** (T21, updated in Phase 1), and look-ahead features are a reported mechanism (T28). Both
+  are stated in the paper's threats section. No entity-disjoint or temporal-generalisation claim is made; the claim
+  wording is pending D-37.
+- **Licence record:** the schema is in `src/elliptic_gnn/config/license.py` and the template in
+  `data/manifests/license_record.template.json` (status API_METADATA_ONLY). Phase 2 refuses to download unless the
+  record has the status CONFIRMED_OFFICIAL_PAGE and reviewer approval.
 
 ## 9. Integrity checks (Phase 2 specification)
 
