@@ -1,0 +1,33 @@
+{
+  "artifact_problems": [],
+  "checks": {
+    "artifact_hashes_intact": true,
+    "availability_masks_match_degrees": true,
+    "development_edges_match_phase2": true,
+    "development_nodes_match_phase2": true,
+    "edge_direction_txid1_to_txid2": true,
+    "feature_dimensions": true,
+    "finite_and_masked_proxies": true,
+    "finite_features": true,
+    "fold_local_inverse_consistency": true,
+    "isolated_nodes_match_phase2": true,
+    "label_counts_match_phase2_eda": true,
+    "level_zero_identical": true,
+    "local_indices_valid": true,
+    "masks_consistent": true,
+    "no_cross_snapshot_edges": true,
+    "no_duplicate_edges": true,
+    "no_self_loops": true,
+    "node_ids_sorted_unique": true,
+    "p1_deletion_counts_exact": true,
+    "p2_edge_count_preserved": true,
+    "p2_exact_degree_preservation": true,
+    "perturbed_no_self_loops_or_duplicates": true,
+    "perturbed_node_count_preserved": true,
+    "perturbed_proxies_finite": true,
+    "snapshot_count_34": true,
+    "tx_equals_first_21_local_columns": true
+  },
+  "schema_id": "graph-validation/v1",
+  "status": "PASSED"
+}

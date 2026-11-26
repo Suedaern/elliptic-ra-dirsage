@@ -42,6 +42,8 @@ artifacts/checkpoints/
 artifacts/predictions/
 artifacts/pilots/
 artifacts/perturbations/
+# Phase 3 graph artifacts (feature tensors, proxies, perturbed edges, permutations, scaler statistics)
+artifacts/graphs/
 # Split ID lists are git-ignored by default (licence policy D-21); their hashes are committed.
 data/manifests/splits/
 artifacts/**/*.pt

@@ -83,6 +83,20 @@ All topology-dependent quantities are **recomputed** on every perturbed graph:
 Scalers for the reliability proxies stay the ones fitted on the clean training fold. Proxies outside the training
 range are **not** clipped; their range is reported.
 
+**Phase 3 implementation.** The generators are implemented and validated (PERTURBATION_GENERATOR_VALIDATION):
+- the 108 development perturbed graphs (F3 validation snapshots 29–34) are stored once and shared by every model and
+  feature set;
+- all 9 P2 conditions are ACHIEVED, with exact degree preservation;
+- P1 deletion counts are exact.
+
+Proxies on perturbed graphs are recomputed at evaluation time with the clean-trained feature and proxy scalers. Two
+artifact types are kept apart:
+- **inference-time robustness**: this protocol;
+- **training-time topology ablation** (E2-TOPO): a separate seed stream, not materialised in Phase 3.
+
+**P1 limitation.** Synthetic deletion is not a validated simulation of the truncated neighbourhoods in Elliptic
+(L09 M4; T34).
+
 ## 6. Models evaluated
 
 GNNs trained on clean TX F3 graphs, with all 5 seeds each:

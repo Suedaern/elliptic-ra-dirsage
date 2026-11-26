@@ -1,0 +1,21 @@
+{
+  "all_match_manifest": true,
+  "git_commit": "1941f458db41a8febeab166e5853ebf3403b9b79",
+  "git_dirty": false,
+  "note": "ERRATA E-07: the original manifest was built with git_dirty=true; this record re-verifies it at a clean commit without modifying it.",
+  "original_manifest": "data/manifests/dataset_manifest.json",
+  "original_manifest_file_sha256": "1c087f768442af59ebbe474ececaf99f664b82d2f63ac3606e1c4f91a60c8912",
+  "original_manifest_git_commit": "c1ca471e2925695fe2879f01c7844b255f66f0f0",
+  "original_manifest_git_dirty": true,
+  "original_manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
+  "problems": [],
+  "schema_id": "dataset-manifest-verification/v1",
+  "verification_result": "PASSED",
+  "verified_at": "2026-11-26T08:22:12+00:00",
+  "verified_file_sha256": {
+    "data/raw/elliptic/archive/elliptic-data-set_v1.zip": "70ed052c52002392720615a03261039b62d1ad594f6081ad021cb174a8ad5717",
+    "data/raw/elliptic/elliptic_txs_classes.csv": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493",
+    "data/raw/elliptic/elliptic_txs_edgelist.csv": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
+    "data/raw/elliptic/elliptic_txs_features.csv": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+  }
+}

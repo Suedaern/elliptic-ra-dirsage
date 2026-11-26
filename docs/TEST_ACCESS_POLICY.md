@@ -63,6 +63,22 @@ fields whose names look like secrets.
 
 A second campaign is refused. Any rerun needs a new decision and an ERRATA entry.
 
+## 7. Development access path (Phase 3, D-50)
+
+`elliptic_gnn.data.access.load_development_data` is the **only** entry point for development consumers (graph
+construction, preprocessing, proxies, perturbations, materialisation). It:
+- refuses `max_step >= 35`;
+- verifies the dataset manifest and the raw-file hashes, failing closed on any mismatch;
+- discards locked-period feature rows chunk by chunk at parse time;
+- filters labels and edges to development IDs;
+- audits every call as `development_access`, with the outcome `granted`, `refused_locked_step` or `refused_integrity`.
+
+The graph package cannot import the raw reader (static test).
+
+Sentinel S1 reads the locked test **ID list** to prove that no development artifact contains a test transaction. That
+read is a membership check and runs under audited `integrity_only_access`. No final-test graph, tensor, scaler
+transform, proxy or perturbation exists.
+
 ## 6. Integrity-only access path (Phase 2, D-45)
 
 Dataset acquisition and integrity validation necessarily read the raw files, and those files physically contain steps

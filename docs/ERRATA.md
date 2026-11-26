@@ -31,3 +31,9 @@ here: date, phase, description, impact, action, affected runs.
 |---|---|---|---|---|---|---|
 | E-06 | 2026-11-26 | 2 | An exploratory signature check parsed the raw files in full (test rows included) before the audited integrity-only path existed. Statistics were computed only after `development_view()`; no test value was computed or printed. | Access was not audited at the time | Retrospective `integrity_only_access` record appended to the audit log; all later runs go through the audited path | none |
 | E-07 | 2026-11-26 | 2 | The dataset manifest records `git_commit: c1ca471` with `git_dirty: true`, because it was built while the Phase 2 changes were uncommitted. | Provenance note only; the file hashes are unaffected | Documented; `data manifest --rebuild` after commit would record a clean state | none |
+
+## Phase 3 notes
+- E-06 is kept unchanged. Phase 3 development data access goes only through the audited `load_development_data` (D-50).
+- E-07 is handled by a separate verification record at a clean commit (D-54); the original manifest was not rewritten.
+- During the initial verification, an ad-hoc check script reported a partition self-hash mismatch because it opened the UTF-8 manifest with the platform default encoding (cp1252); re-reading as UTF-8 confirmed the hash. No artifact was affected; all project code reads JSON as UTF-8.
+- The proxy normalisation policy changed relative to the earlier design text (D-49); the difference is documented in RELIABILITY_PROXY_SPECIFICATION §2.

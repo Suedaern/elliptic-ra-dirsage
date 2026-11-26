@@ -1,0 +1,201 @@
+{
+  "note": "values computed from the active feature set on the active graph; not validated reliability scores",
+  "proxy_scalers": [
+    {
+      "components": [
+        "log1p_in_degree",
+        "log1p_out_degree",
+        "mean_cosine_in",
+        "mean_cosine_out"
+      ],
+      "feature_set": "TX",
+      "fit_counts": [
+        77604,
+        77604,
+        59809,
+        65281
+      ],
+      "fit_population": "clean training snapshots; degrees: all nodes; similarities: nodes with that neighbourhood",
+      "fold": "F1",
+      "mean": [
+        0.6200051917405907,
+        0.6980096962319466,
+        0.5078295425138826,
+        0.41777747036418683
+      ],
+      "missing_similarity_after_transform": 0.0,
+      "nodes_without_incoming": 24088,
+      "nodes_without_outgoing": 17043,
+      "proxy_scaler_hash": "b5fa830f7ddb74665e9ece6184b06836f196667bbda60553b3ade9f7e86dfb4d",
+      "scaler_hash": "33a2aabf4593ae2d019a01d49689fdd9f50185adcf584ccb7eead2cd0c0aeb6c",
+      "std": [
+        0.45557374344627916,
+        0.39187767977523746,
+        0.5423821987724793,
+        0.512912729358299
+      ],
+      "train_steps": [
+        1,
+        16
+      ],
+      "zero_norm_pairs": 0
+    },
+    {
+      "components": [
+        "log1p_in_degree",
+        "log1p_out_degree",
+        "mean_cosine_in",
+        "mean_cosine_out"
+      ],
+      "feature_set": "TX",
+      "fit_counts": [
+        100193,
+        100193,
+        76105,
+        83150
+      ],
+      "fit_population": "clean training snapshots; degrees: all nodes; similarities: nodes with that neighbourhood",
+      "fold": "F2",
+      "mean": [
+        0.61142618734161,
+        0.6878639417084593,
+        0.4996320375709121,
+        0.4095445634733636
+      ],
+      "missing_similarity_after_transform": 0.0,
+      "nodes_without_incoming": 29073,
+      "nodes_without_outgoing": 20280,
+      "proxy_scaler_hash": "cb6c8c089a8b7d016225c30de4563bd4461a9d92dc70bd662d092ee4aac24795",
+      "scaler_hash": "f0ef5c8575311d36fffe1798240f85d7e4c67030adc60d8ca55e986f625eaa9d",
+      "std": [
+        0.45902138292836814,
+        0.3960064342287001,
+        0.5394863291944525,
+        0.5072177268144944
+      ],
+      "train_steps": [
+        1,
+        22
+      ],
+      "zero_norm_pairs": 0
+    },
+    {
+      "components": [
+        "log1p_in_degree",
+        "log1p_out_degree",
+        "mean_cosine_in",
+        "mean_cosine_out"
+      ],
+      "feature_set": "TX",
+      "fit_counts": [
+        116529,
+        116529,
+        87456,
+        96249
+      ],
+      "fit_population": "clean training snapshots; degrees: all nodes; similarities: nodes with that neighbourhood",
+      "fold": "F3",
+      "mean": [
+        0.6035848932061587,
+        0.6829886616937995,
+        0.48594173792438583,
+        0.3935788249516234
+      ],
+      "missing_similarity_after_transform": 0.0,
+      "nodes_without_incoming": 34738,
+      "nodes_without_outgoing": 24018,
+      "proxy_scaler_hash": "c24c32637bf34a66577e55ccab12edb324308be446ddf86ee1543f6f42bb583f",
+      "scaler_hash": "9ac5f5dd99d6e952552f30defc7e707537a71de36c09bfddb3149941e2e89d2a",
+      "std": [
+        0.46208202002728405,
+        0.39561626898709273,
+        0.549593261349522,
+        0.5140100000441187
+      ],
+      "train_steps": [
+        1,
+        28
+      ],
+      "zero_norm_pairs": 0
+    },
+    {
+      "components": [
+        "log1p_in_degree",
+        "log1p_out_degree",
+        "mean_cosine_in",
+        "mean_cosine_out"
+      ],
+      "feature_set": "LOCAL",
+      "fit_counts": [
+        116529,
+        116529,
+        87456,
+        96249
+      ],
+      "fit_population": "clean training snapshots; degrees: all nodes; similarities: nodes with that neighbourhood",
+      "fold": "F3",
+      "mean": [
+        0.6035848932061587,
+        0.6829886616937995,
+        0.374263753946611,
+        0.30820514554157874
+      ],
+      "missing_similarity_after_transform": 0.0,
+      "nodes_without_incoming": 34738,
+      "nodes_without_outgoing": 24018,
+      "proxy_scaler_hash": "89d3babd45b4f31fd89f8cd35b640ac466ec5f7a3d09ac1d94dcdc6db35855a2",
+      "scaler_hash": "9672242cf896e210d82d066d5fec1c8762089abf83d3d8aa451211849009e471",
+      "std": [
+        0.46208202002728405,
+        0.39561626898709273,
+        0.474366591074895,
+        0.4305249109767453
+      ],
+      "train_steps": [
+        1,
+        28
+      ],
+      "zero_norm_pairs": 0
+    },
+    {
+      "components": [
+        "log1p_in_degree",
+        "log1p_out_degree",
+        "mean_cosine_in",
+        "mean_cosine_out"
+      ],
+      "feature_set": "FULL",
+      "fit_counts": [
+        116529,
+        116529,
+        87456,
+        96249
+      ],
+      "fit_population": "clean training snapshots; degrees: all nodes; similarities: nodes with that neighbourhood",
+      "fold": "F3",
+      "mean": [
+        0.6035848932061587,
+        0.6829886616937995,
+        0.3743400793371602,
+        0.3152803425724489
+      ],
+      "missing_similarity_after_transform": 0.0,
+      "nodes_without_incoming": 34738,
+      "nodes_without_outgoing": 24018,
+      "proxy_scaler_hash": "176d6abd696d68c25ca2f04f25e17a913a4e36e48d90a719f36b3b7269dd77fc",
+      "scaler_hash": "01681e4f49e3e0ce9241288e48233a440e99a2aefba7dd78958f38d0a4e4752e",
+      "std": [
+        0.46208202002728405,
+        0.39561626898709273,
+        0.35683946789877796,
+        0.3247778266404236
+      ],
+      "train_steps": [
+        1,
+        28
+      ],
+      "zero_norm_pairs": 0
+    }
+  ],
+  "schema_id": "proxy-scaler-manifest/v1"
+}

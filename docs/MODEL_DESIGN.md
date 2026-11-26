@@ -76,8 +76,9 @@ for each snapshot graph (clean or perturbed):
 | s_in(v) | (1/\|N_in\|) Σ_{u∈N_in} cos(x̃_v, x̃_u), with cos(a, b) = a·b / (‖a‖‖b‖ + ε), ε = 1e-8 | 0 (masked) | O(\|E\|·D) |
 | s_out(v) | same over N_out | 0 (masked) | O(\|E\|·D) |
 
-r_v = [d_in, d_out, s_in, s_out], then standardised with mean and std fitted on all nodes of the **clean training
-snapshots of the current fold**.
+r_v = [d_in, d_out, s_in, s_out], then standardised with statistics fitted on the **clean training snapshots of the
+current fold**: degree components over all nodes; each similarity component over the nodes that have that
+neighbourhood; after the transform, unavailable similarities are set to 0 (Phase 3, D-49; RELIABILITY_PROXY_SPECIFICATION).
 
 Availability masks a_in and a_out are used **as masks**, not as extra inputs: they are already implied by d = 0.
 

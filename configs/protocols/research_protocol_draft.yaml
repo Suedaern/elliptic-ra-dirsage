@@ -89,7 +89,7 @@ test_lock:
 
 preprocessing:
   feature_scaler: {type: standard, fit_scope: fold_train_snapshots_all_nodes}
-  proxy_scaler: {type: standard, fit_scope: fold_train_snapshots_all_nodes_clean_graph, clip: false}
+  proxy_scaler: {type: standard, fit_scope: fold_train_clean_graph_degrees_all_nodes_similarities_nodes_with_neighbourhood_missing_to_zero, clip: false}
   class_weight_scope: fold_train_labelled_nodes
   undirected_construction: {symmetrize: true, deduplicate: true, self_loops: false}
 

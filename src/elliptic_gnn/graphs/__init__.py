@@ -1,4 +1,7 @@
-"""Snapshot graph construction, reliability proxies and perturbations (Phase 3).
+"""Development snapshot graphs, fold-local preprocessing, reliability proxies, perturbations and leakage
+sentinels (Phase 3).
 
-Package boundary only. No implementation exists in Phase 1; see docs/PHASE_PLAN.md.
+Data enters only through :func:`elliptic_gnn.data.access.load_development_data`; this package never imports
+the raw
+CSV reader. Final-test (steps 35-49) graph construction is refused before Phase 9.
 """

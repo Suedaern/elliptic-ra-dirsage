@@ -349,6 +349,88 @@ def cmd_data_eda(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _graph(args: argparse.Namespace) -> Any:
+    from elliptic_gnn.graphs.pipeline import GraphPipeline
+
+    if getattr(args, "include_test", False):
+        GraphPipeline(_root(args)).refuse_test_graph()
+    return GraphPipeline(_root(args))
+
+
+def cmd_graph_status(args: argparse.Namespace) -> int:
+    st = _graph(args).status()
+    _emit(args, st, "\n".join(f"{k}: {v}" for k, v in st.items()))
+    return EXIT_OK
+
+
+def cmd_graph_build(args: argparse.Namespace) -> int:
+    out = _graph(args).build()
+    c, r = out["construction"]["totals"], out["resources"]
+    text = (
+        f"built development graphs: {c['snapshots']} snapshots, {c['nodes']} nodes, {c['edges']} edges; "
+        f"artifacts written {r['artifacts_written']}, reused {r['artifacts_reused_from_cache']}; "
+        f"wall {r['wall_time_s']:.1f}s"
+    )
+    _emit(args, out, text)
+    return EXIT_OK
+
+
+def cmd_graph_validate(args: argparse.Namespace) -> int:
+    res = _graph(args).validate()
+    failed = [k for k, v in res["checks"].items() if not v]
+    _emit(
+        args, res, f"{res['status']}: {len(res['checks'])} checks" + (f"; failed: {failed}" if failed else "")
+    )
+    return EXIT_OK if res["status"] == "PASSED" else EXIT_FAILED
+
+
+def cmd_graph_manifest(args: argparse.Namespace) -> int:
+    pipe = _graph(args)
+    problems = pipe.store.verify_all()
+    _emit(
+        args,
+        {"ok": not problems, "artifacts": len(pipe.store.index), "problems": problems},
+        f"{'OK' if not problems else 'FAILED'}: {len(pipe.store.index)} graph artifacts verified"
+        + ("" if not problems else "\n" + "\n".join(problems)),
+    )
+    return EXIT_OK if not problems else EXIT_FAILED
+
+
+def cmd_graph_proxies(args: argparse.Namespace) -> int:
+    pipe = _graph(args)
+    ps = pipe._read("proxy_scaler_manifest.json")["proxy_scalers"]
+    text = "\n".join(
+        f"{p['fold']}/{p['feature_set']}: proxy scaler {p['proxy_scaler_hash'][:12]}, "
+        f"zero-norm pairs {p['zero_norm_pairs']}"
+        for p in ps
+    )
+    _emit(args, ps, text)
+    return EXIT_OK
+
+
+def cmd_graph_perturb(args: argparse.Namespace) -> int:
+    pipe = _graph(args)
+    pm = pipe._read("perturbation_manifest.json")
+    text = "\n".join(
+        f"{c['condition']}: {c['status']} (pooled {c['pooled_realised_ratio']:.3f})" for c in pm["conditions"]
+    )
+    _emit(args, pm["conditions"], text)
+    return EXIT_OK
+
+
+def cmd_graph_leakage_check(args: argparse.Namespace) -> int:
+    res = _graph(args).leakage_check()
+    text = (
+        res["status"]
+        + "\n"
+        + "\n".join(
+            f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in res["sentinels"].items()
+        )
+    )
+    _emit(args, res, text)
+    return EXIT_OK if res["status"] == "PASSED" else EXIT_FAILED
+
+
 def _deferred(name: str) -> Callable[[argparse.Namespace], int]:
     def run(args: argparse.Namespace) -> int:
         print(f"NOT IMPLEMENTED: '{name}' belongs to {DEFERRED[name]}. Nothing was done.", file=sys.stderr)
@@ -438,6 +520,31 @@ def build_parser() -> argparse.ArgumentParser:
     json_flag(p)
     p.set_defaults(func=cmd_data_manifest)
 
+    graph = sub.add_parser(
+        "graph", help="development graph preparation (Phase 3; steps 1-34 only)"
+    ).add_subparsers(dest="graph_cmd", required=True)
+    for name, func, helptext in (
+        ("status", cmd_graph_status, "graph artifact and manifest state"),
+        (
+            "build",
+            cmd_graph_build,
+            "build development snapshots, scalers, proxies, perturbations, SP permutations",
+        ),
+        ("validate", cmd_graph_validate, "validate the development graph artifacts"),
+        ("manifest", cmd_graph_manifest, "verify every graph artifact hash"),
+        ("proxies", cmd_graph_proxies, "summarise the proxy scalers"),
+        ("perturb", cmd_graph_perturb, "summarise perturbation conditions (ACHIEVED/PARTIAL/FAILED)"),
+        ("leakage-check", cmd_graph_leakage_check, "run leakage sentinels S1-S12"),
+    ):
+        p = graph.add_parser(name, help=helptext)
+        p.add_argument(
+            "--include-test",
+            action="store_true",
+            help="refused: final-test graph preparation is not authorised before Phase 9",
+        )
+        json_flag(p)
+        p.set_defaults(func=func)
+
     for name in DEFERRED:
         p = sub.add_parser(name, help=f"not implemented: {DEFERRED[name]}")
         p.set_defaults(func=_deferred(name))
@@ -445,6 +552,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # never crash on a console that cannot encode a character
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="backslashreplace")
     parser = build_parser()
     try:
         args, extra = parser.parse_known_args(argv)

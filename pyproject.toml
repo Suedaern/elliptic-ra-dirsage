@@ -71,7 +71,6 @@ source = ["elliptic_gnn"]
 # Package boundaries for later phases contain no code yet; they are excluded so
 # that the coverage figure describes implemented Phase 1 infrastructure only.
 omit = [
-    "*/elliptic_gnn/graphs/*",
     "*/elliptic_gnn/models/*",
     "*/elliptic_gnn/training/*",
     "*/elliptic_gnn/evaluation/*",
@@ -129,6 +128,11 @@ ignore_missing_imports = true
 # torch.Tensor.backward and torch.cuda.Event are not annotated in torch 2.6
 module = ["elliptic_gnn.infrastructure.gpu_smoke"]
 disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+# NumPy reductions/indexing are typed as returning Any; the graph modules are numeric code checked by tests
+module = ["elliptic_gnn.graphs.*"]
+warn_return_any = false
 
 [tool.pydantic-mypy]
 init_forbid_extra = true

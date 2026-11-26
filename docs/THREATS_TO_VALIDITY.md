@@ -1,6 +1,6 @@
 # Threats to Validity
 
-Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Severity and likelihood: H / M / L. T01–T20 are from Phase 0 (updated where noted); T21–T27 were added in Phase 0-R1; T28–T31 were added in Phase 1 after reading L09 in full (LEAKAGE_PAPER_ASSESSMENT); T32 and updates to T02, T03, T21, T28–T31 in Phase 1-R1 (TX-primary protocol).
+Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Severity and likelihood: H / M / L. T01–T20 are from Phase 0 (updated where noted); T21–T27 were added in Phase 0-R1; T28–T31 were added in Phase 1 after reading L09 in full (LEAKAGE_PAPER_ASSESSMENT); T32 and updates to T02, T03, T21, T28–T31 in Phase 1-R1 (TX-primary protocol); T33–T34 in Phase 3.
 
 | ID | Threat | Description | Sev. | Lik. | Mitigation | Residual | Verification |
 |---|---|---|---|---|---|---|---|
@@ -36,3 +36,5 @@ Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Severity and likelihood: 
 | T30 | **Dataset-wide normalisation (Phase 1)** | The released values are z-scored with whole-dataset statistics (L09 §4.1). | M | H (reported) | Fold-train re-standardisation removes the dependence exactly for affine z-scores; tree models are invariant (LEAKAGE_PAPER_ASSESSMENT §4) | L | Unit test of the identity in Phase 3 |
 | T31 | **Differential leakage benefit (Phase 1)** | Models that exploit the address-level aggregates (M2/M3) may gain more from leakage, which biases relative rankings (e.g. tree models vs GNNs). | H | M | Rankings reported with this caveat; RQ6 compares rankings on TX (no address aggregates) vs LOCAL/FULL; TX is primary for confirmatory claims (D-37) | M | D-37 |
 | T32 | **Feature-set confounds and configuration transfer (Phase 1-R1)** | TX vs LOCAL/FULL differ in dimensionality (21/93/165) and information content as well as leakage; LOCAL/FULL reuse TX-selected configurations | M | H | RQ6 descriptive; TX–LOCAL gap never reported as a leakage-inflation estimate; no feature-set-specific optimality claim; optional O-SEC-HPO | M | Paper review |
+| T33 | **SP proxy–mask inconsistency (Phase 3)** | SP-DirSAGE permutes proxy vectors but keeps the real availability masks, so a node can carry a proxy implying "no in-neighbours" while its incoming channel is available (or the reverse) | M | H | Documented as part of the control's design; RA vs SP read as an alignment contrast, not pure causal isolation | M | Paper review |
+| T34 | **P1 is not M4 (Phase 3)** | Random deletion does not reproduce the time-window truncation of real neighbourhoods; P1 creates many isolated nodes (≈6.3k per condition at ρ = 0.5 on validation snapshots), which the clean graph never has | M | H | P1 is secondary and labelled synthetic; P2 (degree-preserving) is primary | M | Paper review |

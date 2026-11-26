@@ -1,0 +1,18 @@
+{
+  "artifact_root": "artifacts/graphs/629a2117083fbf1e",
+  "artifacts_in_index": 616,
+  "artifacts_reused_from_cache": 616,
+  "artifacts_written": 0,
+  "cpu_process_time_s": 11.65625,
+  "disk_usage_bytes": 198665563,
+  "note": "preprocessing measurements only; not a model-training runtime estimate",
+  "os_peak_rss_bytes": 1127813120,
+  "peak_sampled_rss_bytes": 1126174720,
+  "stages_s": {
+    "features_and_proxies_s": 3.5009714998304844,
+    "load_and_graph_construction_s": 6.294926600065082,
+    "perturbation_generation_s": 1.298410799819976,
+    "sp_permutations_s": 0.38993330020457506
+  },
+  "wall_time_s": 11.8395274002105
+}

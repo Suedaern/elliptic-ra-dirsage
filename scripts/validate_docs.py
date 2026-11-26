@@ -266,6 +266,7 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
         "papers/x.pdf",
         "docs/evidence/paper.pdf",
         "data/manifests/splits/F1_train.json",
+        "artifacts/graphs/abc/features/F3/TX/snapshot_01.npz",
     ]
     must_track = [
         "src/elliptic_gnn/models/gnn/ra_dirsage.py",

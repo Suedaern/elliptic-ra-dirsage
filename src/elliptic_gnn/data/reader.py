@@ -182,3 +182,45 @@ def read_dataset(raw_dir: Path) -> RawDataset:
     return RawDataset(
         features, classes, edges, {FEATURES_FILE: ff, CLASSES_FILE: cf, EDGES_FILE: ef}, fi + ci + ei
     )
+
+
+def read_features_until(path: Path, max_step: int, chunksize: int = 20_000) -> tuple[pd.DataFrame, int]:
+    """Read only rows with time step <= ``max_step``; later rows are discarded chunk by chunk at parse time.
+
+    Returns the retained rows (same column layout as :func:`read_features`) and the number of discarded rows.
+    Discarded rows are never stored or returned.
+    """
+    fmt = sniff_format(path)
+    if fmt.has_header:
+        raise RawDataError(f"{Path(path).name}: a header row was found; the release has none")
+    kept: list[pd.DataFrame] = []
+    discarded = 0
+    try:
+        reader = pd.read_csv(
+            path,
+            header=None,
+            sep=fmt.delimiter,
+            dtype={0: "string", 1: "string"},
+            engine="c",
+            on_bad_lines="error",
+            chunksize=chunksize,
+        )
+        for chunk in reader:
+            chunk.columns = [f"c{i}" for i in range(chunk.shape[1])]
+            steps, issues = parse_id_column(chunk["c1"], "features.time_step")
+            if issues:
+                raise RawDataError("; ".join(issues))
+            keep = steps <= max_step
+            discarded += int((~keep).sum())
+            part = chunk.loc[keep].copy()
+            ids, id_issues = parse_id_column(part["c0"], "features.txId")
+            if id_issues:
+                raise RawDataError("; ".join(id_issues))
+            part["c0"] = ids
+            part["c1"] = steps[keep]
+            kept.append(part)
+            del chunk
+    except (pd.errors.ParserError, ValueError) as exc:
+        raise RawDataError(f"{Path(path).name}: malformed CSV: {exc}") from exc
+    df = pd.concat(kept, ignore_index=True) if kept else pd.DataFrame()
+    return df, discarded

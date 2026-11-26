@@ -1,0 +1,54 @@
+{
+  "schema_id": "leakage-sentinels/v1",
+  "sentinels": {
+    "S1": {
+      "detail": "snapshots 1-34 only: True; artifact keys <= 34: True; development IDs in locked test partition: 0 (test list size 67504)",
+      "passed": true
+    },
+    "S10": {
+      "detail": "loading an F1 feature artifact under an F3 key is refused",
+      "passed": true
+    },
+    "S11": {
+      "detail": "unknown sentinel inside labelled masks: 0; labelled = positive or negative: True",
+      "passed": true
+    },
+    "S12": {
+      "detail": "stored proxy scaler equals the clean training-only fit and differs from fits that include validation or perturbed values",
+      "passed": true
+    },
+    "S2": {
+      "detail": "scalers fitted exactly on the fold's training snapshots",
+      "passed": true
+    },
+    "S3": {
+      "detail": "TX proxies reproduced from TX columns only: True; differ from LOCAL-based proxies: True",
+      "passed": true
+    },
+    "S4": {
+      "detail": "labels shuffled: topology, scaler and proxy hashes unchanged",
+      "passed": true
+    },
+    "S5": {
+      "detail": "validation features shifted by +100: scaler statistics and training features unchanged",
+      "passed": true
+    },
+    "S6": {
+      "detail": "identical perturbed edge sets after relabelling; generator signature excludes labels, models and results",
+      "passed": true
+    },
+    "S7": {
+      "detail": "stored topology hashes equal construction-time hashes: True; unchanged after perturbation: True",
+      "passed": true
+    },
+    "S8": {
+      "detail": "locked-step graph construction and step-35 data loading refused: 2/2",
+      "passed": true
+    },
+    "S9": {
+      "detail": "widths 21/93/165: True; columns constant within every snapshot (time-step-like): []; columns rank-identical to txId: []",
+      "passed": true
+    }
+  },
+  "status": "PASSED"
+}

@@ -51,12 +51,13 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] Development-only EDA; no test-period EDA; test lock LOCKED; integrity-only access audited
 - [x] Quality gates pass; no model, graph or training code
 
-## Phase 3: Graphs, proxies, perturbations, leakage
-- [ ] In/out orientation verified on synthetic graphs; no cross-split message passing (sentinel)
-- [ ] Scalers (feature and proxy) fitted on the training range only (test)
-- [ ] Proxies match a brute-force reference; recomputed on perturbed graphs
-- [ ] P1/P2 are deterministic given the seed; P2 preserves every node's in/out-degree (assertion); no self-loops or duplicates; realised ratios recorded; manifest hashes stable across runs; clean graph unchanged
-- [ ] Test-period access is impossible without a token (test)
+## Phase 3: Graphs, proxies, perturbations, leakage (status after Phase 3: see PHASE_3_REPORT)
+- [x] In/out orientation verified on synthetic graphs (directed chain) and on real edges (txId1 -> txId2); no cross-snapshot edges
+- [x] Scalers (feature and proxy) fitted on training snapshots only (S2, S5, S12)
+- [x] Proxies match hand-computed references; recomputed on perturbed graphs; masks from the active graph
+- [x] P1/P2 deterministic given the seed; P2 preserves every node's in/out-degree exactly; no self-loops or duplicates; realised ratios recorded; ACHIEVED/PARTIAL/FAILED reported; clean graph unchanged (S7)
+- [x] Test-period access impossible without a grant (S8); no final-test graph artifacts
+- [x] Leakage sentinels S1–S12 pass; quality gates pass; no model code or training
 
 ## Phase 4: Baselines and evaluation code
 - [ ] RF, XGBoost, MLP and GraphSAGE run through the unified interface on synthetic or tiny data
