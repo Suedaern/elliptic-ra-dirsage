@@ -63,6 +63,31 @@ fields whose names look like secrets.
 
 A second campaign is refused. Any rerun needs a new decision and an ERRATA entry.
 
+## 6. Integrity-only access path (Phase 2, D-45)
+
+Dataset acquisition and integrity validation necessarily read the raw files, and those files physically contain steps
+35–49. This access is kept **separate from evaluation access** and is never hidden:
+
+- `elliptic_gnn.data.access.integrity_only_access(audit_log, purpose, operations)` writes `integrity_only_access` events
+  (started / completed / aborted) to `artifacts/manifests/test_access_audit.jsonl`, with
+  `grants_training_or_evaluation: false` and `test_lock_state: LOCKED`.
+- The only allowed operations are file hashing, schema validation, referential integrity, duplicate checks, partition
+  membership, structural validation and dataset-wide totals. Any other operation (e.g. a feature export) is refused
+  with `INTEGRITY_SCOPE_EXCEEDED`.
+- The path issues **no grant**. `assert_test_access` still refuses without a Phase 9 grant, and the guard was not
+  relaxed.
+- Integrity results are aggregate-only: pass/fail flags, dataset-wide published totals, test-partition transaction
+  count and ID-list hash. They contain no test feature values, no test labels and no per-step test distributions.
+- All development analyses go through `development_view()`, which refuses any view that reaches step 35
+  (`UNAUTHORIZED_EVALUATION`). EDA refuses forged views that contain locked-period rows.
+
+**Phase 2 audit record.** 9 entries: 4 integrity-only runs (validation twice, feature-mapping structural checks,
+partition membership), each started and completed, plus 1 retrospective record. The retrospective record covers an
+exploratory signature check: it parsed the raw files in full before the audited module existed, but computed
+statistics only after `development_view()` (ERRATA E-06). The test lock remains **LOCKED**, with 0 campaigns used.
+
+The raw files physically contain the test data. The application-level lock is not an absolute security boundary (§1).
+
 ## 5. Tested scenarios (synthetic manifests)
 
 - missing authorisation;

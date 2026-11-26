@@ -84,7 +84,7 @@ def test_secondary_set_with_time_rejected(proto: dict[str, Any]) -> None:
 # ---------------------------------------------------------------- TX index mapping
 def test_tx_mapping_documents_every_index_space(proto: dict[str, Any]) -> None:
     m = TxFeatureMapping.model_validate(proto["tx_feature_mapping"])
-    assert m.status == "provisional_unverified"
+    assert m.status == "verified"  # verified in Phase 2 (D-47)
     assert (m.published_feature_numbers.start, m.published_feature_numbers.end) == (2, 22)
     assert (m.zero_based_csv_columns.start, m.zero_based_csv_columns.end) == (2, 22)
     assert (m.zero_based_after_dropping_txid.start, m.zero_based_after_dropping_txid.end) == (1, 21)

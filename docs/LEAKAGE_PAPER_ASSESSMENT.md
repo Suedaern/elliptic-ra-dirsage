@@ -1,6 +1,6 @@
 # Leakage Paper Assessment: Šafář et al. 2026 (L09)
 
-Status: **ASSESSMENT COMPLETE; D-37 DECIDED (Phase 1-R1, 2026-11-26): TX-primary protocol.** Written in Phase 1;
+Status: **ASSESSMENT COMPLETE; D-37 DECIDED (Phase 1-R1); real-data checks added in Phase 2 (§11).** Written in Phase 1;
 clarified in Phase 1-R1 (§0, §4, §9).
 
 ## 0. Mechanism-by-mechanism status after Phase 1-R1
@@ -247,6 +247,15 @@ classifies them as transaction-scoped (§3.2, p. 3).
   unknown.
 - Any ranking of model families carries the T31 caveat: a model that exploits address-level aggregates may rank higher
   because of M2/M3.
+
+## 11. Phase 2: checks against the real release
+
+| Mechanism | What the real files show | Status |
+|---|---|---|
+| **M1** dataset-wide z-score | On development rows only, the feature means reach \|0.58\| and the SDs range from 0.24 to 1.22, so the values are not standardised on the development subset. This is **consistent with** a dataset-wide transform but **not proof**: means and SDs alone cannot establish it. Assumptions A1–A3 remain unverifiable without raw values. The count features (5, 6, 7, 15) lie exactly on integer lattices, which is evidence of an affine transform without rounding (A1, A3) for those columns. | Fold-local re-standardisation stays mandatory. No scaler fitted in Phase 2. |
+| **M2** future address aggregates | Verified mapping: CSV columns 23–94 = Features 23–94. TX (columns 2–22) excludes them (`feature_mapping.json`). | Targeted for primary analyses; TX is **not** leakage-free. |
+| **M3** entity overlap | The release has exactly three files. The features file holds txId, the time step and 165 anonymised numbers; classes and edges hold transaction IDs only. **There are no address IDs, entity IDs or entity-membership fields.** Unique transaction IDs say nothing about entity independence. | **NOT_AUDITABLE_FROM_RELEASED_DATA** |
+| **M4** truncated neighbourhoods | Kaggle: each step is "a single connected component of transactions that appeared on the blockchain within less than three hours"; no cross-step edges (verified: 0). In development, 25.5% of transactions have no in-edges and 17.6% no out-edges, while 0 are isolated. The data cannot separate truncation from genuine flow structure. | Research limitation; graph construction is deferred to Phase 3. |
 
 ## Unresolved risks
 

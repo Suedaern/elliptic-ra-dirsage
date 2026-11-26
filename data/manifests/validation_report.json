@@ -1,0 +1,249 @@
+{
+  "access_mode": "integrity_only_access",
+  "checks": [
+    {
+      "detail": "",
+      "expected": false,
+      "name": "features.header_absent",
+      "observed": false,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": ",",
+      "name": "features.delimiter",
+      "observed": ",",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": "ascii/utf-8 without BOM",
+      "name": "features.encoding",
+      "observed": "ascii",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": "txId,class",
+      "name": "classes.header",
+      "observed": "txId,class",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": ",",
+      "name": "classes.delimiter",
+      "observed": ",",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": "txId1,txId2",
+      "name": "edges.header",
+      "observed": "txId1,txId2",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": ",",
+      "name": "edges.delimiter",
+      "observed": ",",
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "parse_issues",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 167,
+      "name": "features.column_count",
+      "observed": 167,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 203769,
+      "name": "features.row_count",
+      "observed": 203769,
+      "status": "PASS"
+    },
+    {
+      "detail": "invalid identifiers",
+      "expected": 0,
+      "name": "features.txid_valid",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "features.txid_unique",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "rows outside 1..49",
+      "expected": 0,
+      "name": "features.time_step_range",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 49,
+      "name": "features.time_step_count",
+      "observed": 49,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "features.nan_values",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "features.inf_values",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "features.empty_rows",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 203769,
+      "name": "classes.row_count",
+      "observed": 203769,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "classes.duplicate_records",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "classes.conflicting_labels",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": "1,2,unknown",
+      "name": "classes.class_values",
+      "observed": "none",
+      "status": "PASS"
+    },
+    {
+      "detail": "joined on explicit txId",
+      "expected": 0,
+      "name": "join.features_without_label_record",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "joined on explicit txId",
+      "expected": 0,
+      "name": "join.labels_without_feature_record",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "dataset-wide total (published)",
+      "expected": 4545,
+      "name": "totals.illicit",
+      "observed": 4545,
+      "status": "PASS"
+    },
+    {
+      "detail": "dataset-wide total (published)",
+      "expected": 42019,
+      "name": "totals.licit",
+      "observed": 42019,
+      "status": "PASS"
+    },
+    {
+      "detail": "dataset-wide total (published)",
+      "expected": 157205,
+      "name": "totals.unknown",
+      "observed": 157205,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 234355,
+      "name": "edges.row_count",
+      "observed": 234355,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "edges.unknown_source",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "edges.unknown_target",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "edges.duplicate_directed",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "edges.self_loops",
+      "observed": 0,
+      "status": "PASS"
+    },
+    {
+      "detail": "edges whose reverse also exists (reported, not an error)",
+      "expected": null,
+      "name": "edges.reverse_pairs",
+      "observed": 0,
+      "status": "INFO"
+    },
+    {
+      "detail": "",
+      "expected": 0,
+      "name": "edges.cross_time_step",
+      "observed": 0,
+      "status": "PASS"
+    }
+  ],
+  "dataset_wide_totals": {
+    "directed_edges": 234355,
+    "feature_columns_including_txid": 167,
+    "illicit": 4545,
+    "licit": 42019,
+    "time_steps": 49,
+    "transactions": 203769,
+    "unknown": 157205
+  },
+  "generated_at": "2026-11-26T08:02:15+00:00",
+  "parse_issues": [],
+  "schema_id": "dataset-validation/v1",
+  "status": "PASSED"
+}

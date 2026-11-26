@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "F1.train_subset_of_F2.train": true,
+    "F1.train_test_disjoint": true,
+    "F1.train_val_disjoint": true,
+    "F1.val_test_disjoint": true,
+    "F2.train_subset_of_F3.train": true,
+    "F2.train_test_disjoint": true,
+    "F2.train_val_disjoint": true,
+    "F2.val_test_disjoint": true,
+    "F3.train_test_disjoint": true,
+    "F3.train_val_disjoint": true,
+    "F3.val_test_disjoint": true,
+    "every_transaction_in_some_partition": true,
+    "no_duplicate_transaction_ids": true
+  },
+  "dataset_manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
+  "expected_overlaps": [
+    "F1 train ⊂ F2 train (rolling origin; expected overlap across folds)",
+    "F2 train ⊂ F3 train (rolling origin; expected overlap across folds)"
+  ],
+  "manifest_sha256": "676d8b57c1ca8def12a784df17da8c3dbd43dba48532eed9926697b561c32068",
+  "partitions": [
+    {
+      "fold": "F1",
+      "id_list_file": "data/manifests/splits/F1_train.txt",
+      "id_list_sha256": "e39b48ad8cefd6b9f53c3f9fa2e7b24779c816e50c96f70a7896b3c14ff99f1f",
+      "n_labelled": 16044,
+      "n_transactions": 77604,
+      "role": "train",
+      "steps": {
+        "end": 16,
+        "start": 1
+      }
+    },
+    {
+      "fold": "F1",
+      "id_list_file": "data/manifests/splits/F1_val.txt",
+      "id_list_sha256": "d7af9c43b7516126809140802932cc51c1c688229bba80aa7c68404effef87ab",
+      "n_labelled": 5249,
+      "n_transactions": 22589,
+      "role": "val",
+      "steps": {
+        "end": 22,
+        "start": 17
+      }
+    },
+    {
+      "fold": "F2",
+      "id_list_file": "data/manifests/splits/F2_train.txt",
+      "id_list_sha256": "ddae9f9b483cd3df86c772248e3db83f2b0569d18c84cc20ac27e93dc12e75e0",
+      "n_labelled": 21293,
+      "n_transactions": 100193,
+      "role": "train",
+      "steps": {
+        "end": 22,
+        "start": 1
+      }
+    },
+    {
+      "fold": "F2",
+      "id_list_file": "data/manifests/splits/F2_val.txt",
+      "id_list_sha256": "db5a2982a49ff04228982ce39cf66bc826b2a7b6232d127a88731f6680bb56d8",
+      "n_labelled": 3914,
+      "n_transactions": 16336,
+      "role": "val",
+      "steps": {
+        "end": 28,
+        "start": 23
+      }
+    },
+    {
+      "fold": "F3",
+      "id_list_file": "data/manifests/splits/F3_train.txt",
+      "id_list_sha256": "64340a0ebd194f8453aa62c8e8bc36abc4e0325ff7a8572b334bd3ea5954359e",
+      "n_labelled": 25207,
+      "n_transactions": 116529,
+      "role": "train",
+      "steps": {
+        "end": 28,
+        "start": 1
+      }
+    },
+    {
+      "fold": "F3",
+      "id_list_file": "data/manifests/splits/F3_val.txt",
+      "id_list_sha256": "8ccb50a2c7c8db6590f59cf8bc114b36163f205b0ebafc6fa2c7104fae7191ae",
+      "n_labelled": 4687,
+      "n_transactions": 19736,
+      "role": "val",
+      "steps": {
+        "end": 34,
+        "start": 29
+      }
+    },
+    {
+      "fold": "TEST",
+      "id_list_file": "data/manifests/splits/TEST_locked.txt",
+      "id_list_sha256": "8e7d9a1dee10b8d34298833c9ca6da50c72d113b26a989c7ccaf63ddf9865040",
+      "n_labelled": null,
+      "n_transactions": 67504,
+      "role": "test",
+      "steps": {
+        "end": 49,
+        "start": 35
+      }
+    }
+  ],
+  "schema_id": "partition-manifest/v1"
+}

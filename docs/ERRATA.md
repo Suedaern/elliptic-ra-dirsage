@@ -25,3 +25,9 @@ here: date, phase, description, impact, action, affected runs.
 - The parameter-matched control `dirsage_g_pm` (PM-Dir-SAGE-G) was renamed and re-specified as `sp_dirsage` (SP-DirSAGE), with a pre-registered permutation policy (D-29).
 - The budget changed from 225 to 260 training runs (D-31R).
 - The Phase 1 statement that fold re-standardisation removes M1 "exactly" is now stated with explicit assumptions A1–A5 (LEAKAGE_PAPER_ASSESSMENT §4) and a synthetic test.
+
+## Phase 2 notes
+| # | Date | Phase | Description | Impact | Action | Runs |
+|---|---|---|---|---|---|---|
+| E-06 | 2026-11-26 | 2 | An exploratory signature check parsed the raw files in full (test rows included) before the audited integrity-only path existed. Statistics were computed only after `development_view()`; no test value was computed or printed. | Access was not audited at the time | Retrospective `integrity_only_access` record appended to the audit log; all later runs go through the audited path | none |
+| E-07 | 2026-11-26 | 2 | The dataset manifest records `git_commit: c1ca471` with `git_dirty: true`, because it was built while the Phase 2 changes were uncommitted. | Provenance note only; the file hashes are unaffected | Documented; `data manifest --rebuild` after commit would record a clean state | none |

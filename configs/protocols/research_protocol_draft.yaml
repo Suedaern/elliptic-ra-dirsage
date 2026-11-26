@@ -30,14 +30,14 @@ dataset:
   name: elliptic_bitcoin
   source: "kaggle:ellipticco/elliptic-data-set"
   acquisition: manual_phase2
-  downloaded: false
+  downloaded: true
   license:
     name: "CC BY-NC-ND 4.0"
-    evidence: kaggle_public_api_metadata_2026-11-25
-    status: verified_pending_official_page_confirmation
+    evidence: kaggle_official_api_metadata_2026-11-26 (data/manifests/license_record.json)
+    status: confirmed_official_api
     redistribution_allowed: false
   expected: {nodes: 203769, edges: 234355, feature_columns: 166, time_steps: 49, licit: 42019, illicit: 4545, unknown: 157205, cross_time_edges: 0}
-  entity_identifiers_available: unknown_expected_false
+  entity_identifiers_available: verified_absent_phase2
 
 feature_sets:
   decision_ref: D-37
@@ -106,9 +106,9 @@ reliability_proxies:
   cosine_eps: 1.0e-8
 
 tx_feature_mapping:
-  status: provisional_unverified
+  status: verified
   source: "L09 companion repository README (Feature 1 = time step; Features 2-22 transaction-scoped)"
-  verify_in: phase2
+  verify_in: phase2  # verified in Phase 2 (docs/FEATURE_MAPPING.md, data/manifests/feature_mapping.json)
   published_numbering: feature_1_is_time_step
   published_feature_numbers: [2, 22]
   # assumed layout of elliptic_txs_features.csv (no header): col 0 = txId, col 1 = time step, col k = Feature k

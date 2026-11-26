@@ -1,0 +1,86 @@
+{
+  "acquisition_date": "2026-11-26",
+  "archive": {
+    "columns": null,
+    "delimiter": null,
+    "encoding": null,
+    "header": null,
+    "name": "elliptic-data-set_v1.zip",
+    "path": "data/raw/elliptic/archive/elliptic-data-set_v1.zip",
+    "rows": null,
+    "sha256": "70ed052c52002392720615a03261039b62d1ad594f6081ad021cb174a8ad5717",
+    "size_bytes": 153218318
+  },
+  "dataset_identifier": "ellipticco/elliptic-data-set",
+  "dataset_version": "1",
+  "download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/ellipticco/elliptic-data-set",
+  "environment_fingerprint": "cecf835b228dfa3bd82bd60a2b27e5d478e59aa625a22a826ef2f21a290d20cc",
+  "files": [
+    {
+      "columns": 167,
+      "delimiter": ",",
+      "encoding": "ascii",
+      "header": false,
+      "name": "elliptic_txs_features.csv",
+      "path": "data/raw/elliptic/elliptic_txs_features.csv",
+      "rows": 203769,
+      "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0",
+      "size_bytes": 689683771
+    },
+    {
+      "columns": 2,
+      "delimiter": ",",
+      "encoding": "ascii",
+      "header": true,
+      "name": "elliptic_txs_classes.csv",
+      "path": "data/raw/elliptic/elliptic_txs_classes.csv",
+      "rows": 203769,
+      "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493",
+      "size_bytes": 3305144
+    },
+    {
+      "columns": 2,
+      "delimiter": ",",
+      "encoding": "ascii",
+      "header": true,
+      "name": "elliptic_txs_edgelist.csv",
+      "path": "data/raw/elliptic/elliptic_txs_edgelist.csv",
+      "rows": 234355,
+      "sha256": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e",
+      "size_bytes": 4470584
+    }
+  ],
+  "git_commit": "c1ca471e2925695fe2879f01c7844b255f66f0f0",
+  "git_dirty": true,
+  "license_record": "data/manifests/license_record.json",
+  "license_record_sha256": "46732a4a93a5b77ea1019273883ea7b95c068b33ffd6d43c4a8b59db8341371b",
+  "manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
+  "parser_config": {
+    "classes": {
+      "dtype": "string",
+      "header": 0,
+      "keep_default_na": false,
+      "sep": ","
+    },
+    "edgelist": {
+      "header": 0,
+      "ids": "string->int64 (regex-checked)",
+      "sep": ","
+    },
+    "engine": "pandas C parser",
+    "features": {
+      "features": "float64",
+      "header": null,
+      "on_bad_lines": "error",
+      "sep": ",",
+      "skip_blank_lines": false,
+      "time_step": "string->int64",
+      "txid": "string->int64 (regex-checked)"
+    }
+  },
+  "schema_id": "dataset-manifest/v1",
+  "source_url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+  "validation_report": "data/manifests/validation_report.json",
+  "validation_report_sha256": "9018ca9aa7243d371b65d9e6f599eeb102ad0aae2722534116f3870705586197",
+  "validation_status": "PASSED"
+}

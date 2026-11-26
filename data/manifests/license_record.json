@@ -1,0 +1,47 @@
+{
+  "schema_id": "license-record/v1",
+  "dataset_name": "Elliptic Data Set (Bitcoin transaction graph)",
+  "dataset_provider": "Elliptic (Kaggle owner 'ellipticco'; creator Claudio Bellei)",
+  "official_source_url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+  "dataset_version": "1",
+  "license_identifier": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "license_evidence_type": ["kaggle_api_metadata"],
+  "evidence_retrieval_date": "2026-11-26",
+  "evidence_files": ["docs/evidence/kaggle_api_dataset_view_2026-11-26.json"],
+  "verification_status": "CONFIRMED_OFFICIAL_API",
+  "api_evidence": {
+    "api_source": "https://www.kaggle.com/api/v1/datasets/view/ellipticco/elliptic-data-set",
+    "dataset_identifier": "ellipticco/elliptic-data-set",
+    "retrieved_at": "2026-11-26T07:54:14Z",
+    "dataset_version": 1,
+    "dataset_owner": "Elliptic (ownerRef: ellipticco)",
+    "license_name_raw": "Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)",
+    "raw_metadata_file": "docs/evidence/kaggle_api_dataset_view_2026-11-26.json",
+    "raw_metadata_sha256": "d48cb8d17afb8c7cfbd26714ac2beb789ccf527995d561b438eb3d00c92212b0",
+    "authenticated_request": false,
+    "credentials_stored": false
+  },
+  "attribution_requirements": [
+    "Credit Elliptic as the dataset provider and link the official Kaggle page",
+    "Cite Weber et al. (2019), arXiv:1908.02591, which introduced the dataset",
+    "Name the licence (CC BY-NC-ND 4.0) and link the licence text"
+  ],
+  "redistribution_restrictions": [
+    "No redistribution of raw or processed data",
+    "No redistribution of modified versions (NoDerivatives)",
+    "Non-commercial use only"
+  ],
+  "derived_artifacts_policy": "Precautionary project policy (not a legal conclusion): perturbed graphs, split ID lists, predictions and checkpoints are not redistributed without explicit user approval.",
+  "reviewer_approval": {
+    "status": "APPROVED",
+    "reviewer_role": "project owner (Phase 2 instruction accepted verifiable official Kaggle API metadata as licence evidence)",
+    "decided_on": "2026-11-26"
+  },
+  "notes": [
+    "Re-verified in Phase 2 by an unauthenticated GET to the official Kaggle API at 2026-11-26T07:54:14Z. Two independent fields of the same response agree: licenseName = 'Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)', and the description's License section states 'Creative Commons Attribution-NonCommercial-NoDerivatives License 4.0 International'.",
+    "Same response: ref = ellipticco/elliptic-data-set, ownerRef = ellipticco, currentVersionNumber = 1, lastUpdated = 2019-07-31T11:26:42.37Z, totalBytes = 697459499.",
+    "No screenshot is on file, so CONFIRMED_OFFICIAL_PAGE is not used.",
+    "The raw response contains no credentials (unauthenticated request; screened for token/secret/signature fields)."
+  ]
+}

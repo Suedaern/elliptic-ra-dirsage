@@ -42,7 +42,7 @@ def test_usage_errors(capsys: pytest.CaptureFixture[str]) -> None:
     assert run(capsys, "config", "hash")[0] == EXIT_USAGE
 
 
-@pytest.mark.parametrize("cmd", ["data", "train", "optimize", "evaluate"])
+@pytest.mark.parametrize("cmd", ["train", "optimize", "evaluate"])
 def test_deferred_commands_do_nothing(capsys: pytest.CaptureFixture[str], cmd: str) -> None:
     code, out, err = run(capsys, cmd, "--anything")
     assert (

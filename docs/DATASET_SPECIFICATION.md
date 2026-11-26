@@ -43,7 +43,7 @@ metadata. The user's own confirmation from the rendered page is still to be reco
 - **Data licence ≠ code licence.** The repository's source code can carry its own licence (D-21, user decision, for
   example MIT). The data are never covered by that licence.
 
-## 3. Reference statistics (to verify)
+## 3. Reference statistics (verified in Phase 2: all match; DATASET_VALIDATION_REPORT)
 
 | Quantity | Expected |
 |---|---|
@@ -54,7 +54,7 @@ metadata. The user's own confirmation from the rendered page is still to be reco
 | Licit / illicit / unknown | 42,019 / 4,545 / 157,205 |
 | Cross-step edges | 0 (L01) |
 
-## 4. Expected file layout (to verify)
+## 4. File layout (verified in Phase 2: features without header, 167 columns; classes `txId,class`; edgelist `txId1,txId2`)
 
 | File | Expected |
 |---|---|
@@ -85,7 +85,7 @@ metadata. The user's own confirmation from the rendered page is still to be reco
   transaction-specific: Features 2–22. The indices are **provisional** and must be verified in Phase 2 against the
   real CSV schema and the paper's numbering. TX is not called leakage-free (M3 and M4 remain).
 
-  **Index correspondence (assumed; Phase 2 must confirm every row):**
+  **Index correspondence (verified structurally in Phase 2; FEATURE_MAPPING):**
 
   | Item | Published numbering (L09) | Zero-based CSV column (`elliptic_txs_features.csv`, no header) | Zero-based index after dropping txId | Zero-based index after dropping txId and time step |
   |---|---|---|---|---|
@@ -142,7 +142,7 @@ Optional sensitivity analysis: removing them (O-UNK).
   `data/manifests/license_record.template.json` (status API_METADATA_ONLY). Phase 2 refuses to download unless the
   record has the status CONFIRMED_OFFICIAL_PAGE and reviewer approval.
 
-## 9. Integrity checks (Phase 2 specification)
+## 9. Integrity checks (implemented and passed in Phase 2: DATASET_VALIDATION_REPORT)
 
 Unchanged from Phase 0:
 - SHA-256 of the raw files; ID uniqueness; feature–label alignment; missing edge endpoints; duplicate edges;

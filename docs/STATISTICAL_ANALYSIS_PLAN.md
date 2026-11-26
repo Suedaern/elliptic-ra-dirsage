@@ -147,6 +147,9 @@ are recorded per snapshot in the perturbation manifest (STRUCTURAL_ROBUSTNESS_PR
   "not estimable on the nominal grid". The realised-ratio RDA (trapezoid over the mean realised ratios, normalised by
   their range) is then given, clearly labelled as a sensitivity result.
 - The realised-ratio RDA is always reported next to the nominal one.
+- **Comparability (D-48):** a nominal-grid RDA and an achieved-rate RDA that use different corruption intervals or
+  different effective grids are **not compared directly**, neither across models nor across perturbation types. Compared
+  models are always evaluated on the **same perturbed graphs** (identical realisations, STRUCTURAL_ROBUSTNESS_PROTOCOL §4).
 - Failed conditions are never silently included. Attainability is checked on validation snapshots in the Phase 6 dry
   run. Any change of levels needs an ERRATA entry before Phase 9.
 
@@ -179,7 +182,7 @@ Descriptive extras: AP(ρ) curves with bands across realisations and seeds, P1 r
 
 - The p-value is twice the smaller bootstrap tail proportion.
 - Holm correction is applied over the **8** tests (Phase 1-R1; previously 7 on LOCAL/FULL). PF8 was added because
-  RQ3 now names the shuffled-proxy control explicitly (D-29, PROPOSED as part of D-37).
+  RQ3 now names the shuffled-proxy control explicitly (D-39, **approved by the user in Phase 2**).
 - Only these contrasts support confirmatory language.
 
 All PF statistics are single-model contrasts: the mean over the 5 seeds of the per-seed metric (§4, §5).

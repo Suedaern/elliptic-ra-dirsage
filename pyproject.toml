@@ -60,6 +60,7 @@ addopts = ["-ra", "--strict-markers", "--strict-config"]
 markers = [
     "gpu: requires a CUDA device (fails, not skips, when --require-gpu is given)",
     "slow: slower integration tests",
+    "realdata: needs the downloaded Elliptic files in data/raw/elliptic (skipped when absent)",
 ]
 filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
 
@@ -70,7 +71,6 @@ source = ["elliptic_gnn"]
 # Package boundaries for later phases contain no code yet; they are excluded so
 # that the coverage figure describes implemented Phase 1 infrastructure only.
 omit = [
-    "*/elliptic_gnn/data/*",
     "*/elliptic_gnn/graphs/*",
     "*/elliptic_gnn/models/*",
     "*/elliptic_gnn/training/*",
@@ -122,7 +122,7 @@ packages = ["elliptic_gnn"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["yaml", "yaml.*", "torch_geometric", "torch_geometric.*", "psutil", "psutil.*"]
+module = ["yaml", "yaml.*", "torch_geometric", "torch_geometric.*", "psutil", "psutil.*", "pandas", "pandas.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

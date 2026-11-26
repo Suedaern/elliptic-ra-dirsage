@@ -1,0 +1,430 @@
+{
+  "degree": {
+    "in": {
+      "max": 284.0,
+      "mean": 1.1510145672036105,
+      "median": 1.0,
+      "min": 0.0,
+      "p25": 0.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 9.0
+    },
+    "isolated_transactions": 0,
+    "no_in_edges": 34738,
+    "no_out_edges": 24018,
+    "out": {
+      "max": 472.0,
+      "mean": 1.1510145672036105,
+      "median": 1.0,
+      "min": 0.0,
+      "p25": 1.0,
+      "p75": 1.0,
+      "p90": 2.0,
+      "p99": 5.0
+    }
+  },
+  "feature_sets": {
+    "FULL": {
+      "constant_features": 0,
+      "dimensionality": 165,
+      "distinct_values_median": 10148.0,
+      "feature_mean_abs_max": 0.579125463790796,
+      "feature_sd_max": 1.216342897182911,
+      "feature_sd_min": 0.23715679298278933,
+      "inf": 0,
+      "nan": 0,
+      "near_constant_features_sd_lt_1e-6": 0
+    },
+    "LOCAL": {
+      "constant_features": 0,
+      "dimensionality": 93,
+      "distinct_values_median": 13793.0,
+      "feature_mean_abs_max": 0.33549225302384617,
+      "feature_sd_max": 1.216342897182911,
+      "feature_sd_min": 0.23715679298278933,
+      "inf": 0,
+      "nan": 0,
+      "near_constant_features_sd_lt_1e-6": 0
+    },
+    "TX": {
+      "constant_features": 0,
+      "dimensionality": 21,
+      "distinct_values_median": 15043.0,
+      "feature_mean_abs_max": 0.33549225302384617,
+      "feature_sd_max": 1.1473001642064569,
+      "feature_sd_min": 0.37039929768063645,
+      "inf": 0,
+      "nan": 0,
+      "near_constant_features_sd_lt_1e-6": 0
+    }
+  },
+  "m1_development_distribution": {
+    "abs_mean_max_over_features_2_166": 0.579125463790796,
+    "note": "means and SDs over development rows only; values near 0/1 are consistent with, not proof of, a dataset-wide z-score",
+    "sd_max_over_features_2_166": 1.2163473603597796,
+    "sd_min_over_features_2_166": 0.23715766319193438
+  },
+  "per_step": [
+    {
+      "edge_density": 0.00014760047752716693,
+      "edges": 9164,
+      "illicit": 17,
+      "illicit_share_of_labelled": 0.007918025151374011,
+      "licit": 2130,
+      "step": 1,
+      "transactions": 7880,
+      "unknown": 5733
+    },
+    {
+      "edge_density": 0.0002538826952469827,
+      "edges": 5241,
+      "illicit": 18,
+      "illicit_share_of_labelled": 0.01611459265890779,
+      "licit": 1099,
+      "step": 2,
+      "transactions": 4544,
+      "unknown": 3427
+    },
+    {
+      "edge_density": 0.00018972864423415198,
+      "edges": 8316,
+      "illicit": 11,
+      "illicit_share_of_labelled": 0.008600469116497263,
+      "licit": 1268,
+      "step": 3,
+      "transactions": 6621,
+      "unknown": 5342
+    },
+    {
+      "edge_density": 0.00025243363926973723,
+      "edges": 8180,
+      "illicit": 30,
+      "illicit_share_of_labelled": 0.020833333333333332,
+      "licit": 1410,
+      "step": 4,
+      "transactions": 5693,
+      "unknown": 4253
+    },
+    {
+      "edge_density": 0.00018634652033368366,
+      "edges": 8623,
+      "illicit": 8,
+      "illicit_share_of_labelled": 0.004250797024442083,
+      "licit": 1874,
+      "step": 5,
+      "transactions": 6803,
+      "unknown": 4921
+    },
+    {
+      "edge_density": 0.00027991287137848705,
+      "edges": 5242,
+      "illicit": 5,
+      "illicit_share_of_labelled": 0.010309278350515464,
+      "licit": 480,
+      "step": 6,
+      "transactions": 4328,
+      "unknown": 3843
+    },
+    {
+      "edge_density": 0.0001983197317660688,
+      "edges": 7253,
+      "illicit": 102,
+      "illicit_share_of_labelled": 0.08478802992518704,
+      "licit": 1101,
+      "step": 7,
+      "transactions": 6048,
+      "unknown": 4845
+    },
+    {
+      "edge_density": 0.0002611227411825507,
+      "edges": 5186,
+      "illicit": 67,
+      "illicit_share_of_labelled": 0.05751072961373391,
+      "licit": 1098,
+      "step": 8,
+      "transactions": 4457,
+      "unknown": 3292
+    },
+    {
+      "edge_density": 0.00023798818834847658,
+      "edges": 5939,
+      "illicit": 248,
+      "illicit_share_of_labelled": 0.31876606683804626,
+      "licit": 530,
+      "step": 9,
+      "transactions": 4996,
+      "unknown": 4218
+    },
+    {
+      "edge_density": 0.00018980766436629855,
+      "edges": 8588,
+      "illicit": 18,
+      "illicit_share_of_labelled": 0.018518518518518517,
+      "licit": 954,
+      "step": 10,
+      "transactions": 6727,
+      "unknown": 5755
+    },
+    {
+      "edge_density": 0.00025233967000734905,
+      "edges": 4656,
+      "illicit": 131,
+      "illicit_share_of_labelled": 0.1882183908045977,
+      "licit": 565,
+      "step": 11,
+      "transactions": 4296,
+      "unknown": 3600
+    },
+    {
+      "edge_density": 0.0005283940783570454,
+      "edges": 2213,
+      "illicit": 16,
+      "illicit_share_of_labelled": 0.03162055335968379,
+      "licit": 490,
+      "step": 12,
+      "transactions": 2047,
+      "unknown": 1541
+    },
+    {
+      "edge_density": 0.00023548344795771894,
+      "edges": 4827,
+      "illicit": 291,
+      "illicit_share_of_labelled": 0.35970333745364647,
+      "licit": 518,
+      "step": 13,
+      "transactions": 4528,
+      "unknown": 3719
+    },
+    {
+      "edge_density": 0.0005085083380195386,
+      "edges": 2078,
+      "illicit": 43,
+      "illicit_share_of_labelled": 0.10311750599520383,
+      "licit": 374,
+      "step": 14,
+      "transactions": 2022,
+      "unknown": 1605
+    },
+    {
+      "edge_density": 0.0002887749701971843,
+      "edges": 3823,
+      "illicit": 147,
+      "illicit_share_of_labelled": 0.23786407766990292,
+      "licit": 471,
+      "step": 15,
+      "transactions": 3639,
+      "unknown": 3021
+    },
+    {
+      "edge_density": 0.0003526360106921047,
+      "edges": 3120,
+      "illicit": 128,
+      "illicit_share_of_labelled": 0.24150943396226415,
+      "licit": 402,
+      "step": 16,
+      "transactions": 2975,
+      "unknown": 2445
+    },
+    {
+      "edge_density": 0.00031864259998393694,
+      "edges": 3650,
+      "illicit": 99,
+      "illicit_share_of_labelled": 0.1220715166461159,
+      "licit": 712,
+      "step": 17,
+      "transactions": 3385,
+      "unknown": 2574
+    },
+    {
+      "edge_density": 0.0005419463947112182,
+      "edges": 2115,
+      "illicit": 52,
+      "illicit_share_of_labelled": 0.13367609254498714,
+      "licit": 337,
+      "step": 18,
+      "transactions": 1976,
+      "unknown": 1587
+    },
+    {
+      "edge_density": 0.0003123237685874551,
+      "edges": 3838,
+      "illicit": 80,
+      "illicit_share_of_labelled": 0.10738255033557047,
+      "licit": 665,
+      "step": 19,
+      "transactions": 3506,
+      "unknown": 2761
+    },
+    {
+      "edge_density": 0.0002583061310630642,
+      "edges": 4755,
+      "illicit": 260,
+      "illicit_share_of_labelled": 0.28888888888888886,
+      "licit": 640,
+      "step": 20,
+      "transactions": 4291,
+      "unknown": 3391
+    },
+    {
+      "edge_density": 0.000316546988078196,
+      "edges": 3959,
+      "illicit": 100,
+      "illicit_share_of_labelled": 0.15600624024961,
+      "licit": 541,
+      "step": 21,
+      "transactions": 3537,
+      "unknown": 2896
+    },
+    {
+      "edge_density": 0.00020193852926677773,
+      "edges": 7014,
+      "illicit": 158,
+      "illicit_share_of_labelled": 0.08961996596710153,
+      "licit": 1605,
+      "step": 22,
+      "transactions": 5894,
+      "unknown": 4131
+    },
+    {
+      "edge_density": 0.00026431321808262207,
+      "edges": 4584,
+      "illicit": 53,
+      "illicit_share_of_labelled": 0.04465037910699242,
+      "licit": 1134,
+      "step": 23,
+      "transactions": 4165,
+      "unknown": 2978
+    },
+    {
+      "edge_density": 0.00024305241963332289,
+      "edges": 5124,
+      "illicit": 137,
+      "illicit_share_of_labelled": 0.1216696269982238,
+      "licit": 989,
+      "step": 24,
+      "transactions": 4592,
+      "unknown": 3466
+    },
+    {
+      "edge_density": 0.0004893239930183051,
+      "edges": 2619,
+      "illicit": 118,
+      "illicit_share_of_labelled": 0.19865319865319866,
+      "licit": 476,
+      "step": 25,
+      "transactions": 2314,
+      "unknown": 1720
+    },
+    {
+      "edge_density": 0.0004227561627318912,
+      "edges": 2690,
+      "illicit": 96,
+      "illicit_share_of_labelled": 0.18568665377176016,
+      "licit": 421,
+      "step": 26,
+      "transactions": 2523,
+      "unknown": 2006
+    },
+    {
+      "edge_density": 0.0009857937665424296,
+      "edges": 1168,
+      "illicit": 24,
+      "illicit_share_of_labelled": 0.11650485436893204,
+      "licit": 182,
+      "step": 27,
+      "transactions": 1089,
+      "unknown": 883
+    },
+    {
+      "edge_density": 0.0006287636097842502,
+      "edges": 1717,
+      "illicit": 85,
+      "illicit_share_of_labelled": 0.2992957746478873,
+      "licit": 199,
+      "step": 28,
+      "transactions": 1653,
+      "unknown": 1369
+    },
+    {
+      "edge_density": 0.00024853117038423544,
+      "edges": 4541,
+      "illicit": 329,
+      "illicit_share_of_labelled": 0.28023850085178875,
+      "licit": 845,
+      "step": 29,
+      "transactions": 4275,
+      "unknown": 3101
+    },
+    {
+      "edge_density": 0.000415557458729027,
+      "edges": 2561,
+      "illicit": 83,
+      "illicit_share_of_labelled": 0.15839694656488548,
+      "licit": 441,
+      "step": 30,
+      "transactions": 2483,
+      "unknown": 1959
+    },
+    {
+      "edge_density": 0.0003846328516066527,
+      "edges": 3049,
+      "illicit": 106,
+      "illicit_share_of_labelled": 0.14929577464788732,
+      "licit": 604,
+      "step": 31,
+      "transactions": 2816,
+      "unknown": 2106
+    },
+    {
+      "edge_density": 0.00024190199842705082,
+      "edges": 4952,
+      "illicit": 342,
+      "illicit_share_of_labelled": 0.2585034013605442,
+      "licit": 981,
+      "step": 32,
+      "transactions": 4525,
+      "unknown": 3202
+    },
+    {
+      "edge_density": 0.00033912136736636894,
+      "edges": 3366,
+      "illicit": 23,
+      "illicit_share_of_labelled": 0.05215419501133787,
+      "licit": 418,
+      "step": 33,
+      "transactions": 3151,
+      "unknown": 2710
+    },
+    {
+      "edge_density": 0.0004357601765055336,
+      "edges": 2692,
+      "illicit": 37,
+      "illicit_share_of_labelled": 0.07184466019417475,
+      "licit": 478,
+      "step": 34,
+      "transactions": 2486,
+      "unknown": 1971
+    }
+  ],
+  "ratios": {
+    "illicit_share_of_labelled": 0.11580919248009634,
+    "illicit_to_licit": 0.130977602905569,
+    "labelled_fraction": 0.21938135251165009,
+    "unlabelled_fraction": 0.7806186474883499
+  },
+  "schema_id": "development-eda/v1",
+  "scope": "development period only (time steps 1-34); no test-period statistics",
+  "steps": [
+    1,
+    34
+  ],
+  "totals": {
+    "edges_within_development": 156843,
+    "illicit": 3462,
+    "labelled": 29894,
+    "licit": 26432,
+    "transactions": 136265,
+    "unknown": 106371
+  }
+}

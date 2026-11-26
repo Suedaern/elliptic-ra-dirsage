@@ -4,8 +4,8 @@
 Classification: A Leakage-Conscious Evaluation of Structural Robustness
 **Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
-> **Status: PHASE 1-R1 (leakage-conscious protocol revision) complete.** Phase 2 is not authorised. It needs the user's
-> approval and the official licence screenshot.
+> **Status: PHASE 2 (dataset acquisition and validation) complete.** The licence was verified via the official Kaggle API,
+> the dataset was downloaded, validated (33/33) and mapped (TX verified). Phase 3 is not authorised yet.
 > No dataset has been downloaded, and no model has been implemented or trained. All protocols are drafts.
 
 ## What this project is
@@ -66,7 +66,8 @@ comes from PyPI at the versions in `requirements/lock-win-py312-cu124.txt`.
 | `elliptic-gnn ledger status` | experiment-ledger counts |
 | `elliptic-gnn artifacts verify <run_dir>` | manifest and SHA-256 integrity check |
 | `elliptic-gnn test-lock status` | locked-test guard state |
-| `data`, `train`, `optimize`, `evaluate` | **not implemented** in Phase 1: exit code 3, nothing is done |
+| `elliptic-gnn data status · download · validate · manifest [--verify] · feature-mapping · split-validate · eda` | Phase 2 dataset commands (licence gate first; integrity-only access audited) |
+| `train`, `optimize`, `evaluate` | **not implemented**: exit code 3, nothing is done |
 
 Exit codes: 0 success, 1 check failed, 2 usage error, 3 not implemented, 4 internal error.
 
@@ -102,7 +103,9 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/ENVIRONMENT_SETUP.md` · `docs/DEPENDENCY_MANAGEMENT.md` | Installation and dependency policy |
 | `docs/CONFIGURATION_SCHEMA.md` · `docs/EXPERIMENT_LEDGER.md` · `docs/ARTIFACT_MANAGEMENT.md` | Infrastructure specifications |
 | `docs/TEST_ACCESS_POLICY.md` · `docs/RESOURCE_PROFILING.md` | Locked-test guard; resource measurements |
-| `docs/LEAKAGE_PAPER_ASSESSMENT.md` | Full-text assessment of the L09 leakage paper |
+| `docs/LEAKAGE_PAPER_ASSESSMENT.md` | Full-text assessment of the L09 leakage paper (+ real-data checks) |
+| `docs/DATASET_ACQUISITION.md` · `docs/DATASET_VALIDATION_REPORT.md` | Licence gate, download, integrity validation |
+| `docs/FEATURE_MAPPING.md` · `docs/TEMPORAL_PARTITION_REPORT.md` · `docs/DEVELOPMENT_EDA_REPORT.md` | Feature sets, partitions, development-only EDA |
 | `docs/PROJECT_SCOPE.md` | Scope, contributions, optional and out-of-scope items |
 | `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the installed environment |
 | `docs/LITERATURE_REVIEW.md` | 44 sources with verification levels |
@@ -113,7 +116,7 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
 | `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` | Phase reports (Turkish) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` | Phase reports (Turkish) |
 
 ## Ground rules
 

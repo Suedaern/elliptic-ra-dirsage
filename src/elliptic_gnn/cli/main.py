@@ -38,7 +38,6 @@ DEFAULT_CONFIG = Path("configs/project.yaml")
 
 #: commands that exist in the plan but are deliberately not runnable in Phase 1
 DEFERRED = {
-    "data": "dataset download and validation (Phase 2; needs the licence record first)",
     "train": "model training (Phases 6-8; needs the frozen protocol)",
     "optimize": "hyperparameter optimisation (Phase 7; needs the frozen protocol)",
     "evaluate": "evaluation (Phases 7-9; test evaluation needs Phase 9 authorisation)",
@@ -275,6 +274,81 @@ def cmd_test_lock_status(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _pipeline(args: argparse.Namespace) -> Any:
+    from elliptic_gnn.data.pipeline import Phase2Pipeline
+
+    return Phase2Pipeline(_root(args))
+
+
+def cmd_data_status(args: argparse.Namespace) -> int:
+    st = _pipeline(args).status()
+    text = "\n".join(f"{k}: {v}" for k, v in st.items())
+    _emit(args, st, text)
+    return EXIT_OK
+
+
+def cmd_data_download(args: argparse.Namespace) -> int:
+    out = _pipeline(args).download()
+    _emit(args, out, f"downloaded and extracted; archive sha256 {out['archive_sha256']}")
+    return EXIT_OK
+
+
+def cmd_data_validate(args: argparse.Namespace) -> int:
+    rep = _pipeline(args).validate()
+    lines = [
+        f"{rep.status}: {len(rep.checks)} checks, {len(rep.failed())} failed (integrity-only access, audited)"
+    ]
+    lines += [f"  FAIL {c.name}: observed {c.observed}, expected {c.expected}" for c in rep.failed()]
+    _emit(args, rep.model_dump(mode="json"), "\n".join(lines))
+    return EXIT_OK if rep.status == "PASSED" else EXIT_FAILED
+
+
+def cmd_data_manifest(args: argparse.Namespace) -> int:
+    pipe = _pipeline(args)
+    if args.verify:
+        problems = pipe.verify_dataset_manifest()
+        _emit(
+            args,
+            {"ok": not problems, "problems": problems},
+            "OK: dataset manifest and files intact" if not problems else "FAILED:\n" + "\n".join(problems),
+        )
+        return EXIT_OK if not problems else EXIT_FAILED
+    m = pipe.build_manifest(rebuild=args.rebuild)
+    _emit(
+        args, {"manifest_sha256": m.manifest_sha256}, f"dataset manifest written (sha256 {m.manifest_sha256})"
+    )
+    return EXIT_OK
+
+
+def cmd_data_feature_mapping(args: argparse.Namespace) -> int:
+    fm = _pipeline(args).feature_mapping()
+    text = f"TX mapping: {fm.tx_mapping_status}\n" + "\n".join(
+        f"  {s.name}: {s.feature_count} features, {s.verification_status}, semantics {s.semantic_status}"
+        for s in fm.feature_sets
+    )
+    _emit(args, fm.model_dump(mode="json"), text)
+    return EXIT_OK if fm.tx_mapping_status != "FAILED" else EXIT_FAILED
+
+
+def cmd_data_split_validate(args: argparse.Namespace) -> int:
+    pm = _pipeline(args).split_validate()
+    text = "partitions OK\n" + "\n".join(
+        f"  {p.fold:5} {p.role:5} steps {p.steps.start}-{p.steps.end}: {p.n_transactions} transactions"
+        for p in pm.partitions
+    )
+    _emit(args, pm.model_dump(mode="json"), text)
+    return EXIT_OK
+
+
+def cmd_data_eda(args: argparse.Namespace) -> int:
+    out = _pipeline(args).eda()
+    t = out["totals"]
+    _emit(
+        args, out, f"development EDA (steps 1-34): {t['transactions']} transactions, {t['labelled']} labelled"
+    )
+    return EXIT_OK
+
+
 def _deferred(name: str) -> Callable[[argparse.Namespace], int]:
     def run(args: argparse.Namespace) -> int:
         print(f"NOT IMPLEMENTED: '{name}' belongs to {DEFERRED[name]}. Nothing was done.", file=sys.stderr)
@@ -344,8 +418,28 @@ def build_parser() -> argparse.ArgumentParser:
     json_flag(p)
     p.set_defaults(func=cmd_test_lock_status)
 
+    data = sub.add_parser("data", help="dataset acquisition and validation (Phase 2)").add_subparsers(
+        dest="data_cmd", required=True
+    )
+    for name, func, helptext in (
+        ("status", cmd_data_status, "licence gate, raw files and manifest state"),
+        ("download", cmd_data_download, "download from the official Kaggle endpoint (licence gate first)"),
+        ("validate", cmd_data_validate, "integrity validation (integrity-only access, audited)"),
+        ("feature-mapping", cmd_data_feature_mapping, "TX/LOCAL/FULL mapping manifest"),
+        ("split-validate", cmd_data_split_validate, "temporal partition manifest"),
+        ("eda", cmd_data_eda, "development-only EDA (steps 1-34)"),
+    ):
+        p = data.add_parser(name, help=helptext)
+        json_flag(p)
+        p.set_defaults(func=func)
+    p = data.add_parser("manifest", help="build or verify the dataset manifest")
+    p.add_argument("--verify", action="store_true", help="verify the manifest and file hashes")
+    p.add_argument("--rebuild", action="store_true", help="regenerate an existing manifest")
+    json_flag(p)
+    p.set_defaults(func=cmd_data_manifest)
+
     for name in DEFERRED:
-        p = sub.add_parser(name, help=f"not implemented in Phase 1: {DEFERRED[name]}")
+        p = sub.add_parser(name, help=f"not implemented: {DEFERRED[name]}")
         p.set_defaults(func=_deferred(name))
     return parser
 
