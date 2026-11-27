@@ -42,18 +42,25 @@ __all__ = [
 ]
 
 FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
-#: Authoritative freeze record: protocol v1.0.1, an implementation-only amendment (AMENDMENT_REQUEST_v1.0.1,
-#: approved, option A). The scientific protocol files are the v1.0.0 files, byte-identical; v1.0.1 adds the
-#: campaign execution infrastructure (new source fingerprint) and the amendment record. Earlier records are
-#: kept unchanged and their hashes are recorded under ``supersedes``.
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.1.json"
+#: Authoritative freeze record: protocol v1.0.2, an implementation and numerical-validation amendment
+#: (AMENDMENT_REQUEST_v1.0.2, conditionally approved, D-100). The scientific protocol files are the v1.0.0
+#: files, byte-identical. v1.0.1 added the campaign execution infrastructure; v1.0.2 changes the checkpoint
+#: round-trip
+#: acceptance criterion for CUDA message-passing models (1e-6 -> 1e-5, integrity checks unchanged or stricter)
+#: and adds artifact recovery, restricted continuation and cross-version provenance. Earlier records are kept
+#: unchanged and their hashes are recorded under ``supersedes``.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.2.json"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
     "protocol_freeze_v1.0.0_r2.json": "implementation amendment v1.0.1 (campaign execution infrastructure; "
     "ERRATA E-09, D-98); scientific content identical",
+    "protocol_freeze_v1.0.1.json": "implementation and numerical-validation amendment v1.0.2 (round-trip "
+    "acceptance for CUDA message-passing models, recovery, continuation, cross-version provenance; "
+    "ERRATA E-10, D-100); scientific content identical; the numerical acceptance criterion changed after "
+    "partial HPO execution",
 }
-PROTOCOL_VERSION = "1.0.1"
+PROTOCOL_VERSION = "1.0.2"
 #: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
 SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
 IMPLEMENTATION_FILES = (
@@ -63,6 +70,12 @@ IMPLEMENTATION_FILES = (
     "src/elliptic_gnn/infrastructure/ledger.py",
     "src/elliptic_gnn/config/freeze.py",
     "src/elliptic_gnn/cli/main.py",
+    "src/elliptic_gnn/experiments/numerical_validation.py",
+    "src/elliptic_gnn/experiments/hpo_continuation.py",
+    "src/elliptic_gnn/experiments/cross_version.py",
+    "src/elliptic_gnn/experiments/pilot_audit.py",
+    "src/elliptic_gnn/training/continuation_authorization.py",
+    "src/elliptic_gnn/training/freeze_sentinels.py",
 )
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -81,6 +94,7 @@ BOUND_FILES = {
     "perturbation_manifest": "artifacts/manifests/graphs/perturbation_manifest.json",
     "sp_permutation_manifest": "artifacts/manifests/graphs/sp_permutation_manifest.json",
     "implementation_amendment": "configs/protocols/amendment_v1.0.1.yaml",
+    "numerical_validation_amendment": "configs/protocols/amendment_v1.0.2.yaml",
 }
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
@@ -128,6 +142,7 @@ APPROVALS = (
     "D-96",
     "D-97",
     "D-98",
+    "D-100",
 )
 
 
@@ -179,7 +194,9 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "schema_id": "protocol-freeze/v1",
         "protocol_version": PROTOCOL_VERSION,
         "scientific_protocol_version": SCIENTIFIC_PROTOCOL_VERSION,
-        "amendment": "implementation-only (campaign execution infrastructure); scientific content unchanged",
+        "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; "
+        "v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version "
+        "provenance); scientific content unchanged; numerical acceptance criterion changed",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],

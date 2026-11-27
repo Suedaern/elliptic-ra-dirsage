@@ -134,8 +134,22 @@ def audit_pilot(root: Path) -> dict[str, Any]:
             },
         )
     checks.setdefault("ledger_artifact_refs", _check(True, "every artifact reference exists"))
+    # amendment v1.0.2: every attempt is classified by its authority, never by stage name alone. Pilot
+    # attempts
+    # are validated by the pilot checks above; an HPO attempt counts as authorised only when its campaign
+    # context names a sealed (possibly since revoked) campaign authority that covered the job when it started.
+    from elliptic_gnn.experiments.cross_version import classify_ledger_attempts
+
+    cls = classify_ledger_attempts(root)
+    counts = cls["counts"]
     checks["no_unauthorized_stages"] = _check(
-        stages["hpo"] == 0 and stages["dev"] == 0 and stages["test"] == 0, stages
+        counts["UNAUTHORIZED"] == 0
+        and counts["UNKNOWN"] == 0
+        and counts["PILOT"] == stages["pilot"]
+        and counts["AUTHORIZED_HPO"] == stages["hpo"]
+        and stages["dev"] == 0
+        and stages["test"] == 0,
+        {"stages": stages, "classification": counts, "problems": cls["problems"]},
     )
     ck_ok, pred_ok, res_ok, only_ok, auth_ok = [], [], [], [], []
     for number, (d, rr) in records.items():

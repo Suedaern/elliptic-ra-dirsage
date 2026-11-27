@@ -32,9 +32,11 @@ def test_injected_failures_and_timeouts(campaign_repo: Path, monkeypatch: pytest
         m.setitem(pr.PREFLIGHT_MIN, "ram_available_bytes", 1 << 60)
         code, out = cr.run_campaign_job(root, CAMPAIGN, by[("rf", "F1")])
         assert code == cr.EXIT_SYSTEMIC and out["status"] == "PREFLIGHT_FAILED"
+    differing_inputs = iter(("a" * 64, "b" * 64))
     injections: dict[tuple[str, str], tuple[str, Any]] = {
         ("xgb", "F1"): ("_actual_device", lambda model: "tpu"),
-        ("mlp", "F1"): ("ROUNDTRIP_ATOL", -1.0),
+        # v1.0.2: a round-trip integrity violation (inputs differ between the two inferences) stays systemic
+        ("mlp", "F1"): ("inputs_sha256", lambda snaps: next(differing_inputs)),
         ("sage", "F1"): ("_alignment", lambda pred, fold: {"rows": 1, "node_ids_equal": False}),
         ("dirsage", "F1"): ("_policy_folds", lambda root: {}),
     }
@@ -46,6 +48,18 @@ def test_injected_failures_and_timeouts(campaign_repo: Path, monkeypatch: pytest
         assert cr.run_campaign_job(root, CAMPAIGN, by[key])[1]["code"] == "NOT_RETRIED"
     st = cr.campaign_status(root, CAMPAIGN)
     assert st["counts"]["failed"] == 4 and st["counts"]["completed"] == 0
+    # v1.0.2: an isolated tolerance breach with every integrity check passing is job-level, never retried
+    import elliptic_gnn.experiments.numerical_validation as nv
+
+    with monkeypatch.context() as m:
+        m.setattr(nv, "tolerance_for", lambda model_id, device: (-1.0, "test-negative-tolerance"))
+        code, out = cr.run_campaign_job(root, CAMPAIGN, by[("dirsage_g", "F1")])
+    assert code == cr.EXIT_JOB_FAILURE and out["kind"] == "NUMERICAL_TOLERANCE", out
+    assert cr.run_campaign_job(root, CAMPAIGN, by[("dirsage_g", "F1")])[1]["code"] == "NOT_RETRIED"
+    fail = next((root / "artifacts/campaigns" / CAMPAIGN).glob("*dirsage_g_F1*/*/failure.json"))
+    rec = json.loads(fail.read_text(encoding="utf-8"))
+    assert rec["systemic"] is False and rec["numerical_diagnostics"]["decision"] == "NUMERICAL_TOLERANCE"
+    assert all(rec["numerical_diagnostics"]["integrity_checks"].values())
     sleeper = [sys.executable, "-c", "import time; time.sleep(30)"]
     res = cr.execute_campaign(
         root, CAMPAIGN, timeout_s=1.0, command=sleeper, progress_every=4, log=lambda m: None

@@ -373,6 +373,16 @@ class Ledger:
             row = self._fetch(attempt_id)
             self._event(attempt_id, row["status"], row["status"], {"campaign_context": context})
 
+    def record_recovery(self, attempt_id: str, record: dict[str, Any]) -> None:
+        """Append an artifact-recovery event (status unchanged) to an attempt (amendment v1.0.2).
+
+        The attempt's status (FAILED) and columns are never changed: a terminal attempt stays immutable and
+        the event is append-only.
+        """
+        with self._transaction():
+            row = self._fetch(attempt_id)
+            self._event(attempt_id, row["status"], row["status"], {"recovery_record": record})
+
     def _terminal_with_reason(self, attempt_id: str, target: RunStatus, reason: str) -> AttemptRecord:
         if not reason.strip():
             raise ValueError(f"{target.value} requires a reason")

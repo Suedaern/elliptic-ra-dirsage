@@ -1,5 +1,6 @@
-"""FAZ 6C freeze and authorisation sentinels F1-F12 (LEAKAGE_SENTINELS.md). Synthetic fixtures plus read-only
-checks of the frozen files; no real-data model, no authorisation is created on disk."""
+"""Freeze and authorisation sentinels F1-F20 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
+amendment v1.0.2 F17-F20 (continuation, recovery, replacement, numerical policy). Synthetic fixtures plus
+read-only checks of the frozen files; no real-data model, no authorisation is created on disk."""
 
 from __future__ import annotations
 
@@ -15,7 +16,12 @@ from elliptic_gnn.training.campaign_authorization import (
     seal_campaign,
 )
 
-__all__ = ["campaign_fixture", "run_freeze_sentinels"]
+__all__ = [
+    "campaign_fixture",
+    "continuation_fixture",
+    "fixture_continuation_context",
+    "run_freeze_sentinels",
+]
 
 NOW = datetime(2026, 11, 27, 12, 0, tzinfo=UTC)
 FIX = {
@@ -26,7 +32,14 @@ FIX = {
     "matrix": "1" * 64,
     "source": "2" * 64,
     "env": "3" * 64,
+    "compat": "4" * 64,
+    "candidates": "5" * 64,
+    "order": "6" * 64,
+    "parent": "7" * 64,
+    "parent_revoked": "8" * 64,
+    "parent_freeze": "9" * 63 + "a",
 }
+_REPLACEMENT_DEFAULT: Any = object()
 
 
 def campaign_fixture(job: Any, config_hash: str, **kw: Any) -> Any:
@@ -80,6 +93,102 @@ def fixture_campaign_context(**kw: Any) -> CampaignContext:
         "consumed_inference_evals": 0,
     }
     return CampaignContext(**{**base, **kw})
+
+
+def continuation_fixture(
+    jobs: list[Any],
+    *,
+    recovery_job: Any | None,
+    cfg_hash: str = "c" * 64,
+    replacement: Any = _REPLACEMENT_DEFAULT,
+    recovery_config_hash: str | None = None,
+    **kw: Any,
+) -> Any:
+    """Synthetic continuation fixture only (never written to disk, never used for real data)."""
+    from elliptic_gnn.training.continuation_authorization import seal_continuation
+
+    bound = list(jobs) + ([recovery_job] if recovery_job is not None else [])
+    recovery = (
+        {
+            "job_id": recovery_job.job_id,
+            "original_attempt_id": "orig-attempt",
+            "checkpoint_sha256": "e" * 64,
+            "predictions_sha256": "f" * 64,
+            "config_hash": recovery_config_hash or cfg_hash,
+            "original_failure_reason": "INTEGRITY_FAILURE: synthetic fixture",
+        }
+        if recovery_job is not None
+        else None
+    )
+    if replacement is _REPLACEMENT_DEFAULT:
+        replacement = (
+            {
+                "job_id": recovery_job.job_id,
+                "original_attempt_id": "orig-attempt",
+                "condition": "SYNTHETIC TEST FIXTURE - only after a non-systemic recovery failure",
+            }
+            if recovery_job is not None
+            else None
+        )
+    fields = {
+        "continuation_id": "SYNTH-CONTINUATION",
+        "parent_campaign_id": "SYNTH-CAMPAIGN",
+        "approved_phase": "FAZ_7A",
+        "scope": "hpo",
+        "parent_authorization_sha256": FIX["parent"],
+        "parent_revoked_authorization_sha256": FIX["parent_revoked"],
+        "parent_protocol_freeze_sha256": FIX["parent_freeze"],
+        "protocol_freeze_sha256": FIX["protocol"],
+        "compatibility_record_sha256": FIX["compat"],
+        "plan_sha256": FIX["plan"],
+        "matrix_sha256": FIX["matrix"],
+        "candidates_sha256": FIX["candidates"],
+        "execution_order_sha256": FIX["order"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "dataset_manifest_sha256": FIX["dataset"],
+        "graph_artifact_root": "artifacts/graphs/synthetic",
+        "graph_index_sha256": FIX["index"],
+        "allowed_job_ids": [j.job_id for j in jobs],
+        "job_config_hashes": {j.job_id: cfg_hash for j in bound},
+        "job_devices": {j.job_id: j.device for j in bound},
+        "job_models": {j.job_id: j.model_id for j in bound},
+        "job_folds": {j.job_id: j.fold for j in bound},
+        "job_feature_sets": {j.job_id: j.feature_set for j in bound},
+        "job_seeds": {j.job_id: j.seed for j in bound},
+        "recovery": recovery,
+        "replacement": replacement,
+        "max_training_runs": len(jobs) + (1 if replacement else 0),
+        "issued_at": NOW - timedelta(hours=1),
+        "expires_at": NOW + timedelta(days=1),
+        "approved_by_user": True,
+        "approval_statement": "SYNTHETIC TEST FIXTURE - not a user approval",
+        "approval_reference": "SYNTHETIC TEST FIXTURE",
+        **kw,
+    }
+    return seal_continuation(fields)
+
+
+def fixture_continuation_context(**kw: Any) -> Any:
+    from elliptic_gnn.training.continuation_authorization import ContinuationContext
+
+    base = {
+        "protocol_freeze_sha256": FIX["protocol"],
+        "compatibility_record_sha256": FIX["compat"],
+        "plan_sha256": FIX["plan"],
+        "matrix_sha256": FIX["matrix"],
+        "candidates_sha256": FIX["candidates"],
+        "execution_order_sha256": FIX["order"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "dataset_manifest_sha256": FIX["dataset"],
+        "graph_artifact_root": "artifacts/graphs/synthetic",
+        "graph_index_sha256": FIX["index"],
+        "parent_issued_sha256": FIX["parent"],
+        "parent_current_sha256": FIX["parent_revoked"],
+        "parent_revoked": True,
+    }
+    return ContinuationContext(**{**base, **kw})
 
 
 def _code(fn: Any) -> str:
@@ -265,7 +374,84 @@ def run_freeze_sentinels(root: Path) -> dict[str, dict[str, Any]]:
         _code(lambda: guard(a=rebound).authorize_job(job, cfg_hash)) == "JOB_BINDING",
         "a job whose model/fold/feature set/seed differs from its authorised binding is refused",
     )
+    res.update(_continuation_sentinels(hpo_jobs))
     return res
+
+
+def _continuation_sentinels(hpo_jobs: list[Any]) -> dict[str, dict[str, Any]]:
+    """F17-F20 (amendment v1.0.2): continuation, recovery, replacement and the numerical policy."""
+    from elliptic_gnn.experiments.numerical_validation import decide, tolerance_for
+    from elliptic_gnn.training.continuation_authorization import ContinuationGuard
+
+    new, failed, other = hpo_jobs[:3]
+    cfg = "c" * 64
+    cont = continuation_fixture([new], recovery_job=failed)
+
+    def g(**ctx: Any) -> ContinuationGuard:
+        return ContinuationGuard(cont, fixture_continuation_context(**ctx), clock=lambda: NOW)
+
+    orig = {failed.job_id: (("orig-attempt", "FAILED"),)}
+    done = {new.job_id: (("a", "COMPLETED"),)}
+    f17 = (
+        _code(lambda: g().authorize_train(new, cfg)),
+        _code(lambda: g(job_attempts=done).authorize_train(new, cfg)),
+        _code(lambda: g(job_attempts=orig).authorize_train(failed, cfg)),
+        _code(lambda: g().authorize_train(other, cfg)),
+        _code(lambda: g(parent_revoked=False).authorize_train(new, cfg)),
+    )
+    states = (
+        (None, 0),
+        ("RECOVERED_VALIDATED", 0),
+        ("RECOVERY_SYSTEMIC_FAILURE", 0),
+        ("RECOVERY_FAILED", 0),
+        ("RECOVERY_FAILED", 1),
+    )
+    f18 = tuple(
+        _code(
+            lambda st=st, n=n: g(
+                job_attempts=orig, recovery_status=st, replacement_attempts=n
+            ).authorize_replacement(failed, cfg)
+        )
+        for st, n in states
+    )
+    f19 = (
+        _code(lambda: g(job_attempts=orig).authorize_recovery(failed, cfg)),
+        _code(
+            lambda: g(job_attempts=orig, recovery_status="RECOVERY_FAILED").authorize_recovery(failed, cfg)
+        ),
+        _code(lambda: g(job_attempts=orig).authorize_recovery(new, cfg)),
+    )
+    scoped = (
+        tolerance_for("ra_dirsage", "cuda")[0] == 1e-5
+        and tolerance_for("sage", "cuda")[0] == 1e-5
+        and tolerance_for("mlp", "cuda")[0] == 1e-6
+        and tolerance_for("ra_dirsage", "cpu")[0] == 1e-6
+        and tolerance_for("rf", "cpu")[0] == tolerance_for("xgb", "cpu")[0] == 1e-6
+    )
+    classes = (
+        decide({"parameters_and_buffers_identical": False}, 0.0, 1e-5),
+        decide({"parameters_and_buffers_identical": True}, 2e-6, 1e-5),
+        decide({"parameters_and_buffers_identical": True}, 2e-5, 1e-5),
+    )
+    want18 = ("RECOVERY_PENDING", "RECOVERY_SUCCEEDED", "RECOVERY_SYSTEMIC", "ALLOWED", "REPLACEMENT_LIMIT")
+    return {
+        "F17_continuation_never_attempted_only": _r(
+            f17 == ("ALLOWED", "DUPLICATE", "JOB", "JOB", "PARENT_NOT_REVOKED"),
+            f"never-attempted allowed; completed / failed / other jobs refused; parent must be revoked {f17}",
+        ),
+        "F18_single_replacement_after_nonsystemic_recovery_failure": _r(
+            f18 == want18, f"replacement only after RECOVERY_FAILED and at most once {f18}"
+        ),
+        "F19_single_recovery_assessment": _r(
+            f19 == ("ALLOWED", "DUPLICATE_RECOVERY", "RECOVERY_SCOPE"),
+            f"one recovery of the bound FAILED attempt only {f19}",
+        ),
+        "F20_numerical_policy_scoped": _r(
+            scoped and classes == ("SYSTEMIC", "PASS", "NUMERICAL_TOLERANCE"),
+            "1e-5 only for CUDA message-passing models, 1e-6 elsewhere; integrity failure systemic at zero "
+            f"difference {classes}",
+        ),
+    }
 
 
 def matrix_freeze_check(root: Path) -> tuple[bool, str]:

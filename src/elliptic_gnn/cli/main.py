@@ -908,6 +908,183 @@ def cmd_research_campaign_close(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_research_numerical_assess(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.numerical_validation import synthetic_assessment
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rep = synthetic_assessment(out / "checkpoints", epochs=args.epochs, repeats=args.repeats)
+    (out / "numerical_validation_synthetic.json").write_text(
+        json.dumps(canonicalize(rep), indent=1, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    lines = [
+        f"evidence supports the v1.0.2 policy: {rep['evidence_supports_policy']}",
+        f"natural variability max |diff| {rep['natural_variability_max_abs']:.3e}; "
+        f"strict paths {rep['strict_paths_natural_max_abs']:.3e}; "
+        f"injected cases as expected: {rep['all_injected_cases_classified_as_expected']}",
+    ]
+    for k, r in rep["results"].items():
+        lines.append(
+            f"  {k:16} {r['policy']:26} repeat {r['repeated_inference_without_reload_max_abs']:.2e} "
+            f"reload {r['reload_inference_max_abs']:.2e} cpu-roundtrip {r['cpu_roundtrip_max_abs_logit']:.2e}"
+        )
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["evidence_supports_policy"] else EXIT_FAILED
+
+
+def cmd_research_compatibility_build(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.cross_version import write_compatibility_record
+
+    path = write_compatibility_record(_root(args))
+    body = json.loads(path.read_text(encoding="utf-8"))
+    _emit(args, body, f"compatibility record written: {path.name} (sha256 {body['record_sha256'][:12]})")
+    return EXIT_OK
+
+
+def cmd_research_compatibility_verify(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.cross_version import verify_compatibility
+
+    rep = verify_compatibility(_root(args))
+    _emit(args, rep, f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep}")
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_continuation_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import (
+        create_continuation_authorization,
+        load_continuation,
+    )
+
+    root = _root(args)
+    path = create_continuation_authorization(
+        root,
+        args.parent,
+        args.continuation,
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        recovery_job_id=args.recovery_job,
+        allow_replacement=not args.no_replacement,
+        valid_hours=args.valid_hours,
+    )
+    auth = load_continuation(root, args.continuation)
+    assert auth is not None
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"continuation authorisation written: {path.relative_to(root).as_posix()} "
+        f"(sha256 {auth.authorization_sha256[:12]}, {len(auth.allowed_job_ids)} never-attempted jobs, "
+        f"recovery {auth.recovery.job_id if auth.recovery else None}, "
+        f"max training runs {auth.max_training_runs})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_continuation_dry_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import continuation_dry_run
+
+    rep = continuation_dry_run(_root(args), args.continuation)
+    _emit(
+        args,
+        rep,
+        f"continuation dry run: {rep['decisions']}; other jobs refused "
+        f"{rep['other_jobs_refused']}/{rep['other_jobs']}; nothing executed",
+    )
+    return EXIT_OK
+
+
+def cmd_research_campaign_recover(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import assess_recovery
+
+    code, body = assess_recovery(_root(args), args.continuation)
+    summary = {
+        k: body.get(k) for k in ("status", "code", "reason", "job_id", "original_attempt_id", "record_sha256")
+    }
+    if "validation" in body:
+        v = body["validation"]
+        summary["max_abs_diff_any_comparison"] = v.get("max_abs_diff_any_comparison")
+        summary["tolerance"] = v.get("tolerance")
+        summary["reason"] = v.get("reason")
+    _emit(args, body, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_continuation_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import execute_continuation
+
+    res = execute_continuation(_root(args), args.continuation, timeout_s=args.timeout)
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    bad = ("FAILED_SYSTEMIC", "FAILED_TIMEOUT", "REVIEW_REQUIRED")
+    return EXIT_FAILED if any(r.get("status") in bad for r in res) else EXIT_OK
+
+
+def cmd_research_continuation_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import run_continuation_job
+
+    code, summary = run_continuation_job(
+        _root(args), args.continuation, args.job, replacement=args.replacement
+    )
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_continuation_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import continuation_status
+
+    rep = continuation_status(_root(args), args.continuation)
+    _emit(
+        args,
+        rep,
+        f"{args.continuation}: completed {rep['completed']}/{rep['allowed_jobs']}; training runs "
+        f"{rep['consumed_training_runs']}/{rep['max_training_runs']}; recovery {rep['recovery_status']}; "
+        f"replacement attempts {rep['replacement_attempts']}; revoked {rep['revoked']}",
+    )
+    return EXIT_OK
+
+
+def cmd_research_continuation_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_continuation import close_continuation
+
+    auth = close_continuation(_root(args), args.continuation)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"continuation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_historical_inventory(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.cross_version import historical_inventory
+
+    root = _root(args)
+    inv = historical_inventory(root)
+    if args.compare:
+        old = json.loads(Path(args.compare).read_text(encoding="utf-8"))
+        changed = sorted(
+            k for k in set(old["files"]) | set(inv["files"]) if old["files"].get(k) != inv["files"].get(k)
+        )
+        removed = sorted(set(old["files"]) - set(inv["files"]))
+        ledger_ok = all(inv["ledger"]["attempts"].get(a) == s for a, s in old["ledger"]["attempts"].items())
+        rep: dict[str, Any] = {
+            "unchanged": not [c for c in changed if c in old["files"]] and ledger_ok,
+            "modified_or_removed": [c for c in changed if c in old["files"]],
+            "removed": removed,
+            "added": sorted(set(inv["files"]) - set(old["files"])),
+            "historical_ledger_attempts_unchanged": ledger_ok,
+        }
+        _emit(
+            args,
+            rep,
+            f"historical artifacts unchanged: {rep['unchanged']}; modified {rep['modified_or_removed'][:5]}; "
+            f"added {len(rep['added'])}; ledger attempts unchanged {ledger_ok}",
+        )
+        return EXIT_OK if rep["unchanged"] else EXIT_FAILED
+    if args.out:
+        Path(args.out).write_text(json.dumps(inv, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    _emit(args, inv, f"{len(inv['files'])} files; {len(inv['ledger']['attempts'])} ledger attempts")
+    return EXIT_OK
+
+
 def cmd_research_hpo_candidates(args: argparse.Namespace) -> int:
     """Final HPO candidate lists (FAZ 6C); --write creates the frozen YAML once (never overwritten)."""
     import yaml
@@ -1435,11 +1612,85 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason", required=True)
     json_flag(p)
     p.set_defaults(func=cmd_research_campaign_close)
+    p = rs.add_parser(
+        "numerical-assess", help="synthetic checkpoint round-trip numerical assessment (v1.0.2)"
+    )
+    p.add_argument("--out", required=True)
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--repeats", type=int, default=10)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_numerical_assess)
+    p = rs.add_parser("compatibility-build", help="write the v1.0.1/v1.0.2 compatibility record (once)")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_compatibility_build)
+    p = rs.add_parser(
+        "compatibility-verify", help="recompute and verify the cross-version compatibility record"
+    )
+    json_flag(p)
+    p.set_defaults(func=cmd_research_compatibility_verify)
+
+    def continuation_arg(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--continuation", required=True, help="continuation ID, e.g. FAZ7A-HPO-R2")
+
+    p = rs.add_parser("continuation-authorize", help="write a sealed campaign-continuation/v1 file (once)")
+    continuation_arg(p)
+    p.add_argument("--parent", required=True, help="revoked parent campaign, e.g. FAZ7A-HPO")
+    p.add_argument("--recovery-job", help="job ID of the single FAILED attempt to assess for recovery")
+    p.add_argument("--no-replacement", action="store_true", help="authorise no conditional replacement")
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_continuation_authorize)
+    for name, fn, hlp in (
+        (
+            "continuation-dry-run",
+            cmd_research_continuation_dry_run,
+            "guard decisions of a continuation; executes nothing",
+        ),
+        (
+            "campaign-recover",
+            cmd_research_campaign_recover,
+            "the single authorised artifact-recovery assessment",
+        ),
+        (
+            "continuation-status",
+            cmd_research_continuation_status,
+            "continuation jobs, attempts and recovery state",
+        ),
+        (
+            "continuation-close",
+            cmd_research_continuation_close,
+            "close and revoke a continuation authorisation",
+        ),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        continuation_arg(p)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("continuation-execute", help="replacement (if permitted) then never-attempted jobs")
+    continuation_arg(p)
+    p.add_argument("--timeout", type=float, default=7200.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_continuation_execute)
+    p = rs.add_parser("continuation-run", help="execute one continuation job (used by continuation-execute)")
+    continuation_arg(p)
+    p.add_argument("--job", required=True)
+    p.add_argument("--replacement", action="store_true")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_continuation_run)
+    p = rs.add_parser(
+        "historical-inventory", help="hash inventory of historical artifacts and ledger attempts"
+    )
+    p.add_argument("--out")
+    p.add_argument("--compare")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_historical_inventory)
     p = rs.add_parser("hpo-candidates", help="final HPO candidate lists (FAZ 6C)")
     p.add_argument("--write", action="store_true", help="create the frozen candidate file (once)")
     json_flag(p)
     p.set_defaults(func=cmd_research_hpo_candidates)
-    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F12")
+    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F20")
     json_flag(p)
     p.set_defaults(func=cmd_research_freeze_validate)
     p = rs.add_parser("freeze-build", help="write the protocol freeze manifest (once; grants no execution)")

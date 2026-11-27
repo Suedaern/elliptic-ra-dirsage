@@ -117,3 +117,14 @@ Together with S1–S12, M1–M13, A1–A12 and R1–R14 there are **64 sentinels
 | F16 | A job whose model, fold, feature set or seed differs from its authorised binding is refused (JOB_BINDING) |
 
 Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F13 there are **67 sentinels**.
+
+## Amendment v1.0.2 continuation and numerical-policy sentinels F17–F20 (`research freeze-validate`)
+
+| ID | Check |
+|---|---|
+| F17 | A continuation authorises only never-attempted jobs: a completed job is refused (DUPLICATE), a failed or other job is refused (JOB), and the parent authorisation must be revoked (PARENT_NOT_REVOKED) |
+| F18 | The single replacement runs only after a non-systemic recovery failure: refused while recovery is pending, after a successful recovery, after a systemic finding, and after its one use (REPLACEMENT_LIMIT) |
+| F19 | The recovery assessment runs once, only on the bound FAILED attempt (DUPLICATE_RECOVERY, RECOVERY_SCOPE) |
+| F20 | The 1e-5 tolerance applies only to CUDA message-passing models (1e-6 for RF, XGBoost, the MLP and CPU paths); an integrity failure is systemic even with zero prediction difference |
+
+Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F16 there are **71 sentinels**.

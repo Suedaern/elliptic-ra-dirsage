@@ -26,7 +26,7 @@ def test_hpo_candidates_and_freeze_validate(capsys: pytest.CaptureFixture[str]) 
     assert code == EXIT_FAILED  # the frozen file exists and is never overwritten
     code, out = run(capsys, "research", "freeze-validate", "--json")
     res = json.loads(out)
-    assert code == EXIT_OK and len(res) == 16 and all(v["passed"] for v in res.values())
+    assert code == EXIT_OK and len(res) == 20 and all(v["passed"] for v in res.values())
 
 
 def test_hpo_candidates_without_frozen_file(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:

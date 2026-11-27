@@ -1,0 +1,929 @@
+{
+ "all_injected_cases_classified_as_expected": true,
+ "device": "NVIDIA GeForce GTX 1650",
+ "epochs": 20,
+ "evidence_supports_policy": true,
+ "label": "SYNTHETIC GRAPHS ONLY - numerical validation assessment (amendment v1.0.2)",
+ "natural_variability_max_abs": 6.812836528258259e-08,
+ "repeats": 10,
+ "results": {
+  "dirsage/h128": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 1.3639599233880578e-08,
+     "0.999": 2.7222977939778202e-08,
+     "1.0": 4.724753055462827e-08
+    },
+    "max_abs_diff": 4.724753055462827e-08,
+    "mean_abs_diff": 2.819848090452002e-10,
+    "pooled_ap_difference": 8.224360303898948e-09,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 454
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 8.983690080732742e-08,
+   "hidden_dim": 128,
+   "model_id": "dirsage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 5.536321162624702e-08,
+   "reload_vs_reload_max_abs": 5.536321162624702e-08,
+   "repeated_inference_without_reload_max_abs": 5.536321162624702e-08,
+   "tolerance": 1e-05
+  },
+  "dirsage/h64": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 1.3919351408153698e-08,
+     "0.999": 2.711411360906136e-08,
+     "1.0": 4.371320921903177e-08
+    },
+    "max_abs_diff": 4.371320921903177e-08,
+    "mean_abs_diff": 2.8752228275856496e-10,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 494
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 5.970094935081605e-08,
+   "hidden_dim": 64,
+   "model_id": "dirsage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 4.7300390548787874e-08,
+   "reload_vs_reload_max_abs": 4.7300390548787874e-08,
+   "repeated_inference_without_reload_max_abs": 4.8228885940471145e-08,
+   "tolerance": 1e-05
+  },
+  "dirsage_g/h128": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 0.0,
+     "0.999": 1.3972458890620938e-08,
+     "1.0": 2.811606136798872e-08
+    },
+    "max_abs_diff": 2.811606136798872e-08,
+    "mean_abs_diff": 6.195643935391626e-11,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 214
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 6.794914653163175e-08,
+   "hidden_dim": 128,
+   "model_id": "dirsage_g",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 3.917059682168045e-08,
+   "reload_vs_reload_max_abs": 5.209837761199765e-08,
+   "repeated_inference_without_reload_max_abs": 4.0779091103892995e-08,
+   "tolerance": 1e-05
+  },
+  "dirsage_g/h64": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 0.0,
+     "0.999": 7.3050007772801355e-09,
+     "1.0": 2.8741414137556376e-08
+    },
+    "max_abs_diff": 2.8741414137556376e-08,
+    "mean_abs_diff": 3.484507028750361e-11,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 223
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 5.6330603626086884e-08,
+   "hidden_dim": 64,
+   "model_id": "dirsage_g",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 2.8741414137556376e-08,
+   "reload_vs_reload_max_abs": 2.8741414137556376e-08,
+   "repeated_inference_without_reload_max_abs": 2.8741414137556376e-08,
+   "tolerance": 1e-05
+  },
+  "mlp/h128": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 0.0,
+     "0.999": 0.0,
+     "1.0": 0.0
+    },
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 0
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 6.688860931802765e-08,
+   "hidden_dim": 128,
+   "model_id": "mlp",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "strict-1e-6",
+   "reload_inference_max_abs": 0.0,
+   "reload_vs_reload_max_abs": 0.0,
+   "repeated_inference_without_reload_max_abs": 0.0,
+   "tolerance": 1e-06
+  },
+  "mlp/h64": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 0.0,
+     "0.999": 0.0,
+     "1.0": 0.0
+    },
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 0
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 3.5634080686186564e-08,
+   "hidden_dim": 64,
+   "model_id": "mlp",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "strict-1e-6",
+   "reload_inference_max_abs": 0.0,
+   "reload_vs_reload_max_abs": 0.0,
+   "repeated_inference_without_reload_max_abs": 0.0,
+   "tolerance": 1e-06
+  },
+  "ra_dirsage/h128": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 0.0,
+     "0.999": 1.3988985202106896e-08,
+     "1.0": 4.759245797458789e-08
+    },
+    "max_abs_diff": 4.759245797458789e-08,
+    "mean_abs_diff": 4.428635350337921e-11,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 100
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 1.1571069591376215e-07,
+   "hidden_dim": 128,
+   "model_id": "ra_dirsage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 4.759245797458789e-08,
+   "reload_vs_reload_max_abs": 4.759245797458789e-08,
+   "repeated_inference_without_reload_max_abs": 4.849785562033304e-08,
+   "tolerance": 1e-05
+  },
+  "ra_dirsage/h64": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 9.31199155562723e-10,
+     "0.999": 7.270959819005719e-09,
+     "1.0": 1.4589586871949223e-08
+    },
+    "max_abs_diff": 1.4589586871949223e-08,
+    "mean_abs_diff": 3.4251897149580506e-11,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 0,
+     "rows_with_rank_change": 0,
+     "spearman": 0.9999999999999999,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 279
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 4.334543413087033e-08,
+   "hidden_dim": 64,
+   "model_id": "ra_dirsage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 1.4669838011016623e-08,
+   "reload_vs_reload_max_abs": 1.4669838011016623e-08,
+   "repeated_inference_without_reload_max_abs": 1.4669838011016623e-08,
+   "tolerance": 1e-05
+  },
+  "sage/h128": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 1.4087706748100448e-08,
+     "0.999": 2.8275089730828284e-08,
+     "1.0": 6.043788314258336e-08
+    },
+    "max_abs_diff": 6.043788314258336e-08,
+    "mean_abs_diff": 2.9392729547140773e-10,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 1,
+     "rows_with_rank_change": 2,
+     "spearman": 0.9999999999991319,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 447
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 9.2341880808533e-08,
+   "hidden_dim": 128,
+   "model_id": "sage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 6.503166205540367e-08,
+   "reload_vs_reload_max_abs": 6.503166205540367e-08,
+   "repeated_inference_without_reload_max_abs": 6.812836528258259e-08,
+   "tolerance": 1e-05
+  },
+  "sage/h64": {
+   "baseline_decision": "PASS",
+   "baseline_diagnostics": {
+    "abs_diff_quantiles": {
+     "0.5": 0.0,
+     "0.9": 0.0,
+     "0.99": 1.4140591645395159e-08,
+     "0.999": 2.6946362514934653e-08,
+     "1.0": 5.3317276094144717e-08
+    },
+    "max_abs_diff": 5.3317276094144717e-08,
+    "mean_abs_diff": 4.755028949453751e-10,
+    "pooled_ap_difference": 0.0,
+    "ranking": {
+     "max_rank_shift": 1,
+     "rows_with_rank_change": 4,
+     "spearman": 0.9999999999982638,
+     "top_k": 4724,
+     "top_k_labelled_overlap": 1.0
+    },
+    "rows_differing": 1108
+   },
+   "cases": {
+    "corrupted_buffers": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_checkpoint_file": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "corrupted_parameters": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "difference_above_1e-5": {
+     "as_expected": true,
+     "expected": "NUMERICAL_TOLERANCE",
+     "observed": "NUMERICAL_TOLERANCE"
+    },
+    "difference_below_1e-6": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "difference_between_1e-6_and_1e-5": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "exact_equality": {
+     "as_expected": true,
+     "expected": "PASS",
+     "observed": "PASS"
+    },
+    "incorrect_node_alignment": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "non_finite_predictions": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_configuration": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    },
+    "wrong_graph_input": {
+     "as_expected": true,
+     "expected": "SYSTEMIC",
+     "observed": "SYSTEMIC"
+    }
+   },
+   "cpu_repeat_max_abs_logit": 0.0,
+   "cpu_roundtrip_max_abs_logit": 0.0,
+   "cpu_vs_cuda_max_abs_probability": 7.164096865741598e-08,
+   "hidden_dim": 64,
+   "model_id": "sage",
+   "parameters_and_buffers_identical_after_reload": true,
+   "policy": "cuda-message-passing-1e-5",
+   "reload_inference_max_abs": 5.3317276094144717e-08,
+   "reload_vs_reload_max_abs": 4.789397711757459e-08,
+   "repeated_inference_without_reload_max_abs": 5.3317276094144717e-08,
+   "tolerance": 1e-05
+  }
+ },
+ "size": {
+  "dim": 21,
+  "n_train": 28,
+  "n_val": 6,
+  "nodes": 4000
+ },
+ "strict_paths_natural_max_abs": 0.0,
+ "torch": "2.6.0+cu124"
+}

@@ -18,6 +18,7 @@ from elliptic_gnn.experiments.campaign_runner import (
     LEDGER_FILE,
     CampaignJobSpec,
     _authorized_specs,
+    attempt_dir,
     campaign_context,
     campaign_dir,
     campaign_hashes,
@@ -207,12 +208,23 @@ def _verified_record(root: Path, run_dir: Path) -> tuple[dict[str, Any] | None, 
 
 
 def aggregate(root: Path, campaign_id: str) -> dict[str, Any]:
-    """Per (model, candidate, fold): ledger status, verified pooled AP, parameter count and learning rate."""
+    """Per (model, candidate, fold): one logical result, verified pooled AP, parameter count and learning
+    rate.
+
+    Amendment v1.0.2: a logical job contributes through exactly one source: its single COMPLETED original
+    attempt, its single authorised replacement attempt, or a validated recovery record of its FAILED attempt.
+    Every completed record must pass cross-version provenance (sealed authority, allowlist, bound freeze,
+    source and environment, started before revocation). Anything else is INTEGRITY_FAILED or keeps its
+    ledger status; historical attempts are never relabelled.
+    """
+    from elliptic_gnn.experiments.cross_version import job_provenance, load_authorities
+    from elliptic_gnn.experiments.hpo_continuation import validated_recovery
     from elliptic_gnn.experiments.hpo_selection import CandidateResult
 
     root = Path(root).resolve()
     _, specs = _authorized_specs(root, campaign_id)
     h = campaign_hashes(root)
+    authorities = load_authorities(root)
     rows: list[CandidateResult] = []
     jobs: dict[str, dict[str, Any]] = {}
     with Ledger(root / LEDGER_FILE) as ledger:
@@ -220,19 +232,48 @@ def aggregate(root: Path, campaign_id: str) -> dict[str, Any]:
             atts = ledger.attempts(run_identity(s, h).run_key())
             status = atts[-1].status.value if atts else "NOT_ATTEMPTED"
             ap = n_params = lr = None
-            rec = None
-            reason = None
-            if atts and atts[-1].status == RunStatus.COMPLETED:
-                run_dir = campaign_dir(root, campaign_id) / s.slug / atts[-1].attempt_id
+            rec: dict[str, Any] | None = None
+            reason = source = used = run_rel = None
+            used_no = None
+            completed = [a for a in atts if a.status == RunStatus.COMPLETED]
+            recovery, recovery_reason = (None, None)
+            if any(a.status == RunStatus.FAILED for a in atts):
+                recovery, recovery_reason = validated_recovery(root, campaign_id, s)
+            if len(completed) > 1:
+                status, reason = "INTEGRITY_FAILED", "more than one completed attempt for one logical job"
+            elif completed:
+                a = completed[0]
+                run_dir = attempt_dir(root, campaign_id, s, a)
                 rec, reason = _verified_record(root, run_dir)
                 if reason is None and rec is not None:
-                    ap = rec["metrics"]["pooled_ap"]
+                    ctx = rec["header"]["context"]
+                    ok, why, _ = job_provenance(authorities, ctx, a.start_time or a.planned_at, a.attempt_no)
+                    if a.attempt_no > 1 and not (ctx.get("attempt_kind") == "replacement" and a.retry_of):
+                        ok, why = False, [*why, "a later attempt that is not an authorised replacement"]
+                    if recovery is not None:
+                        ok, why = False, [*why, "both a recovered and a replacement result"]
+                    if not ok:
+                        reason = "provenance: " + "; ".join(why)
+                if reason is None and rec is not None:
+                    status, ap = "COMPLETED", rec["metrics"]["pooled_ap"]
+                    source = "original" if a.attempt_no == 1 else "replacement"
+                    used, used_no = a.attempt_id, a.attempt_no
+                    run_rel = run_dir.relative_to(root).as_posix()
                 else:
                     status = "INTEGRITY_FAILED"
+            elif recovery is not None:
+                status, source = "COMPLETED", "recovered"
+                ap = recovery["validation"]["metrics_from_canonical_predictions"]["pooled_ap"]
+                used, used_no = recovery["original_attempt_id"], 1
+            elif recovery_reason:
+                reason = recovery_reason
             cfg = s.config
             if hasattr(cfg, "training"):
                 lr = float(cfg.training.lr)
-                n_params = int(rec["complexity"]["total"]) if rec else None
+                if rec is not None and status == "COMPLETED":
+                    n_params = int(rec["complexity"]["total"])
+                elif recovery is not None and source == "recovered":
+                    n_params = int(recovery["validation"]["complexity"]["total"])
             elif s.job.model_id == "xgb":
                 lr = float(cfg.learning_rate)
             rows.append(
@@ -247,7 +288,11 @@ def aggregate(root: Path, campaign_id: str) -> dict[str, Any]:
                 "pooled_ap": ap,
                 "reason": reason,
                 "config_hash": s.config_hash,
-                "attempt_id": atts[-1].attempt_id if atts else None,
+                "attempt_id": used or (atts[-1].attempt_id if atts else None),
+                "attempt_no": used_no,
+                "result_source": source,
+                "run_dir": run_rel,
+                "historical_attempts": [x.status.value for x in atts],
             }
     return {"rows": rows, "jobs": jobs, "specs": specs, "hashes": h}
 
@@ -258,6 +303,8 @@ def write_selection_manifest(root: Path, campaign_id: str) -> tuple[Path, dict[s
 
     from elliptic_gnn.config.freeze import BOUND_FILES
     from elliptic_gnn.config.hashing import config_hash
+    from elliptic_gnn.experiments.cross_version import compatibility_sha256
+    from elliptic_gnn.experiments.hpo_continuation import continuations_for
     from elliptic_gnn.experiments.hpo_selection import select_configuration
     from elliptic_gnn.infrastructure.atomic import atomic_write_json
 
@@ -295,9 +342,17 @@ def write_selection_manifest(root: Path, campaign_id: str) -> tuple[Path, dict[s
                 "f3_checkpoint": {
                     "job_id": f3.job.job_id,
                     "attempt_id": agg["jobs"][f3.job.job_id]["attempt_id"],
+                    "attempt_no": agg["jobs"][f3.job.job_id]["attempt_no"],
+                    "run_dir": agg["jobs"][f3.job.job_id]["run_dir"],
+                    "result_source": agg["jobs"][f3.job.job_id]["result_source"],
                 },
             }
         by_model[model] = entry
+    conts = continuations_for(root, campaign_id)
+    sources: dict[str, int] = {}
+    for j in agg["jobs"].values():
+        key = str(j["result_source"] or j["status"])
+        sources[key] = sources.get(key, 0) + 1
     body = {
         "schema_id": "hpo-selection/v1",
         "campaign_id": campaign_id,
@@ -305,6 +360,20 @@ def write_selection_manifest(root: Path, campaign_id: str) -> tuple[Path, dict[s
         "grants_execution_authorization": False,
         "freeze_record_sha256": agg["hashes"]["protocol_freeze_sha256"],
         "campaign_authorization_sha256": auth.authorization_sha256,
+        "continuation_authorizations": [
+            {
+                "continuation_id": c.continuation_id,
+                "issued_sha256": c.issued_hash(),
+                "current_sha256": c.authorization_sha256,
+                "revoked": c.revoked,
+            }
+            for c in conts
+        ],
+        "compatibility_record_sha256": compatibility_sha256(root) if conts else None,
+        "logical_result_sources": sources,
+        "exactly_one_result_per_logical_job": all(
+            len([a for a in j["historical_attempts"] if a == "COMPLETED"]) <= 1 for j in agg["jobs"].values()
+        ),
         "selection_policy_sha256": config_hash(pol["hpo_selection"]),
         "selection_rule": "equal-weight mean of the three fold-level pooled validation APs; all folds "
         "COMPLETED "
@@ -322,6 +391,13 @@ def write_selection_manifest(root: Path, campaign_id: str) -> tuple[Path, dict[s
 # ---------------------------------------------------------------- reuse audit
 def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
     """Seven planned F3 seed-42 checkpoint reuses: ELIGIBLE or INELIGIBLE with reasons (no training)."""
+    from elliptic_gnn.experiments.cross_version import (
+        COMPATIBILITY_RECORD,
+        job_provenance,
+        load_authorities,
+        verify_compatibility,
+    )
+    from elliptic_gnn.experiments.hpo_continuation import continuations_for
     from elliptic_gnn.experiments.plan import load_plan, reuse_allowed
     from elliptic_gnn.models.baselines import make_baseline
     from elliptic_gnn.models.gnn.networks import count_parameters
@@ -334,6 +410,13 @@ def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
     auth = load_campaign_authorization(root, campaign_id)
     assert auth is not None
     h = campaign_hashes(root)
+    authorities = load_authorities(root)
+    accepted_freezes = {h["protocol_freeze_sha256"]}
+    if continuations_for(root, campaign_id):
+        comp = verify_compatibility(root)
+        if comp["passed"]:  # the v1.0.1 record is accepted only through a verified compatibility record
+            stored = json.loads((root / COMPATIBILITY_RECORD).read_text(encoding="utf-8"))
+            accepted_freezes.add(stored["from_version"]["manifest_sha256"])
     plan = load_plan(root)
     reuse_jobs = {j.model_id: j for j in plan.jobs if j.operation == "reuse_checkpoint"}
     _, specs = _authorized_specs(root, campaign_id)
@@ -349,7 +432,9 @@ def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
         f3 = m["f3_checkpoint"]
         f3_spec = spec_by.get((model, m["selected_candidate"], "F3"))
         run_dir = (
-            campaign_dir(root, campaign_id) / f3_spec.slug / f3["attempt_id"]
+            root / f3["run_dir"]
+            if f3.get("run_dir")
+            else campaign_dir(root, campaign_id) / f3_spec.slug / f3["attempt_id"]
             if f3_spec is not None and f3["attempt_id"]
             else None
         )
@@ -384,13 +469,15 @@ def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
             if not reuse_allowed(src, tgt):
                 reasons.append("provenance differs from the final checkpoint identity")
             ctx = rec["header"]["context"]
-            if (ctx["source_fingerprint"], ctx["environment_fingerprint"]) != (
-                auth.source_fingerprint,
-                auth.environment_fingerprint,
-            ):
-                reasons.append("source or environment fingerprint differs from the authorised campaign")
-            if ctx["freeze_record_sha256"] != h["protocol_freeze_sha256"]:
-                reasons.append("freeze record differs")
+            ok, pwhy, _ = job_provenance(
+                authorities, ctx, rec["header"]["start_time"], int(f3.get("attempt_no") or 1)
+            )
+            if not ok:
+                reasons.append("original authorisation provenance: " + "; ".join(pwhy))
+            if ctx["freeze_record_sha256"] not in accepted_freezes:
+                reasons.append(
+                    "freeze record is neither the current one nor a verified compatible predecessor"
+                )
             if not all(v for k, v in rec["prediction_alignment"].items() if k != "rows"):
                 reasons.append("prediction alignment failed")
             if model not in ("rf", "xgb"):
@@ -436,11 +523,26 @@ def _config_from(rec: dict[str, Any]) -> Any:
 
 # ---------------------------------------------------------------- audit
 def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
+    """Authorisation(s), ledger, provenance of every attempt, artifacts, freeze, compatibility, test lock.
+
+    Without a continuation the campaign authorisation must be bound to the current freeze record and source
+    (amendment v1.0.1). With a continuation (amendment v1.0.2) the parent must be revoked and bound to the
+    compatible predecessor freeze record, every continuation bound to the current one, and every ledger
+    attempt of the campaign backed by the authority that was valid when it started.
+    """
     from elliptic_gnn.config.freeze import verify_freeze_manifest
     from elliptic_gnn.config.loader import load_research_config
     from elliptic_gnn.config.schema import Stage
+    from elliptic_gnn.experiments.cross_version import (
+        COMPATIBILITY_RECORD,
+        job_provenance,
+        load_authorities,
+        verify_compatibility,
+    )
+    from elliptic_gnn.experiments.hpo_continuation import continuations_for
     from elliptic_gnn.infrastructure.paths import audit_log_path
     from elliptic_gnn.infrastructure.test_access import TestAccessGuard
+    from elliptic_gnn.training.campaign_authorization import seal_campaign
 
     root = Path(root).resolve()
     checks: dict[str, dict[str, Any]] = {}
@@ -449,40 +551,97 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
     if auth is None:
         checks["authorization"] = {"passed": False, "detail": "missing"}
         return {"passed": False, "checks": checks}
-    bound = (
-        auth.schema_id == "campaign-authorization/v2"
-        and auth.body_hash() == auth.authorization_sha256
-        and auth.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
-        and auth.plan_sha256 == h["plan_sha256"]
-        and auth.matrix_sha256 == h["matrix_sha256"]
-        and auth.source_fingerprint == h["source_fingerprint"]
-    )
-    checks["authorization"] = {
-        "passed": bound,
-        "detail": {"revoked": auth.revoked, "closed_at": str(auth.closed_at)},
-    }
+    conts = continuations_for(root, campaign_id)
+    sealed = auth.schema_id == "campaign-authorization/v2" and auth.body_hash() == auth.authorization_sha256
+    same_plan = auth.plan_sha256 == h["plan_sha256"] and auth.matrix_sha256 == h["matrix_sha256"]
+    if not conts:
+        bound = (
+            sealed
+            and same_plan
+            and auth.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
+            and auth.source_fingerprint == h["source_fingerprint"]
+        )
+        detail: dict[str, Any] = {"revoked": auth.revoked, "closed_at": str(auth.closed_at)}
+    else:
+        comp = verify_compatibility(root)
+        checks["compatibility"] = {"passed": comp["passed"], "detail": comp}
+        prev = (
+            json.loads((root / COMPATIBILITY_RECORD).read_text(encoding="utf-8"))["from_version"][
+                "manifest_sha256"
+            ]
+            if (root / COMPATIBILITY_RECORD).is_file()
+            else None
+        )
+        issued = seal_campaign(auth.model_dump(mode="python") | {"revoked": False, "closed_at": None})
+        parent_ok = sealed and same_plan and auth.revoked and auth.protocol_freeze_sha256 == prev
+        cont_ok = [
+            c.body_hash() == c.authorization_sha256
+            and c.parent_authorization_sha256 == issued.authorization_sha256
+            and c.parent_revoked_authorization_sha256 == auth.authorization_sha256
+            and c.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
+            and c.source_fingerprint == h["source_fingerprint"]
+            and (c.plan_sha256, c.matrix_sha256) == (h["plan_sha256"], h["matrix_sha256"])
+            for c in conts
+        ]
+        bound = parent_ok and all(cont_ok)
+        detail = {
+            "parent_revoked": auth.revoked,
+            "parent_closed_at": str(auth.closed_at),
+            "parent_bound_to_predecessor_freeze": auth.protocol_freeze_sha256 == prev,
+            "continuations": {
+                c.continuation_id: {"bound": ok, "revoked": c.revoked}
+                for c, ok in zip(conts, cont_ok, strict=True)
+            },
+        }
+    checks["authorization"] = {"passed": bound, "detail": detail}
     _, specs = _authorized_specs(root, campaign_id)
+    replacement_jobs = {c.replacement.job_id for c in conts if c.replacement is not None}
+    authorities = load_authorities(root)
     with Ledger(root / LEDGER_FILE) as ledger:
         try:
             ctx = campaign_context(root, ledger, specs, h)
-            per_job = [len(ledger.attempts(run_identity(s, h).run_key())) for s in specs]
+            per_job = {s.job.job_id: ledger.attempts(run_identity(s, h).run_key()) for s in specs}
             open_ = sum(a.status in (RunStatus.PLANNED, RunStatus.RUNNING) for a in ledger.attempts())
             stages: dict[str, int] = {}
             for a in ledger.attempts():
                 stages[a.identity.stage.value] = stages.get(a.identity.stage.value, 0) + 1
-            ok = (
-                max(per_job, default=0) <= 1
-                and open_ == 0
-                and ctx.consumed_training_runs <= auth.max_training_runs
-            )
+            limit = auth.max_training_runs + len(replacement_jobs)
+            attempts_ok = all(len(v) <= (2 if j in replacement_jobs else 1) for j, v in per_job.items())
+            completed_ok = all(sum(a.status == RunStatus.COMPLETED for a in v) <= 1 for v in per_job.values())
+            ok = attempts_ok and completed_ok and open_ == 0 and ctx.consumed_training_runs <= limit
             checks["ledger"] = {
                 "passed": ok,
                 "detail": {
                     "attempted": len(ctx.attempted_job_ids),
                     "completed": len(ctx.completed_job_ids),
+                    "attempts": ctx.consumed_training_runs,
+                    "attempt_limit": limit,
                     "open": open_,
                     "stages": stages,
                 },
+            }
+            unbacked: list[str] = []
+            for jid, atts in per_job.items():
+                for a in atts:
+                    ev = next(
+                        (
+                            e["detail"]["campaign_context"]
+                            for e in ledger.events(a.attempt_id)
+                            if "campaign_context" in e["detail"]
+                        ),
+                        None,
+                    )
+                    good = (
+                        ev is not None
+                        and job_provenance(authorities, ev, a.start_time or a.planned_at, a.attempt_no)[0]
+                    )
+                    if not good:
+                        unbacked.append(f"{jid}:{a.attempt_id}")
+            checks["attempt_provenance"] = {
+                "passed": not unbacked,
+                "detail": f"{sum(len(v) for v in per_job.values()) - len(unbacked)} backed by a valid "
+                "authority; "
+                f"unbacked {unbacked[:5]}",
             }
             checks["no_unauthorized_stages"] = {
                 "passed": stages.get(Stage.DEV.value, 0) == 0 and stages.get(Stage.TEST.value, 0) == 0,
@@ -492,7 +651,7 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
             checks["ledger"] = {"passed": False, "detail": str(exc)}
     agg = aggregate(root, campaign_id)
     bad = [j for j, v in agg["jobs"].items() if v["status"] == "INTEGRITY_FAILED"]
-    checks["artifacts"] = {"passed": not bad, "detail": f"{len(bad)} integrity failures"}
+    checks["artifacts"] = {"passed": not bad, "detail": f"{len(bad)} integrity failures {bad[:3]}"}
     v = verify_freeze_manifest(root)
     checks["freeze_record"] = {"passed": v["passed"], "detail": v["mismatches"]}
     cfg = load_research_config(root / "configs" / "project.yaml")

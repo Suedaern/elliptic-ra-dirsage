@@ -1,0 +1,85 @@
+# Protocol amendment v1.0.2 (implementation and numerical validation). Bound by
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.2.json. Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.2
+supersedes_freeze_record: protocol_freeze_v1.0.1.json
+scientific_protocol_version: 1.0.0
+type: implementation_and_numerical_validation
+request: docs/AMENDMENT_REQUEST_v1.0.2.md
+approval:
+  decision: D-100
+  statement: "FAZ 7A-R2 instruction (2026-11-27): AMENDMENT_REQUEST_v1.0.2 conditionally approved: numerical validation remediation, pilot audit correction, regression and artifact isolation corrections, scientific equivalence verification, protocol v1.0.2 freeze, restricted J125 artifact recovery, conditional single J125 replacement if recovery is impossible, J126-J132, final HPO aggregation, selection and reuse audit"
+reason: "ERRATA E-10: a CUDA inference round trip of a bitwise-identical checkpoint differed by 1.70e-6 (J125), above the 1e-6 tolerance that classified the breach as systemic and stopped FAZ 7A; the FAZ 6B pilot-audit stage check counted authorised HPO attempts as unauthorised"
+numerical_validation_policy:
+  scope: checkpoint round trip after training (save, reload, predict the validation split again)
+  integrity_requirements_systemic_when_violated:
+    - identical model architecture (state-dict keys, shapes and network class)
+    - identical configuration (configuration hash of the trained and reloaded model equals the authorised hash)
+    - identical checkpoint parameters and buffers (bitwise; state-dict SHA-256)
+    - valid checkpoint hash
+    - evaluation mode for both inferences
+    - correct device and identical dtypes
+    - identical graph and feature inputs (hash of the exact split inputs)
+    - prediction alignment (snapshot, transaction and label arrays equal)
+    - finite predictions and the probability range
+  tolerances:
+    cuda_message_passing_models: {models: [sage, dirsage, dirsage_g, ra_dirsage, ri_dirsage_g, sp_dirsage, dirsage_uniform], device: cuda, max_abs_prediction_difference: 1.0e-5}
+    every_other_path: {models: [rf, xgb, mlp, "any model on cpu"], max_abs_prediction_difference: 1.0e-6}
+  no_global_relaxation: true
+  failure_classification:
+    job_level: "an isolated tolerance breach while every integrity requirement holds (NUMERICAL_TOLERANCE, exit 10); recorded with diagnostics; never retried automatically"
+    systemic: [checkpoint hash mismatch, parameter or buffer mismatch, invalid model configuration, graph or feature integrity mismatch, prediction alignment failure, authorization violation, source or environment fingerprint mismatch, leakage violation, ledger inconsistency]
+    repeated_numerical_failures: "a campaign stops for review at the second numerical failure (MAX_NUMERICAL_FAILURES = 2)"
+  diagnostics: [max_abs_difference, mean_abs_difference, difference_quantiles, pooled_ap_difference, ranking_changes, threshold_crossings, confusion_matrix_differences]
+  canonical_prediction: "the first inference, saved before the reload, is always the scored prediction; prediction vectors are never chosen by AP"
+  deterministic_cuda_mode: "not activated (D-91 unchanged)"
+recovery_policy:
+  scope: "one artifact-recovery assessment of one historical FAILED attempt, explicitly bound by a continuation authorisation"
+  historical_attempt: "remains FAILED and immutable; recovery writes a separate write-once record and an append-only ledger event"
+  outcomes:
+    RECOVERED_VALIDATED: "the original saved predictions become the canonical HPO result of the job; no retraining"
+    RECOVERY_FAILED: "incomplete artifacts or a tolerance breach with every integrity requirement holding; one replacement attempt becomes possible"
+    RECOVERY_SYSTEMIC_FAILURE: "stop; no replacement"
+  not_a_training_fit: true
+  one_logical_result_per_job: true
+replacement_policy:
+  max_attempts: 1
+  condition: "only after RECOVERY_FAILED; same model, configuration, fold, feature set, seed, device policy, training and early-stopping policy; unique attempt and directory; ledger retry_of links the original attempt"
+  selection_between_attempts_by_ap: forbidden
+continuation_authorization_policy:
+  schema: campaign-continuation/v1
+  parent: "must be revoked; bound by its issued and revoked hashes"
+  allowlist: "never-attempted jobs only; completed and attempted jobs refused"
+  binds: [new freeze record, parent freeze record, compatibility record, plan, matrix, candidate lists, execution order, source and environment fingerprints, dataset and graph hashes, per-job configuration, device, model, fold, feature set and seed, recovery and replacement specifications, training-run limit, expiry, approval reference]
+cross_version_compatibility_policy:
+  record: artifacts/manifests/protocol_freeze/compatibility_v1.0.1_v1.0.2.json
+  requirement: "scientific equivalence of the two freeze records and byte-identical scientific-semantics sources (models, training loop, adapter, graph and feature processing, dataset and splits, seeds, metrics, thresholds, selection rule, candidates, plan, checkpoints, policies) between the v1.0.1 freeze commit and v1.0.2"
+  historical_provenance: "the 124 completed jobs keep their v1.0.1 source fingerprints and authorisation references; they are accepted through the revoked parent authorisation as issued (started before revocation) and the compatibility record"
+  disclosure: "the numerical acceptance criterion changed after 125 of 132 HPO attempts; the versions are scientifically equivalent, not identical"
+added:
+  - src/elliptic_gnn/experiments/numerical_validation.py
+  - src/elliptic_gnn/experiments/hpo_continuation.py
+  - src/elliptic_gnn/experiments/cross_version.py
+  - src/elliptic_gnn/training/continuation_authorization.py
+changed:
+  - "src/elliptic_gnn/experiments/campaign_runner.py: round-trip validation through numerical_validation; NUMERICAL_TOLERANCE job-level class; shared job executor and process launcher; review stop at repeated numerical failures"
+  - "src/elliptic_gnn/experiments/hpo_campaign.py: cross-version provenance in aggregation, selection manifest, reuse audit and campaign audit; recovered and replacement results (exactly one per logical job)"
+  - "src/elliptic_gnn/experiments/pilot_audit.py: no_unauthorized_stages classifies every ledger attempt by its authority (not by stage name)"
+  - "src/elliptic_gnn/infrastructure/ledger.py: append-only recovery event (record_recovery)"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.2 record (supersedes v1.0.1)"
+  - "src/elliptic_gnn/cli/main.py: numerical-assess, compatibility-build/verify, continuation-*, campaign-recover, historical-inventory"
+  - "src/elliptic_gnn/training/freeze_sentinels.py: continuation fixtures; sentinels F17-F20"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6 and PF1-PF8
+  - model architectures and parameter counts (src/elliptic_gnn/models untouched)
+  - training objective, optimiser, training loop and early stopping
+  - TX/LOCAL/FULL feature policy, dataset, temporal splits and graph artifacts
+  - HPO candidate lists (44 candidates), training limits, seed policy and selection rule
+  - AP computation, threshold, final-checkpoint, determinism, robustness and E2-TOPO policies
+  - Method D and claim boundaries
+  - experiment matrix (265 logical training runs; HPO 132)
+budget:
+  planned_logical_hpo_jobs: 132
+  planned_logical_research_training_jobs: 265
+  max_actual_hpo_training_attempts: 133
+  max_actual_research_training_attempts: 266

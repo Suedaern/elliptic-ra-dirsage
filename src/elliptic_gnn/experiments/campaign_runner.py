@@ -39,11 +39,16 @@ import yaml
 
 from elliptic_gnn.config.schema import Stage
 from elliptic_gnn.errors import IntegrityError
+from elliptic_gnn.experiments.numerical_validation import (
+    MAX_NUMERICAL_FAILURES,
+    NumericalToleranceError,
+    inputs_sha256,
+    roundtrip_validation,
+)
 from elliptic_gnn.experiments.pilot_runner import (
     EXIT_COMPLETED,
     EXIT_JOB_FAILURE,
     EXIT_SYSTEMIC,
-    ROUNDTRIP_ATOL,
     TARGET_FPR,
     TimedSource,
     _alignment,
@@ -69,13 +74,16 @@ __all__ = [
     "CAMPAIGNS_ROOT",
     "SPEC_BUILDERS",
     "CampaignJobSpec",
+    "attempt_dir",
     "authorization_path",
     "campaign_context",
     "campaign_hashes",
     "campaign_status",
     "close_campaign_authorization",
     "create_campaign_authorization",
+    "execute_authorized_job",
     "execute_campaign",
+    "launch_job_process",
     "load_campaign_authorization",
     "load_specs",
     "run_campaign_job",
@@ -489,6 +497,7 @@ def train_job_body(
     actual = _actual_device(model)
     if actual != spec.job.device:
         raise IntegrityError(f"{spec.job.job_id}: requested {spec.job.device}, ran on {actual} (no fallback)")
+    inputs_first = inputs_sha256(fold.split("val"))
     with ResourceMonitor(device=mon_device, sample_interval_s=0.02) as pmon:
         val = model.predict(fold, "val")
     t0 = time.perf_counter()
@@ -541,24 +550,23 @@ def train_job_body(
         },
     )
     val2 = reloaded.predict(fold, "val")
-    max_diff = float(np.max(np.abs(val2.scores - val.scores)))
-    params_equal = (
-        state_sha256(reloaded.net.state_dict()) == state_sha256(model.net.state_dict()) if neural else None
+    # amendment v1.0.2: integrity violations stay systemic (IntegrityError); an isolated tolerance breach with
+    # every integrity check passing is job-level (NumericalToleranceError); `val` stays the canonical
+    # prediction
+    roundtrip = roundtrip_validation(
+        job_id=spec.job.job_id,
+        model=model,
+        reloaded=reloaded,
+        expected_config_hash=spec.config_hash,
+        checkpoint_file=run_dir / ck["artifact_file"],
+        checkpoint_sha256=ck["artifact_sha256"],
+        device=spec.job.device,
+        first=val,
+        second=val2,
+        first_inputs_sha256=inputs_first,
+        second_inputs_sha256=inputs_sha256(fold.split("val")),
+        thresholds=thr.as_dict(),
     )
-    roundtrip: dict[str, Any] = {
-        "max_abs_score_diff": float(np.max(np.abs(val2.scores - val.scores))),
-        "tolerance": ROUNDTRIP_ATOL,
-        "parameters_bitwise_equal": (
-            state_sha256(reloaded.net.state_dict()) == state_sha256(model.net.state_dict())
-            if neural
-            else None
-        ),
-        "alignment_equal": bool(
-            np.array_equal(val2.node_ids, val.node_ids) and np.array_equal(val2.steps, val.steps)
-        ),
-    }
-    if max_diff > ROUNDTRIP_ATOL or params_equal is False:
-        raise IntegrityError(f"{spec.job.job_id}: checkpoint round trip outside tolerance {roundtrip}")
     alignment = _alignment(val, fold)
     if not all(v for k, v in alignment.items() if k != "rows"):
         raise IntegrityError(f"{spec.job.job_id}: prediction alignment failed {alignment}")
@@ -671,6 +679,135 @@ def train_job_body(
 
 
 # ---------------------------------------------------------------- one job (child process)
+def attempt_dir(root: Path, campaign_id: str, spec: CampaignJobSpec, attempt: Any) -> Path:
+    """Directory of one ledger attempt: from its artifact references, else the job's directories."""
+    refs = list(getattr(attempt, "artifact_refs", None) or [])
+    if refs:
+        return Path(root, str(refs[0])).parent
+    cdir = campaign_dir(root, campaign_id)
+    found = sorted(cdir.glob(f"{spec.slug}*/{attempt.attempt_id}"))
+    return found[0] if found else cdir / spec.slug / attempt.attempt_id
+
+
+def _classify_campaign(exc: BaseException) -> tuple[str, int]:
+    """Pilot classes plus the amendment v1.0.2 job-level class for an isolated tolerance breach."""
+    if isinstance(exc, NumericalToleranceError):
+        return "NUMERICAL_TOLERANCE", EXIT_JOB_FAILURE
+    return _classify(exc)
+
+
+def execute_authorized_job(
+    root: Path,
+    ledger: Ledger,
+    spec: CampaignJobSpec,
+    grant: Any,
+    h: dict[str, Any],
+    *,
+    authorization_sha256: str,
+    paths_campaign: str,
+    job_dir: Path,
+    extra_context: dict[str, Any] | None = None,
+    plan_kwargs: dict[str, Any] | None = None,
+    body: Callable[..., tuple[dict[str, Any], list[str]]] | None = None,
+) -> tuple[int, dict[str, Any]]:
+    """Provenance, preflight, ledger, context event and the job body for one already-authorised job."""
+    from elliptic_gnn.experiments.executor import gpu_diagnostics
+    from elliptic_gnn.infrastructure.environment import environment_fingerprint
+    from elliptic_gnn.infrastructure.provenance import collect_provenance, require_clean_for_campaign
+    from elliptic_gnn.training.authorization import active_grant
+
+    body = body or train_job_body
+    job_id = spec.job.job_id
+    identity = run_identity(spec, h)
+    cdir = campaign_dir(root, paths_campaign)
+    with _Lock(cdir / ".execution.lock"):
+        require_clean_for_campaign(root, runtime_paths(paths_campaign))
+        pre = preflight(root, spec, job_dir)  # type: ignore[arg-type]  # uses only .job.device
+        if not pre["passed"]:
+            return EXIT_SYSTEMIC, {"job": job_id, "status": "PREFLIGHT_FAILED", "preflight": pre}
+        env = environment_fingerprint()
+        git = _git(root)
+        prov = collect_provenance(root, runtime_paths(paths_campaign)).to_dict()
+        attempt = ledger.plan(
+            identity,
+            git_commit=git.get("commit"),
+            git_dirty=git.get("dirty"),
+            environment_fingerprint=env["fingerprint"],
+            **(plan_kwargs or {}),
+        )
+        context = {
+            "campaign_id": spec.campaign_id,
+            "authorization_sha256": authorization_sha256,
+            "freeze_record_sha256": h["protocol_freeze_sha256"],
+            "job_id": job_id,
+            "candidate_id": spec.candidate_id,
+            "device_requested": spec.job.device,
+            "config_hash": spec.config_hash,
+            "source_fingerprint": h["source_fingerprint"],
+            "environment_fingerprint": h["environment_fingerprint"],
+            "dataset_manifest_sha256": h["dataset_manifest_sha256"],
+            "partition_manifest_sha256": h["partition_manifest_sha256"],
+            "graph_artifact_root": h["graph_artifact_root"],
+            "graph_index_sha256": h["graph_index_sha256"],
+            "source_clean": prov["source_clean"],
+            "configuration_clean": prov["configuration_clean"],
+            "runtime_changes": prov["runtime_changes"],
+            **(extra_context or {}),
+        }
+        ledger.record_context(attempt.attempt_id, context)
+        run_dir = job_dir / attempt.attempt_id
+        run_dir.mkdir(parents=True, exist_ok=False)
+        ledger.start(attempt.attempt_id)
+        header = {
+            "context": context,
+            "identity": identity.model_dump(mode="json"),
+            "git": git,
+            "provenance": prov,
+            "preflight": pre,
+            "start_time": datetime.now(tz=UTC).isoformat(),
+        }
+        _write(run_dir / "job_header.json", header)
+        try:
+            with active_grant(grant):
+                record, refs = body(root, spec, run_dir, attempt.attempt_id, env, git)
+            record |= {"header": header, "end_time": datetime.now(tz=UTC).isoformat()}
+            _write(run_dir / "run_record.json", record)
+            rel = run_dir.relative_to(root).as_posix()
+            ledger.complete(attempt.attempt_id, [f"{rel}/{r}" for r in refs])
+            return EXIT_COMPLETED, {
+                "job": job_id,
+                "status": "COMPLETED",
+                "attempt_id": attempt.attempt_id,
+            }
+        except Exception as exc:  # recorded, never retried
+            kind, code = _classify_campaign(exc)
+            _write(
+                run_dir / "failure.json",
+                {
+                    "status": "FAILED",
+                    "failure_kind": kind,
+                    "systemic": code == EXIT_SYSTEMIC,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "traceback": traceback.format_exc()[-4000:],
+                    "gpu": gpu_diagnostics(),
+                    "numerical_diagnostics": getattr(exc, "diagnostics", None),
+                    "retried": False,
+                    "end_time": datetime.now(tz=UTC).isoformat(),
+                },
+            )
+            ledger.fail(
+                attempt.attempt_id,
+                f"{kind}: {type(exc).__name__}: {str(exc)[:300]} | "
+                f"partial artifacts in {run_dir.relative_to(root).as_posix()}",
+            )
+            return code, {
+                "job": job_id,
+                "status": "FAILED",
+                "kind": kind,
+                "attempt_id": attempt.attempt_id,
+            }
+
+
 def run_campaign_job(
     root: Path,
     campaign_id: str,
@@ -678,13 +815,7 @@ def run_campaign_job(
     body: Callable[..., tuple[dict[str, Any], list[str]]] | None = None,
 ) -> tuple[int, dict[str, Any]]:
     """Authorise, check provenance, preflight and execute one job; returns (exit code, summary)."""
-    from elliptic_gnn.experiments.executor import gpu_diagnostics
-    from elliptic_gnn.infrastructure.environment import environment_fingerprint
-    from elliptic_gnn.infrastructure.provenance import collect_provenance, require_clean_for_campaign
-    from elliptic_gnn.training.authorization import active_grant
-
     root = Path(root).resolve()
-    body = body or train_job_body
     try:
         auth, specs = _authorized_specs(root, campaign_id)
     except CampaignAuthorizationError as exc:
@@ -704,95 +835,84 @@ def run_campaign_job(
             grant = guard.authorize_job(spec.job, spec.config_hash)
         except CampaignAuthorizationError as exc:
             return EXIT_SYSTEMIC, {"job": job_id, "status": "DENIED", "code": exc.code, "reason": str(exc)}
-        identity = run_identity(spec, h)
-        cdir = campaign_dir(root, campaign_id)
-        with _Lock(cdir / ".execution.lock"):
-            require_clean_for_campaign(root, runtime_paths(campaign_id))
-            job_dir = cdir / spec.slug
-            pre = preflight(root, spec, job_dir)  # type: ignore[arg-type]  # uses only .job.device
-            if not pre["passed"]:
-                return EXIT_SYSTEMIC, {"job": job_id, "status": "PREFLIGHT_FAILED", "preflight": pre}
-            env = environment_fingerprint()
-            git = _git(root)
-            prov = collect_provenance(root, runtime_paths(campaign_id)).to_dict()
-            attempt = ledger.plan(
-                identity,
-                git_commit=git.get("commit"),
-                git_dirty=git.get("dirty"),
-                environment_fingerprint=env["fingerprint"],
-            )
-            context = {
-                "campaign_id": campaign_id,
-                "authorization_sha256": auth.authorization_sha256,
-                "freeze_record_sha256": h["protocol_freeze_sha256"],
-                "job_id": job_id,
-                "candidate_id": spec.candidate_id,
-                "device_requested": spec.job.device,
-                "config_hash": spec.config_hash,
-                "source_fingerprint": h["source_fingerprint"],
-                "environment_fingerprint": h["environment_fingerprint"],
-                "dataset_manifest_sha256": h["dataset_manifest_sha256"],
-                "partition_manifest_sha256": h["partition_manifest_sha256"],
-                "graph_artifact_root": h["graph_artifact_root"],
-                "graph_index_sha256": h["graph_index_sha256"],
-                "source_clean": prov["source_clean"],
-                "configuration_clean": prov["configuration_clean"],
-                "runtime_changes": prov["runtime_changes"],
-            }
-            ledger.record_context(attempt.attempt_id, context)
-            run_dir = job_dir / attempt.attempt_id
-            run_dir.mkdir(parents=True, exist_ok=False)
-            ledger.start(attempt.attempt_id)
-            header = {
-                "context": context,
-                "identity": identity.model_dump(mode="json"),
-                "git": git,
-                "provenance": prov,
-                "preflight": pre,
-                "start_time": datetime.now(tz=UTC).isoformat(),
-            }
-            _write(run_dir / "job_header.json", header)
-            try:
-                with active_grant(grant):
-                    record, refs = body(root, spec, run_dir, attempt.attempt_id, env, git)
-                record |= {"header": header, "end_time": datetime.now(tz=UTC).isoformat()}
-                _write(run_dir / "run_record.json", record)
-                rel = run_dir.relative_to(root).as_posix()
-                ledger.complete(attempt.attempt_id, [f"{rel}/{r}" for r in refs])
-                return EXIT_COMPLETED, {
-                    "job": job_id,
-                    "status": "COMPLETED",
-                    "attempt_id": attempt.attempt_id,
-                }
-            except Exception as exc:  # recorded, never retried
-                kind, code = _classify(exc)
-                _write(
-                    run_dir / "failure.json",
-                    {
-                        "status": "FAILED",
-                        "failure_kind": kind,
-                        "systemic": code == EXIT_SYSTEMIC,
-                        "error": f"{type(exc).__name__}: {exc}",
-                        "traceback": traceback.format_exc()[-4000:],
-                        "gpu": gpu_diagnostics(),
-                        "retried": False,
-                        "end_time": datetime.now(tz=UTC).isoformat(),
-                    },
-                )
-                ledger.fail(
-                    attempt.attempt_id,
-                    f"{kind}: {type(exc).__name__}: {str(exc)[:300]} | "
-                    f"partial artifacts in {run_dir.relative_to(root).as_posix()}",
-                )
-                return code, {
-                    "job": job_id,
-                    "status": "FAILED",
-                    "kind": kind,
-                    "attempt_id": attempt.attempt_id,
-                }
+        return execute_authorized_job(
+            root,
+            ledger,
+            spec,
+            grant,
+            h,
+            authorization_sha256=auth.authorization_sha256,
+            paths_campaign=campaign_id,
+            job_dir=campaign_dir(root, campaign_id) / spec.slug,
+            body=body,
+        )
 
 
 # ---------------------------------------------------------------- campaign (parent process)
+def launch_job_process(
+    root: Path,
+    campaign_id: str,
+    spec: CampaignJobSpec,
+    h: dict[str, Any],
+    args: list[str],
+    *,
+    timeout_s: float = 7200.0,
+    command: list[str] | None = None,
+) -> dict[str, Any]:
+    """Run one ``research <args>`` child process; map its exit code, cross-checked with the ledger."""
+    base = command or [sys.executable, "-m", "elliptic_gnn.cli.main"]
+    cdir = campaign_dir(root, campaign_id)
+    logs = cdir / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    logfile = logs / f"{spec.slug}_{datetime.now(tz=UTC):%Y%m%dT%H%M%S%fZ}.log"
+    with logfile.open("x", encoding="utf-8") as fh:
+        try:
+            proc = subprocess.run(
+                [*base, "--root", str(root), "research", *args],
+                stdout=fh,
+                stderr=subprocess.STDOUT,
+                timeout=timeout_s,
+                check=False,
+                cwd=root,
+            )
+            rc: int | str = proc.returncode
+        except subprocess.TimeoutExpired:
+            rc = "TIMEOUT"
+    wall = time.perf_counter() - t0
+    numerical = False
+    if rc == "TIMEOUT":
+        (cdir / ".execution.lock").unlink(missing_ok=True)
+        with Ledger(root / LEDGER_FILE) as ledger:
+            for rec in ledger.attempts(run_identity(spec, h).run_key()):
+                if rec.status == RunStatus.RUNNING:
+                    ledger.fail(rec.attempt_id, f"TIMEOUT: wall-clock limit {timeout_s:.0f} s exceeded")
+                elif rec.status == RunStatus.PLANNED:
+                    ledger.abort(rec.attempt_id, f"TIMEOUT before start ({timeout_s:.0f} s)")
+        status = "FAILED_TIMEOUT"
+    else:
+        status = {EXIT_COMPLETED: "COMPLETED", EXIT_JOB_FAILURE: "FAILED_JOB"}.get(int(rc), "FAILED_SYSTEMIC")
+        with Ledger(root / LEDGER_FILE) as ledger:
+            atts = ledger.attempts(run_identity(spec, h).run_key())
+        if status == "COMPLETED" and not (atts and atts[-1].status == RunStatus.COMPLETED):
+            status = "FAILED_SYSTEMIC"  # exit code and ledger disagree: never trust the exit code alone
+        if status == "FAILED_JOB":
+            numerical = bool(atts and (atts[-1].failure_reason or "").startswith("NUMERICAL_TOLERANCE"))
+    entry = {
+        "job": spec.number,
+        "job_id": spec.job.job_id,
+        "status": status,
+        "exit_code": rc,
+        "wall_s": wall,
+        "log": logfile.relative_to(root).as_posix(),
+        "finished_at": datetime.now(tz=UTC).isoformat(),
+        "numerical_failure": numerical,
+    }
+    with (cdir / "progress.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry) + "\n")
+    return entry
+
+
 def execute_campaign(
     root: Path,
     campaign_id: str,
@@ -802,7 +922,9 @@ def execute_campaign(
     progress_every: int = 12,
     log: Callable[[str], None] = print,
 ) -> list[dict[str, Any]]:
-    """Run the authorised jobs in allowlist order, one process each; never-attempted jobs only."""
+    """Run the authorised jobs in allowlist order, one process each; never-attempted jobs only.
+
+    Stops at a systemic failure, and for review at the second isolated numerical failure (v1.0.2)."""
     from elliptic_gnn.config.freeze import verify_freeze_manifest
     from elliptic_gnn.infrastructure.provenance import require_clean_for_campaign
 
@@ -813,13 +935,9 @@ def execute_campaign(
     require_clean_for_campaign(root, runtime_paths(campaign_id))
     _, specs = _authorized_specs(root, campaign_id)
     h = campaign_hashes(root)
-    base = command or [sys.executable, "-m", "elliptic_gnn.cli.main"]
-    cdir = campaign_dir(root, campaign_id)
-    logs = cdir / "logs"
-    logs.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     t_campaign = time.perf_counter()
-    executed = 0
+    executed = numerical = 0
     for spec in specs:
         with Ledger(root / LEDGER_FILE) as ledger:
             ctx = campaign_context(root, ledger, specs, h)
@@ -827,70 +945,30 @@ def execute_campaign(
             status = "ALREADY_COMPLETED" if spec.job.job_id in ctx.completed_job_ids else "NOT_RETRIED"
             results.append({"job": spec.number, "job_id": spec.job.job_id, "status": status})
             continue
-        t0 = time.perf_counter()
-        logfile = logs / f"{spec.slug}_{datetime.now(tz=UTC):%Y%m%dT%H%M%S%fZ}.log"
-        with logfile.open("x", encoding="utf-8") as fh:
-            try:
-                proc = subprocess.run(
-                    [
-                        *base,
-                        "--root",
-                        str(root),
-                        "research",
-                        "campaign-run",
-                        "--campaign",
-                        campaign_id,
-                        "--job",
-                        spec.job.job_id,
-                    ],
-                    stdout=fh,
-                    stderr=subprocess.STDOUT,
-                    timeout=timeout_s,
-                    check=False,
-                    cwd=root,
-                )
-                rc: int | str = proc.returncode
-            except subprocess.TimeoutExpired:
-                rc = "TIMEOUT"
-        wall = time.perf_counter() - t0
-        if rc == "TIMEOUT":
-            (cdir / ".execution.lock").unlink(missing_ok=True)
-            with Ledger(root / LEDGER_FILE) as ledger:
-                for rec in ledger.attempts(run_identity(spec, h).run_key()):
-                    if rec.status == RunStatus.RUNNING:
-                        ledger.fail(rec.attempt_id, f"TIMEOUT: wall-clock limit {timeout_s:.0f} s exceeded")
-                    elif rec.status == RunStatus.PLANNED:
-                        ledger.abort(rec.attempt_id, f"TIMEOUT before start ({timeout_s:.0f} s)")
-            status = "FAILED_TIMEOUT"
-        else:
-            status = {EXIT_COMPLETED: "COMPLETED", EXIT_JOB_FAILURE: "FAILED_JOB"}.get(
-                int(rc), "FAILED_SYSTEMIC"
-            )
-            with Ledger(root / LEDGER_FILE) as ledger:
-                atts = ledger.attempts(run_identity(spec, h).run_key())
-            if status == "COMPLETED" and not (atts and atts[-1].status == RunStatus.COMPLETED):
-                status = "FAILED_SYSTEMIC"  # exit code and ledger disagree: never trust the exit code alone
+        entry = launch_job_process(
+            root,
+            campaign_id,
+            spec,
+            h,
+            ["campaign-run", "--campaign", campaign_id, "--job", spec.job.job_id],
+            timeout_s=timeout_s,
+            command=command,
+        )
         executed += 1
-        entry = {
-            "job": spec.number,
-            "job_id": spec.job.job_id,
-            "status": status,
-            "exit_code": rc,
-            "wall_s": wall,
-            "log": logfile.relative_to(root).as_posix(),
-            "finished_at": datetime.now(tz=UTC).isoformat(),
-        }
         results.append(entry)
-        with (cdir / "progress.jsonl").open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(entry) + "\n")
         if executed % progress_every == 0:
             done = sum(r["status"] in ("COMPLETED", "ALREADY_COMPLETED") for r in results)
             log(
                 f"progress: {len(results)}/{len(specs)} processed, {done} completed, "
                 f"{time.perf_counter() - t_campaign:.0f} s elapsed"
             )
-        if status == "FAILED_SYSTEMIC":
+        if entry["status"] == "FAILED_SYSTEMIC":
             log(f"systemic failure at {spec.job.job_id}: campaign stopped")
+            break
+        numerical += entry["numerical_failure"]
+        if numerical >= MAX_NUMERICAL_FAILURES:
+            log(f"{numerical} numerical failures: campaign stopped for review")
+            results.append({"status": "REVIEW_REQUIRED", "numerical_failures": numerical})
             break
     return results
 

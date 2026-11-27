@@ -1,4 +1,4 @@
-# Campaign Execution Guide (amendment v1.0.1)
+# Campaign Execution Guide (amendments v1.0.1 and v1.0.2)
 
 All commands are `elliptic-gnn research …`, run from the repository root. Real-data execution needs a user-approved
 campaign authorisation. A frozen protocol is not an authorisation.
@@ -67,3 +67,34 @@ research campaign-close --campaign FAZ7A-HPO --reason "<reason>"   # closes and 
 ```
 
 The selection manifest records results only. It does not change the protocol and grants no FAZ 7B execution.
+
+## 5. Continuation of a partially executed campaign (amendment v1.0.2)
+
+Use this only with explicit user approval, after the parent authorisation has been revoked and a new freeze record
+and the cross-version compatibility record verify (CROSS_VERSION_PROVENANCE_AUDIT.md).
+
+```text
+research compatibility-build                    # once; refuses if scientific or training semantics changed
+research compatibility-verify
+research continuation-authorize --continuation <ID> --parent <campaign> --recovery-job <FAILED job ID> \
+    --statement "<user approval>" --reference "<decision>"
+research continuation-dry-run --continuation <ID>
+research campaign-recover --continuation <ID>   # the single recovery assessment (no training)
+research continuation-execute --continuation <ID>
+research continuation-status --continuation <ID>
+research continuation-close --continuation <ID>
+```
+
+Rules enforced by the guard (`campaign-continuation/v1`):
+
+- Only never-attempted jobs of the parent can train. Completed jobs (DUPLICATE), failed jobs and jobs outside the
+  allowlist (JOB) are refused.
+- The recovery assessment runs at most once (DUPLICATE_RECOVERY) and only on the bound FAILED attempt.
+- The replacement runs at most once (REPLACEMENT_LIMIT) and only after `RECOVERY_FAILED` (RECOVERY_PENDING,
+  RECOVERY_SUCCEEDED, RECOVERY_SYSTEMIC otherwise).
+- Every binding of the record must match the live repository (freeze, compatibility record, plan, matrix,
+  candidates, execution order, source, environment, dataset and graph hashes, per-job configuration and device),
+  and the parent must stay revoked with its bound hash.
+
+`research historical-inventory --out <file>` before and `--compare <file>` after a continuation checks that no
+historical artifact or ledger attempt changed.
