@@ -57,7 +57,7 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
     import json
 
     project = load_yaml("configs/project.yaml")
-    manifest_path = root / "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json"
+    manifest_path = root / "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
     bound = {v["path"]: v["sha256"] for v in (manifest or {}).get("bound_files", {}).values()}
     for key in ("protocol_file", "experiment_matrix_file"):

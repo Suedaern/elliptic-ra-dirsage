@@ -121,13 +121,14 @@ def classify(paths: list[str], approved_runtime: tuple[str, ...]) -> dict[str, l
 
 
 def tree_fingerprint(root: Path, prefix: str) -> str:
-    """SHA-256 over (path, content hash) of every tracked file under ``prefix`` (working-tree content)."""
+    """SHA-256 over (path, content hash) of every file under ``prefix`` that git does not ignore: tracked and
+    untracked files, so the value does not depend on whether new files are committed yet (ERRATA E-08)."""
     root = Path(root)
-    listed = _git(root, "ls-files", "-z", "--", prefix)
+    listed = _git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", prefix)
     if listed is None:
         files = sorted(p.relative_to(root).as_posix() for p in (root / prefix).rglob("*") if p.is_file())
     else:
-        files = sorted(f for f in listed.split("\0") if f)
+        files = sorted({f for f in listed.split("\0") if f})
     h = hashlib.sha256()
     for rel in files:
         path = root / rel

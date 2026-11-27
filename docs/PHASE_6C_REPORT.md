@@ -19,7 +19,7 @@ Tarih: 2026-11-27. Başlangıç commit'i `283f188`. Ayrıntılı rapor sohbette 
 - **Dondurulanlar.** Method D, robustness ve E2-TOPO protokolleri, eşik, checkpoint ve seed politikaları, deney
   matrisi v1.0.0 (265 koşu).
 - **Projeksiyon** (ekstrapolasyon). Kalan iş yaklaşık 2,2 / 9,2 / 17,4 saat (alt / merkezi / temkinli).
-- **Freeze manifest'i** `c97d8579…` doğrulandı; çalıştırma yetkisi vermiyor.
+- **Freeze kaydı.** İlk kayıt (`c97d8579…`) commit sonrası doğrulamada başarısız oldu: kaynak fingerprint'i commit edilmemiş 6 modülü kapsamıyordu (E-08). Düzeltilmiş r2 kaydı (`c9d8c754…`) yeni bir dosya olarak yazıldı ve doğrulandı; bağlı protokol içeriği aynı, ilk kayıt değiştirilmeden korunuyor. Kayıt çalıştırma yetkisi vermiyor.
 - **FAZ 7 altyapısı.** Kampanya yetkilendirme şeması ve guard yalnızca sentetik fixture'larla test edildi; gerçek bir
   yetkilendirme oluşturulmadı.
 - **Gerçek veri.** Bu fazda gerçek veride eğitim veya çıkarım yapılmadı.

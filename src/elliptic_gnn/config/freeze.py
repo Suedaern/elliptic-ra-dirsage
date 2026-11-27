@@ -40,7 +40,15 @@ __all__ = [
     "write_freeze_manifest",
 ]
 
-FREEZE_MANIFEST = Path("artifacts") / "manifests" / "protocol_freeze" / "protocol_freeze_v1.0.0.json"
+FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
+#: Authoritative freeze record of protocol v1.0.0. Revision r2 supersedes the first record, whose source
+#: fingerprint covered only git-tracked files and therefore omitted modules not yet committed (ERRATA E-08).
+#: The bound protocol content is identical; the superseded file is kept unchanged and its hash is recorded.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.0_r2.json"
+SUPERSEDED_MANIFESTS = {
+    "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
+    "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
+}
 PROTOCOL_VERSION = "1.0.0"
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -177,6 +185,13 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "change_control": "post-freeze changes need a change request, justification, impact analysis, "
         "version increment, user approval and an ERRATA/amendment record; this file is never overwritten",
     }
+    body["supersedes"] = {
+        name: {
+            "reason": reason,
+            "sha256": file_sha256(root / FREEZE_DIR / name) if (root / FREEZE_DIR / name).is_file() else None,
+        }
+        for name, reason in SUPERSEDED_MANIFESTS.items()
+    }
     body["manifest_sha256"] = config_hash(body)
     return body
 
@@ -223,6 +238,7 @@ def verify_freeze_manifest(root: Path, *, check_environment: bool = True) -> dic
         "model_architecture",
         "source_fingerprint",
         "grants_execution_authorization",
+        "supersedes",
     ):
         if stored.get(key) != current.get(key):
             mismatches.append(key)

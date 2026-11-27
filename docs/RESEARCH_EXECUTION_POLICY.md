@@ -161,4 +161,4 @@ DEPENDENCY, DUPLICATE, NOT_RETRIED, TRAINING_COUNT, INFERENCE_COUNT and REUSE_NO
 | Phase 9 | locked test (670) | inference only | test lock and key; separate authorisation |
 
 **Totals.** 132 + 98 + 25 = 255 remaining training jobs, plus the 10 completed pilot runs: 265. Each stage needs its own
-user-approved campaign authorisation bound to protocol manifest `c97d8579…`.
+user-approved campaign authorisation bound to protocol freeze record r2 `c9d8c754…`.

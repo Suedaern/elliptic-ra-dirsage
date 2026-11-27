@@ -413,3 +413,19 @@ def test_seed_reset_in_deterministic_fit_restores_original() -> None:
     assert bl.seed_everything is original and torch.are_deterministic_algorithms_enabled()
     torch.use_deterministic_algorithms(False)
     np.testing.assert_equal(1, 1)
+
+
+def test_fingerprint_independent_of_commit_state(tmp_path: Path) -> None:
+    """ERRATA E-08: an untracked new source file is covered, and committing it does not change the value."""
+    repo = _git_repo(tmp_path)
+    before = pv.tree_fingerprint(repo, "src")
+    (repo / "src/pkg/new_module.py").write_text("y = 2\n", encoding="utf-8")
+    untracked = pv.tree_fingerprint(repo, "src")
+    assert untracked != before
+    run = lambda *a: subprocess.run(["git", *a], cwd=repo, check=True, capture_output=True)  # noqa: E731
+    run("-c", "user.email=t@example.invalid", "-c", "user.name=t", "add", "-A")
+    run("-c", "user.email=t@example.invalid", "-c", "user.name=t", "commit", "-q", "-m", "add")
+    assert pv.tree_fingerprint(repo, "src") == untracked
+    (repo / ".gitignore").write_text("src/pkg/ignored.py\n", encoding="utf-8")
+    (repo / "src/pkg/ignored.py").write_text("z = 3\n", encoding="utf-8")
+    assert pv.tree_fingerprint(repo, "src") == untracked  # git-ignored files are excluded

@@ -5,7 +5,7 @@ Classification: A Leakage-Conscious Evaluation of Structural Robustness
 **Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
 > **Status: PHASE 6C (protocol freeze) complete; protocol v1.0.0 FROZEN; FAZ 7 not authorised.** Freeze manifest
-> `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json` (PROTOCOL_FREEZE; `research freeze-verify`);
+> `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json` (PROTOCOL_FREEZE; `research freeze-verify`);
 > final HPO lists (HPO_CANDIDATE_MATRIX), HPO_PROTOCOL, CUDA_DETERMINISM_ASSESSMENT, SAP §17 (Method D). Earlier status:
 >
 > **PHASE 6B (real-data pilots) complete.** 10/10 pilot training jobs and 2/2

@@ -1,7 +1,8 @@
 # Protocol Freeze (v1.0.0, FAZ 6C)
 
-**Status: FROZEN.** Freeze manifest: `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json`, `manifest_sha256`
-`c97d85793463facc93c636889c887eb4374acb18f9dcb4d37267f6536fcf46a2`. Code: `src/elliptic_gnn/config/freeze.py`.
+**Status: FROZEN.** Authoritative freeze record: `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json`,
+`manifest_sha256` `c9d8c754c7fc90815f663563c2a615359ebef5c45afd62f6dc3b1e4ca50003e7`. It supersedes the first record
+`protocol_freeze_v1.0.0.json` (`c97d8579…`); see §5. Code: `src/elliptic_gnn/config/freeze.py`.
 Commands: `research freeze-build` (once) and `research freeze-verify`.
 
 ## 1. What the manifest binds
@@ -16,7 +17,7 @@ Files are hashed with SHA-256 after normalising line endings to LF.
 | Graphs | root `artifacts/graphs/629a2117083fbf1e`, index `ba0c8e1c…`, 616 artifacts; construction `42cc4d26…`, scaler `86ed5c6a…`, proxy scaler `c851fc47…`, perturbation `7e4ae203…` and SP permutation `92ee03ad…` manifests |
 | Documents | RESEARCH_PROTOCOL, STATISTICAL_ANALYSIS_PLAN, STRUCTURAL_ROBUSTNESS_PROTOCOL, HPO_PROTOCOL, HPO_CANDIDATE_MATRIX, EXPERIMENT_MATRIX, CUDA_DETERMINISM_ASSESSMENT, PROPOSED_ARCHITECTURE, CONTROLLED_ABLATION_MODELS, EVALUATION_METRICS, THRESHOLD_SELECTION |
 | Architecture | fingerprint of `src/elliptic_gnn/models` (`e567a7e1…`); trainable parameters at TX, hidden 64: MLP 9,793, SAGE 17,985, Dir-SAGE 26,177, Dir-SAGE-G 27,335, RA 27,359, RI 27,591, SP 27,359, uniform 26,177 |
-| Code and environment | source fingerprint of `src/` (`4d2d5d2b…`); environment fingerprint `6c7472f8…` |
+| Code and environment | source fingerprint of `src/` (`0506c83f…`, r2); environment fingerprint `6c7472f8…` |
 | Approvals | D-04, D-18, D-56, D-69, D-73, D-74, D-80, D-82, D-83, D-85, D-88 and D-89–D-94 |
 
 **The manifest grants no execution authorisation** (`grants_execution_authorization: false`; sentinel F2). FAZ 7 jobs
@@ -62,3 +63,24 @@ Any modification of a bound item needs:
 
 A new version gets a new manifest file. `protocol_freeze_v1.0.0.json` is never overwritten: the build refuses an
 existing file.
+
+## 5. Freeze record revision r2 (ERRATA E-08)
+
+**Defect.** Right after the first FAZ 6C commit, `research freeze-verify` failed on the source fingerprint. The first
+record (`protocol_freeze_v1.0.0.json`, `c97d8579…`) computed that fingerprint with `git ls-files`, so it covered only
+files already tracked. Six new FAZ 6C modules were still untracked when the record was built and were left out:
+`config/freeze.py`, `experiments/determinism.py`, `experiments/hpo_selection.py`, `infrastructure/provenance.py`,
+`training/campaign_authorization.py` and `training/freeze_sentinels.py`. Committing them changed the value.
+
+**Fix.** The fingerprint now covers tracked **and** untracked files that git does not ignore, so it no longer depends
+on commit state. A regression test covers this.
+
+**New record.** The corrected record `protocol_freeze_v1.0.0_r2.json` (`c9d8c754…`) was written as a new file.
+- Every bound protocol file, document, policy section, the graph artifacts and the architecture specification are
+  **identical** to the first record; only the source fingerprint differs.
+- The first record is kept unchanged as history. r2 records its SHA-256 (`d3fe118b…`) in `supersedes`, and
+  verification fails if it is modified.
+- The protocol content and version (1.0.0) did not change.
+
+**Approval.** The correction was made within FAZ 6C, before the completion report, and is presented for your
+acknowledgement.

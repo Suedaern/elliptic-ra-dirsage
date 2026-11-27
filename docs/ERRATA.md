@@ -157,3 +157,21 @@ here: date, phase, description, impact, action, affected runs.
 - **Draft files kept as history.** The 0.4.0-draft protocol and matrix files are unchanged.
   `configs/project.yaml` now points to the frozen v1.0.0 files, and the existing tests that read the drafts directly
   still do so.
+
+## E-08 (FAZ 6C): freeze record source fingerprint
+- **Finding.** After the first FAZ 6C commit (`2ea5971`), `research freeze-verify` reported a `source_fingerprint`
+  mismatch for `protocol_freeze_v1.0.0.json` (`c97d8579…`).
+- **Cause.** `tree_fingerprint` enumerated files with `git ls-files` (tracked only). Six new modules were untracked
+  when the record was built: `config/freeze.py`, `experiments/determinism.py`, `experiments/hpo_selection.py`,
+  `infrastructure/provenance.py`, `training/campaign_authorization.py` and `training/freeze_sentinels.py`.
+  Committing them changed the value.
+- **Not affected.** The bound protocol files, documents, policy sections, graph artifacts and architecture
+  specification.
+- **Fix.**
+  - `tree_fingerprint` now uses `git ls-files --cached --others --exclude-standard`, so it no longer depends on commit
+    state; regression test `test_fingerprint_independent_of_commit_state`.
+  - A new record `protocol_freeze_v1.0.0_r2.json` (`c9d8c754…`) was written; the first record is not overwritten.
+  - r2 records the first record's SHA-256 (`d3fe118b…`) and the reason, and its bound content is identical.
+  - `FREEZE_MANIFEST` and the documentation validator point to r2.
+- **Text left unchanged on purpose.** Bound documents and the frozen YAML headers still name the v1.0.0 file. Editing
+  them would change bound content; PROTOCOL_FREEZE §5 explains the relationship.
