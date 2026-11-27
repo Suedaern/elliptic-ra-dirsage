@@ -736,6 +736,178 @@ def cmd_research_pilot_close(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_research_freeze_compare(args: argparse.Namespace) -> int:
+    from elliptic_gnn.config.freeze import FREEZE_MANIFEST, build_freeze_manifest, compare_freeze_records
+
+    root = _root(args)
+    old = json.loads((root / args.old).read_text(encoding="utf-8"))
+    new_path = root / FREEZE_MANIFEST
+    new = (
+        json.loads(new_path.read_text(encoding="utf-8"))
+        if new_path.is_file()
+        else build_freeze_manifest(root)
+    )
+    rep = compare_freeze_records(old, new)
+    _emit(
+        args,
+        rep,
+        f"scientifically equivalent: {rep['scientifically_equivalent']}; {rep['implementation_only']}",
+    )
+    return EXIT_OK if rep["scientifically_equivalent"] else EXIT_FAILED
+
+
+def cmd_research_campaign_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_campaign import plan_readiness
+
+    rep = plan_readiness(_root(args), args.campaign)
+    text = (
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep['jobs']} jobs {rep['by_model']}; guard-ok "
+        f"{rep['guard_authorizable_in_memory']}; unique destinations {rep['unique_destinations']}; problems "
+        f"{rep['problems'][:5]}"
+    )
+    _emit(args, rep, text)
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def _campaign_job_ids(root: Path, campaign: str, max_candidates: int | None) -> list[str] | None:
+    if max_candidates is None:
+        return None
+    from elliptic_gnn.experiments.hpo_campaign import hpo_specs
+
+    return [
+        s.job.job_id
+        for s in hpo_specs(root, campaign)
+        if int(s.job.config_ref.split(":")[2]) < max_candidates
+    ]
+
+
+def cmd_research_campaign_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.campaign_runner import (
+        create_campaign_authorization,
+        load_campaign_authorization,
+    )
+
+    root = _root(args)
+    path = create_campaign_authorization(
+        root,
+        args.campaign,
+        args.phase,
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        job_ids=_campaign_job_ids(root, args.campaign, args.max_candidates),
+        valid_hours=args.valid_hours,
+    )
+    auth = load_campaign_authorization(root, args.campaign)
+    assert auth is not None
+    shown = path.relative_to(root).as_posix() if path.is_relative_to(root) else str(path)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"campaign authorisation written: {shown} (sha256 {auth.authorization_sha256[:12]}, "
+        f"{len(auth.allowed_job_ids)} jobs, expires {auth.expires_at})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_campaign_dry_run(args: argparse.Namespace) -> int:
+    from collections import Counter
+
+    from elliptic_gnn.experiments.campaign_runner import (
+        LEDGER_FILE,
+        _authorized_specs,
+        campaign_context,
+        campaign_hashes,
+    )
+    from elliptic_gnn.infrastructure.ledger import Ledger
+    from elliptic_gnn.training.campaign_authorization import CampaignAuthorizationError, CampaignGuard
+
+    root = _root(args)
+    auth, specs = _authorized_specs(root, args.campaign)
+    h = campaign_hashes(root)
+    with Ledger(root / LEDGER_FILE) as ledger:
+        guard = CampaignGuard(auth, campaign_context(root, ledger, specs, h))
+    decisions: Counter[str] = Counter()
+    for s in specs:
+        try:
+            guard.authorize_job(s.job, s.config_hash)
+            decisions["WOULD_EXECUTE"] += 1
+        except CampaignAuthorizationError as exc:
+            decisions[exc.code] += 1
+    payload = {"jobs": len(specs), "decisions": dict(decisions), "training_performed": False}
+    _emit(args, payload, f"campaign dry run: {len(specs)} jobs; {dict(decisions)}; nothing executed")
+    return EXIT_OK
+
+
+def cmd_research_campaign_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.campaign_runner import execute_campaign
+
+    res = execute_campaign(_root(args), args.campaign, timeout_s=args.timeout)
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    return EXIT_FAILED if any(r.get("status") == "FAILED_SYSTEMIC" for r in res) else EXIT_OK
+
+
+def cmd_research_campaign_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.campaign_runner import run_campaign_job
+
+    code, summary = run_campaign_job(_root(args), args.campaign, args.job)
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_campaign_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.campaign_runner import campaign_status
+
+    rep = campaign_status(_root(args), args.campaign)
+    _emit(args, rep, f"{args.campaign}: {rep['counts']}; revoked {rep['revoked']}")
+    return EXIT_OK
+
+
+def cmd_research_campaign_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_campaign import audit_campaign
+
+    rep = audit_campaign(_root(args), args.campaign)
+    lines = ["PASSED" if rep["passed"] else "FAILED"]
+    lines += [f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in rep["checks"].items()]
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_hpo_select(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_campaign import write_selection_manifest
+
+    root = _root(args)
+    path, body = write_selection_manifest(root, args.campaign)
+    lines = [f"selection manifest written: {path.name} (sha256 {body['manifest_sha256'][:12]})"]
+    for m, e in body["models"].items():
+        lines.append(
+            f"  {m:11} {e['status']:16} raw {e['raw_highest_candidate']} -> {e['selected_candidate']}"
+        )
+    _emit(args, body, "\n".join(lines))
+    return EXIT_OK if all(e["status"] == "SELECTED" for e in body["models"].values()) else EXIT_FAILED
+
+
+def cmd_research_reuse_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.hpo_campaign import reuse_audit
+
+    rep = reuse_audit(_root(args), args.campaign)
+    lines = [f"eligible reuses {rep['eligible']}/{rep['planned']}"]
+    lines += [f"  {m:11} {v['status']} {v['reasons']}" for m, v in rep["models"].items()]
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK
+
+
+def cmd_research_campaign_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.campaign_runner import close_campaign_authorization
+
+    auth = close_campaign_authorization(_root(args), args.campaign, args.reason)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"campaign authorisation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
 def cmd_research_hpo_candidates(args: argparse.Namespace) -> int:
     """Final HPO candidate lists (FAZ 6C); --write creates the frozen YAML once (never overwritten)."""
     import yaml
@@ -1194,6 +1366,75 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("pilot-audit", help="authorisation, ledger, checkpoint and prediction integrity audit")
     json_flag(p)
     p.set_defaults(func=cmd_research_pilot_audit)
+
+    def campaign_arg(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--campaign", required=True, help="campaign ID, e.g. FAZ7A-HPO")
+
+    p = rs.add_parser(
+        "freeze-compare", help="scientific equivalence of a previous freeze record and the current one"
+    )
+    p.add_argument("--old", default="artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_freeze_compare)
+    p = rs.add_parser("campaign-plan-validate", help="executable readiness of every HPO job (no execution)")
+    p.add_argument("--campaign", default="FAZ7A-HPO")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_campaign_plan_validate)
+    p = rs.add_parser("campaign-authorize", help="write a sealed campaign-authorization/v2 file (once)")
+    campaign_arg(p)
+    p.add_argument("--phase", default="FAZ_7A", choices=["FAZ_7A"])
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True, help="approval reference (user decision)")
+    p.add_argument("--max-candidates", type=int, help="authorise only candidates with index below N")
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_campaign_authorize)
+    for name, fn, hlp in (
+        (
+            "campaign-dry-run",
+            cmd_research_campaign_dry_run,
+            "guard decision per authorised job; executes nothing",
+        ),
+        (
+            "campaign-status",
+            cmd_research_campaign_status,
+            "attempted / completed / failed / never-attempted jobs",
+        ),
+        (
+            "campaign-audit",
+            cmd_research_campaign_audit,
+            "authorisation, ledger, artifacts, freeze, test lock",
+        ),
+        (
+            "hpo-select",
+            cmd_research_hpo_select,
+            "frozen selection rule -> immutable selection manifest (once)",
+        ),
+        (
+            "reuse-audit",
+            cmd_research_reuse_audit,
+            "seven planned F3 checkpoint reuses: ELIGIBLE / INELIGIBLE",
+        ),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        campaign_arg(p)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("campaign-execute", help="run the authorised jobs sequentially (one process each)")
+    campaign_arg(p)
+    p.add_argument("--timeout", type=float, default=7200.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_campaign_execute)
+    p = rs.add_parser("campaign-run", help="execute one authorised campaign job (used by campaign-execute)")
+    campaign_arg(p)
+    p.add_argument("--job", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_campaign_run)
+    p = rs.add_parser("campaign-close", help="close and revoke a campaign authorisation")
+    campaign_arg(p)
+    p.add_argument("--reason", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_campaign_close)
     p = rs.add_parser("hpo-candidates", help="final HPO candidate lists (FAZ 6C)")
     p.add_argument("--write", action="store_true", help="create the frozen candidate file (once)")
     json_flag(p)

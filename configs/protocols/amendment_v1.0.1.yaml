@@ -1,0 +1,30 @@
+# Protocol amendment v1.0.1 (implementation only). Bound by artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.1.json.
+# Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.1
+supersedes_freeze_record: protocol_freeze_v1.0.0_r2.json
+scientific_protocol_version: 1.0.0
+type: implementation_only
+request: docs/AMENDMENT_REQUEST_v1.0.1.md
+approval:
+  decision: D-98
+  statement: "FAZ 7A-R1 instruction (2026-11-27): AMENDMENT_REQUEST_v1.0.1 APPROVED; versioning option A APPROVED; options B and C REJECTED; ERRATA E-09 acknowledged"
+reason: "ERRATA E-09: the frozen v1.0.0 source had no executor for the authorised HPO matrix"
+added:
+  - src/elliptic_gnn/experiments/campaign_runner.py
+  - src/elliptic_gnn/experiments/hpo_campaign.py
+changed:
+  - "src/elliptic_gnn/training/campaign_authorization.py: schema v2 with mandatory freeze/matrix/source/environment bindings and per-job model/fold/feature-set/seed maps; legacy v1 refused for execution (LEGACY_SCHEMA)"
+  - "src/elliptic_gnn/infrastructure/ledger.py: append-only campaign-context event (record_context)"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.1 record (scientific version 1.0.0, amendment record, implementation file hashes, supersedes r2)"
+  - "src/elliptic_gnn/cli/main.py: campaign-* commands, hpo-select, reuse-audit"
+  - "src/elliptic_gnn/training/freeze_sentinels.py: v2 fixtures; campaign sentinels"
+  - "scripts/validate_docs.py: checks frozen files against the v1.0.1 record"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6 and PF1-PF8
+  - model architectures and parameter counts (src/elliptic_gnn/models untouched)
+  - TX/LOCAL/FULL feature policy, dataset, temporal splits and graph artifacts
+  - HPO candidate lists, training limits and selection rule
+  - seed, threshold, final-checkpoint, determinism, robustness and E2-TOPO policies
+  - Method D and claim boundaries
+  - experiment matrix (265 training runs; HPO 132)

@@ -429,3 +429,71 @@ def test_fingerprint_independent_of_commit_state(tmp_path: Path) -> None:
     (repo / ".gitignore").write_text("src/pkg/ignored.py\n", encoding="utf-8")
     (repo / "src/pkg/ignored.py").write_text("z = 3\n", encoding="utf-8")
     assert pv.tree_fingerprint(repo, "src") == untracked  # git-ignored files are excluded
+
+
+# ---------------------------------------------------------------- amendment v1.0.1
+def test_v2_schema_requires_every_binding() -> None:
+    from elliptic_gnn.training.campaign_authorization import V2_REQUIRED
+
+    job, h = _job_and_hash()
+    for field in V2_REQUIRED:
+        with pytest.raises(ValueError, match="schema v2 requires"):
+            campaign_fixture(job, h, **{field: None})
+    with pytest.raises(ValueError, match="cover exactly"):
+        campaign_fixture(job, h, job_seeds={"other": 42})
+    legacy = campaign_fixture(job, h, schema_id="campaign-authorization/v1")
+    with pytest.raises(CampaignAuthorizationError) as e:
+        CampaignGuard(legacy, fixture_campaign_context(), clock=lambda: NOW).authorize_job(job, h)
+    assert e.value.code == "LEGACY_SCHEMA"
+
+
+def test_freeze_record_comparison() -> None:
+    import copy
+    import json
+
+    from elliptic_gnn.config.freeze import compare_freeze_records
+
+    old = json.loads(
+        (ROOT / "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json").read_text()
+    )
+    same = compare_freeze_records(old, copy.deepcopy(old))
+    assert same["scientifically_equivalent"] and not same["implementation_only"]["source_fingerprint_changed"]
+    changed = copy.deepcopy(old)
+    changed["policy_section_hashes"]["hpo_selection"] = "0" * 64
+    changed["model_architecture"]["specifications"]["ra_dirsage"]["trainable_parameters_tx_h64"] = 1
+    rep = compare_freeze_records(old, changed)
+    assert not rep["scientifically_equivalent"]
+    assert not rep["policy_sections"]["hpo_selection"] and not rep["semantic"]["model_parameter_counts"]
+    removed = copy.deepcopy(old)
+    removed["bound_files"].pop("dataset_manifest")
+    assert compare_freeze_records(old, removed)["implementation_only"]["removed_bound_files"] == [
+        "dataset_manifest"
+    ]
+
+
+def test_ledger_campaign_context_is_append_only(tmp_path: Path) -> None:
+    import sqlite3
+
+    from elliptic_gnn.config.schema import Stage
+    from elliptic_gnn.infrastructure.ledger import Ledger, RunIdentity
+
+    with Ledger(tmp_path / "l.sqlite") as led:
+        a = led.plan(
+            RunIdentity(
+                experiment_id="HPO-B",
+                stage=Stage.HPO,
+                model_id="rf",
+                feature_set="TX",
+                fold="F1",
+                seed=42,
+                config_hash="c" * 64,
+            )
+        )
+        led.record_context(a.attempt_id, {"campaign_id": "X"})
+        ev = led.events(a.attempt_id)
+        assert (
+            ev[-1]["detail"] == {"campaign_context": {"campaign_id": "X"}}
+            and ev[-1]["to_status"] == "PLANNED"
+        )
+        with pytest.raises(sqlite3.DatabaseError):
+            led._conn.execute("UPDATE events SET detail = '{}'")

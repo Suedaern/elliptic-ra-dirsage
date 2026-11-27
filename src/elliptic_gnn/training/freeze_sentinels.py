@@ -18,7 +18,15 @@ from elliptic_gnn.training.campaign_authorization import (
 __all__ = ["campaign_fixture", "run_freeze_sentinels"]
 
 NOW = datetime(2026, 11, 27, 12, 0, tzinfo=UTC)
-FIX = {"protocol": "a" * 64, "plan": "b" * 64, "dataset": "d" * 64, "index": "e" * 64}
+FIX = {
+    "protocol": "a" * 64,
+    "plan": "b" * 64,
+    "dataset": "d" * 64,
+    "index": "e" * 64,
+    "matrix": "1" * 64,
+    "source": "2" * 64,
+    "env": "3" * 64,
+}
 
 
 def campaign_fixture(job: Any, config_hash: str, **kw: Any) -> Any:
@@ -44,6 +52,15 @@ def campaign_fixture(job: Any, config_hash: str, **kw: Any) -> Any:
         "expires_at": NOW + timedelta(days=1),
         "approved_by_user": True,
         "approval_statement": "SYNTHETIC TEST FIXTURE - not a user approval",
+        "campaign_id": "SYNTH-CAMPAIGN",
+        "matrix_sha256": FIX["matrix"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "approval_reference": "SYNTHETIC TEST FIXTURE",
+        "job_models": {job.job_id: job.model_id},
+        "job_folds": {job.job_id: job.fold},
+        "job_feature_sets": {job.job_id: job.feature_set},
+        "job_seeds": {job.job_id: job.seed},
         **kw,
     }
     return seal_campaign(fields)
@@ -56,6 +73,9 @@ def fixture_campaign_context(**kw: Any) -> CampaignContext:
         "dataset_manifest_sha256": FIX["dataset"],
         "graph_artifact_root": "artifacts/graphs/synthetic",
         "graph_index_sha256": FIX["index"],
+        "matrix_sha256": FIX["matrix"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
         "consumed_training_runs": 0,
         "consumed_inference_evals": 0,
     }
@@ -210,6 +230,41 @@ def run_freeze_sentinels(root: Path) -> dict[str, dict[str, Any]]:
         "a candidate with a failed fold is not averaged over its successful folds",
     )
     res["F13_matrix_counts_and_rq_dependencies"] = _r(*matrix_freeze_check(root))
+    legacy = campaign_fixture(job, cfg_hash, schema_id="campaign-authorization/v1")
+    res["F14_legacy_authorization_refused"] = _r(
+        _code(lambda: guard(a=legacy).authorize_job(job, cfg_hash)) == "LEGACY_SCHEMA",
+        "a campaign-authorization/v1 record cannot authorise new execution",
+    )
+    missing_ok = True
+    for field in (
+        "matrix_sha256",
+        "source_fingerprint",
+        "environment_fingerprint",
+        "campaign_id",
+        "job_folds",
+    ):
+        try:
+            campaign_fixture(job, cfg_hash, **{field: None})
+            missing_ok = False
+        except ValueError:
+            pass
+    ctx_missing = [
+        _code(lambda c=c: guard(c=c).authorize_job(job, cfg_hash))
+        for c in (
+            replace(ctx, matrix_sha256=None),
+            replace(ctx, source_fingerprint=None),
+            replace(ctx, environment_fingerprint=None),
+        )
+    ]
+    res["F15_mandatory_bindings_fail_closed"] = _r(
+        missing_ok and ctx_missing == ["MATRIX_HASH", "SOURCE_FINGERPRINT", "ENVIRONMENT"],
+        "v2 records without a mandatory binding are invalid; a context without it refuses",
+    )
+    rebound = campaign_fixture(job, cfg_hash, job_folds={job.job_id: "F9"})
+    res["F16_per_job_binding"] = _r(
+        _code(lambda: guard(a=rebound).authorize_job(job, cfg_hash)) == "JOB_BINDING",
+        "a job whose model/fold/feature set/seed differs from its authorised binding is refused",
+    )
     return res
 
 

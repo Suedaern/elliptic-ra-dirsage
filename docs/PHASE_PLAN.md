@@ -14,6 +14,7 @@ Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Each phase starts only wi
 | 6B | Real-data pilots (**done**, PHASE_6B_REPORT) | 10/10 pilot fits, 2/2 perturbation evaluations, resource profiling, determinism, runtime projection | locked | FAZ 6C authorisation |
 | 6C | Protocol freeze (**done**, PHASE_6C_REPORT) | remediation (coverage, test isolation, provenance, XGBoost diagnostics); final HPO lists; selection policy; CUDA determinism assessment; Method D frozen; protocol v1.0.0 FROZEN (manifest r2 `c9d8c754…`); FAZ 7 authorisation infrastructure | locked | FAZ 7A authorisation |
 | 7A | HPO campaign (**blocked before execution**, PHASE_7A_REPORT) | initial verification passed; no campaign executor in the frozen source; amendment request v1.0.1 | locked | user approval of the amendment |
+| 7A-R1 | Amendment v1.0.1 and HPO campaign (PHASE_7A_R1_REPORT) | campaign execution infrastructure; synthetic end-to-end validation; freeze record v1.0.1; 132 HPO jobs | locked | FAZ 7B authorisation |
 | 6 | Pilot and protocol freeze | 10 pilot fits; perturbation dry run; timing and memory; determinism; frozen search spaces, early stopping and thresholds; runtime estimate; protocol v1.0 hash | locked | user approves the frozen protocol |
 | 7 | Development: HPO + main | HPO-B, HPO-G; E1-L, E1-F; configuration selection | locked | development report |
 | 8 | Development: ablation and robustness | E2-TOPO, E4-REL, E5-ROB on validation; approved optional groups | locked | development analysis report |

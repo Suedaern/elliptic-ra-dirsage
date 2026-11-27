@@ -41,6 +41,8 @@ data/processed/*
 artifacts/checkpoints/
 artifacts/predictions/
 artifacts/pilots/
+# Amendment v1.0.1: campaign checkpoints, predictions and logs (restricted, local only)
+artifacts/campaigns/
 artifacts/perturbations/
 # Phase 3 graph artifacts (feature tensors, proxies, perturbed edges, permutations, scaler statistics)
 artifacts/graphs/

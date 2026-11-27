@@ -186,3 +186,21 @@ here: date, phase, description, impact, action, affected runs.
 - **Effect on FAZ 7A.** Found during the initial review, before any authorisation or real-data execution.
 - **Response.** No frozen source was changed. FAZ 7A stopped and AMENDMENT_REQUEST_v1.0.1 was prepared, as the
   change-control rule and the FAZ 7A instruction require.
+
+## E-09 resolution (FAZ 7A-R1)
+- AMENDMENT_REQUEST_v1.0.1 was approved with option A.
+- The missing campaign execution infrastructure is implemented: `experiments/campaign_runner.py`,
+  `experiments/hpo_campaign.py`, authorisation schema v2, the ledger context event and the CLI
+  (AMENDMENT_IMPLEMENTATION_v1.0.1).
+- It was validated by a complete synthetic campaign through the CLI and by negative end-to-end tests
+  (SYNTHETIC_CAMPAIGN_VALIDATION).
+- Bound by protocol freeze record v1.0.1 (PROTOCOL_FREEZE_v1.0.1). The scientific content is unchanged
+  (SCIENTIFIC_EQUIVALENCE_AUDIT).
+- **Existing tests changed** (assertions only, because the number of sentinels grew): `test_freeze_sentinels_pass`
+  and `test_hpo_candidates_and_freeze_validate` now expect 16 freeze sentinels (F14–F16 added) instead of 13.
+- **Defects found and fixed before the v1.0.1 freeze** (in the new code only):
+  - the readiness check raised on a guard refusal instead of reporting it;
+  - the reuse audit did not add the population reason to already-ineligible models;
+  - the executor trusted a child's exit code without checking the ledger.
+- **Baseline test run.** The first run started before the edits, but it overlapped them and showed 5 transient
+  failures. The clean baseline was re-run on the stashed, unmodified tree `57c9f2d`: 585 passed.

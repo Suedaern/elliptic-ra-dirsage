@@ -107,3 +107,13 @@ and A1–A12 also PASS (51 sentinels in total).
 | F13 | Plan counts equal the frozen matrix (265 / 10 / 132 / 123 / 7 / 549 / 130 / 670 / 2); job IDs are unique; every group has an RQ |
 
 Together with S1–S12, M1–M13, A1–A12 and R1–R14 there are **64 sentinels**.
+
+## Amendment v1.0.1 campaign sentinels F14–F16 (`research freeze-validate`)
+
+| ID | Check |
+|---|---|
+| F14 | A legacy `campaign-authorization/v1` record cannot authorise new execution (LEGACY_SCHEMA) |
+| F15 | A v2 record without a mandatory binding is invalid; a context without the matrix, source or environment binding refuses |
+| F16 | A job whose model, fold, feature set or seed differs from its authorised binding is refused (JOB_BINDING) |
+
+Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F13 there are **67 sentinels**.

@@ -364,6 +364,15 @@ class Ledger:
             raise ValueError("invalidation requires a reason")
         return self._transition(attempt_id, RunStatus.INVALID, failure_reason=reason)
 
+    def record_context(self, attempt_id: str, context: dict[str, Any]) -> None:
+        """Append a campaign-context event (status unchanged) to an attempt (amendment v1.0.1).
+
+        Events are append-only (SQLite triggers), so the context cannot be edited later.
+        """
+        with self._transaction():
+            row = self._fetch(attempt_id)
+            self._event(attempt_id, row["status"], row["status"], {"campaign_context": context})
+
     def _terminal_with_reason(self, attempt_id: str, target: RunStatus, reason: str) -> AttemptRecord:
         if not reason.strip():
             raise ValueError(f"{target.value} requires a reason")

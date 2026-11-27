@@ -35,21 +35,35 @@ __all__ = [
     "BOUND_FILES",
     "FREEZE_MANIFEST",
     "build_freeze_manifest",
+    "compare_freeze_records",
     "file_sha256",
     "verify_freeze_manifest",
     "write_freeze_manifest",
 ]
 
 FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
-#: Authoritative freeze record of protocol v1.0.0. Revision r2 supersedes the first record, whose source
-#: fingerprint covered only git-tracked files and therefore omitted modules not yet committed (ERRATA E-08).
-#: The bound protocol content is identical; the superseded file is kept unchanged and its hash is recorded.
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.0_r2.json"
+#: Authoritative freeze record: protocol v1.0.1, an implementation-only amendment (AMENDMENT_REQUEST_v1.0.1,
+#: approved, option A). The scientific protocol files are the v1.0.0 files, byte-identical; v1.0.1 adds the
+#: campaign execution infrastructure (new source fingerprint) and the amendment record. Earlier records are
+#: kept unchanged and their hashes are recorded under ``supersedes``.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.1.json"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
+    "protocol_freeze_v1.0.0_r2.json": "implementation amendment v1.0.1 (campaign execution infrastructure; "
+    "ERRATA E-09, D-98); scientific content identical",
 }
-PROTOCOL_VERSION = "1.0.0"
+PROTOCOL_VERSION = "1.0.1"
+#: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
+SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
+IMPLEMENTATION_FILES = (
+    "src/elliptic_gnn/experiments/campaign_runner.py",
+    "src/elliptic_gnn/experiments/hpo_campaign.py",
+    "src/elliptic_gnn/training/campaign_authorization.py",
+    "src/elliptic_gnn/infrastructure/ledger.py",
+    "src/elliptic_gnn/config/freeze.py",
+    "src/elliptic_gnn/cli/main.py",
+)
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
     "experiment_matrix": "configs/experiments/experiment_matrix_v1.0.0.yaml",
@@ -66,6 +80,7 @@ BOUND_FILES = {
     "proxy_scaler_manifest": "artifacts/manifests/graphs/proxy_scaler_manifest.json",
     "perturbation_manifest": "artifacts/manifests/graphs/perturbation_manifest.json",
     "sp_permutation_manifest": "artifacts/manifests/graphs/sp_permutation_manifest.json",
+    "implementation_amendment": "configs/protocols/amendment_v1.0.1.yaml",
 }
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
@@ -110,6 +125,9 @@ APPROVALS = (
     "D-92",
     "D-93",
     "D-94",
+    "D-96",
+    "D-97",
+    "D-98",
 )
 
 
@@ -160,6 +178,8 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
     body: dict[str, Any] = {
         "schema_id": "protocol-freeze/v1",
         "protocol_version": PROTOCOL_VERSION,
+        "scientific_protocol_version": SCIENTIFIC_PROTOCOL_VERSION,
+        "amendment": "implementation-only (campaign execution infrastructure); scientific content unchanged",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],
@@ -178,6 +198,9 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
             "specifications": _model_specs(),
         },
         "source_fingerprint": tree_fingerprint(root, "src"),
+        "implementation_files": {
+            f: file_sha256(root / f) if (root / f).is_file() else None for f in IMPLEMENTATION_FILES
+        },
         "environment_fingerprint": environment_fingerprint()["fingerprint"],
         "approval_decisions": list(APPROVALS),
         "relationship_to_git": "the final local commit contains this manifest and every bound file; the "
@@ -202,14 +225,14 @@ def write_freeze_manifest(root: Path) -> Path:
     if path.exists():
         raise IntegrityError(f"{FREEZE_MANIFEST} exists; a frozen manifest is never overwritten")
     manifest = build_freeze_manifest(root)
-    expected = ["FROZEN", PROTOCOL_VERSION, True]
+    expected = ["FROZEN", SCIENTIFIC_PROTOCOL_VERSION, True]
     statuses = {
         "protocol": manifest["research_protocol_status"],
         "matrix": manifest["experiment_matrix_status"],
     }
     bad = [k for k, v in statuses.items() if v != expected]
     if bad:
-        raise IntegrityError(f"{bad} not FROZEN at version {PROTOCOL_VERSION}")
+        raise IntegrityError(f"{bad} not FROZEN at version {SCIENTIFIC_PROTOCOL_VERSION}")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as fh:
         fh.write(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
@@ -237,8 +260,10 @@ def verify_freeze_manifest(root: Path, *, check_environment: bool = True) -> dic
         "graph_artifacts",
         "model_architecture",
         "source_fingerprint",
+        "implementation_files",
         "grants_execution_authorization",
         "supersedes",
+        "scientific_protocol_version",
     ):
         if stored.get(key) != current.get(key):
             mismatches.append(key)
@@ -259,4 +284,46 @@ def verify_freeze_manifest(root: Path, *, check_environment: bool = True) -> dic
         "protocol_version": stored.get("protocol_version"),
         "environment_changed": env_changed,
         "grants_execution_authorization": stored.get("grants_execution_authorization"),
+    }
+
+
+def compare_freeze_records(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
+    """Scientific equivalence of two freeze records: file-level hash equality per bound item and semantic
+    equality of every scientific section. Implementation-only items (source fingerprint, implementation
+    files, the amendment record, approvals) are reported separately and may differ."""
+    scientific_files = sorted(set(old["bound_files"]) & set(new["bound_files"]))
+    files = {k: old["bound_files"][k] == new["bound_files"][k] for k in scientific_files}
+    docs = {d: old["bound_documents"].get(d) == h for d, h in new["bound_documents"].items()}
+    sections = {s: old["policy_section_hashes"].get(s) == h for s, h in new["policy_section_hashes"].items()}
+    semantic = {
+        "research_protocol_status": old["research_protocol_status"] == new["research_protocol_status"],
+        "experiment_matrix_status": old["experiment_matrix_status"] == new["experiment_matrix_status"],
+        "hpo_candidates": old["hpo_candidates_sha256"] == new["hpo_candidates_sha256"],
+        "graph_artifacts": old["graph_artifacts"] == new["graph_artifacts"],
+        "model_architecture_fingerprint": old["model_architecture"]["models_source_fingerprint"]
+        == new["model_architecture"]["models_source_fingerprint"],
+        "model_parameter_counts": old["model_architecture"]["specifications"]
+        == new["model_architecture"]["specifications"],
+        "environment": old["environment_fingerprint"] == new["environment_fingerprint"],
+    }
+    implementation = {
+        "source_fingerprint_changed": old["source_fingerprint"] != new["source_fingerprint"],
+        "added_bound_files": sorted(set(new["bound_files"]) - set(old["bound_files"])),
+        "removed_bound_files": sorted(set(old["bound_files"]) - set(new["bound_files"])),
+        "protocol_version": [old.get("protocol_version"), new.get("protocol_version")],
+    }
+    equivalent = (
+        all(files.values())
+        and all(docs.values())
+        and all(sections.values())
+        and all(semantic.values())
+        and not implementation["removed_bound_files"]
+    )
+    return {
+        "scientifically_equivalent": equivalent,
+        "file_level": files,
+        "documents": docs,
+        "policy_sections": sections,
+        "semantic": semantic,
+        "implementation_only": implementation,
     }

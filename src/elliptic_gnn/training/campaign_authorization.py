@@ -33,7 +33,9 @@ from elliptic_gnn.errors import EllipticGNNError
 from elliptic_gnn.experiments.plan import Job
 
 __all__ = [
+    "EXECUTABLE_SCHEMA",
     "PHASE_SCOPE",
+    "V2_REQUIRED",
     "CampaignAuthorization",
     "CampaignAuthorizationError",
     "CampaignContext",
@@ -56,8 +58,24 @@ class CampaignAuthorizationError(EllipticGNNError, PermissionError):
         self.code = code
 
 
+#: Amendment v1.0.1: only schema v2 can authorise new real-data execution. v1 records stay readable for audit
+#: and are refused by the guard (LEGACY_SCHEMA).
+EXECUTABLE_SCHEMA = "campaign-authorization/v2"
+V2_REQUIRED = (
+    "campaign_id",
+    "matrix_sha256",
+    "source_fingerprint",
+    "environment_fingerprint",
+    "approval_reference",
+    "job_models",
+    "job_folds",
+    "job_feature_sets",
+    "job_seeds",
+)
+
+
 class CampaignAuthorization(StrictModel):
-    schema_id: Literal["campaign-authorization/v1"] = "campaign-authorization/v1"
+    schema_id: Literal["campaign-authorization/v1", "campaign-authorization/v2"] = "campaign-authorization/v2"
     approved_phase: Literal["FAZ_7A", "FAZ_7B", "FAZ_8"]
     scope: Literal["hpo", "main_experiment"]
     protocol_freeze_sha256: Hex64
@@ -80,10 +98,27 @@ class CampaignAuthorization(StrictModel):
     closed_at: datetime | None = None
     approved_by_user: Literal[True]
     approval_statement: str = Field(min_length=10)
+    # schema v2 (mandatory for v2; absent in legacy v1 records)
+    campaign_id: str | None = None
+    matrix_sha256: Hex64 | None = None
+    source_fingerprint: Hex64 | None = None
+    environment_fingerprint: Hex64 | None = None
+    approval_reference: str | None = None
+    job_models: dict[str, str] | None = None
+    job_folds: dict[str, str] | None = None
+    job_feature_sets: dict[str, str] | None = None
+    job_seeds: dict[str, int] | None = None
     authorization_sha256: Hex64
 
     @model_validator(mode="after")
     def _consistent(self) -> CampaignAuthorization:
+        if self.schema_id == EXECUTABLE_SCHEMA:
+            missing = [f for f in V2_REQUIRED if getattr(self, f) in (None, "", {})]
+            if missing:
+                raise ValueError(f"schema v2 requires {missing}")
+            for name in ("job_models", "job_folds", "job_feature_sets", "job_seeds"):
+                if set(getattr(self, name)) != set(self.allowed_job_ids):
+                    raise ValueError(f"{name} must cover exactly the allowed jobs")
         if PHASE_SCOPE[self.approved_phase][0] != self.scope:
             raise ValueError(f"{self.approved_phase} cannot carry scope {self.scope}")
         if set(self.job_config_hashes) != set(self.allowed_job_ids) or set(self.job_devices) != set(
@@ -118,6 +153,9 @@ class CampaignContext:
     completed_job_ids: frozenset[str] = frozenset()
     attempted_job_ids: frozenset[str] = frozenset()
     satisfied_dependencies: frozenset[str] = frozenset()
+    matrix_sha256: str | None = None
+    source_fingerprint: str | None = None
+    environment_fingerprint: str | None = None
 
 
 @dataclass(frozen=True)
@@ -175,6 +213,8 @@ class CampaignGuard:
             )
         if a.body_hash() != a.authorization_sha256:
             self._deny("TAMPERED", "authorisation content does not match its hash")
+        if a.schema_id != EXECUTABLE_SCHEMA:
+            self._deny("LEGACY_SCHEMA", f"{a.schema_id} cannot authorise new execution (v2 required)")
         if a.revoked:
             self._deny("REVOKED", "authorisation was revoked")
         if a.closed_at is not None:
@@ -190,6 +230,12 @@ class CampaignGuard:
             self._deny("PROTOCOL_HASH", "the frozen protocol manifest differs from the authorised one")
         if a.plan_sha256 != c.plan_sha256:
             self._deny("PLAN_HASH", "the research plan changed after approval")
+        if c.matrix_sha256 is None or a.matrix_sha256 != c.matrix_sha256:
+            self._deny("MATRIX_HASH", "the frozen experiment matrix differs from the authorised one")
+        if c.source_fingerprint is None or a.source_fingerprint != c.source_fingerprint:
+            self._deny("SOURCE_FINGERPRINT", "the source code differs from the authorised fingerprint")
+        if c.environment_fingerprint is None or a.environment_fingerprint != c.environment_fingerprint:
+            self._deny("ENVIRONMENT", "the environment differs from the authorised fingerprint")
         if a.dataset_manifest_sha256 != c.dataset_manifest_sha256:
             self._deny("DATASET_HASH", "dataset manifest hash differs")
         if a.graph_artifact_root != c.graph_artifact_root or a.graph_index_sha256 != c.graph_index_sha256:
@@ -200,6 +246,19 @@ class CampaignGuard:
             self._deny("DEVICE", f"{job.job_id}: device {job.device} not authorised")
         if a.job_config_hashes[job.job_id] != config_hash_value:
             self._deny("CONFIG_HASH", f"{job.job_id}: configuration hash differs from the authorised one")
+        assert a.job_models is not None
+        assert a.job_folds is not None
+        assert a.job_feature_sets is not None
+        assert a.job_seeds is not None
+        if (
+            a.job_models[job.job_id],
+            a.job_folds[job.job_id],
+            a.job_feature_sets[job.job_id],
+            a.job_seeds[job.job_id],
+        ) != (job.model_id, job.fold, job.feature_set, job.seed):
+            self._deny(
+                "JOB_BINDING", f"{job.job_id}: model/fold/feature set/seed differ from the authorised job"
+            )
         if job.fold not in a.allowed_folds:
             self._deny("FOLD", f"fold {job.fold} not authorised")
         if job.feature_set not in a.allowed_feature_sets:
