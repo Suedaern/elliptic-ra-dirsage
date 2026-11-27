@@ -1,0 +1,19 @@
+{
+ "campaign_id": "FAZ7A-HPO",
+ "closed_at": "2026-11-27T17:46:52+00:00",
+ "issued_authorization_sha256": "9b5e04e09a89aa95d7924b0c657b912ab0c8b2541835efeca09c8f0f6df605d1",
+ "issued_file_sha256": "45acd1e6cf446351f7aa600d923431c159e686204e114c62bea2717ee4319df7",
+ "protocol_freeze_sha256": "34fb394ade6f0364ed33e8a65e4aa8e9821b8c3b54a2235e117a3bfeb25001fa",
+ "reason": "FAZ 7A-R2 section 2 (pre-amendment safety revocation)",
+ "revoked_authorization_sha256": "f1bf339a086bdc767a188db54b8e6737cf2e0e78d2e77301bbf2de4f289b2282",
+ "revoked_file_sha256": "61f41cedf7c410361fa891bd5f7e68d7315d91f9ea68e043de087c69b6e07bf0",
+ "schema_id": "authorization-revocation/v1",
+ "state_at_revocation": {
+  "attempted": 125,
+  "authorized": 132,
+  "completed": 124,
+  "failed": 1,
+  "never_attempted": 7,
+  "open_attempts": 0
+ }
+}
