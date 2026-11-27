@@ -204,3 +204,20 @@ here: date, phase, description, impact, action, affected runs.
   - the executor trusted a child's exit code without checking the ledger.
 - **Baseline test run.** The first run started before the edits, but it overlapped them and showed 5 transient
   failures. The clean baseline was re-run on the stashed, unmodified tree `57c9f2d`: 585 passed.
+
+## E-10 (FAZ 7A-R1): HPO campaign halted by the round-trip tolerance; stale pilot-audit check
+- **What happened.** The FAZ 7A campaign under protocol v1.0.1 completed 124 of 132 jobs.
+  - J125 (RA-DirSAGE, F2, GNN-C5) failed with an integrity error: its reloaded parameters were bitwise identical, but
+    re-running CUDA inference differed by 1.70e-6, above the round-trip tolerance of 1e-6 (D-87).
+  - The runner classifies that breach as systemic, so the campaign stopped as designed.
+  - The seven remaining RA-DirSAGE jobs were never attempted. Nothing was retried, and the frozen code was not patched.
+- **Pilot audit.** The FAZ 6B check `no_unauthorized_stages` counts the authorised FAZ 7A HPO attempts as
+  unauthorised. `research pilot-audit` and `test_phase6c_cli.py::test_provenance_and_pilot_commands` therefore fail.
+  Every check of the pilot artifacts themselves passes, and the test assertion was not weakened.
+- **Test-only change.** `tests/unit/test_campaign_runner_unit.py::test_plan_readiness_reports_problems` now uses a
+  temporary ledger. It had relied on the real research ledger containing no HPO attempts.
+- **Session-guard message.** During the post-campaign regression run, the guard flagged
+  `artifacts/metrics/phase7a/hpo_interim_results.json`. I wrote that file myself while the run was in progress; the
+  test suite did not.
+- **Response.** AMENDMENT_REQUEST_v1.0.2. The selection manifest, reuse audit and authorisation closure are deferred
+  until the user decides.

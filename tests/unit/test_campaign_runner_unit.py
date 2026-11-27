@@ -69,7 +69,9 @@ def test_sp_jobs_refused_before_loading(tmp_path: Path) -> None:
     assert hcmp._verified_record(ROOT, tmp_path / "missing") == (None, "run record missing")
 
 
-def test_plan_readiness_reports_problems(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_plan_readiness_reports_problems(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    # isolated ledger: the real research ledger holds FAZ 7A attempts (ERRATA E-10)
+    monkeypatch.setattr(hcmp, "LEDGER_FILE", tmp_path / "ledger.sqlite")
     real = hcmp.hpo_specs(ROOT, "X")
     bad = real[0]
     broken = [
