@@ -23,6 +23,7 @@ __all__ = [
     "active_grant",
     "assert_authorized",
     "assert_fold_allowed",
+    "assert_grant_covers",
 ]
 
 Request = Literal[
@@ -68,6 +69,17 @@ def active_grant(grant: Any) -> Iterator[None]:
         yield
     finally:
         _ACTIVE_GRANT.reset(token)
+
+
+def assert_grant_covers(
+    fold: str, feature_set: str, dataset_hash: str | None, graph_root: str | None
+) -> None:
+    """Phase 6B: development artifacts may be loaded for model use only inside a matching job grant."""
+    grant = _ACTIVE_GRANT.get()
+    if grant is None or not grant.allows_fold(fold, feature_set, dataset_hash, graph_root):
+        raise TrainingNotAuthorizedError(
+            "pilot", "no active pilot grant for this fold, feature set, dataset manifest and graph root"
+        )
 
 
 def assert_fold_allowed(fold: FoldData, *, inference: bool = False) -> None:

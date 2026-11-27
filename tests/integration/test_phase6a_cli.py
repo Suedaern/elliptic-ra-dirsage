@@ -19,6 +19,10 @@ HAVE_ARTIFACTS = (ROOT / "data" / "raw" / "elliptic" / "elliptic_txs_features.cs
 )
 
 
+def present_auth() -> bool:
+    return (ROOT / "configs" / "authorizations" / "pilot_authorization.json").is_file()
+
+
 def run(capsys: pytest.CaptureFixture[str], *args: str) -> tuple[int, str]:
     code = main(["--root", str(ROOT), *args])
     return code, capsys.readouterr().out
@@ -40,10 +44,14 @@ def test_research_plan_commands(capsys: pytest.CaptureFixture[str], tmp_path: Pa
     d = json.loads(out)
     assert code == EXIT_OK and d["would_execute"] == 0 and d["training_performed"] is False
     code, out = run(capsys, "research", "dry-run", "--stage", "pilot")
-    assert "NO_PILOT_AUTHORIZATION" in out
+    assert ("NO_PILOT_AUTHORIZATION" in out) is not present_auth()
     code, out = run(capsys, "research", "authorization-status", "--json")
     st = json.loads(out)
-    assert code == EXIT_OK and st["pilot_authorization_present"] is False
+    # Phase 6B: the sealed pilot authorisation exists (later closed and revoked); before Phase 6B it did not.
+    present = (ROOT / "configs" / "authorizations" / "pilot_authorization.json").is_file()
+    assert code == EXIT_OK and st["pilot_authorization_present"] is present
+    if present:
+        assert st["pilot_authorization_state"]["sealed"] is True
     assert st["authorized_requests"] == ["adapter_validation", "synthetic_test"]
     code, out = run(capsys, "research", "resources", "--json")
     assert code == EXIT_OK and json.loads(out)["planned_devices"]["rf"] == "cpu"

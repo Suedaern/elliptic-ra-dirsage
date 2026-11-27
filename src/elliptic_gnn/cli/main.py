@@ -663,32 +663,85 @@ def cmd_research_pilot_plan(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def _sha256_file(path: Path) -> str:
-    from elliptic_gnn.infrastructure.artifacts import sha256_file
-
-    return sha256_file(path)
-
-
 def _pilot_guard(root: Path) -> Any:
-    from elliptic_gnn.training.pilot_authorization import PilotAuthorization, PilotContext, PilotGuard
+    """Guard over the sealed pilot authorisation with budget and completions counted from the ledger."""
+    from elliptic_gnn.experiments.pilot_runner import current_context, load_authorization, pilot_jobs
+    from elliptic_gnn.training.pilot_authorization import PilotGuard
 
-    path = root / PILOT_AUTHORIZATION_FILE
-    if not path.is_file():
+    auth = load_authorization(root)
+    if auth is None:
         return None
-    auth = PilotAuthorization.model_validate_json(path.read_text(encoding="utf-8"))
-    from elliptic_gnn.experiments.pilot import load_pilot_plan
-    from elliptic_gnn.graphs.pipeline import GraphPipeline
+    return PilotGuard(auth, current_context(root, pilot_jobs(root)))
 
-    pipe = GraphPipeline(root)
-    ctx = PilotContext(
-        load_pilot_plan(root).plan_sha256,
-        pipe.upstream["dataset_manifest_sha256"],
-        f"artifacts/graphs/{pipe.store.root_hash}",
-        _sha256_file(pipe.store.index_path),
-        0,
-        0,
+
+def cmd_research_pilot_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_runner import create_authorization, load_authorization
+
+    root = _root(args)
+    path = create_authorization(root, args.statement, valid_hours=args.valid_hours)
+    auth = load_authorization(root)
+    assert auth is not None
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"pilot authorisation written: {path.relative_to(root).as_posix()} "
+        f"(sha256 {auth.authorization_sha256[:12]}, plan {auth.pilot_plan_sha256[:12]}, "
+        f"{len(auth.allowed_job_ids or [])} jobs, expires {auth.expires_at})",
     )
-    return PilotGuard(auth, ctx)  # pragma: no cover - no pilot authorisation exists in Phase 6A
+    return EXIT_OK
+
+
+def cmd_research_pilot_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_runner import run_job
+
+    code, summary = run_job(_root(args), args.job)
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_pilot_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_runner import execute_pilot
+
+    res = execute_pilot(_root(args), timeout_s=args.timeout)
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    return EXIT_FAILED if any(r.get("status") == "FAILED_SYSTEMIC" for r in res) else EXIT_OK
+
+
+def cmd_research_pilot_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_runner import summarise_pilot
+
+    rep = summarise_pilot(_root(args))
+    lines = [
+        f"consumed training runs {rep['consumed_training_runs']}, inference evaluations "
+        f"{rep['consumed_inference_evals']}; ledger {rep['status_counts']}"
+    ]
+    for j in rep["jobs"]:
+        st = ", ".join(a["status"] for a in j["attempts"]) or "not attempted"
+        lines.append(f"  {j['job']:7} {st:13} {j['job_id']}")
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK
+
+
+def cmd_research_pilot_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_runner import close_authorization
+
+    auth = close_authorization(_root(args), args.reason, revoke=not args.no_revoke)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"pilot authorisation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_pilot_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.pilot_audit import audit_pilot
+
+    rep = audit_pilot(_root(args))
+    lines = ["PASSED" if rep["passed"] else "FAILED"]
+    lines += [f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in rep["checks"].items()]
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
 
 
 def cmd_research_dry_run(args: argparse.Namespace) -> int:
@@ -725,6 +778,19 @@ def cmd_research_authorization_status(args: argparse.Namespace) -> int:
 
     root = _root(args)
     present = (root / PILOT_AUTHORIZATION_FILE).is_file()
+    pilot_state = None
+    if present:
+        from elliptic_gnn.experiments.pilot_runner import load_authorization
+
+        auth = load_authorization(root)
+        assert auth is not None
+        pilot_state = {
+            "sealed": auth.body_hash() == auth.authorization_sha256,
+            "revoked": auth.revoked,
+            "closed_at": str(auth.closed_at) if auth.closed_at else None,
+            "expires_at": str(auth.expires_at),
+            "plan": auth.pilot_plan_sha256,
+        }
     payload = {
         "authorized_requests": sorted(AUTHORIZED_REQUESTS),
         "denied": [
@@ -737,10 +803,13 @@ def cmd_research_authorization_status(args: argparse.Namespace) -> int:
         ],
         "pilot_authorization_file": str(PILOT_AUTHORIZATION_FILE),
         "pilot_authorization_present": present,
+        "pilot_authorization_state": pilot_state,
     }
     text = (
-        f"authorised: {payload['authorized_requests']}; pilot authorisation present: {present}; "
-        "real-data training/inference, HPO, main experiments and the final test are denied"
+        f"authorised: {payload['authorized_requests']}; pilot authorisation present: {present}"
+        + (f" {pilot_state}" if pilot_state else "")
+        + "; real-data training/inference outside the pilot, HPO, main experiments and the final test "
+        "are denied"
     )
     _emit(args, payload, text)
     return EXIT_OK
@@ -1013,6 +1082,30 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("readiness-validate", help="readiness sentinels R1-R14 (synthetic fixtures)")
     json_flag(p)
     p.set_defaults(func=cmd_research_readiness_validate)
+    p = rs.add_parser("pilot-authorize", help="write the sealed Phase 6B pilot authorisation (once)")
+    p.add_argument("--statement", required=True, help="the user's explicit approval statement")
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_authorize)
+    p = rs.add_parser("pilot-execute", help="run the approved pilot jobs sequentially (one process each)")
+    p.add_argument("--timeout", type=float, default=7200.0, help="wall-clock limit per job in seconds")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_execute)
+    p = rs.add_parser("pilot-run", help="execute one authorised pilot job (used by pilot-execute)")
+    p.add_argument("--job", required=True, help="run-01 .. run-10, eval-1, eval-2")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_run)
+    p = rs.add_parser("pilot-status", help="pilot jobs, attempts and consumed budget from the ledger")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_status)
+    p = rs.add_parser("pilot-close", help="close and revoke the pilot authorisation")
+    p.add_argument("--reason", required=True)
+    p.add_argument("--no-revoke", action="store_true")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_close)
+    p = rs.add_parser("pilot-audit", help="authorisation, ledger, checkpoint and prediction integrity audit")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_pilot_audit)
 
     for name in DEFERRED:
         p = sub.add_parser(name, help=f"not implemented: {DEFERRED[name]}")

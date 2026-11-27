@@ -59,6 +59,13 @@ class PilotAuthorization(StrictModel):
     revoked: bool = False
     approved_by_user: Literal[True]
     approval_statement: str = Field(min_length=10)
+    #: Phase 6B narrowing (optional; ``None`` keeps the Phase 6A behaviour): exact job IDs, the configuration
+    #: hash of every job and its device; a job outside these lists is refused (JOB / CONFIG_HASH / DEVICE).
+    allowed_job_ids: list[str] | None = None
+    job_config_hashes: dict[str, Hex64] | None = None
+    job_devices: dict[str, Literal["cpu", "cuda"]] | None = None
+    closed_at: datetime | None = None
+    closure_reason: str | None = None
     authorization_sha256: Hex64
 
     def body_hash(self) -> str:
@@ -131,6 +138,8 @@ class PilotGuard:
             self._deny("TAMPERED", "authorisation content does not match its hash")
         if a.revoked:
             self._deny("REVOKED", "authorisation was revoked")
+        if a.closed_at is not None:
+            self._deny("CLOSED", f"authorisation closed at {a.closed_at}: {a.closure_reason}")
         now = self.clock()
         if not (a.issued_at <= now < a.expires_at):
             self._deny("EXPIRED", f"authorisation valid {a.issued_at}..{a.expires_at}, now {now}")
@@ -152,6 +161,10 @@ class PilotGuard:
             self._deny("MODEL", f"model {job.model_id} not authorised")
         if job.seed not in a.allowed_seeds:
             self._deny("SEED", f"seed {job.seed} not authorised")
+        if a.allowed_job_ids is not None and job.job_id not in a.allowed_job_ids:
+            self._deny("JOB", f"{job.job_id} is not an approved pilot job")
+        if a.job_devices is not None and a.job_devices.get(job.job_id) != job.device:
+            self._deny("DEVICE", f"{job.job_id}: device {job.device} not authorised")
         if job.job_id in c.completed_job_ids:
             self._deny("DUPLICATE", f"{job.job_id} already completed")
         if job.operation == "train" and c.consumed_training_runs >= a.max_training_runs:
@@ -164,6 +177,14 @@ class PilotGuard:
             job.job_id, job.operation, job.fold, job.feature_set, job.model_id, job.seed,
             a.dataset_manifest_sha256, a.graph_artifact_root, a.authorization_sha256,
         )  # fmt: skip
+
+    def check_config_hash(self, job: Job, config_hash_value: str) -> None:
+        """The configuration actually built for a job must be the one bound by the authorisation."""
+        a = self.auth
+        if a is None:
+            raise PilotAuthorizationError("NO_PILOT_AUTHORIZATION", "no pilot authorisation is active")
+        if a.job_config_hashes is not None and a.job_config_hashes.get(job.job_id) != config_hash_value:
+            self._deny("CONFIG_HASH", f"{job.job_id}: configuration hash differs from the authorised one")
 
     def authorize_request(self, request: str) -> None:
         """Only 'pilot' can ever be covered; HPO, main experiments and the final test are always refused."""

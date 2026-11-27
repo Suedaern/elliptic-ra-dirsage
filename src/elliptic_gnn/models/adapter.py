@@ -36,7 +36,7 @@ from elliptic_gnn.graphs.permutation import permutation_hash
 from elliptic_gnn.graphs.proxies import ProxyScaler, compute_raw_proxies
 from elliptic_gnn.models.data import FoldData, SnapshotData, edge_index_sha256
 from elliptic_gnn.models.proxy_inputs import with_active_graph
-from elliptic_gnn.training.authorization import assert_authorized
+from elliptic_gnn.training.authorization import assert_authorized, assert_grant_covers
 
 __all__ = [
     "ALLOWED_FEATURE_SETS",
@@ -112,17 +112,23 @@ class AdapterRequest:
     perturbation: tuple[Literal["P1", "P2"], float, int] | None = None
     sp_model_seed: int | None = None
     similarity_atol: float = 1e-4
-    purpose: Literal["training", "adapter_validation"] = "training"
+    purpose: Literal["training", "adapter_validation", "pilot"] = "training"
     float64_atol: float = 1e-6
 
 
-def _authorise(source: ArtifactSource, purpose: str) -> None:
+def _authorise(source: ArtifactSource, req: AdapterRequest) -> None:
     """Synthetic fixtures: synthetic test. Development sources: ``adapter_validation`` (artifact checks
-    only; the resulting development fold is still refused by every fit/predict) or ``real_fit``."""
+    only; the resulting development fold is still refused by every fit/predict), ``pilot`` (Phase 6B: only
+    inside an active pilot grant for exactly this fold, feature set, dataset and graph root) or
+    ``real_fit``."""
     if source.provenance == "synthetic":
         assert_authorized("synthetic_test")
-    elif purpose == "adapter_validation":
+    elif req.purpose == "adapter_validation":
         assert_authorized("adapter_validation")
+    elif req.purpose == "pilot":
+        assert_grant_covers(
+            req.fold, req.feature_set, source.dataset_manifest_sha256, source.graph_artifact_root
+        )
     else:
         assert_authorized("real_fit")
 
@@ -172,7 +178,7 @@ def replace_proxies(snap: SnapshotData, r: np.ndarray, edge_index: np.ndarray) -
 
 
 def build_fold(source: ArtifactSource, req: AdapterRequest, expected: ExpectedIdentity) -> FoldData:
-    _authorise(source, req.purpose)  # before any artifact is touched
+    _authorise(source, req)  # before any artifact is touched
     f64 = getattr(source, "standardized_features64", None)
     if source.dataset_manifest_sha256 != expected.dataset_manifest_sha256:
         raise IntegrityError("dataset manifest hash differs from the expected provenance")
