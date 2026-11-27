@@ -83,3 +83,46 @@ Fields recorded for every Phase 6B run: data loading time, graph preparation tim
 time, time per epoch, best (early-stopping) epoch and epochs run, CPU time, peak process RSS, peak GPU allocated and
 reserved memory, model-only inference latency, end-to-end inference latency, checkpoint size. OOM handling:
 RESEARCH_EXECUTION_POLICY §6 (FAILED with GPU diagnostics, no retry, no batch change, no CPU fallback).
+
+## 8. Phase 6B: measured pilot resources (F3/TX, seed 42)
+
+Source: `artifacts/metrics/phase6b/pilot_records.json`. Each job ran in its own process, so the OS peak RSS is per job.
+
+**CUDA measurement scope.**
+- Torch caching-allocator peaks (`max_memory_allocated` / `max_memory_reserved`) are reset at the start of each
+  measured window and the device is synchronised at both ends.
+- Allocated and reserved memory are reported separately.
+- Memory held by the CUDA context and by other processes is excluded.
+
+**Latency definitions.** Measured on the 19,736 validation nodes, 2 warm-up runs discarded, median of 5 repetitions.
+- End-to-end latency: `predict()` including host-device copies and the sigmoid.
+- Model-only latency: forward passes of pre-built device batches.
+
+| Run | Model | Data / graph / proxy prep (s) | Training wall (s) | CPU (s) | s per epoch (round) | Peak RSS (MB) | GPU alloc / reserved (MB) | Latency end-to-end / model-only (ms) | Checkpoint (bytes) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | RF | 0.19 / 0.09 / – | 3.46 | 22.08 | – | 720 | – | 682.9 / – | 55,458,997 |
+| 2 | XGBoost | 0.19 / 0.09 / – | 0.50 | 3.33 | (0.0061) | 653 | – | 11.3 / – | 259,611 |
+| 3 | MLP | 0.20 / 0.10 / – | 2.18 | 2.14 | 0.047 | 1,282 | 70 / 88 | 6.5 / 0.94 | 41,984 |
+| 4 | GraphSAGE | 0.21 / 0.11 / – | 10.59 | 10.47 | 0.311 | 1,269 | 86 / 103 | 39.7 / 7.06 | 75,384 |
+| 5 | Dir-SAGE | 0.20 / 0.10 / – | 8.96 | 8.69 | 0.080 | 1,262 | 97 / 111 | 8.6 / 2.94 | 108,786 |
+| 6 | Dir-SAGE-G | 0.18 / 0.09 / – | 14.59 | 14.30 | 0.118 | 1,327 | 199 / 239 | 13.7 / 5.49 | 114,662 |
+| 7 | RA-DirSAGE | 0.19 / 0.11 / 5.38 | 8.30 | 8.30 | 0.122 | 1,546 | 200 / 239 | 13.3 / 5.68 | 114,726 |
+| 8 | RI-DirSAGE-G | 0.22 / 0.12 / 5.48 | 4.30 | 4.23 | 0.123 | 1,517 | 202 / 260 | 13.4 / 5.57 | 115,686 |
+| 9 | SP-DirSAGE | 0.18 / 0.15 / 5.69 | 14.11 | 13.84 | 0.119 | 1,515 | 200 / 239 | 16.2 / 5.59 | 114,726 |
+| 10 | RA-DirSAGE (repeat) | 0.18 / 0.09 / 5.20 | 8.09 | 8.06 | 0.119 | 1,514 | 200 / 239 | 13.5 / 5.80 | 114,726 |
+
+Every validation prediction artifact is about 497 KB.
+
+**Proxy preparation cost.** Proxy preparation (5.2–5.7 s) is the float64 path of D-74: reading the raw development
+features once and recomputing the proxies for the consistency check. It is a separate, per-job overhead and is not
+part of training. Efficiency is not inferred from parameter counts: RA-DirSAGE and Dir-SAGE-G have almost equal
+parameter counts but differ in epochs run.
+
+**Perturbation evaluations.**
+
+| Evaluation | Inference wall | GPU peak allocated | Fold construction (float64 proxies on the perturbed graph) |
+|---|---|---|---|
+| P2 | 0.152 s | 47.5 MB | 5.34 s |
+| P1 | 0.149 s | 47.2 MB | 5.46 s |
+
+**Projection.** The extrapolation to the full matrix is in COMPUTATIONAL_FEASIBILITY.

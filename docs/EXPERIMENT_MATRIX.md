@@ -168,3 +168,19 @@ checkpoints). It needs user approval before Phase 6.
 - Counts: training 260 → **265**; final eligible checkpoints 125 → **130**; development inference **549** (unchanged);
   locked-test inference 665 → **670** (clean 130 + perturbed 540). The machine-readable plan (RESEARCH_EXECUTION_POLICY)
   reproduces these numbers. The previous 260 runs are unchanged; the optional secondary HPO (O-SEC-HPO) stays unauthorised.
+
+## 10. Phase 6B update: pilot group PIL executed (budget unchanged at 265)
+
+The 10 PIL training runs and the 2 pilot perturbation evaluations were executed exactly as planned and all completed
+(PILOT_EXPERIMENT_RESULTS). Remaining:
+- 255 training runs (HPO 132, development 123);
+- 7 reuse jobs;
+- 549 development inference evaluations;
+- 670 locked-test evaluations (Phase 9).
+
+**Pilot checkpoints are not research checkpoints.** They are `PILOT_ONLY` and are never reused as HPO or final
+checkpoints. Pilot configurations differ from every HPO candidate (weight decay 5e-4), so no reuse would be possible
+anyway.
+
+**No budget change is proposed.** The projected compute (COMPUTATIONAL_FEASIBILITY: central about 9 h, conservative
+about 20 h) fits easily.

@@ -367,3 +367,36 @@ Applies if the user accepts the D-82 recommendation; it replaces the confirmator
    exploratory. Differences whose interval includes 0 are "not distinguishable at this sample size".
 5. **Unchanged:** RDA definitions, FAILED_REWIRING handling, D-48 comparability, the robustness interpretation rule, the
    seed policy, the test lock and the single test campaign.
+
+## 16. Phase 6B status: Method D approved as the intended primary analysis (not frozen)
+
+**User decision (FAZ 6B instruction, D-83).** Method D (§15) is approved as the **intended** primary analysis for the
+FAZ 6C protocol freeze. The original protocol text (§1–§14) and its revision history are kept unchanged above.
+
+**Primary analysis.**
+- Estimation-focused, with the PF1–PF8 contrasts and their original estimands.
+- Pooled AP is preserved.
+- Per-seed effects, plus the mean and standard deviation across seeds.
+- Paired model differences.
+- Snapshot-level performance.
+- Temporal sensitivity analysis.
+- No confirmatory significance claims.
+
+**Bootstrap intervals.**
+- L = 1 gives the nominal 95 % bootstrap uncertainty interval; L = 2 and L = 3 are temporal block sensitivity analyses.
+- The empirical under-coverage from the Phase 6A calibration is disclosed explicitly.
+- No claim of validated nominal 95 % coverage.
+
+**Exhaustive snapshot randomization.**
+- Secondary exploratory analysis only, with the sharp-null interpretation and explicit exchangeability assumptions.
+- Holm bookkeeping is kept for the eight predefined contrasts.
+- No confirmatory rejection or superiority claims.
+- Exhaustive enumeration gives exactness only for the sharp null of within-step exchangeability. It does not give
+  unconditional exact validity for equal expected AP (T42).
+
+**Status.** The primary method is **not FROZEN**; freezing happens only in FAZ 6C. The additional 2,000-repetition
+calibration campaign was not authorised and was not run. The existing calibration results, the pre-result design
+commit (`7a0346e`) and their limitations are unchanged.
+
+**Pilot results played no part.** This decision was made by the user before the pilot ran. No pilot performance number
+was used to change the statistical policy.

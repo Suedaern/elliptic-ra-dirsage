@@ -36,9 +36,9 @@
   "approval_statement": "User approval, FAZ 6B instruction of 2026-11-27: 'FAZ 6A completion report incelendi ve kabul edildi. Yalnizca FAZ 6B yetkilendirilmistir. Approved pilot plan hash prefix: 55b81e77.' Scope: exactly the 10 predefined pilot training jobs (F3, TX, seed 42) and exactly 2 structural perturbation evaluations of run 7 (P2 and P1, rho 0.25, seed 101). HPO, main experiments, optional secondary HPO, final test graphs and evaluation, protocol freeze and FAZ 6C are not covered.",
   "approved_by_user": true,
   "approved_phase": "FAZ_6B",
-  "authorization_sha256": "430cd1439b047b6f2ce680c3dd97fe1ba76dbe9e8e82ceee2281e2e5a3e10dbc",
-  "closed_at": null,
-  "closure_reason": null,
+  "authorization_sha256": "2abd1621ef0b8f2c3ecf1226d55eca1c4bbc00d8355fcd8f0672775ab65e5011",
+  "closed_at": "2026-11-27T06:22:40Z",
+  "closure_reason": "Phase 6B pilot complete: 10/10 training jobs and 2/2 perturbation evaluations COMPLETED; budget consumed",
   "dataset_manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
   "expires_at": "2026-11-30T06:17:28Z",
   "graph_artifact_root": "artifacts/graphs/629a2117083fbf1e",
@@ -75,7 +75,7 @@
   "max_inference_evals": 2,
   "max_training_runs": 10,
   "pilot_plan_sha256": "55b81e77a25b3870792306af419652361d68bf89ae083ee14ac09c246d76c4eb",
-  "revoked": false,
+  "revoked": true,
   "schema_id": "pilot-authorization/v1",
   "scope": "pilot"
 }

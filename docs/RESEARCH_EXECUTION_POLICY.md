@@ -72,3 +72,29 @@ never created.
   device total) recorded in the ledger and in `failure.txt`; partial artifacts kept.
 - No silent CPU fallback, no silent batch reduction, no silent retry. A new attempt needs a recorded authorisation (and
   the ledger records it as a retry).
+
+## 7. Phase 6B: real pilot execution
+
+Code: `experiments/pilot_runner.py` and `experiments/pilot_audit.py`; analysis in `experiments/pilot_analysis.py`.
+
+**CLI.**
+
+| Command | Purpose |
+|---|---|
+| `research pilot-authorize --statement …` | Write the sealed authorisation once (never overwritten) |
+| `research pilot-execute [--timeout 7200]` | Run the jobs strictly sequentially, one process each |
+| `research pilot-run --job N` | Child process for one job |
+| `research pilot-status` | Ledger attempts and consumed budget |
+| `research pilot-audit` | Authorisation, ledger, checkpoints, predictions, resource profiles, test lock, git-ignore |
+| `research pilot-close --reason …` | Close and revoke the authorisation |
+
+**Budget accounting.** The budget is counted from the research ledger (`artifacts/manifests/ledger.sqlite`; JSON
+Lines export committed), and every attempt counts. A job with an existing attempt is never re-run (`NOT_RETRIED`).
+Read-only commands never create the ledger.
+
+**Execution policy** (PILOT_EXPERIMENT_RESULTS §1):
+- failure classes: job-level (exit 10) and systemic (exit 20);
+- a preflight runs before any ledger record;
+- per-job wall-clock limit enforced with process termination;
+- exclusive execution lock;
+- dependent evaluations are skipped if their source run did not complete.

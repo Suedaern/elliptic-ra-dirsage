@@ -76,6 +76,12 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] Execution plan for 265 runs; machine-readable pilot plan; pilot-authorisation mechanism validated with synthetic fixtures
 - [x] Statistical alternatives implemented and calibrated (bounded campaign); D-73 recommendation documented; readiness sentinels R1–R14 pass
 
+## Phase 6B: Real-data pilots (status after Phase 6B: see PHASE_6B_REPORT)
+- [x] Initial verification before execution; exact approved pilot plan (`55b81e77…`) under a sealed, narrowed authorisation
+- [x] 10/10 planned training jobs and 2/2 perturbation evaluations accounted for; no unauthorised job; no retry
+- [x] Valid checkpoints, predictions and resource profiles; ledger and authorisation audit passed; authorisation closed and revoked
+- [x] Determinism (run 7 vs run 10), resource profiling and remaining-workload feasibility assessed; regression suite passed; test lock LOCKED
+
 ## Phase 6: Pilot and freeze
 - [ ] 10 pilot fits and the perturbation dry run complete; pilot artifacts isolated
 - [ ] Time and memory per family measured; total runtime estimate computed from the measurements

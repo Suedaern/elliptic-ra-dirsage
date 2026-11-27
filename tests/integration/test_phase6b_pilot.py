@@ -19,6 +19,7 @@ from typing import Any, ClassVar
 import numpy as np
 import pytest
 
+import elliptic_gnn.experiments.pilot_analysis as analysis_mod
 import elliptic_gnn.experiments.pilot_audit as audit_mod
 import elliptic_gnn.experiments.pilot_runner as pr
 import elliptic_gnn.models.pipeline_source as ps_mod
@@ -168,6 +169,7 @@ def fake_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
     monkeypatch.setattr(pr, "_hashes", fake_hashes)
     monkeypatch.setattr(audit_mod, "_hashes", fake_hashes)
+    monkeypatch.setattr(analysis_mod, "_hashes", fake_hashes)
     monkeypatch.setattr(ps_mod, "PipelineArtifactSource", FakeDevSource)
     return tmp_path
 
@@ -284,6 +286,23 @@ def test_full_rehearsal(fake_repo: Path) -> None:
     failing = {k: v for k, v in rep["checks"].items() if not v["passed"]}
     # the fake repository is not a git repository and has no test-lock registry: only those may differ
     assert set(failing) <= {"restricted_artifacts_gitignored", "final_test_lock"}, failing
+    paths = analysis_mod.write_summaries(root)
+    det = json.loads(paths["determinism"].read_text(encoding="utf-8"))
+    assert (
+        det["status"] == "ASSESSED"
+        and det["all_identity_checks_equal"]
+        and det["initial_parameter_sha256_equal"]
+    )
+    assert det["outcome"] in ("bitwise identical", "numerically different", "trajectory diverged")
+    table = json.loads(paths["table"].read_text(encoding="utf-8"))
+    assert len(table) == 10 and all(r["status"] == "COMPLETED" for r in table)
+    proj = json.loads(paths["projection"].read_text(encoding="utf-8"))
+    assert (
+        proj["models_without_pilot_measurement"] == []
+        and proj["total_s"]["lower_s"] <= proj["total_s"]["central_s"]
+    )
+    assert proj["total_s"]["central_s"] <= proj["total_s"]["conservative_s"]
+    assert analysis_mod.determinism({})["status"] == "NOT_ASSESSABLE"
     closed = pr.close_authorization(root, "rehearsal complete")
     assert closed.revoked and closed.closed_at is not None
     rep2 = audit_mod.audit_pilot(root)

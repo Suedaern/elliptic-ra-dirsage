@@ -90,3 +90,33 @@ here: date, phase, description, impact, action, affected runs.
   redraws deterministically until all rows are distinct (before the proposal file was written).
 - **S11 tuning residual:** the numerically tuned equal-AP scenario has a residual E[Δ] = −0.0028 (SE 0.0005); it is an
   approximate, not exact, null (STATISTICAL_CALIBRATION_REPORT).
+
+## Phase 6B notes
+- E-06, E-07 and the Phase 6A notes are kept unchanged.
+- **Existing test changed (assertions only):**
+  - `tests/integration/test_phase6a_cli.py::test_research_plan_commands` asserted that no pilot authorisation file
+    exists and that the pilot dry run reports `NO_PILOT_AUTHORIZATION`.
+  - Phase 6B creates the sealed authorisation (later closed and revoked), so the test now checks that the reported
+    state matches the file's presence and that a present file is sealed.
+  - The other assertions are unchanged.
+- **Phase 6A artifact rewritten by the test suite (pre-existing behaviour):**
+  - The integration test that runs `research adapter-validate` rewrites
+    `artifacts/manifests/phase6a/adapter_validation.json` with new timings.
+  - After the Phase 6B regression run only the `seconds` fields differed. The committed Phase 6A version was restored
+    with `git checkout` before execution and again before the final commit.
+  - The test is not changed in this phase.
+- **Synthetic rehearsal findings, fixed before any real job:**
+  - The perturbation job read a redundant index hash path.
+  - The audit compared prediction steps with a hard-coded 29–34 range.
+  - The round-trip check expected exactly zero differences for CUDA graph models. It now requires bitwise-equal
+    parameters and prediction differences ≤ 1e-6 (pre-specified, D-87).
+- **XGBoost diagnostic:**
+  - The auxiliary field `all_rounds_prediction_differs` used `iteration_range=(0, 0)`. XGBoost interprets this as
+    "default", which is the best iteration, so the field is uninformative (`false`).
+  - Correct use of trees 0–best is shown by `prediction_uses_trees_0_to_best` (explicit range) together with
+    `boosting_rounds_run = 82` and `best_iteration = 31`.
+  - The field is kept in the records as written and is not used as evidence.
+- **Line endings:** patch scripts on Windows had written CRLF into some files; they were normalised to LF before
+  committing (git `core.autocrlf` handles the working copy).
+- Every pilot job recorded `git_dirty = true`, because of the appended test-access audit log. The code state is commit
+  `f06070f`.
