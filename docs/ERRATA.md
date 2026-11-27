@@ -270,3 +270,16 @@ here: date, phase, description, impact, action, affected runs.
   after the continuation authorisation (which executes nothing) was written, the audit passed, before any real-data
   execution. The frozen code was not changed; a future amendment could apply the cross-version rule whenever a verified
   compatibility record binds the parent's freeze record.
+
+## E-12 (FAZ 7B): no main-development campaign executor in the frozen v1.0.2 source
+- **What was found.** The mandatory FAZ 7B executable readiness gate (§3) showed that the frozen runner cannot execute
+  any FAZ 7B job: no `FAZ_7B` campaign kind, no resolution of `selected:<model>` configurations (with LOCAL/FULL input
+  dimensions), `selection:<model>` dependencies never satisfied (every job refused with DEPENDENCY), no authorisation
+  field for the selection manifest and reuse references, no reuse registration, single-step cross-version acceptance
+  only, and no multi-seed aggregation or threshold manifests (AMENDMENT_REQUEST_v1.0.3 §1).
+- **When.** Before any FAZ 7B authorisation, source change or real-data model execution; initial verification and the
+  623-test baseline had passed.
+- **Relation to E-09.** The same class of gap as E-09; this time the readiness gate required by the instruction
+  caught it before execution. The FAZ 7A-R2 readiness statement ("FAZ 7B technically ready") covered the selected
+  configurations and reuse eligibility, not the executable path; it was overstated in that respect.
+- **Response.** STOP; AMENDMENT_REQUEST_v1.0.3. Frozen code unchanged; no authorisation created.

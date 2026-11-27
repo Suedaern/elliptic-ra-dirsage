@@ -193,3 +193,9 @@ evidence of superiority.
 | D-101 | The v1.0.1 HPO authorisation `FAZ7A-HPO` (issued `9b5e04e0…`) revoked before any source change; issued copy and revocation record preserved; continuation `FAZ7A-HPO-R2` (`4a6df359…`) issued after the v1.0.2 freeze verified, for J126–J132, one J125 recovery and one conditional J125 replacement (max 8 training runs); closed after completion | FAZ 7A-R2 §2, §16, §22 | APPLIED |
 | D-102 | J125 RECOVERED_VALIDATED (original saved predictions canonical; pooled AP 0.7565; maximum round-trip difference 1.70e-6, every integrity check passing); no replacement training; historical FAILED attempt preserved | FAZ 7A-R2 §17; J125_RECOVERY_REPORT | APPLIED |
 | D-103 | FAZ 7A complete: 132/132 logical HPO jobs with one eligible result each (131 original + 1 recovered), 132 training attempts, 0 retries; selection manifest `8d3a07e4…`: RF-C3, XGB-C2, MLP-C6, GNN-C6 for GraphSAGE, Dir-SAGE, Dir-SAGE-G and RA-DirSAGE (no ties); 7/7 F3 reuses eligible. DEVELOPMENT / HPO only | FAZ 7A §19–§21; HPO_CONFIGURATION_SELECTION | APPLIED; FAZ 7B awaits user approval |
+
+## FAZ 7B decisions (2026-11-28)
+
+| ID | Decision | Rationale | Status |
+|---|---|---|---|
+| D-104 | FAZ 7B stopped at the executable readiness gate before any execution: the frozen v1.0.2 source has no main-development campaign path (E-12). Amendment request v1.0.3 prepared (main campaign kind, selected-configuration resolution with feature-dependent input dimension, dependency satisfaction from the verified selection manifest, separate authorisation schema binding the selection manifest and reuse references, reuse registration, chained cross-version acceptance, aggregation and manifests; no methodological change) | FAZ 7B §3; change control | **REQUESTED, awaiting user approval** |
