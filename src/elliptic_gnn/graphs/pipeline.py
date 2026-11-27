@@ -36,6 +36,7 @@ from elliptic_gnn.graphs.proxies import compute_raw_proxies, fit_proxy_scaler
 from elliptic_gnn.graphs.representations import undirected_corruption, undirected_stats
 from elliptic_gnn.graphs.snapshot import SnapshotGraph, availability_masks, build_snapshot, build_snapshots
 from elliptic_gnn.infrastructure.atomic import atomic_write_json
+from elliptic_gnn.infrastructure.paths import audit_log_path
 from elliptic_gnn.infrastructure.resources import ResourceMonitor
 
 __all__ = ["FOLD_FEATURE_SETS", "GraphPipeline"]
@@ -55,7 +56,7 @@ class GraphPipeline:
         cfg = load_research_config(self.root / "configs" / "project.yaml")
         self.protocol = load_protocol(self.root / cfg.protocol_file)
         self.matrix = load_matrix(self.root / cfg.experiment_matrix_file)
-        self.audit_log = self.root / cfg.test_access.audit_log
+        self.audit_log = audit_log_path(self.root, cfg.test_access.audit_log)
         man = self.root / "data" / "manifests"
         dm = json.loads((man / "dataset_manifest.json").read_text(encoding="utf-8"))
         pm = json.loads((man / "partition_manifest.json").read_text(encoding="utf-8"))

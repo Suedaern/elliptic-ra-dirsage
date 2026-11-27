@@ -11,7 +11,33 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from elliptic_gnn.errors import PathSecurityError
 
-__all__ = ["resolve_within", "validate_relative_path", "validate_segment"]
+__all__ = [
+    "AUDIT_LOG_ENV",
+    "AUDIT_REDIRECT_ROOT_ENV",
+    "audit_log_path",
+    "resolve_within",
+    "validate_relative_path",
+    "validate_segment",
+]
+
+#: Test isolation (FAZ 6C): when both are set and ``root`` is the redirected repository, audited accesses are
+#: logged to the override file instead of the repository audit log. The test suite sets them for the whole
+#: session (tests/conftest.py) for the real repository only; temporary test repositories keep their own logs;
+#: research runs never set them.
+AUDIT_LOG_ENV = "ELLIPTIC_GNN_AUDIT_LOG"
+AUDIT_REDIRECT_ROOT_ENV = "ELLIPTIC_GNN_AUDIT_REDIRECT_ROOT"
+
+
+def audit_log_path(root: Path, relative: str | Path) -> Path:
+    """Audit-log location: the configured repository path, or the session override (tests only)."""
+    import os
+
+    override = os.environ.get(AUDIT_LOG_ENV)
+    redirected = os.environ.get(AUDIT_REDIRECT_ROOT_ENV)
+    if override and redirected and Path(redirected).resolve() == Path(root).resolve():
+        return Path(override)
+    return Path(root) / relative
+
 
 _SEGMENT = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._+\-]{0,127}$")
 _WINDOWS_RESERVED = {

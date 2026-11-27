@@ -1,0 +1,232 @@
+{
+ "alternative_deterministic_mode": {
+  "assumptions": {
+   "e2_topo": "E2-TOPO graphs are deferred (D-61); their 10 runs are projected like E1 runs on the clean graph",
+   "inference": "E5-ROB per evaluation as measured in the pilot perturbation jobs; locked test scaled by test nodes (67,504) / F3 validation nodes",
+   "neural": "seconds/epoch from the F3/TX hidden-64 pilot x fold nodes / F3 nodes x parameter ratio of the target network (feature set, hidden size); lower: hidden 32 and the shortest observed pilot epochs; central: hidden 64 and the model's observed epochs; conservative: hidden 128 (>= 1) and the 200-epoch cap",
+   "overhead": "per-job fixed cost = orchestrator wall time - training time (process start, artifact loading, checkpoint, prediction, benchmark)",
+   "reuse": "7 seed-42 final checkpoints are reused from HPO (no training)",
+   "rf": "pilot training time x labelled-sample ratio x sqrt(d) split cost (HPO max_features 0.3 x1.37)",
+   "statistics": "Phase 6A benchmark: exhaustive randomization PF1-PF8 about 1.5 h; bootstrap intervals minutes",
+   "xgb": "pilot seconds/round x labelled-sample ratio x d/21; rounds as observed (central) or the 2000-round cap (conservative); depth-8 allowance x1.33"
+  },
+  "disk": {
+   "checkpoints_bytes_central": 1801776686,
+   "note": "checkpoint sizes as measured on F3/TX (RF dominates, about 55 MB per forest; size scales with samples and leaves, not feature width); conservative allowance: twice the total",
+   "robustness_predictions_bytes": 268473840.0,
+   "test_predictions_bytes": 1139340115.81498,
+   "total_bytes": 3336369955.1483135,
+   "total_bytes_conservative": 6672739910.296627,
+   "validation_predictions_bytes": 126779313.33333333
+  },
+  "groups": {
+   "E-UNI": {
+    "central_s": 408.99428880566506,
+    "conservative_s": 1381.494197201124,
+    "jobs": 5,
+    "lower_s": 83.86382192096981
+   },
+   "E1-TX": {
+    "central_s": 1249.453565343649,
+    "conservative_s": 5439.587725228704,
+    "jobs": 28,
+    "lower_s": 511.03831141571953
+   },
+   "E2-TOPO": {
+    "central_s": 589.795477879923,
+    "conservative_s": 3261.7669751818216,
+    "jobs": 10,
+    "lower_s": 205.56754633715218
+   },
+   "E4-REL": {
+    "central_s": 191.54610617104498,
+    "conservative_s": 1464.6067500946285,
+    "jobs": 5,
+    "lower_s": 115.77001964923906
+   },
+   "E4-SP": {
+    "central_s": 427.33319435497805,
+    "conservative_s": 1396.3418059957671,
+    "jobs": 5,
+    "lower_s": 114.07860073774717
+   },
+   "E5-ROB (inference)": {
+    "central_s": 8943.760638018139,
+    "conservative_s": 13415.640957027208,
+    "jobs": 540,
+    "lower_s": 243.74576677568257
+   },
+   "E7-FS": {
+    "central_s": 3860.258663006763,
+    "conservative_s": 18930.505620319054,
+    "jobs": 70,
+    "lower_s": 1525.0315253361425
+   },
+   "HPO-B": {
+    "central_s": 1086.4470157139178,
+    "conservative_s": 2542.4774035868454,
+    "jobs": 60,
+    "lower_s": 921.8144502611678
+   },
+   "HPO-G": {
+    "central_s": 4094.1620759144744,
+    "conservative_s": 18962.794818269085,
+    "jobs": 72,
+    "lower_s": 1366.825200033871
+   },
+   "Locked test inference (Phase 9, 670)": {
+    "central_s": 11302.055478529604,
+    "conservative_s": 18992.677077390286,
+    "jobs": 670,
+    "lower_s": 205.16727950710026
+   },
+   "S-COST (inference)": {
+    "central_s": 135.02688110340387,
+    "conservative_s": 328.2390175424516,
+    "jobs": 9,
+    "lower_s": 5.640316504985094
+   },
+   "Statistical analysis (Method D + exploratory randomization)": {
+    "central_s": 7200.0,
+    "conservative_s": 14400.0,
+    "jobs": 0,
+    "lower_s": 3600.0
+   }
+  },
+  "label": "EXTRAPOLATION from one F3/TX pilot per model; not an exact estimate for FULL or larger hidden sizes",
+  "models_without_pilot_measurement": [],
+  "total_hours": {
+   "central_h": 10.969120384678213,
+   "conservative_h": 27.92114787439916,
+   "lower_h": 2.4718174551332717
+  },
+  "total_s": {
+   "central_s": 39488.833384841564,
+   "conservative_s": 100516.13234783697,
+   "lower_s": 8898.542838479778
+  }
+ },
+ "deterministic_training_factor": 4.820355582581744,
+ "h128_over_h64_synthetic_runtime_ratio": {
+  "dirsage": 1.5071855927924052,
+  "dirsage_g": 1.5563121356164886,
+  "dirsage_uniform": 1.592599693274133,
+  "mlp": 1.1974238749286557,
+  "ra_dirsage": 1.5508909033733291,
+  "ri_dirsage_g": 1.5484355328898436,
+  "sage": 1.008725412008237,
+  "sp_dirsage": 1.526939521319017
+ },
+ "label": "EXTRAPOLATION; not exact for FULL, h128 or other learning rates",
+ "max_epochs": 300,
+ "observed_inputs": "FAZ 6B pilot measurements (F3/TX, h64) + FAZ 6C synthetic h128/h64 runtime ratios",
+ "patience": 25,
+ "phase": "FAZ 6C",
+ "selected_policy_existing_cuda": {
+  "assumptions": {
+   "e2_topo": "E2-TOPO graphs are deferred (D-61); their 10 runs are projected like E1 runs on the clean graph",
+   "inference": "E5-ROB per evaluation as measured in the pilot perturbation jobs; locked test scaled by test nodes (67,504) / F3 validation nodes",
+   "neural": "seconds/epoch from the F3/TX hidden-64 pilot x fold nodes / F3 nodes x parameter ratio of the target network (feature set, hidden size); lower: hidden 32 and the shortest observed pilot epochs; central: hidden 64 and the model's observed epochs; conservative: hidden 128 (>= 1) and the 200-epoch cap",
+   "overhead": "per-job fixed cost = orchestrator wall time - training time (process start, artifact loading, checkpoint, prediction, benchmark)",
+   "reuse": "7 seed-42 final checkpoints are reused from HPO (no training)",
+   "rf": "pilot training time x labelled-sample ratio x sqrt(d) split cost (HPO max_features 0.3 x1.37)",
+   "statistics": "Phase 6A benchmark: exhaustive randomization PF1-PF8 about 1.5 h; bootstrap intervals minutes",
+   "xgb": "pilot seconds/round x labelled-sample ratio x d/21; rounds as observed (central) or the 2000-round cap (conservative); depth-8 allowance x1.33"
+  },
+  "disk": {
+   "checkpoints_bytes_central": 1801776686,
+   "note": "checkpoint sizes as measured on F3/TX (RF dominates, about 55 MB per forest; size scales with samples and leaves, not feature width); conservative allowance: twice the total",
+   "robustness_predictions_bytes": 268473840.0,
+   "test_predictions_bytes": 1139340115.81498,
+   "total_bytes": 3336369955.1483135,
+   "total_bytes_conservative": 6672739910.296627,
+   "validation_predictions_bytes": 126779313.33333333
+  },
+  "groups": {
+   "E-UNI": {
+    "central_s": 130.2688969997689,
+    "conservative_s": 332.01748001085787,
+    "jobs": 5,
+    "lower_s": 62.8194191937026
+   },
+   "E1-TX": {
+    "central_s": 570.926052397117,
+    "conservative_s": 1501.8150861277975,
+    "jobs": 28,
+    "lower_s": 414.91190865634974
+   },
+   "E2-TOPO": {
+    "central_s": 216.42306299880147,
+    "conservative_s": 770.7331033113901,
+    "jobs": 10,
+    "lower_s": 136.71360485609293
+   },
+   "E4-REL": {
+    "central_s": 109.3317464995198,
+    "conservative_s": 373.4327287016963,
+    "jobs": 5,
+    "lower_s": 93.61172642556068
+   },
+   "E4-SP": {
+    "central_s": 157.81086150091141,
+    "conservative_s": 358.8351625176833,
+    "jobs": 5,
+    "lower_s": 92.82507606442411
+   },
+   "E5-ROB (inference)": {
+    "central_s": 8943.760638018139,
+    "conservative_s": 13415.640957027208,
+    "jobs": 540,
+    "lower_s": 243.74576677568257
+   },
+   "E7-FS": {
+    "central_s": 1640.393414117475,
+    "conservative_s": 5814.286148684973,
+    "jobs": 70,
+    "lower_s": 1132.732437969062
+   },
+   "HPO-B": {
+    "central_s": 957.1733214293837,
+    "conservative_s": 1532.9421344355699,
+    "jobs": 60,
+    "lower_s": 894.0168093762286
+   },
+   "HPO-G": {
+    "central_s": 1586.903375096188,
+    "conservative_s": 4671.4543978634965,
+    "jobs": 72,
+    "lower_s": 1021.1075890475861
+   },
+   "Locked test inference (Phase 9, 670)": {
+    "central_s": 11302.055478529604,
+    "conservative_s": 18992.677077390286,
+    "jobs": 670,
+    "lower_s": 205.16727950710026
+   },
+   "S-COST (inference)": {
+    "central_s": 135.02688110340387,
+    "conservative_s": 328.2390175424516,
+    "jobs": 9,
+    "lower_s": 5.640316504985094
+   },
+   "Statistical analysis (Method D + exploratory randomization)": {
+    "central_s": 7200.0,
+    "conservative_s": 14400.0,
+    "jobs": 0,
+    "lower_s": 3600.0
+   }
+  },
+  "label": "EXTRAPOLATION from one F3/TX pilot per model; not an exact estimate for FULL or larger hidden sizes",
+  "models_without_pilot_measurement": [],
+  "total_hours": {
+   "central_h": 9.15279825796953,
+   "conservative_h": 17.358909248225945,
+   "lower_h": 2.195358870660215
+  },
+  "total_s": {
+   "central_s": 32950.07372869031,
+   "conservative_s": 62492.07329361341,
+   "lower_s": 7903.291934376774
+  }
+ }
+}

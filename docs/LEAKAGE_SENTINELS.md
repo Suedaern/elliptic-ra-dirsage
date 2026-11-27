@@ -87,3 +87,23 @@ and A1–A12 also PASS (51 sentinels in total).
 | R12 | Dry run produces no training records | 821 jobs; no ledger file created or changed | PASS |
 | R13 | Clean/perturbed proxy computation consistency | common path reproduces stored proxies; P2 keeps degree proxies | PASS |
 | R14 | Shared model and perturbation identities | all 6 robustness models share the identical (seed, perturbation) set; 540 evaluations | PASS |
+
+## Phase 6C freeze and authorisation sentinels F1–F13 (`research freeze-validate`)
+
+| ID | Check |
+|---|---|
+| F1 | The protocol freeze manifest verifies: every bound hash, the source fingerprint and the environment |
+| F2 | The freeze grants no execution: the authorised requests are unchanged and the dry run executes nothing |
+| F3 | A campaign authorisation is bound to the protocol hash; a changed protocol hash is refused |
+| F4 | A job outside the allowlist, a wrong configuration hash or a wrong device is refused |
+| F5 | The final test and cross-scope jobs (dev under an HPO authorisation) are refused |
+| F6 | Expired, revoked and edited (tampered) authorisations are refused |
+| F7 | Unmet dependencies are refused; satisfied dependencies are allowed |
+| F8 | Completed, already-attempted and over-budget jobs are refused |
+| F9 | All 132 HPO jobs resolve to the frozen candidate lists (6/6/6/8 candidates) |
+| F10 | Provenance separates source, configuration, approved runtime and other changes |
+| F11 | Audit-log redirection is scoped to the real repository root |
+| F12 | A candidate with a failed fold is ineligible, never averaged over its successful folds |
+| F13 | Plan counts equal the frozen matrix (265 / 10 / 132 / 123 / 7 / 549 / 130 / 670 / 2); job IDs are unique; every group has an RQ |
+
+Together with S1–S12, M1–M13, A1–A12 and R1–R14 there are **64 sentinels**.

@@ -82,6 +82,13 @@ PARTIAL, BLOCKED or FAILED, with the reasons stated.
 - [x] Valid checkpoints, predictions and resource profiles; ledger and authorisation audit passed; authorisation closed and revoked
 - [x] Determinism (run 7 vs run 10), resource profiling and remaining-workload feasibility assessed; regression suite passed; test lock LOCKED
 
+## Phase 6C: Protocol freeze (status after Phase 6C: see PHASE_6C_REPORT)
+- [x] Technical defects resolved (coverage exclusions, test artifact isolation, provenance, XGBoost diagnostic); historical artifacts preserved
+- [x] Final HPO candidate lists validated (132 fits); selection policy frozen; determinism policy resolved by the pre-specified rule
+- [x] Method D frozen; robustness, E2-TOPO, threshold, checkpoint and seed policies frozen; matrix v1.0.0 validated (265 runs)
+- [x] Updated computational projection; protocol freeze manifest verified; FAZ 7 authorisation infrastructure tested with synthetic fixtures only
+- [x] No real-data execution; test lock LOCKED
+
 ## Phase 6: Pilot and freeze
 - [ ] 10 pilot fits and the perturbation dry run complete; pilot artifacts isolated
 - [ ] Time and memory per family measured; total runtime estimate computed from the measurements

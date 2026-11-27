@@ -4,7 +4,11 @@
 Classification: A Leakage-Conscious Evaluation of Structural Robustness
 **Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
-> **Status: PHASE 6B (real-data pilots) complete; FAZ 6C not authorised.** 10/10 pilot training jobs and 2/2
+> **Status: PHASE 6C (protocol freeze) complete; protocol v1.0.0 FROZEN; FAZ 7 not authorised.** Freeze manifest
+> `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json` (PROTOCOL_FREEZE; `research freeze-verify`);
+> final HPO lists (HPO_CANDIDATE_MATRIX), HPO_PROTOCOL, CUDA_DETERMINISM_ASSESSMENT, SAP §17 (Method D). Earlier status:
+>
+> **PHASE 6B (real-data pilots) complete.** 10/10 pilot training jobs and 2/2
 > perturbation evaluations completed under a sealed pilot authorisation (now revoked); resource profiling, run-7/run-10
 > reproducibility and the runtime projection are in PILOT_EXPERIMENT_RESULTS, PILOT_REPRODUCIBILITY_ASSESSMENT and
 > COMPUTATIONAL_FEASIBILITY. Protocol DRAFT; test lock LOCKED. Earlier status:
@@ -80,6 +84,7 @@ comes from PyPI at the versions in `requirements/lock-win-py312-cu124.txt`.
 | `elliptic-gnn data status · download · validate · manifest [--verify] · feature-mapping · split-validate · eda` | Phase 2 dataset commands (licence gate first; integrity-only access audited) |
 | `elliptic-gnn graph status · build · validate · manifest · proxies · perturb · leakage-check` | Phase 3 development graph commands (steps 1–34 only; `--include-test` is refused) |
 | `elliptic-gnn models list · describe <id> · validate · math-check · parameters · synthetic-check [--device cpu\|cuda] [--model ID] [--phase 4\|5]` | Phase 4–5 models: status, architecture/parameters, sentinels M1–M13 and A1–A12, synthetic mathematical checks, parameter table, synthetic end-to-end check (no real data) |
+| `elliptic-gnn research hpo-candidates · freeze-validate · freeze-build · freeze-verify · provenance · determinism-assess` | FAZ 6C candidate lists, freeze sentinels F1–F13, protocol freeze manifest, campaign provenance, synthetic determinism benchmark |
 | `elliptic-gnn research pilot-authorize · pilot-execute · pilot-run · pilot-status · pilot-audit · pilot-close` | Phase 6B pilot authorisation, sequential pilot execution, ledger status, integrity audit, closure |
 | `elliptic-gnn research plan-validate · expand · pilot-plan · dry-run · adapter-validate · authorization-status · resources · readiness-validate` | Phase 6A execution plan, pilot plan, dry run (no execution), development adapter validation (no model), readiness sentinels |
 | `elliptic-gnn metrics validate` · `statistics validate · calibrate · calibration-report` | known-value checks of the metric and statistics code; synthetic size/power study of the bootstrap tests |
@@ -126,6 +131,7 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/RELIABILITY_PROXY_SPECIFICATION.md` · `docs/PERTURBATION_GENERATOR_VALIDATION.md` | Proxies; P1/P2 and SP permutations |
 | `docs/LEAKAGE_SENTINELS.md` · `docs/GRAPH_ARTIFACT_MANAGEMENT.md` | Sentinels S1–S12, M1–M13 and A1–A12; artifact store and caching |
 | `docs/BASELINE_MODELS.md` · `docs/MODEL_INTERFACE.md` · `docs/TRAINING_ENGINE.md` | Phase 4 baselines, data contract, shared training engine |
+| `docs/PROTOCOL_FREEZE.md` · `docs/HPO_PROTOCOL.md` · `docs/HPO_CANDIDATE_MATRIX.md` · `docs/CUDA_DETERMINISM_ASSESSMENT.md` | FAZ 6C protocol freeze, HPO protocol and candidates, CUDA determinism assessment |
 | `docs/PILOT_EXPERIMENT_RESULTS.md` · `docs/PILOT_REPRODUCIBILITY_ASSESSMENT.md` · `docs/COMPUTATIONAL_FEASIBILITY.md` | Phase 6B pilot results, run-to-run reproducibility, runtime and disk projection |
 | `docs/PRE_PILOT_READINESS.md` · `docs/STATISTICAL_CALIBRATION_REPORT.md` · `docs/REAL_DATA_ADAPTER.md` · `docs/PROXY_NUMERICAL_CONSISTENCY.md` · `docs/RESEARCH_EXECUTION_POLICY.md` · `docs/PILOT_EXPERIMENT_PLAN.md` · `docs/PILOT_AUTHORIZATION_POLICY.md` | Phase 6A readiness, calibration, adapter, execution and pilot policies |
 | `docs/PROPOSED_ARCHITECTURE.md` · `docs/CONTROLLED_ABLATION_MODELS.md` · `docs/MASKED_DIRECTIONAL_GATING.md` · `docs/GATE_DIAGNOSTICS.md` | Phase 5 RA-DirSAGE, controls, masked gating, gate diagnostics, adapter contract |
@@ -140,7 +146,7 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
 | `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` · `docs/PHASE_5_REPORT.md` · `docs/PHASE_6A_REPORT.md` · `docs/PHASE_6B_REPORT.md` | Phase reports (Turkish) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` · `docs/PHASE_5_REPORT.md` · `docs/PHASE_6A_REPORT.md` · `docs/PHASE_6B_REPORT.md` · `docs/PHASE_6C_REPORT.md` | Phase reports (Turkish) |
 
 ## Ground rules
 

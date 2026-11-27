@@ -48,7 +48,7 @@ def _decision(job: Job, guard: PilotGuard | None) -> tuple[bool, str]:
         assert_authorized(job.required_authorization)  # hpo / main_experiment: not authorised in Phase 6A
     except TrainingNotAuthorizedError:
         return False, f"{job.required_authorization.upper()}_NOT_AUTHORIZED"
-    return True, "AUTHORIZED"  # pragma: no cover - no such policy in Phase 6A
+    return True, "AUTHORIZED"  # reachable only if a later policy authorises the request (tested by patching)
 
 
 def dry_run(

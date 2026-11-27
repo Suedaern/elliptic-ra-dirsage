@@ -625,7 +625,9 @@ def synth_repo(tmp_path: Path, repo_root: Path, lic_root: Path) -> Path:
     root = lic_root
     shutil.copytree(repo_root / "configs", root / "configs")
     shutil.copy2(repo_root / "pyproject.toml", root / "pyproject.toml")
-    proto_path = root / "configs/protocols/research_protocol_draft.yaml"
+    # FAZ 6C: edit the protocol file the project configuration points to (the frozen v1 file since FAZ 6C)
+    project = yaml.safe_load((root / "configs/project.yaml").read_text(encoding="utf-8"))
+    proto_path = root / project["protocol_file"]
     proto = yaml.safe_load(proto_path.read_text(encoding="utf-8"))
     proto["dataset"]["expected"] = EXPECTED.model_dump()
     proto_path.write_text(yaml.safe_dump(proto, sort_keys=False), encoding="utf-8")

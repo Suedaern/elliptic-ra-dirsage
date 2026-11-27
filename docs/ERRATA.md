@@ -120,3 +120,40 @@ here: date, phase, description, impact, action, affected runs.
   committing (git `core.autocrlf` handles the working copy).
 - Every pilot job recorded `git_dirty = true`, because of the appended test-access audit log. The code state is commit
   `f06070f`.
+
+## Phase 6C notes
+- E-06, E-07 and the Phase 6A and 6B notes are kept unchanged. No historical pilot record, metric, prediction,
+  checkpoint or ledger entry was modified.
+- **Coverage statement correction.** The 99 % reported in Phase 6A and 6B excluded the `experiments` package through a
+  package-level `omit` in `pyproject.toml`. It did not describe the complete research codebase. FAZ 6C removed the
+  exclusion (only PyG's runtime-generated module stays excluded) and reports the full measurement.
+- **Pragma audit.** 19 `# pragma: no cover` markers were reviewed.
+  - Removed and tested: the defensive inference branch in `training/authorization.py` (a critical authorisation
+    path) and the executor's `AUTHORIZED` branch.
+  - Kept, with justification: entry points (`if __name__ == "__main__"`, the subprocess entry point), POSIX-only
+    fsync, and branches unreachable by construction (validated earlier, guarded by type, or a race).
+- **Test artifact isolation.**
+  - The Phase 6A integration test rewrote `artifacts/manifests/phase6a/adapter_validation.json`, and every test run
+    appended to the real test-access audit log.
+  - Since FAZ 6C, `research adapter-validate` writes a report only with an explicit new `--out` path, and the suite
+    logs audited accesses of the real repository to a session file.
+  - A session guard fails the run if any protected file changes.
+  - Audit entries appended by earlier test runs are kept: audit logs are append-only.
+- **Existing tests changed** (no assertion weakened):
+  - `tests/integration/test_phase6a_cli.py::test_development_adapter_validation`: the report goes to a temporary
+    `--out`, and refusal to overwrite is asserted.
+  - `tests/unit/test_data_phase2.py::synth_repo`: the fixture edits the protocol file named by `configs/project.yaml`,
+    which is the frozen v1 file since FAZ 6C.
+  - `tests/integration/test_phase6b_pilot.py`: the XGBoost assertion uses the new `iteration_diagnostics`, and the
+    fixture body moved into `make_fake_repo` for reuse.
+  - `tests/conftest.py`: the session isolation guard, and `repo_copy` now also copies the freeze manifest.
+- **XGBoost diagnostic.** `all_rounds_prediction_differs` (Phase 6B records) stays in the historical records.
+  `xgb_iteration_diagnostics` replaces it for future runs; it checks the best iteration within the rounds, the
+  explicit-range prediction, exact-AP consistency and the round trip.
+- **Bug fixed.** The pilot campaign log file name had one-second resolution, so two campaign invocations within the
+  same second collided. It now includes microseconds. The real pilot was not affected.
+- **Plan hash changed.** `8ecea0a9…` became `f3d955dd…` only because `matrix_version` (0.4.0-draft → 1.0.0) is part of
+  the plan hash; the jobs are identical.
+- **Draft files kept as history.** The 0.4.0-draft protocol and matrix files are unchanged.
+  `configs/project.yaml` now points to the frozen v1.0.0 files, and the existing tests that read the drafts directly
+  still do so.

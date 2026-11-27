@@ -30,6 +30,7 @@ from elliptic_gnn.errors import ArtifactExistsError, IntegrityError
 from elliptic_gnn.infrastructure.artifacts import sha256_file
 from elliptic_gnn.infrastructure.atomic import atomic_write_json
 from elliptic_gnn.infrastructure.environment import environment_fingerprint, git_state
+from elliptic_gnn.infrastructure.paths import audit_log_path
 
 __all__ = ["DataPaths", "Phase2Pipeline"]
 
@@ -83,7 +84,7 @@ class Phase2Pipeline:
         self.paths = DataPaths(self.root)
         cfg = load_research_config(self.root / "configs" / "project.yaml")
         self.protocol: ProtocolDocument = load_protocol(self.root / cfg.protocol_file)
-        self.audit_log = self.root / cfg.test_access.audit_log
+        self.audit_log = audit_log_path(self.root, cfg.test_access.audit_log)
 
     # ---------------------------------------------------------------- helpers
     def _write(self, path: Path, obj: dict[str, Any]) -> None:

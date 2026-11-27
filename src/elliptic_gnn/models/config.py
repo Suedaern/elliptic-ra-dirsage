@@ -48,7 +48,17 @@ MODEL_ALIASES = {
 FEATURE_DIMS = {"TX": 21, "LOCAL": 93, "FULL": 165}
 PROXY_DIM = 4
 
-#: Approved HPO dimensions; values are frozen in Phase 6.
+_NEURAL_SPACE: dict[str, list[Any]] = {
+    "hidden_dim": [32, 64, 128],
+    "lr": [3e-4, 1e-3, 3e-3],
+    "dropout": [0.0, 0.2, 0.5],
+    "weight_decay": [0.0, 1e-4, 5e-4, 1e-3],  # 5e-4 only through the anchor candidate (D-89)
+}
+
+#: Approved HPO dimensions (FAZ 6C, D-89): the frozen candidate lists in
+#: ``configs/experiments/hpo_candidates_final.yaml`` draw only from these values. Epochs and patience are
+#: fixed (300 / 25), not dimensions; the ``NeuralTraining`` defaults below remain generic library defaults
+#: and the frozen experiment configurations always set them explicitly.
 SEARCH_SPACES: dict[str, dict[str, list[Any]]] = {
     "rf": {
         "max_features": ["sqrt", 0.3],
@@ -62,12 +72,12 @@ SEARCH_SPACES: dict[str, dict[str, list[Any]]] = {
         "colsample_bytree": [0.6, 0.8, 1.0],
         "scale_pos_weight_policy": ["none", "neg_pos_ratio"],
     },
-    "mlp": {"hidden_dim": [64, 128], "lr": [1e-3, 3e-3], "dropout": [0.2, 0.5]},
-    "sage": {"hidden_dim": [64, 128], "lr": [1e-3, 3e-3], "dropout": [0.2, 0.5]},
-    "dirsage": {"hidden_dim": [64, 128], "lr": [1e-3, 3e-3], "dropout": [0.2, 0.5]},
+    "mlp": dict(_NEURAL_SPACE),
+    "sage": dict(_NEURAL_SPACE),
+    "dirsage": dict(_NEURAL_SPACE),
     # shared GNN list (EXPERIMENT_MATRIX §3); RI and SP inherit RA's selected configuration (no own search)
-    "dirsage_g": {"hidden_dim": [64, 128], "lr": [1e-3, 3e-3], "dropout": [0.2, 0.5]},
-    "ra_dirsage": {"hidden_dim": [64, 128], "lr": [1e-3, 3e-3], "dropout": [0.2, 0.5]},
+    "dirsage_g": dict(_NEURAL_SPACE),
+    "ra_dirsage": dict(_NEURAL_SPACE),
 }
 
 
@@ -120,8 +130,8 @@ class NeuralTraining(StrictModel):
     optimizer: Literal["adam"] = "adam"
     lr: float = Field(default=1e-3, gt=0, le=1)
     weight_decay: float = Field(default=5e-4, ge=0)
-    max_epochs: int = Field(default=200, ge=1)  # placeholder until Phase 6
-    patience: int = Field(default=20, ge=1)  # placeholder until Phase 6
+    max_epochs: int = Field(default=200, ge=1)  # library default; frozen experiments set 300 explicitly
+    patience: int = Field(default=20, ge=1)  # library default; frozen experiments set 25 explicitly
     min_delta: float = Field(default=0.0, ge=0)
     batch_snapshots: int = Field(default=4, ge=1)  # snapshots per group; one optimizer step per epoch
     device: Literal["cpu", "cuda"] = "cpu"

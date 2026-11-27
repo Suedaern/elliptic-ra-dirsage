@@ -50,6 +50,34 @@ def run(root: Path, *, check_git: bool = True) -> tuple[list[str], list[str]]:
         )
         check(d.get("frozen") is False, f"{name}: frozen must be false")
 
+    # ---------------------------------------------------------------- frozen protocol (FAZ 6C)
+    # The drafts above stay as history. The files named by configs/project.yaml may be FROZEN only if the
+    # protocol freeze manifest exists and binds exactly their current content.
+    import hashlib
+    import json
+
+    project = load_yaml("configs/project.yaml")
+    manifest_path = root / "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
+    bound = {v["path"]: v["sha256"] for v in (manifest or {}).get("bound_files", {}).values()}
+    for key in ("protocol_file", "experiment_matrix_file"):
+        rel = project[key]
+        d = load_yaml(rel)
+        if d.get("status") == "FROZEN" or d.get("frozen") is True:
+            frozen_ok = d.get("status") == "FROZEN" and d.get("frozen") is True
+            check(frozen_ok, f"{rel}: FROZEN needs frozen: true")
+            digest = hashlib.sha256((root / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            check(manifest is not None, f"{rel}: FROZEN without a protocol freeze manifest")
+            check(bound.get(rel) == digest, f"{rel}: content differs from the protocol freeze manifest")
+            check(
+                manifest is None or manifest.get("grants_execution_authorization") is False,
+                "protocol freeze manifest must not grant execution",
+            )
+        else:
+            check(d.get("frozen") is False, f"{rel}: frozen must be false")
+    configured = f"{project['protocol_file']}, {project['experiment_matrix_file']}"
+    notes.append(f"Configured protocol files: {configured}")
+
     # ---------------------------------------------------------------- IDs
     groups = matrix["groups"]
     gids = [g["id"] for g in groups] + list(matrix.get("optional_groups", {}))

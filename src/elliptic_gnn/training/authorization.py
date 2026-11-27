@@ -95,7 +95,7 @@ def assert_fold_allowed(fold: FoldData, *, inference: bool = False) -> None:
     if grant is not None and grant.allows_fold(
         fold.fold, fold.feature_set, fold.dataset_manifest_sha256, fold.graph_artifact_root
     ):
-        if inference and grant.operation not in ("train", "inference"):  # pragma: no cover - defensive
+        if inference and grant.operation not in ("train", "inference"):
             raise TrainingNotAuthorizedError("real_inference", "grant does not cover inference")
         return
     assert_authorized("real_inference" if inference else "real_fit")

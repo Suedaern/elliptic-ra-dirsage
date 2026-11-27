@@ -184,3 +184,37 @@ anyway.
 
 **No budget change is proposed.** The projected compute (COMPUTATIONAL_FEASIBILITY: central about 9 h, conservative
 about 20 h) fits easily.
+
+## 11. FROZEN experiment matrix v1.0.0 (FAZ 6C)
+
+Machine-readable version: `configs/experiments/experiment_matrix_v1.0.0.yaml` (FROZEN). The 0.4.0-draft is kept
+unchanged.
+
+**Executable plan.** `research plan-validate`: plan SHA-256 `f3d955dd…`. The plan hash changed from `8ecea0a9…` only
+because the matrix version is part of the plan hash; the jobs are identical. Sentinel F13 checks the counts against
+the plan.
+
+| Kind | Count | Status |
+|---|---|---|
+| Training: pilot | 10 | completed (FAZ 6B) |
+| Training: HPO | 132 | pending (FAZ 7A) |
+| Training: development and controlled experiments | 123 | pending (FAZ 7B / FAZ 8) |
+| **Training total** | **265** | unchanged |
+| Checkpoint reuse (seed-42 F3 HPO checkpoints) | 7 | provenance checks, not training |
+| Final eligible checkpoints | 130 | |
+| Development inference (E5-ROB 540 + S-COST 9) | 549 | inference only |
+| Pilot perturbation evaluations | 2 | completed (FAZ 6B) |
+| Locked-test inference (Phase 9) | 670 | 130 clean + 540 perturbed |
+
+**What is not a job.**
+- Validation during training is part of each training job.
+- Resource profiling is recorded inside each job; the S-COST timing jobs are inference jobs.
+- Statistical analysis is a post-hoc computation, not a job.
+
+**Dependencies.** Every job ID is unique and every experiment group names its research-question dependency (`rq`).
+- E5-ROB depends on RQ4 and S-COST on the cost analysis.
+- There is no optional secondary HPO and no Cartesian expansion.
+- E2-TOPO depends on its frozen protocol (STRUCTURAL_ROBUSTNESS_PROTOCOL §13).
+
+**Pilot observations.** The pilot results changed nothing in the matrix. RA-DirSAGE did not outperform Dir-SAGE-G or
+SP-DirSAGE in the single-seed pilot; this is not a final conclusion.

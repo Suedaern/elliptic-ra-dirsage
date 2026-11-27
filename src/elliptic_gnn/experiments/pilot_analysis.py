@@ -225,7 +225,14 @@ def _neural_width_factor(model: str, feature_set: str, hidden: int) -> float:
     return params(feature_set, hidden) / params("TX", 64)
 
 
-def projection(root: Path, records: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def projection(
+    root: Path,
+    records: dict[str, dict[str, Any]],
+    *,
+    max_epochs: int = 200,
+    h128_runtime_ratio: dict[str, float] | None = None,
+    neural_training_factor: float = 1.0,
+) -> dict[str, Any]:
     """Runtime and disk projection for the remaining matrix (pilot jobs excluded)."""
     from elliptic_gnn.experiments.plan import load_plan
 
@@ -286,7 +293,16 @@ def projection(root: Path, records: dict[str, dict[str, Any]]) -> dict[str, Any]
         epochs = tr["epochs_run"]
         g["lower_s"] += overhead + spe * width(src_model, j.feature_set, 32) * min_epochs
         g["central_s"] += overhead + spe * width(src_model, j.feature_set, 64) * epochs
-        g["conservative_s"] += overhead + spe * max(1.0, width(src_model, j.feature_set, 128)) * 200
+        h128 = (
+            h128_runtime_ratio.get(src_model, max(h128_runtime_ratio.values()))
+            * width(src_model, j.feature_set, 64)
+            if h128_runtime_ratio
+            else width(src_model, j.feature_set, 128)
+        )
+        f = neural_training_factor
+        g["central_s"] += spe * width(src_model, j.feature_set, 64) * epochs * (f - 1.0)
+        g["lower_s"] += spe * width(src_model, j.feature_set, 32) * min_epochs * (f - 1.0)
+        g["conservative_s"] += overhead + spe * max(1.0, h128) * max_epochs * f
     # inference-only work
     pert = [r for k, r in records.items() if k.startswith("eval") and r.get("ledger_status") == "COMPLETED"]
     if pert:

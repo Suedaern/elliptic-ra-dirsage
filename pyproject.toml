@@ -68,11 +68,9 @@ filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
 [tool.coverage.run]
 branch = true
 source = ["elliptic_gnn"]
-# Package boundaries for later phases (experiments, visualization) contain no code yet; excluded so
-# that the coverage figure describes implemented code only.
+# FAZ 6C: the experiments package (Phase 6A/6B/6C code) is part of the primary measurement; the former
+# package-level exclusions were removed. Only PyG's runtime-generated module is excluded.
 omit = [
-    "*/elliptic_gnn/experiments/*",
-    "*/elliptic_gnn/visualization/*",
     # PyG generates a temporary module for MessagePassing.propagate at runtime; not project code
     "*_propagate_*.py",
 ]

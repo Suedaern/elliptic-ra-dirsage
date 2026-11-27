@@ -623,7 +623,12 @@ def _train_body(
     from elliptic_gnn.evaluation.thresholds import select_thresholds
     from elliptic_gnn.infrastructure.resources import ResourceMonitor
     from elliptic_gnn.models.adapter import AdapterRequest, build_fold
-    from elliptic_gnn.models.baselines import NeuralBaseline, XGBBaseline, make_baseline
+    from elliptic_gnn.models.baselines import (
+        NeuralBaseline,
+        XGBBaseline,
+        make_baseline,
+        xgb_iteration_diagnostics,
+    )
     from elliptic_gnn.models.pipeline_source import PipelineArtifactSource
     from elliptic_gnn.models.proposed import DirectionalModel
     from elliptic_gnn.training.checkpoints import load_checkpoint, save_checkpoint
@@ -733,15 +738,8 @@ def _train_body(
     }
     extra: dict[str, Any] = {}
     if isinstance(model, XGBBaseline):
-        assert model.model is not None
-        assert isinstance(reloaded, XGBBaseline)
-        assert reloaded.model is not None
-        best = int(model.model.best_iteration)
-        x = np.vstack([s.x for s in fold.split("val")])
-        explicit = model.model.predict_proba(x, iteration_range=(0, best + 1))[:, 1]
-        allrounds = model.model.predict_proba(x, iteration_range=(0, 0))[:, 1]
+        xv, yv = fold.labeled_xy("val")
         extra["xgb"] = {
-            "best_iteration": best,
             "best_exact_validation_ap": info.get("best_validation_score"),
             "boosting_rounds_run": info.get("boosting_rounds_run"),
             "stopped_early": info.get("boosting_rounds_run", 0) < cfg.n_estimators,
@@ -750,14 +748,9 @@ def _train_body(
                 if info.get("boosting_rounds_run", 0) < cfg.n_estimators
                 else "maximum rounds reached"
             ),
-            "prediction_uses_trees_0_to_best": bool(np.allclose(explicit, val.scores, atol=0, rtol=0)),
-            "all_rounds_prediction_differs": bool(not np.array_equal(allrounds, val.scores)),
-            "reloaded_best_iteration": int(reloaded.model.best_iteration),
-            "exact_ap_equals_pooled_ap": abs(
-                float(info.get("best_validation_score", np.nan)) - report.pooled_ap
-            )
-            < 1e-12,
             "device_actual": info.get("device_actual"),
+            # FAZ 6C: meaningful iteration diagnostics (the Phase 6B "all rounds differ" field is retired)
+            "iteration_diagnostics": xgb_iteration_diagnostics(model, xv, yv, reloaded),
         }
     if model.model_id == "rf":
         assert model.model is not None
@@ -1291,7 +1284,7 @@ def execute_pilot(
             continue
         log(f"{datetime.now(tz=UTC).isoformat(timespec='seconds')} start {pj.number} {pj.job.job_id}")
         t0 = time.perf_counter()
-        logfile = logs / f"{pj.slug}_{datetime.now(tz=UTC):%Y%m%dT%H%M%SZ}.log"
+        logfile = logs / f"{pj.slug}_{datetime.now(tz=UTC):%Y%m%dT%H%M%S%fZ}.log"
         with logfile.open("x", encoding="utf-8") as fh:
             try:
                 proc = subprocess.run(

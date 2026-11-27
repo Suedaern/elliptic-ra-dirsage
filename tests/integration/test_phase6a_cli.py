@@ -72,9 +72,13 @@ def test_calibration_report_command(capsys: pytest.CaptureFixture[str], tmp_path
 
 @pytest.mark.realdata
 @pytest.mark.skipif(not HAVE_ARTIFACTS, reason="development artifacts not present")
-def test_development_adapter_validation(capsys: pytest.CaptureFixture[str]) -> None:
-    code, out = run(capsys, "research", "adapter-validate", "--no-device", "--json")
+def test_development_adapter_validation(capsys: pytest.CaptureFixture[str], tmp_path: Path) -> None:
+    # FAZ 6C: the report goes to an explicit new file; the committed Phase 6A report is never rewritten
+    report = tmp_path / "adapter_validation.json"
+    code, out = run(capsys, "research", "adapter-validate", "--no-device", "--json", "--out", str(report))
     rep = json.loads(out)
+    assert json.loads(report.read_text(encoding="utf-8"))["passed"] is True
+    assert run(capsys, "research", "adapter-validate", "--no-device", "--out", str(report))[0] == EXIT_FAILED
     assert code == EXIT_OK and rep["passed"] and rep["model_execution"] == "none"
     assert rep["proxy_consistency"]["max_abs_float64_path_vs_stored"] == 0.0
     assert rep["folds"]["F3/TX"]["feature_dim"] == 21 and rep["checks"]["test_step_35_refused"]

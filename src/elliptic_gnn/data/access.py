@@ -20,6 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 from elliptic_gnn.errors import TestAccessDenied
+from elliptic_gnn.infrastructure.paths import audit_log_path
 
 __all__ = ["DevelopmentView", "development_view", "integrity_only_access", "load_development_data"]
 
@@ -133,7 +134,7 @@ def load_development_data(
     from elliptic_gnn.errors import IntegrityError
 
     root = Path(root)
-    log = audit_log or root / "artifacts" / "manifests" / "test_access_audit.jsonl"
+    log = audit_log or audit_log_path(root, "artifacts/manifests/test_access_audit.jsonl")
     if max_step >= test_start:
         _audit(
             log,

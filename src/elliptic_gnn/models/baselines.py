@@ -46,6 +46,7 @@ __all__ = [
     "XGBBaseline",
     "booster_device",
     "make_baseline",
+    "xgb_iteration_diagnostics",
 ]
 
 
@@ -297,6 +298,56 @@ class XGBBaseline:
             "trees_used": int(self.model.best_iteration) + 1,
             "fitted": True,
         }
+
+
+def xgb_iteration_diagnostics(
+    model: XGBBaseline,
+    x: npt.NDArray[np.float32],
+    y: npt.NDArray[np.int8],
+    reloaded: XGBBaseline | None = None,
+) -> dict[str, Any]:
+    """Validate the selected boosting iteration (FAZ 6C §11; replaces the Phase 6B "all rounds differ" field).
+
+    Checks on labelled validation rows ``x``/``y``: the best iteration lies inside the boosted rounds; default
+    prediction equals prediction with the explicit range ``(0, best + 1)``; the exact scikit-learn AP of that
+    prediction equals the early-stopping best score; after a checkpoint round trip the best iteration and the
+    predictions are identical. Whether the full-range prediction differs from the best-range one is reported
+    but not required (it need not differ, e.g. when no rounds follow the best one).
+    """
+    if model.model is None:
+        raise IntegrityError("model is not fitted")
+    booster = model.model.get_booster()
+    rounds = int(booster.num_boosted_rounds())
+    best = int(model.model.best_iteration)
+    default = model.model.predict_proba(x)[:, 1]
+    explicit = model.model.predict_proba(x, iteration_range=(0, best + 1))[:, 1]
+    full = model.model.predict_proba(x, iteration_range=(0, rounds))[:, 1]
+    ap_best = float(average_precision_score(y, explicit))
+    stored = float(model.fit_info.get("best_validation_score", np.nan))
+    out: dict[str, Any] = {
+        "best_iteration": best,
+        "num_boosted_rounds": rounds,
+        "trees_used": best + 1,
+        "rounds_after_best": rounds - 1 - best,
+        "best_within_boosted_rounds": 0 <= best < rounds,
+        "default_prediction_equals_best_range": bool(np.array_equal(default, explicit)),
+        "full_range_prediction_differs_from_best_range": bool(not np.array_equal(full, explicit)),
+        "exact_ap_at_best_range": ap_best,
+        "early_stopping_best_score": stored,
+        "exact_ap_consistent": bool(abs(ap_best - stored) <= 1e-12),
+    }
+    if reloaded is not None:
+        if reloaded.model is None:
+            raise IntegrityError("reloaded model is not fitted")
+        out["roundtrip_best_iteration_equal"] = int(reloaded.model.best_iteration) == best
+        out["roundtrip_predictions_equal"] = bool(
+            np.array_equal(reloaded.model.predict_proba(x)[:, 1], default)
+        )
+    required = ("best_within_boosted_rounds", "default_prediction_equals_best_range", "exact_ap_consistent")
+    out["passed"] = all(out[k] for k in required) and all(
+        out.get(k, True) for k in ("roundtrip_best_iteration_equal", "roundtrip_predictions_equal")
+    )
+    return out
 
 
 class NeuralBaseline:

@@ -97,3 +97,41 @@ The full matrix of 265 training runs plus the inference work is computationally 
 Two uncertainties remain:
 - the effect of the lr = 3e-4 candidates on epoch counts (the conservative scenario covers them with the 200-epoch cap);
 - the cost of building E2-TOPO graphs (deferred, D-61).
+
+## 6. FAZ 6C update (300 epochs, patience 25, determinism policy, synthetic h128)
+
+Source: `artifacts/metrics/phase6c/runtime_projection.json`.
+
+**Inputs.**
+
+| Input | Type |
+|---|---|
+| FAZ 6B pilot measurements (F3/TX, hidden 64): seconds per epoch or round, epochs, process start-up, proxy preparation and artifact overhead | Observed |
+| FAZ 6C synthetic hidden-128 / hidden-64 runtime ratios in default mode: MLP 1.20, SAGE 1.01, Dir-SAGE 1.51, Dir-SAGE-G 1.56, RA 1.55, RI 1.55, SP 1.53, uniform 1.59 | Observed (synthetic) |
+| Feature-set and fold scaling, epoch counts of other configurations | Extrapolation |
+
+**Scenarios.**
+- **Optimistic:** hidden 32 and the shortest pilot epochs; inference with fold and graph caching.
+- **Central:** hidden 64 and each model's pilot epochs; one process per job, as in the pilot.
+- **Conservative:** the measured hidden-128 ratio and the full 300-epoch cap; XGBoost at 2,000 rounds.
+
+| Scope | Optimistic | Central | Conservative |
+|---|---|---|---|
+| Remaining 255 training jobs (existing CUDA policy) | 1.1 h | 1.5 h | 4.3 h |
+| Inference (E5-ROB 540, S-COST 9, locked test 670) | 0.1 h | 5.7 h | 9.1 h |
+| Statistical analysis | 1.0 h | 2.0 h | 4.0 h |
+| **Total (selected policy)** | **2.2 h** | **9.2 h** | **17.4 h** |
+| Total if deterministic mode were chosen (neural training × 4.82) | 2.5 h | 11.0 h | 27.9 h |
+
+**Why the conservative total fell from 19.9 h.** The FAZ 6B conservative figure assumed that runtime scales with the
+parameter count at hidden 128 (about 3×). The measured synthetic runtime ratio is 1.0–1.6×, which more than offsets the
+higher epoch cap (300 instead of 200).
+
+**Resources.**
+- Disk: about 3.3 GB central and 6.7 GB conservative, unchanged.
+- RAM: at most 1.55 GB observed, of 16 GB.
+- VRAM: at most 0.26 GB in the pilot and 0.32 GB in the synthetic hidden-128 runs under the default policy (0.86 GB in
+  deterministic mode), of 4 GB.
+
+**Uncertainty.** FULL inputs and hidden 128 on real graphs remain extrapolations; no real-data training was run for
+this projection. The seven reuse jobs train nothing. The budget stays at 265 runs; no change is proposed.

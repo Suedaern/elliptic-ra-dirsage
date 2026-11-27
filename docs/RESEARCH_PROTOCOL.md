@@ -1,7 +1,10 @@
 # Research Protocol
 
-Status: **DRAFT / PENDING_APPROVAL** (revised in Phase 0-R1, Phase 1 and Phase 1-R1). Nothing is frozen; the protocol
-is frozen only before Phase 6. Machine-readable mirror: `configs/protocols/research_protocol_draft.yaml` (0.4.0-draft).
+Status: **FROZEN — protocol v1.0.0 (FAZ 6C, 2026-11-27)**. The machine-readable mirror is
+`configs/protocols/research_protocol_v1.0.0.yaml`, and the policies are in `configs/protocols/protocol_policies_v1.0.0.yaml`.
+Both are bound by `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json` (PROTOCOL_FREEZE). History: revised
+in Phase 0-R1, Phase 1 and Phase 1-R1 as DRAFT / PENDING_APPROVAL; the 0.4.0-draft mirror
+`configs/protocols/research_protocol_draft.yaml` is kept unchanged. §11 lists what FAZ 6C froze.
 
 **Working paper title (Phase 1-R1):** *Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
 Classification: A Leakage-Conscious Evaluation of Structural Robustness.*
@@ -192,3 +195,48 @@ also reported. Ensemble inference cost is reported separately from single-model 
 
 As in Phase 0: append-only ledger; FAILED runs recorded; no silent retries; aggregates over COMPLETED runs only,
 with failure counts reported. See REPRODUCIBILITY.md.
+
+## 11. Protocol freeze v1.0.0 (FAZ 6C)
+
+**What is frozen** (D-89–D-94):
+- research questions RQ1–RQ6 and the supporting analyses, unchanged;
+- TX as the primary feature set, LOCAL and FULL as secondary feature sets;
+- the unknown-label policy (excluded from losses and metrics, kept as graph context);
+- the temporal partitions and fold structure;
+- the model family and control models (Dir-SAGE-G, RI-DirSAGE-G, SP-DirSAGE, uniform fusion);
+- the primary family PF1–PF8 and the E-UNI descriptive analysis;
+- the HPO protocol and candidate lists (HPO_PROTOCOL, HPO_CANDIDATE_MATRIX);
+- training limits: neural 300 epochs with patience 25; XGBoost 2,000 rounds with patience 50;
+- the threshold and final-checkpoint policies;
+- the seed policy (final seeds 42, 123, 2026, 3407, 5678);
+- the CUDA policy (CUDA_DETERMINISM_ASSESSMENT);
+- Method D as the primary statistical analysis (SAP §17);
+- the robustness and E2-TOPO protocols (STRUCTURAL_ROBUSTNESS_PROTOCOL §12–§13);
+- the experiment matrix v1.0.0: 265 training runs.
+
+The proposed architecture was not modified.
+
+**Pilot results (FAZ 6B) are development-only feasibility observations.** RA-DirSAGE did not outperform Dir-SAGE-G or
+SP-DirSAGE in the single-seed pilot. This is not a final scientific conclusion. It led to no change of the
+architecture, the models, the research questions, the PF1–PF8 contrasts or the statistical policy. The study tests
+the proposed hypothesis; it does not guarantee that the proposed architecture is superior. Pilot artifacts and records
+are preserved unchanged, and pilot checkpoints are never reused.
+
+**Claim boundaries.**
+- **Permitted:** conclusions about observed effects under the evaluated benchmark conditions (one dataset, the
+  temporal split, the TX/LOCAL/FULL feature sets, the tested perturbations), with Method D uncertainty statements.
+- **Prohibited:** "first architecture of its kind", state-of-the-art performance, leakage-free evaluation,
+  entity-disjoint evaluation, strict real-time applicability, verified neighbourhood reliability, causal
+  interpretation of gate weights, and confirmatory statistical superiority.
+- **Negative results** are reported. The text is never rewritten as if the proposed model were bound to win.
+
+**Change control.** Any change after the freeze needs:
+- an explicit change request;
+- a justification;
+- an impact analysis;
+- a version increment (1.0.1 or 1.1.0);
+- user approval;
+- an ERRATA or amendment record.
+
+The freeze manifest is never overwritten (PROTOCOL_FREEZE). The freeze grants no execution authorisation; FAZ 7 jobs
+need a campaign authorisation (RESEARCH_EXECUTION_POLICY §9).

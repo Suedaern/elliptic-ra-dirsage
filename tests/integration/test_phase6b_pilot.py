@@ -151,6 +151,10 @@ class FakeDevSource:
 
 @pytest.fixture
 def fake_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    return make_fake_repo(tmp_path, monkeypatch)
+
+
+def make_fake_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     shutil.copytree(ROOT / "configs", tmp_path / "configs", ignore=shutil.ignore_patterns("authorizations"))
     (tmp_path / "data" / "manifests").mkdir(parents=True)
     shutil.copy(ROOT / "data" / "manifests" / "feature_mapping.json", tmp_path / "data" / "manifests")
@@ -262,7 +266,7 @@ def test_full_rehearsal(fake_repo: Path) -> None:
     assert r7["gates"]["extras"]["mask_equals_active_graph_availability"]
     assert recs["run-09"]["gates"]["sp_permutation_hashes_equal_manifest"] is True
     assert r7["training"]["initial_parameter_sha256"] == r10["training"]["initial_parameter_sha256"]
-    assert recs["run-02"]["extra"]["xgb"]["prediction_uses_trees_0_to_best"]
+    assert recs["run-02"]["extra"]["xgb"]["iteration_diagnostics"]["passed"]
     assert recs["run-01"]["extra"]["rf"]["fitted_trees"] == 500
     rts = [r["roundtrip"] for k, r in recs.items() if k.startswith("run")]
     assert all(rt["max_abs_score_diff"] <= pr.ROUNDTRIP_ATOL for rt in rts)

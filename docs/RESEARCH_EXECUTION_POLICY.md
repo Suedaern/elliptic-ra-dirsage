@@ -98,3 +98,67 @@ Read-only commands never create the ledger.
 - per-job wall-clock limit enforced with process termination;
 - exclusive execution lock;
 - dependent evaluations are skipped if their source run did not complete.
+
+## 8. FAZ 6C: campaign provenance (D-95)
+
+Code: `infrastructure/provenance.py`; command `research provenance`.
+
+**Historical records.** Phase 6B pilot records keep their `git_dirty = true`, explained in ERRATA: only the runtime
+audit log had changed.
+
+**Classification for future campaigns.**
+
+| Class | Paths | Effect |
+|---|---|---|
+| Source | `src/`, `tests/`, `scripts/`, `pyproject.toml`, `requirements/` | Blocks the campaign |
+| Configuration | `configs/` | Blocks the campaign |
+| Approved runtime paths | Exact files only: the test-access audit log, the ledger export and the campaign's own output directory, listed per campaign | Never block |
+| Other | Documentation and README | Allowed |
+| Other | Any other changed artifact | Blocks the campaign |
+
+No broad directory tree is ignored to obtain a clean status.
+
+**What each campaign records.** The git HEAD, all four classes, the source fingerprint (`src/`) and the configuration
+fingerprint (`configs/`). Both fingerprints are content hashes independent of line endings.
+`require_clean_for_campaign` raises before any job if source or configuration is dirty or an unexpected artifact
+changed.
+
+**Test isolation.** During the test suite, audited accesses to the real repository are logged to a session file
+(`ELLIPTIC_GNN_AUDIT_LOG`, scoped by `ELLIPTIC_GNN_AUDIT_REDIRECT_ROOT`). `research adapter-validate` writes a report
+only to an explicit new `--out` file. A session guard (`tests/conftest.py`) hashes graph artifacts, pilot artifacts,
+manifests (including the ledger export and the audit log), metrics, data manifests and configurations before and after
+the run, and fails the run on any difference.
+
+## 9. FAZ 7 execution infrastructure (prepared in FAZ 6C; nothing executed)
+
+**Authorisation.** Code: `training/campaign_authorization.py`, schema `campaign-authorization/v1`. It binds:
+- the phase and scope: FAZ_7A → `hpo`, FAZ_7B and FAZ_8 → `main_experiment`; the final test is never a scope;
+- the frozen protocol manifest hash and the plan hash;
+- an exact job allowlist with the configuration hash and device of each job;
+- folds, feature sets, models and seeds;
+- training and inference limits;
+- the dataset and graph hashes;
+- expiry, revocation and closure;
+- an explicit approval and a self-hash.
+
+**Guard.** `CampaignGuard` refuses with these codes: NO_CAMPAIGN_AUTHORIZATION, TAMPERED, REVOKED, CLOSED, EXPIRED,
+SCOPE, PROTOCOL_HASH, PLAN_HASH, DATASET_HASH, GRAPH_HASH, JOB, DEVICE, CONFIG_HASH, FOLD, FEATURE_SET, MODEL, SEED,
+DEPENDENCY, DUPLICATE, NOT_RETRIED, TRAINING_COUNT, INFERENCE_COUNT and REUSE_NOT_A_RUN.
+- Its grant has the pilot grant's `allows_fold` contract, so `active_grant` and every fit/predict guard work
+  unchanged.
+- Failure handling stays as in §6: recorded, preserved, no silent retry, no batch change, no CPU fallback.
+- The test lock is separate.
+- Tested with synthetic fixtures (sentinels F3–F8; `tests/unit/test_phase6c.py`). **No real authorisation was
+  created.**
+
+**Staged FAZ 7 plan.** It keeps the 265-run budget and all dependencies.
+
+| Stage | Scope | Jobs | Dependencies |
+|---|---|---|---|
+| FAZ 7A | HPO (`HPO-B`, `HPO-G`) | 132 training | frozen candidates; per-model selection (HPO_PROTOCOL) |
+| FAZ 7B | selected-configuration development training: E1-TX (28 new + 7 reuse checks), E7-FS (70) | 98 training | selections; reuse provenance |
+| FAZ 8 | controlled ablations and robustness: E2-TOPO (10; graphs generated under authorisation), E4-REL (5), E4-SP (5), E-UNI (5); E5-ROB (540) and S-COST (9) inference | 25 training + 549 inference | FAZ 7B checkpoints; E2-TOPO protocol |
+| Phase 9 | locked test (670) | inference only | test lock and key; separate authorisation |
+
+**Totals.** 132 + 98 + 25 = 255 remaining training jobs, plus the 10 completed pilot runs: 265. Each stage needs its own
+user-approved campaign authorisation bound to protocol manifest `c97d8579…`.

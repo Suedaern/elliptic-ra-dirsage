@@ -22,6 +22,7 @@ from elliptic_gnn.experiments.pilot_runner import (
     run_identity,
 )
 from elliptic_gnn.infrastructure.ledger import Ledger, RunStatus
+from elliptic_gnn.infrastructure.paths import audit_log_path
 
 __all__ = ["REQUIRED_RESOURCE_FIELDS", "audit_pilot"]
 
@@ -185,7 +186,7 @@ def audit_pilot(root: Path) -> dict[str, Any]:
     cfg = load_research_config(root / "configs" / "project.yaml")
     st = TestAccessGuard(
         root,
-        root / cfg.test_access.audit_log,
+        audit_log_path(root, cfg.test_access.audit_log),
         root / cfg.test_access.campaign_registry,
         campaigns_allowed=cfg.test_access.campaigns_allowed,
     ).status()

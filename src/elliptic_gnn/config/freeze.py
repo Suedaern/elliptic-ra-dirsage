@@ -1,0 +1,246 @@
+"""Protocol freeze manifest (PROTOCOL_FREEZE.md; FAZ 6C §20).
+
+The manifest binds, by SHA-256, everything the FAZ 7-9 experiments must use unchanged:
+
+* the frozen research protocol, experiment matrix, HPO candidate lists and protocol policies (thresholds,
+  seeds, determinism, robustness, statistics, HPO selection, E2-TOPO, final checkpoints) and their sections;
+* the dataset manifest, licence record, feature mapping and temporal partition manifest;
+* the graph artifact root, graph index and graph manifests;
+* the protocol documents (SAP, robustness, HPO, candidate matrix, experiment matrix, research protocol,
+  determinism assessment, architecture and ablation specifications, metrics and thresholds);
+* model architecture specifications (fingerprint of ``src/elliptic_gnn/models``, trainable parameter counts);
+* the source fingerprint (``src/``), the environment fingerprint and the approving decision IDs.
+
+It grants **no** execution authorisation. It lives outside ``src/`` and ``configs/`` so that neither
+fingerprint contains it (no circular dependency), and it does not name a git commit: the final local commit
+contains the manifest and the files it binds, and ``research freeze-verify`` recomputes every hash from the
+working tree. Files are hashed with line endings normalised to LF (git ``core.autocrlf`` working copies).
+The manifest is written once and never overwritten; a change after the freeze needs a new version.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from elliptic_gnn.config.hashing import config_hash
+from elliptic_gnn.errors import IntegrityError
+
+__all__ = [
+    "BOUND_DOCS",
+    "BOUND_FILES",
+    "FREEZE_MANIFEST",
+    "build_freeze_manifest",
+    "file_sha256",
+    "verify_freeze_manifest",
+    "write_freeze_manifest",
+]
+
+FREEZE_MANIFEST = Path("artifacts") / "manifests" / "protocol_freeze" / "protocol_freeze_v1.0.0.json"
+PROTOCOL_VERSION = "1.0.0"
+BOUND_FILES = {
+    "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
+    "experiment_matrix": "configs/experiments/experiment_matrix_v1.0.0.yaml",
+    "hpo_candidate_lists": "configs/experiments/hpo_candidates_final.yaml",
+    "protocol_policies": "configs/protocols/protocol_policies_v1.0.0.yaml",
+    "project_config": "configs/project.yaml",
+    "executed_pilot_plan": "configs/experiments/pilot_plan_draft.yaml",
+    "dataset_manifest": "data/manifests/dataset_manifest.json",
+    "license_record": "data/manifests/license_record.json",
+    "feature_mapping": "data/manifests/feature_mapping.json",
+    "temporal_partitions": "data/manifests/partition_manifest.json",
+    "graph_construction_manifest": "artifacts/manifests/graphs/graph_construction_manifest.json",
+    "scaler_manifest": "artifacts/manifests/graphs/scaler_manifest.json",
+    "proxy_scaler_manifest": "artifacts/manifests/graphs/proxy_scaler_manifest.json",
+    "perturbation_manifest": "artifacts/manifests/graphs/perturbation_manifest.json",
+    "sp_permutation_manifest": "artifacts/manifests/graphs/sp_permutation_manifest.json",
+}
+BOUND_DOCS = (
+    "docs/RESEARCH_PROTOCOL.md",
+    "docs/STATISTICAL_ANALYSIS_PLAN.md",
+    "docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md",
+    "docs/HPO_PROTOCOL.md",
+    "docs/HPO_CANDIDATE_MATRIX.md",
+    "docs/EXPERIMENT_MATRIX.md",
+    "docs/CUDA_DETERMINISM_ASSESSMENT.md",
+    "docs/PROPOSED_ARCHITECTURE.md",
+    "docs/CONTROLLED_ABLATION_MODELS.md",
+    "docs/EVALUATION_METRICS.md",
+    "docs/THRESHOLD_SELECTION.md",
+)
+POLICY_SECTIONS = (
+    "training_limits",
+    "hpo_selection",
+    "threshold_policy",
+    "final_checkpoint_policy",
+    "seed_policy",
+    "determinism_policy",
+    "statistical_analysis",
+    "robustness_protocol",
+    "e2_topo_protocol",
+    "claim_boundaries",
+)
+APPROVALS = (
+    "D-04",
+    "D-18",
+    "D-56",
+    "D-69",
+    "D-73",
+    "D-74",
+    "D-80",
+    "D-82",
+    "D-83",
+    "D-85",
+    "D-88",
+    "D-89",
+    "D-90",
+    "D-91",
+    "D-92",
+    "D-93",
+    "D-94",
+)
+
+
+def file_sha256(path: Path) -> str:
+    """SHA-256 with CRLF normalised to LF (stable across autocrlf working copies)."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _model_specs() -> dict[str, Any]:
+    from elliptic_gnn.experiments.hpo_candidates import candidate_config
+    from elliptic_gnn.models.baselines import make_baseline
+    from elliptic_gnn.models.gnn.networks import count_parameters
+
+    anchor = {"hidden_dim": 64, "lr": 1e-3, "dropout": 0.2, "weight_decay": 5e-4}
+    out = {}
+    for m in (
+        "mlp",
+        "sage",
+        "dirsage",
+        "dirsage_g",
+        "ra_dirsage",
+        "ri_dirsage_g",
+        "sp_dirsage",
+        "dirsage_uniform",
+    ):
+        model: Any = make_baseline(candidate_config(m, anchor))
+        out[m] = {"trainable_parameters_tx_h64": int(count_parameters(model.net)["total"])}
+    return out
+
+
+def build_freeze_manifest(root: Path) -> dict[str, Any]:
+    from elliptic_gnn.graphs.pipeline import GraphPipeline
+    from elliptic_gnn.infrastructure.environment import environment_fingerprint
+    from elliptic_gnn.infrastructure.provenance import tree_fingerprint
+
+    root = Path(root)
+    files = {k: {"path": v, "sha256": file_sha256(root / v)} for k, v in BOUND_FILES.items()}
+    docs = {d: file_sha256(root / d) for d in BOUND_DOCS}
+    policies = yaml.safe_load((root / BOUND_FILES["protocol_policies"]).read_text(encoding="utf-8"))
+    missing = [s for s in POLICY_SECTIONS if s not in policies]
+    if missing:
+        raise IntegrityError(f"protocol policies lack sections {missing}")
+    sections = {s: config_hash(policies[s]) for s in POLICY_SECTIONS}
+    hpo = yaml.safe_load((root / BOUND_FILES["hpo_candidate_lists"]).read_text(encoding="utf-8"))
+    proto = yaml.safe_load((root / BOUND_FILES["research_protocol"]).read_text(encoding="utf-8"))
+    matrix = yaml.safe_load((root / BOUND_FILES["experiment_matrix"]).read_text(encoding="utf-8"))
+    pipe = GraphPipeline(root)
+    body: dict[str, Any] = {
+        "schema_id": "protocol-freeze/v1",
+        "protocol_version": PROTOCOL_VERSION,
+        "status": "FROZEN",
+        "grants_execution_authorization": False,
+        "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],
+        "experiment_matrix_status": [matrix.get("status"), matrix.get("version"), matrix.get("frozen")],
+        "bound_files": files,
+        "bound_documents": docs,
+        "policy_section_hashes": sections,
+        "hpo_candidates_sha256": hpo.get("candidates_sha256"),
+        "graph_artifacts": {
+            "root": f"artifacts/graphs/{pipe.store.root_hash}",
+            "index_sha256": hashlib.sha256(pipe.store.index_path.read_bytes()).hexdigest(),
+            "artifact_count": len(pipe.store.index),
+        },
+        "model_architecture": {
+            "models_source_fingerprint": tree_fingerprint(root, "src/elliptic_gnn/models"),
+            "specifications": _model_specs(),
+        },
+        "source_fingerprint": tree_fingerprint(root, "src"),
+        "environment_fingerprint": environment_fingerprint()["fingerprint"],
+        "approval_decisions": list(APPROVALS),
+        "relationship_to_git": "the final local commit contains this manifest and every bound file; the "
+        "manifest names no commit (no circular dependency); verify with `research freeze-verify`",
+        "change_control": "post-freeze changes need a change request, justification, impact analysis, "
+        "version increment, user approval and an ERRATA/amendment record; this file is never overwritten",
+    }
+    body["manifest_sha256"] = config_hash(body)
+    return body
+
+
+def write_freeze_manifest(root: Path) -> Path:
+    root = Path(root)
+    path = root / FREEZE_MANIFEST
+    if path.exists():
+        raise IntegrityError(f"{FREEZE_MANIFEST} exists; a frozen manifest is never overwritten")
+    manifest = build_freeze_manifest(root)
+    expected = ["FROZEN", PROTOCOL_VERSION, True]
+    statuses = {
+        "protocol": manifest["research_protocol_status"],
+        "matrix": manifest["experiment_matrix_status"],
+    }
+    bad = [k for k, v in statuses.items() if v != expected]
+    if bad:
+        raise IntegrityError(f"{bad} not FROZEN at version {PROTOCOL_VERSION}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as fh:
+        fh.write(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    return path
+
+
+def verify_freeze_manifest(root: Path, *, check_environment: bool = True) -> dict[str, Any]:
+    """Recompute every bound hash; report each mismatch (an empty list means the freeze holds)."""
+    root = Path(root)
+    path = root / FREEZE_MANIFEST
+    if not path.is_file():
+        return {"present": False, "passed": False, "mismatches": ["manifest missing"]}
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    mismatches = []
+    if config_hash({k: v for k, v in stored.items() if k != "manifest_sha256"}) != stored.get(
+        "manifest_sha256"
+    ):
+        mismatches.append("manifest self-hash")
+    current = build_freeze_manifest(root)
+    for key in (
+        "research_protocol_status",
+        "experiment_matrix_status",
+        "policy_section_hashes",
+        "hpo_candidates_sha256",
+        "graph_artifacts",
+        "model_architecture",
+        "source_fingerprint",
+        "grants_execution_authorization",
+    ):
+        if stored.get(key) != current.get(key):
+            mismatches.append(key)
+    for k, v in stored["bound_files"].items():
+        if current["bound_files"].get(k) != v:
+            mismatches.append(f"bound file {k}")
+    for d, h in stored["bound_documents"].items():
+        if current["bound_documents"].get(d) != h:
+            mismatches.append(f"bound document {d}")
+    env_changed = stored.get("environment_fingerprint") != current.get("environment_fingerprint")
+    if check_environment and env_changed:
+        mismatches.append("environment fingerprint")
+    return {
+        "present": True,
+        "passed": not mismatches,
+        "mismatches": mismatches,
+        "manifest_sha256": stored.get("manifest_sha256"),
+        "protocol_version": stored.get("protocol_version"),
+        "environment_changed": env_changed,
+        "grants_execution_authorization": stored.get("grants_execution_authorization"),
+    }

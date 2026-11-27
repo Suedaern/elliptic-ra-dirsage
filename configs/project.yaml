@@ -33,5 +33,5 @@ test_access:
   campaign_registry: artifacts/manifests/test_campaigns.json
   key_outside_repository: true
 
-protocol_file: configs/protocols/research_protocol_draft.yaml
-experiment_matrix_file: configs/experiments/experiment_matrix_draft.yaml
+protocol_file: configs/protocols/research_protocol_v1.0.0.yaml
+experiment_matrix_file: configs/experiments/experiment_matrix_v1.0.0.yaml

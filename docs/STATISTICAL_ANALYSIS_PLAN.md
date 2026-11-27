@@ -400,3 +400,49 @@ commit (`7a0346e`) and their limitations are unchanged.
 
 **Pilot results played no part.** This decision was made by the user before the pilot ran. No pilot performance number
 was used to change the statistical policy.
+
+## 17. FROZEN primary analysis (FAZ 6C, protocol v1.0.0): Method D
+
+**Approved and frozen (D-92).** §15–§16 define Method D; this section freezes its operational details. Machine-readable
+version: `protocol_policies_v1.0.0.yaml`, section `statistical_analysis`. The original §1–§14 stay as history. The
+confirmatory reading of §7 (Holm-adjusted rejection at α = 0.05) is replaced by estimation; the estimands are not
+replaced.
+
+**Primary analysis.**
+- Estimation-focused, covering PF1–PF8 with their original estimands: pooled-AP seed-mean contrasts and, for PF7,
+  −ΔRDA on the nominal grid.
+- Primary metric: pooled AP.
+- Per final seed: model metrics and paired per-seed differences.
+- Across the five seeds: mean, standard deviation and median.
+- Snapshot-level: per-step AP of both models and per-step differences.
+
+**Temporal bootstrap.**
+- **Unit:** test snapshot (15 steps); B = 10,000 resamples; bootstrap seed 42.
+- **Common draws:** the same step indices are used for every model, seed and contrast (one draw sequence).
+- **Inside each resample:** every (model, seed) pooled AP is recomputed on the drawn steps, the seed-specific
+  differences are formed, then averaged over seeds, as the estimand prescribes. Seeds are never resampled, so seed
+  variability (§4) is reported separately from temporal uncertainty.
+- **Primary interval:** L = 1, labelled "nominal 95 % bootstrap uncertainty interval". The Phase 6A calibration
+  failed its coverage criterion: synthetic coverage was 0.84–0.92 without strong dependence and lower with
+  dependence. This is disclosed next to every interval. **No validated 95 % coverage is claimed.**
+- **Sensitivity:** moving-block bootstrap with L = 2 and L = 3.
+- **Block construction:** starts are uniform in [0, n − L]; ⌈n / L⌉ blocks are concatenated and truncated to n = 15
+  (non-circular, no wrap-around at the boundary).
+- **Invalid replicates:** a draw whose pooled labelled set lacks either class is redrawn, bounded by 10 × B attempts;
+  valid and invalid counts are reported. Fewer than B valid replicates gives `INSUFFICIENT_VALID_REPLICATES` and no
+  interval.
+- **Undefined metrics:** single-class AP and similar cases are NaN, excluded and counted (§3); they are never set
+  to 0.
+
+**Exploratory randomization.**
+- Exhaustive step-level swap test.
+- Its p-value is exact only for the sharp null that the paired predictions are exchangeable within each step. That
+  exchangeability is an assumption, not a property of equal expected AP (T42).
+- Enumeration being exhaustive does **not** make the p-value unconditionally valid.
+- Holm adjustment over PF1–PF8 is kept as descriptive bookkeeping.
+- No confirmatory rejection and no statistical superiority claim.
+
+**Not done.** There is no additional calibration campaign. The Phase 6A calibration, its pre-result design commit
+(`7a0346e`) and its limitations stand.
+
+**Language.** As in §15.4: no statement of statistical significance; all inference is exploratory.

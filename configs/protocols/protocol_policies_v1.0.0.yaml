@@ -1,0 +1,154 @@
+# FROZEN protocol policies v1.0.0 (FAZ 6C). Machine-readable companion of RESEARCH_PROTOCOL, SAP, HPO_PROTOCOL,
+# STRUCTURAL_ROBUSTNESS_PROTOCOL and CUDA_DETERMINISM_ASSESSMENT. Each top-level section is hashed separately in
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0.json. Never edited: changes need a new version.
+status: FROZEN
+version: 1.0.0
+
+training_limits:  # D-56 (approved FAZ 6C)
+  neural: {max_epochs: 300, patience: 25, min_delta: 0.0, batch_snapshots: 4, optimizer: adam_coupled_l2,
+           loss: weighted_bce_node_level_mean, checkpoint_selection: validation_pooled_ap,
+           tie_rule: "improvement means AP > best + min_delta; ties keep the earlier epoch"}
+  epoch_patience_are_search_dimensions: false
+  xgb: {max_boosting_rounds: 2000, patience: 50, early_stopping: exact_sklearn_ap, prediction: trees_0_to_best}
+  rf: {n_estimators: 500, early_stopping: none}
+  class_weights: training_labels_only
+  note: "lower learning rates may need longer optimisation; no exact inverse relation between learning rate and
+    epoch count is assumed"
+
+hpo_selection:  # D-90
+  candidate_lists: configs/experiments/hpo_candidates_final.yaml
+  seed: 42
+  folds:
+    F1: {train: [1, 16], validation: [17, 22]}
+    F2: {train: [1, 22], validation: [23, 28]}
+    F3: {train: [1, 28], validation: [29, 34]}
+  fold_score: pooled_validation_ap_labelled_nodes
+  candidate_score: equal_weight_mean_of_three_fold_pooled_aps
+  pooled_predictions_across_folds: false
+  eligibility: all_three_folds_completed_with_finite_ap
+  failed_or_undefined_fold: candidate_ineligible_never_imputed_never_partial_mean
+  tie_tolerance: 0.002
+  tie_break: [fewer_trainable_parameters, lower_learning_rate, lower_candidate_number]
+  no_eligible_candidate: SELECTION_FAILED_report_no_automatic_training
+  selection_scope: per_model_independent
+  shared_gnn_list_models: [sage, dirsage, dirsage_g, ra_dirsage]
+  inheritance: {ri_dirsage_g: ra_dirsage, sp_dirsage: ra_dirsage, dirsage_uniform: dirsage_g}
+  feature_set_transfer: "LOCAL/FULL use the TX-selected configuration (no secondary HPO)"
+  checkpoint_reuse: "the 7 seed-42 F3 HPO checkpoints of the selected configurations are reused as final
+    checkpoints only on an exact provenance match (model, feature set, fold, seed, configuration hash, graph
+    variant, dataset manifest, graph root); otherwise the budget implication is reported before any training"
+  test_information: never
+
+threshold_policy:
+  points: [{name: default, value: 0.5}, {name: f1_opt}, {name: low_fpr, target_fpr: 0.01}]
+  source: per_seed_clean_F3_validation_predictions
+  tie_break: "f1_opt: largest threshold among maximisers; low_fpr: maximum recall among thresholds with
+    validation FPR <= target, ties -> largest threshold; none feasible -> NO_FEASIBLE_NONTRIVIAL (+inf)"
+  retune_per_perturbation: false
+  evaluated_fpr: reported_as_observed_no_guarantee_under_shift
+
+final_checkpoint_policy:
+  configuration: selected_per_model
+  fold: F3
+  train_steps: [1, 28]
+  validation_steps: [29, 34]
+  checkpoint_selection: validation_only
+  threshold_selection: validation_only
+  retrain_on_1_34: false
+  test_driven_adaptation: false
+  pilot_checkpoints_reused: false
+
+seed_policy:
+  final_seeds: [42, 123, 2026, 3407, 5678]
+  selection_seed: 42
+  pilot_repeat_counts_as_seed: false
+  perturbation_base_seeds: [101, 202, 303]
+  sp_permutation: "derive_seed(model_seed, 'sp', t)"
+  e2_topo_rewiring_base_seed: 404
+  bootstrap_seed: 42
+
+determinism_policy:  # D-91; CUDA_DETERMINISM_ASSESSMENT
+  cuda_mode: existing_nondeterministic
+  settings: {seed_everything: true, deterministic_algorithms: false, cudnn_benchmark: false, mixed_precision: false}
+  assessment: artifacts/metrics/phase6c/determinism/determinism_assessment.json
+  assessment_decision: USER_REVIEW_REQUIRED
+  reason: "deterministic mode is supported and bitwise reproducible for every neural family, but the median
+    synthetic runtime overhead is +382 % (limit 25 %); by the pre-specified rule the existing policy is kept"
+  pilot_results_policy: "FAZ 6B results remain valid under their original (non-deterministic) policy"
+  replication_unit: model_seed
+
+statistical_analysis:  # D-92; SAP §17
+  primary: method_d_estimation_focused
+  contrasts: [PF1, PF2, PF3, PF4, PF5, PF6, PF7, PF8]
+  estimands: unchanged_pooled_ap_seed_mean_contrasts_pf7_minus_delta_rda_nominal
+  primary_metric: pooled_ap
+  per_seed: [model_metrics, paired_differences]
+  across_seeds: [mean, sd, median]
+  snapshot_level: per_step_ap_and_differences
+  bootstrap:
+    unit: test_snapshot
+    resamples: 10000
+    seed: 42
+    common_draws: same_step_indices_for_all_models_seeds_and_contrasts
+    effect_inside_resample: seed_specific_pooled_ap_differences_then_seed_mean
+    primary_interval: {block_length: 1, nominal_level: 0.95, label: "nominal 95 %; calibration showed under-coverage"}
+    sensitivity_block_lengths: [2, 3]
+    block_construction: "moving blocks, starts uniform in [0, n - L], ceil(n / L) blocks concatenated and
+      truncated to n = 15 steps (non-circular)"
+    invalid_replicates: "draws without both classes are redrawn (bounded by 10 x B attempts); counts reported;
+      fewer than B valid -> INSUFFICIENT_VALID_REPLICATES, no interval"
+    validated_coverage_claim: false
+  seed_variability: reported_separately_from_temporal_uncertainty
+  undefined_metrics: nan_excluded_and_counted
+  exploratory_randomization:
+    method: exhaustive_step_level_swap
+    interpretation: sharp_null_within_step_exchangeability
+    holm: descriptive_bookkeeping_pf1_pf8
+    confirmatory_claims: false
+  additional_calibration: false
+  significance_language: none
+
+robustness_protocol:  # SAP §6, STRUCTURAL_ROBUSTNESS_PROTOCOL
+  types: {P1: directed_edge_deletion, P2: directed_degree_preserving_rewiring}
+  levels: [0.0, 0.10, 0.25, 0.50]
+  base_seeds: [101, 202, 303]
+  training: clean_only
+  evaluation: inference_only_no_retraining_no_adaptation
+  shared_graph_identities: true
+  proxies: common_float64_path_training_fitted_proxy_scaler
+  thresholds: fixed_clean_validation
+  achieved_ratio: "edge-weighted pooled realised ratio per condition; per-snapshot ratios in the manifest"
+  status: {ACHIEVED: all_snapshots_reach_target, PARTIAL: "pooled ratio >= rho - 0.02", FAILED_REWIRING: "pooled ratio < rho - 0.02"}
+  failed_rewiring: nominal_rda_not_estimable_realised_rda_reported_as_sensitivity
+  rda: {definition: "0.25 dAP(0.10) + 0.40 dAP(0.25) + 0.25 dAP(0.50)", normalisation: normalised_trapezoid,
+        negative_allowed: true, nominal_vs_realised_compared: false}
+  reported: [clean_ap, ap_per_level, absolute_degradation, mean_perturbed_ap, worst_perturbed_ap, rda, paired_uncertainty]
+  robustness_claim_requires: [lower_rda, mean_perturbed_ap_not_lower]
+  gate_analysis_separates: [availability_pattern_changes, changes_within_unchanged_patterns, learned_weight_changes, mechanical_masking]
+
+e2_topo_protocol:  # D-93; generated only in FAZ 7 under authorisation
+  purpose: "RQ1(b)/PF2 topology utility: training-topology intervention (separate from inference-time robustness)"
+  models: [sage, dirsage]
+  feature_set: TX
+  fold: F3
+  seeds: [42, 123, 2026, 3407, 5678]
+  configuration: each_model_selected_configuration
+  graph_treatment: "every development snapshot used by the model (training 1-28 and validation 29-34) is replaced
+    by its rewired version; features, labels and node sets unchanged"
+  algorithm: graphs.perturb.rewire_edges (directed double-edge swap; in/out degrees preserved; no self loops or duplicates)
+  target_ratio: 1.0
+  attempt_budget: "100 x |E_t| swap attempts per snapshot"
+  rewiring_seed: "perturbation_rng(404, 'P2', 1.0, t); one realisation shared by both models and all seeds"
+  achieved_reporting: "per-snapshot and edge-weighted pooled replaced fraction; maximum feasible rewiring need not replace 100 % of edges"
+  failure_policy: "generator error or invalid graph -> FAILED, no fallback; a low achieved ratio is reported, never hidden"
+  artifacts: "artifacts/graphs/<root>/e2_topo/seed404/snapshot_XX.npz + e2_topo_manifest.json (edge hashes, ratios)"
+  test_period_graphs: constructed_only_in_phase9_under_test_authorisation
+  checkpoint_dependencies: [selection:sage, selection:dirsage]
+
+claim_boundaries:  # D-94
+  permitted: observed_effects_under_the_evaluated_benchmark_conditions
+  prohibited: [first_architecture_of_its_kind, state_of_the_art, leakage_free_evaluation, entity_disjoint_evaluation,
+               strict_real_time_applicability, verified_neighbourhood_reliability, causal_gate_interpretation,
+               confirmatory_statistical_superiority]
+  negative_results: reported
+  pilot_observation: "RA-DirSAGE did not outperform Dir-SAGE-G or SP-DirSAGE in the single-seed pilot; not a final conclusion"

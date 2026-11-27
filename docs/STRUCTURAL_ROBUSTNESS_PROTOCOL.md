@@ -172,3 +172,73 @@ Graph generation: 6 conditions × 3 realisations × 6 validation snapshots (deve
   evaluated on the same perturbed graphs.
 - No model has been evaluated under perturbation. The E2-TOPO training graphs are still not materialised (deferred,
   D-52, D-61).
+
+## 12. FROZEN robustness protocol (FAZ 6C, protocol v1.0.0)
+
+Machine-readable version: `protocol_policies_v1.0.0.yaml`, section `robustness_protocol`.
+
+**Fixed design.**
+- Perturbation types: P1 directed edge deletion and P2 directed degree-preserving rewiring.
+- Nominal levels 0, 0.10, 0.25 and 0.50; base seeds 101, 202 and 303.
+- Training on clean graphs only; perturbations are applied at inference only, with no retraining or adaptation.
+- Perturbed graph identities are shared across models.
+- Proxies are recomputed through the common float64 path (D-74) with the training-fitted proxy scaler.
+- Thresholds are fixed from clean validation data.
+
+**Frozen rules.**
+- **Achieved corruption ratio:** the edge-weighted pooled realised ratio per condition; per-snapshot ratios are in the
+  perturbation manifest.
+- **Status:** ACHIEVED if every snapshot reaches its target; PARTIAL if the pooled ratio is ≥ ρ − 0.02;
+  FAILED_REWIRING if it is < ρ − 0.02.
+- **FAILED_REWIRING:** the nominal RDA is not estimable; the realised-ratio RDA is reported as a sensitivity result.
+- **Comparability (D-48):** nominal and realised RDA are never compared.
+- **Reporting:** per snapshot and pooled.
+
+**RDA (normalised trapezoid; negative values allowed):**
+
+RDA = 0.25·ΔAP(0.10) + 0.40·ΔAP(0.25) + 0.25·ΔAP(0.50)
+
+**Reported quantities.** Clean AP, per-level perturbed AP, absolute AP degradation, mean perturbed AP, worst perturbed
+AP, RDA and the paired Method D uncertainty. A lower RDA alone is insufficient to claim improved robustness: the
+mean perturbed AP must not be lower (SAP §6.1).
+
+**Gate analysis.** It separates:
+- changes in availability patterns;
+- changes within unchanged availability patterns;
+- learned weight changes;
+- mechanical masking effects (a channel whose neighbours were removed gets weight 0 by construction).
+
+## 13. E2-TOPO protocol (frozen for FAZ 7; no graph generated in FAZ 6C)
+
+Machine-readable version: `protocol_policies_v1.0.0.yaml`, section `e2_topo_protocol` (D-93).
+
+**Purpose.** RQ1(b) / PF2 topology utility. This is a **training-topology intervention**, kept separate from the
+inference-time robustness evaluation in §12.
+
+**Experimental unit.**
+
+| Item | Setting |
+|---|---|
+| Models | GraphSAGE and Dir-SAGE, each with its selected configuration |
+| Feature set and fold | TX, F3 |
+| Seeds | 42, 123, 2026, 3407, 5678 (10 training runs) |
+
+**Graph treatment.**
+- Every development snapshot the model uses (training 1–28 and validation 29–34) is replaced by its rewired version.
+- Features, labels, node sets, scalers and thresholds follow the normal pipeline on these graphs.
+- Test-period rewired graphs are built only in Phase 9 under the test authorisation.
+
+**Algorithm.** `graphs.perturb.rewire_edges`: a directed double-edge swap that preserves every node's in- and
+out-degree and rejects self-loops and duplicate edges.
+- Target ratio 1.0, with at most 100 × |E_t| attempts per snapshot.
+- Seed `perturbation_rng(404, "P2", 1.0, t)`: one realisation shared by both models and all seeds.
+- Maximum feasible rewiring **need not replace 100 % of the original edges**. The per-snapshot and pooled replaced
+  fractions are reported, never hidden.
+
+**Failure policy.** A generator error or an invalid graph is FAILED, with no fallback.
+
+**Artifacts.**
+- Graphs: `artifacts/graphs/<root>/e2_topo/seed404/snapshot_XX.npz`.
+- `e2_topo_manifest.json`: edge hashes, replaced fractions and status.
+- Dependencies: the selections of GraphSAGE and Dir-SAGE.
+- Generation is authorised only in FAZ 7.
