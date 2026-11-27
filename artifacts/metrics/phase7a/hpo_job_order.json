@@ -1,0 +1,1195 @@
+{
+ "campaign_id": "FAZ7A-HPO",
+ "authorization_sha256": "9b5e04e09a89aa95d7924b0c657b912ab0c8b2541835efeca09c8f0f6df605d1",
+ "order_rule": "frozen plan order (HPO-B: rf, xgb, mlp; HPO-G: sage, dirsage, dirsage_g, ra_dirsage; per model fold F1-F3, candidate 1..n); recorded before the first job",
+ "jobs": [
+  {
+   "number": "J001",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-0:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C1",
+   "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+   "device": "cpu"
+  },
+  {
+   "number": "J002",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-1:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C2",
+   "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+   "device": "cpu"
+  },
+  {
+   "number": "J003",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-2:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C3",
+   "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+   "device": "cpu"
+  },
+  {
+   "number": "J004",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-3:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C4",
+   "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+   "device": "cpu"
+  },
+  {
+   "number": "J005",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-4:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C5",
+   "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+   "device": "cpu"
+  },
+  {
+   "number": "J006",
+   "job_id": "HPO-B:rf:TX:F1:s42:hpo-rf-5:clean:hpo",
+   "model": "rf",
+   "fold": "F1",
+   "candidate_id": "RF-C6",
+   "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+   "device": "cpu"
+  },
+  {
+   "number": "J007",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-0:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C1",
+   "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+   "device": "cpu"
+  },
+  {
+   "number": "J008",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-1:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C2",
+   "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+   "device": "cpu"
+  },
+  {
+   "number": "J009",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-2:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C3",
+   "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+   "device": "cpu"
+  },
+  {
+   "number": "J010",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-3:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C4",
+   "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+   "device": "cpu"
+  },
+  {
+   "number": "J011",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-4:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C5",
+   "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+   "device": "cpu"
+  },
+  {
+   "number": "J012",
+   "job_id": "HPO-B:rf:TX:F2:s42:hpo-rf-5:clean:hpo",
+   "model": "rf",
+   "fold": "F2",
+   "candidate_id": "RF-C6",
+   "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+   "device": "cpu"
+  },
+  {
+   "number": "J013",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-0:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C1",
+   "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+   "device": "cpu"
+  },
+  {
+   "number": "J014",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-1:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C2",
+   "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+   "device": "cpu"
+  },
+  {
+   "number": "J015",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-2:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C3",
+   "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+   "device": "cpu"
+  },
+  {
+   "number": "J016",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-3:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C4",
+   "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+   "device": "cpu"
+  },
+  {
+   "number": "J017",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-4:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C5",
+   "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+   "device": "cpu"
+  },
+  {
+   "number": "J018",
+   "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-5:clean:hpo",
+   "model": "rf",
+   "fold": "F3",
+   "candidate_id": "RF-C6",
+   "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+   "device": "cpu"
+  },
+  {
+   "number": "J019",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-0:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C1",
+   "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+   "device": "cpu"
+  },
+  {
+   "number": "J020",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-1:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C2",
+   "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+   "device": "cpu"
+  },
+  {
+   "number": "J021",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-2:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C3",
+   "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+   "device": "cpu"
+  },
+  {
+   "number": "J022",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-3:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C4",
+   "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+   "device": "cpu"
+  },
+  {
+   "number": "J023",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-4:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C5",
+   "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+   "device": "cpu"
+  },
+  {
+   "number": "J024",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-5:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C6",
+   "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+   "device": "cpu"
+  },
+  {
+   "number": "J025",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-6:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C7",
+   "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+   "device": "cpu"
+  },
+  {
+   "number": "J026",
+   "job_id": "HPO-B:xgb:TX:F1:s42:hpo-xgb-7:clean:hpo",
+   "model": "xgb",
+   "fold": "F1",
+   "candidate_id": "XGB-C8",
+   "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+   "device": "cpu"
+  },
+  {
+   "number": "J027",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-0:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C1",
+   "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+   "device": "cpu"
+  },
+  {
+   "number": "J028",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-1:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C2",
+   "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+   "device": "cpu"
+  },
+  {
+   "number": "J029",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-2:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C3",
+   "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+   "device": "cpu"
+  },
+  {
+   "number": "J030",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-3:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C4",
+   "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+   "device": "cpu"
+  },
+  {
+   "number": "J031",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-4:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C5",
+   "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+   "device": "cpu"
+  },
+  {
+   "number": "J032",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-5:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C6",
+   "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+   "device": "cpu"
+  },
+  {
+   "number": "J033",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-6:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C7",
+   "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+   "device": "cpu"
+  },
+  {
+   "number": "J034",
+   "job_id": "HPO-B:xgb:TX:F2:s42:hpo-xgb-7:clean:hpo",
+   "model": "xgb",
+   "fold": "F2",
+   "candidate_id": "XGB-C8",
+   "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+   "device": "cpu"
+  },
+  {
+   "number": "J035",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-0:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C1",
+   "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+   "device": "cpu"
+  },
+  {
+   "number": "J036",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-1:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C2",
+   "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+   "device": "cpu"
+  },
+  {
+   "number": "J037",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-2:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C3",
+   "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+   "device": "cpu"
+  },
+  {
+   "number": "J038",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-3:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C4",
+   "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+   "device": "cpu"
+  },
+  {
+   "number": "J039",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-4:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C5",
+   "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+   "device": "cpu"
+  },
+  {
+   "number": "J040",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-5:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C6",
+   "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+   "device": "cpu"
+  },
+  {
+   "number": "J041",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-6:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C7",
+   "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+   "device": "cpu"
+  },
+  {
+   "number": "J042",
+   "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-7:clean:hpo",
+   "model": "xgb",
+   "fold": "F3",
+   "candidate_id": "XGB-C8",
+   "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+   "device": "cpu"
+  },
+  {
+   "number": "J043",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-0:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C1",
+   "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+   "device": "cuda"
+  },
+  {
+   "number": "J044",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-1:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C2",
+   "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J045",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-2:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C3",
+   "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+   "device": "cuda"
+  },
+  {
+   "number": "J046",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-3:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C4",
+   "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+   "device": "cuda"
+  },
+  {
+   "number": "J047",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-4:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C5",
+   "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+   "device": "cuda"
+  },
+  {
+   "number": "J048",
+   "job_id": "HPO-B:mlp:TX:F1:s42:hpo-mlp-5:clean:hpo",
+   "model": "mlp",
+   "fold": "F1",
+   "candidate_id": "MLP-C6",
+   "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+   "device": "cuda"
+  },
+  {
+   "number": "J049",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-0:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C1",
+   "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+   "device": "cuda"
+  },
+  {
+   "number": "J050",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-1:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C2",
+   "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J051",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-2:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C3",
+   "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+   "device": "cuda"
+  },
+  {
+   "number": "J052",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-3:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C4",
+   "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+   "device": "cuda"
+  },
+  {
+   "number": "J053",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-4:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C5",
+   "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+   "device": "cuda"
+  },
+  {
+   "number": "J054",
+   "job_id": "HPO-B:mlp:TX:F2:s42:hpo-mlp-5:clean:hpo",
+   "model": "mlp",
+   "fold": "F2",
+   "candidate_id": "MLP-C6",
+   "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+   "device": "cuda"
+  },
+  {
+   "number": "J055",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-0:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C1",
+   "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+   "device": "cuda"
+  },
+  {
+   "number": "J056",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-1:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C2",
+   "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J057",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-2:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C3",
+   "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+   "device": "cuda"
+  },
+  {
+   "number": "J058",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-3:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C4",
+   "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+   "device": "cuda"
+  },
+  {
+   "number": "J059",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-4:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C5",
+   "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+   "device": "cuda"
+  },
+  {
+   "number": "J060",
+   "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-5:clean:hpo",
+   "model": "mlp",
+   "fold": "F3",
+   "candidate_id": "MLP-C6",
+   "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+   "device": "cuda"
+  },
+  {
+   "number": "J061",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-0:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+   "device": "cuda"
+  },
+  {
+   "number": "J062",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-1:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C2",
+   "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+   "device": "cuda"
+  },
+  {
+   "number": "J063",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-2:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C3",
+   "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+   "device": "cuda"
+  },
+  {
+   "number": "J064",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-3:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C4",
+   "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+   "device": "cuda"
+  },
+  {
+   "number": "J065",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-4:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C5",
+   "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+   "device": "cuda"
+  },
+  {
+   "number": "J066",
+   "job_id": "HPO-G:sage:TX:F1:s42:hpo-sage-5:clean:hpo",
+   "model": "sage",
+   "fold": "F1",
+   "candidate_id": "GNN-C6",
+   "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+   "device": "cuda"
+  },
+  {
+   "number": "J067",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-0:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+   "device": "cuda"
+  },
+  {
+   "number": "J068",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-1:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C2",
+   "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+   "device": "cuda"
+  },
+  {
+   "number": "J069",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-2:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C3",
+   "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+   "device": "cuda"
+  },
+  {
+   "number": "J070",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-3:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C4",
+   "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+   "device": "cuda"
+  },
+  {
+   "number": "J071",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-4:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C5",
+   "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+   "device": "cuda"
+  },
+  {
+   "number": "J072",
+   "job_id": "HPO-G:sage:TX:F2:s42:hpo-sage-5:clean:hpo",
+   "model": "sage",
+   "fold": "F2",
+   "candidate_id": "GNN-C6",
+   "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+   "device": "cuda"
+  },
+  {
+   "number": "J073",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-0:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+   "device": "cuda"
+  },
+  {
+   "number": "J074",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-1:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C2",
+   "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+   "device": "cuda"
+  },
+  {
+   "number": "J075",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-2:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C3",
+   "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+   "device": "cuda"
+  },
+  {
+   "number": "J076",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-3:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C4",
+   "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+   "device": "cuda"
+  },
+  {
+   "number": "J077",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-4:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C5",
+   "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+   "device": "cuda"
+  },
+  {
+   "number": "J078",
+   "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-5:clean:hpo",
+   "model": "sage",
+   "fold": "F3",
+   "candidate_id": "GNN-C6",
+   "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+   "device": "cuda"
+  },
+  {
+   "number": "J079",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-0:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C1",
+   "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+   "device": "cuda"
+  },
+  {
+   "number": "J080",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-1:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C2",
+   "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+   "device": "cuda"
+  },
+  {
+   "number": "J081",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-2:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C3",
+   "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+   "device": "cuda"
+  },
+  {
+   "number": "J082",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-3:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C4",
+   "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+   "device": "cuda"
+  },
+  {
+   "number": "J083",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-4:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C5",
+   "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+   "device": "cuda"
+  },
+  {
+   "number": "J084",
+   "job_id": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-5:clean:hpo",
+   "model": "dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C6",
+   "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+   "device": "cuda"
+  },
+  {
+   "number": "J085",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-0:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C1",
+   "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+   "device": "cuda"
+  },
+  {
+   "number": "J086",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-1:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C2",
+   "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+   "device": "cuda"
+  },
+  {
+   "number": "J087",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-2:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C3",
+   "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+   "device": "cuda"
+  },
+  {
+   "number": "J088",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-3:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C4",
+   "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+   "device": "cuda"
+  },
+  {
+   "number": "J089",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-4:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C5",
+   "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+   "device": "cuda"
+  },
+  {
+   "number": "J090",
+   "job_id": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-5:clean:hpo",
+   "model": "dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C6",
+   "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+   "device": "cuda"
+  },
+  {
+   "number": "J091",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-0:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C1",
+   "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+   "device": "cuda"
+  },
+  {
+   "number": "J092",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-1:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C2",
+   "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+   "device": "cuda"
+  },
+  {
+   "number": "J093",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-2:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C3",
+   "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+   "device": "cuda"
+  },
+  {
+   "number": "J094",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-3:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C4",
+   "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+   "device": "cuda"
+  },
+  {
+   "number": "J095",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-4:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C5",
+   "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+   "device": "cuda"
+  },
+  {
+   "number": "J096",
+   "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-5:clean:hpo",
+   "model": "dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C6",
+   "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+   "device": "cuda"
+  },
+  {
+   "number": "J097",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-0:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C1",
+   "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+   "device": "cuda"
+  },
+  {
+   "number": "J098",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-1:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C2",
+   "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+   "device": "cuda"
+  },
+  {
+   "number": "J099",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-2:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C3",
+   "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+   "device": "cuda"
+  },
+  {
+   "number": "J100",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-3:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C4",
+   "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J101",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-4:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C5",
+   "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+   "device": "cuda"
+  },
+  {
+   "number": "J102",
+   "job_id": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-5:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F1",
+   "candidate_id": "GNN-C6",
+   "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+   "device": "cuda"
+  },
+  {
+   "number": "J103",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-0:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C1",
+   "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+   "device": "cuda"
+  },
+  {
+   "number": "J104",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-1:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C2",
+   "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+   "device": "cuda"
+  },
+  {
+   "number": "J105",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-2:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C3",
+   "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+   "device": "cuda"
+  },
+  {
+   "number": "J106",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-3:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C4",
+   "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J107",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-4:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C5",
+   "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+   "device": "cuda"
+  },
+  {
+   "number": "J108",
+   "job_id": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-5:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F2",
+   "candidate_id": "GNN-C6",
+   "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+   "device": "cuda"
+  },
+  {
+   "number": "J109",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-0:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C1",
+   "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+   "device": "cuda"
+  },
+  {
+   "number": "J110",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-1:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C2",
+   "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+   "device": "cuda"
+  },
+  {
+   "number": "J111",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-2:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C3",
+   "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+   "device": "cuda"
+  },
+  {
+   "number": "J112",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-3:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C4",
+   "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+   "device": "cuda"
+  },
+  {
+   "number": "J113",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-4:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C5",
+   "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+   "device": "cuda"
+  },
+  {
+   "number": "J114",
+   "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-5:clean:hpo",
+   "model": "dirsage_g",
+   "fold": "F3",
+   "candidate_id": "GNN-C6",
+   "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+   "device": "cuda"
+  },
+  {
+   "number": "J115",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-0:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+   "device": "cuda"
+  },
+  {
+   "number": "J116",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-1:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C2",
+   "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+   "device": "cuda"
+  },
+  {
+   "number": "J117",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-2:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C3",
+   "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+   "device": "cuda"
+  },
+  {
+   "number": "J118",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-3:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C4",
+   "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+   "device": "cuda"
+  },
+  {
+   "number": "J119",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-4:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C5",
+   "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+   "device": "cuda"
+  },
+  {
+   "number": "J120",
+   "job_id": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-5:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F1",
+   "candidate_id": "GNN-C6",
+   "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+   "device": "cuda"
+  },
+  {
+   "number": "J121",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-0:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+   "device": "cuda"
+  },
+  {
+   "number": "J122",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-1:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C2",
+   "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+   "device": "cuda"
+  },
+  {
+   "number": "J123",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-2:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C3",
+   "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+   "device": "cuda"
+  },
+  {
+   "number": "J124",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-3:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C4",
+   "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+   "device": "cuda"
+  },
+  {
+   "number": "J125",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-4:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C5",
+   "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+   "device": "cuda"
+  },
+  {
+   "number": "J126",
+   "job_id": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-5:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F2",
+   "candidate_id": "GNN-C6",
+   "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+   "device": "cuda"
+  },
+  {
+   "number": "J127",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-0:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C1",
+   "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+   "device": "cuda"
+  },
+  {
+   "number": "J128",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-1:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C2",
+   "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+   "device": "cuda"
+  },
+  {
+   "number": "J129",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-2:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C3",
+   "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+   "device": "cuda"
+  },
+  {
+   "number": "J130",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-3:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C4",
+   "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+   "device": "cuda"
+  },
+  {
+   "number": "J131",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-4:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C5",
+   "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+   "device": "cuda"
+  },
+  {
+   "number": "J132",
+   "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-5:clean:hpo",
+   "model": "ra_dirsage",
+   "fold": "F3",
+   "candidate_id": "GNN-C6",
+   "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+   "device": "cuda"
+  }
+ ]
+}
