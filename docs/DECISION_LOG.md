@@ -176,3 +176,9 @@ evidence of superiority.
 | D-94 | Research questions, claim boundaries, threshold and final-checkpoint policy, seed policy and experiment matrix v1.0.0 frozen (265 runs; plan `f3d955dd…`); research protocol v1.0.0 FROZEN; protocol freeze manifest `c97d8579…` (grants no execution) | FAZ 6C §13, §16, §17, §20 | FROZEN v1.0.0 |
 | D-95 | Technical remediation: experiments package in the primary coverage measurement (package exclusions removed; two pragmas removed and tested); test-suite artifact isolation (scoped audit-log redirection, `adapter-validate --out`, session hash guard); campaign provenance classification; XGBoost iteration diagnostics replace the "all rounds differ" field; FAZ 7 campaign authorisation schema and guard (synthetic only); sentinels F1–F13 | FAZ 6C §8–§11, §19 | APPLIED |
 | D-96 | Freeze record revision r2 (`protocol_freeze_v1.0.0_r2.json`, `c9d8c754…`) supersedes `protocol_freeze_v1.0.0.json` (`c97d8579…`), whose source fingerprint covered only git-tracked files (E-08). Bound protocol content identical; protocol version 1.0.0 unchanged; first record kept unchanged with its hash recorded in r2. `tree_fingerprint` now covers tracked and untracked, non-ignored files | Post-commit verification failure found within FAZ 6C | APPLIED; **user acknowledgement requested** |
+
+## FAZ 7A decisions (2026-11-27)
+
+| ID | Decision | Rationale | Status |
+|---|---|---|---|
+| D-97 | FAZ 7A stopped before execution. The frozen source has no HPO/campaign executor; adding one changes the source fingerprint bound by r2. Amendment request v1.0.1 prepared (AMENDMENT_REQUEST_v1.0.1: campaign runner, HPO aggregation and selection manifest, reuse audit, three optional authorisation bindings; no methodological change; option A recommended) | Change control (PROTOCOL_FREEZE §4); FAZ 7A §3, §22 | **REQUESTED, awaiting user approval** |

@@ -175,3 +175,14 @@ here: date, phase, description, impact, action, affected runs.
   - `FREEZE_MANIFEST` and the documentation validator point to r2.
 - **Text left unchanged on purpose.** Bound documents and the frozen YAML headers still name the v1.0.0 file. Editing
   them would change bound content; PROTOCOL_FREEZE §5 explains the relationship.
+
+## E-09 (FAZ 7A): missing campaign executor; FAZ 6C readiness overstated
+- **Overstated claim.** The FAZ 6C report and PHASE_6C_REPORT stated FAZ 7 readiness. The campaign *authorisation*
+  infrastructure existed (schema, guard, sentinels), but no executor could run HPO jobs.
+  - The only real-data training path, `experiments/pilot_runner.py`, is hard-wired to F3/TX and the pilot experiment
+    IDs.
+  - There was no campaign authorisation writer, campaign runner, HPO aggregation or selection-manifest writer, or
+    reuse-audit tool.
+- **Effect on FAZ 7A.** Found during the initial review, before any authorisation or real-data execution.
+- **Response.** No frozen source was changed. FAZ 7A stopped and AMENDMENT_REQUEST_v1.0.1 was prepared, as the
+  change-control rule and the FAZ 7A instruction require.
