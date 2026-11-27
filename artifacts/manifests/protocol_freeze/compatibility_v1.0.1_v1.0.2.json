@@ -1,0 +1,227 @@
+{
+  "amendment": {
+    "path": "configs/protocols/amendment_v1.0.2.yaml",
+    "sha256": "d177c76b5455c6e95b36bcd155f80c3de519ff0b89626ba55a9c01012bbe909b"
+  },
+  "campaign_id": "FAZ7A-HPO",
+  "changed_implementation_files": [
+    {
+      "path": "src/elliptic_gnn/cli/main.py",
+      "v1.0.1_sha256": "96d2d9dd2028120b6246ed22fd9a371526c85a25f2ca01a298df518f37768100",
+      "v1.0.2_sha256": "c2a3b8639ff8969d71dee65af5faa401efbc1c711e62428fa2abe3634c358b8a"
+    },
+    {
+      "path": "src/elliptic_gnn/config/freeze.py",
+      "v1.0.1_sha256": "bb5b5f22bc599b1c542b3b2636342820c05b48e2da70dcc95395228929ee6996",
+      "v1.0.2_sha256": "9f83c19d0bda28a837e5eec51bdc905b0064c14dbecf2ceb26a176ab1f9e7264"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/campaign_runner.py",
+      "v1.0.1_sha256": "c56e40cab733bd118a9c1d187953807cf154450411c44805419fb73e1230046a",
+      "v1.0.2_sha256": "fc1d44fbc6c8689acd7ce7619e1765a6455f41576cd782e6ca6e6ac6ef2c2971"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/cross_version.py",
+      "v1.0.1_sha256": null,
+      "v1.0.2_sha256": "6b22a33130a7bdb921cee8e558b5209bed862cabc07ead2ed196aab34bc20bae"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/hpo_campaign.py",
+      "v1.0.1_sha256": "28a7457d72f5da9b3a65beaa5c4860059dd89dd8aacbbe2f49b44f3ac69e081c",
+      "v1.0.2_sha256": "6aa4d4cd927cbc8193959965d83968427c04da83b068d0b17d6197e79ee93ead"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/hpo_continuation.py",
+      "v1.0.1_sha256": null,
+      "v1.0.2_sha256": "f4e1f38d3b9e51f701cea16f8a7cc9383613759cf32eedfc375a65d7eca4d01c"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/numerical_validation.py",
+      "v1.0.1_sha256": null,
+      "v1.0.2_sha256": "3f4b43331717123e3e19a78ae71b8f0306bb9a0bc26ad57b8518a65746c2371c"
+    },
+    {
+      "path": "src/elliptic_gnn/experiments/pilot_audit.py",
+      "v1.0.1_sha256": "f0a61d3f54bb2001d939770789086dbbc20b068da448dbe28f1173bc884e1150",
+      "v1.0.2_sha256": "95639f32fd55a4d382618965e0a037414450835aab9347f858b139c546de5352"
+    },
+    {
+      "path": "src/elliptic_gnn/infrastructure/ledger.py",
+      "v1.0.1_sha256": "718dfb7dd79ada3fd0a4a8c3e1c84b5f4b3a280a0b0cc2a58022e93df47dc746",
+      "v1.0.2_sha256": "575c838d1dd68cb209a8740c799d8c188e5479a613d8098f9ffb55124ed90aa3"
+    },
+    {
+      "path": "src/elliptic_gnn/training/continuation_authorization.py",
+      "v1.0.1_sha256": null,
+      "v1.0.2_sha256": "562514b5afe4bce4928b3c4db83b675b58f52821cd7b6122409bb04f6a85f02b"
+    },
+    {
+      "path": "src/elliptic_gnn/training/freeze_sentinels.py",
+      "v1.0.1_sha256": "173256d0e601ee09a3fcc64e6beb5a8c9580d6cb143cbc8fd2836a5e08aee55c",
+      "v1.0.2_sha256": "c899b9a008b9a3c0d976c5d4098682fda1c8202578ddef75a6ba5a53c6a208fb"
+    }
+  ],
+  "changed_policy": {
+    "changed_after_partial_execution": true,
+    "failure_classification": "an isolated tolerance breach with every integrity check passing is job-level; integrity failures stay systemic",
+    "jobs_validated_under_previous_policy": 124,
+    "note": "the two versions are scientifically equivalent but not identical: the numerical acceptance criterion changed after 125 of 132 HPO attempts",
+    "numerical_acceptance": "checkpoint round-trip tolerance 1e-6 (all paths) -> 1e-5 for CUDA message-passing neural models only; 1e-6 kept for RF, XGBoost, MLP and every CPU path"
+  },
+  "compatible": true,
+  "from_version": {
+    "file_sha256": "b4e2a313e65d2e9485fdc70293abf00f81dde72bf9518e1966d9f773fb7b9b34",
+    "freeze_commit": "43b9554b1b3daf732c96c1b61d0d1d009a170784",
+    "manifest_sha256": "34fb394ade6f0364ed33e8a65e4aa8e9821b8c3b54a2235e117a3bfeb25001fa",
+    "protocol_version": "1.0.1",
+    "record": "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.1.json",
+    "source_fingerprint": "a82d8f5716cc14a81f0bf77cb97f5f12d83b809c5f00b2b9183380eb90670f13"
+  },
+  "historical_authorization": {
+    "campaign_id": "FAZ7A-HPO",
+    "closed_at": "2026-11-27T17:46:52+00:00",
+    "issued_authorization_sha256": "9b5e04e09a89aa95d7924b0c657b912ab0c8b2541835efeca09c8f0f6df605d1",
+    "issued_file_sha256": "45acd1e6cf446351f7aa600d923431c159e686204e114c62bea2717ee4319df7",
+    "protocol_freeze_sha256": "34fb394ade6f0364ed33e8a65e4aa8e9821b8c3b54a2235e117a3bfeb25001fa",
+    "reason": "FAZ 7A-R2 section 2 (pre-amendment safety revocation)",
+    "revoked_authorization_sha256": "f1bf339a086bdc767a188db54b8e6737cf2e0e78d2e77301bbf2de4f289b2282",
+    "revoked_file_sha256": "61f41cedf7c410361fa891bd5f7e68d7315d91f9ea68e043de087c69b6e07bf0",
+    "schema_id": "authorization-revocation/v1",
+    "state_at_revocation": {
+      "attempted": 125,
+      "authorized": 132,
+      "completed": 124,
+      "failed": 1,
+      "never_attempted": 7,
+      "open_attempts": 0
+    }
+  },
+  "record_sha256": "09a219a8dfb1713a0709ea6a7bfb9afb4c8487f18c3dd10590ae1b6c6fadef1a",
+  "schema_id": "cross-version-compatibility/v1",
+  "scientific_equivalence": {
+    "added_bound_files": [
+      "numerical_validation_amendment"
+    ],
+    "all_bound_files_identical": true,
+    "all_documents_identical": true,
+    "all_policy_sections_identical": true,
+    "removed_bound_files": [],
+    "scientifically_equivalent": true,
+    "semantic": {
+      "environment": true,
+      "experiment_matrix_status": true,
+      "graph_artifacts": true,
+      "hpo_candidates": true,
+      "model_architecture_fingerprint": true,
+      "model_parameter_counts": true,
+      "research_protocol_status": true
+    }
+  },
+  "semantic_scope": {
+    "ap_and_metrics": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "99b53db82c95b4102741a5cdfa3c8741b5fe24400e471ad5bfe543b82e811955",
+      "v1.0.2_sha256": "99b53db82c95b4102741a5cdfa3c8741b5fe24400e471ad5bfe543b82e811955"
+    },
+    "candidate_configurations": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "d28c1aaf127b3a3f4b7467d46a43db97849e185ca07ec07572a672e7828c7b31",
+      "v1.0.2_sha256": "d28c1aaf127b3a3f4b7467d46a43db97849e185ca07ec07572a672e7828c7b31"
+    },
+    "checkpoint_format_and_selection": {
+      "differing": [],
+      "files": 1,
+      "identical": true,
+      "v1.0.1_sha256": "c7ccec73cb0d989fc61bf95adcf2c2d6d31d9f565c876adbfa3524080700ab5a",
+      "v1.0.2_sha256": "c7ccec73cb0d989fc61bf95adcf2c2d6d31d9f565c876adbfa3524080700ab5a"
+    },
+    "configuration_schema_and_hashing": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "ce9d6d04a9b0acd212c4a0a10536c1deb0022ee0c27558b99acf7e890f6e8912",
+      "v1.0.2_sha256": "ce9d6d04a9b0acd212c4a0a10536c1deb0022ee0c27558b99acf7e890f6e8912"
+    },
+    "data_adapter": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "d9accbda8b08f52dcf0e9a30be67cae436a7a4a2bb82ce03728c737ab7154b49",
+      "v1.0.2_sha256": "d9accbda8b08f52dcf0e9a30be67cae436a7a4a2bb82ce03728c737ab7154b49"
+    },
+    "dataset_and_splits": {
+      "differing": [],
+      "files": 14,
+      "identical": true,
+      "v1.0.1_sha256": "382cd327baedfecf1681b5bc386162864bb1cd508b1c67e033d6dea06bdbc1a1",
+      "v1.0.2_sha256": "382cd327baedfecf1681b5bc386162864bb1cd508b1c67e033d6dea06bdbc1a1"
+    },
+    "experiment_plan_and_matrix": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "383fb32404b4ce0b26e8deebabc292d93c83d42e375cc1559bb1ae2b5f949541",
+      "v1.0.2_sha256": "383fb32404b4ce0b26e8deebabc292d93c83d42e375cc1559bb1ae2b5f949541"
+    },
+    "feature_proxy_and_graph_construction": {
+      "differing": [],
+      "files": 10,
+      "identical": true,
+      "v1.0.1_sha256": "ab296497b5640a0965c4c69509c22de9e58ffcd5b70bb114ee13570d9a4aa978",
+      "v1.0.2_sha256": "ab296497b5640a0965c4c69509c22de9e58ffcd5b70bb114ee13570d9a4aa978"
+    },
+    "hpo_selection_rule": {
+      "differing": [],
+      "files": 1,
+      "identical": true,
+      "v1.0.1_sha256": "609622d78fcb18ae410c5d9f742cfe5245e96c48ef64150ebf62a182976700fe",
+      "v1.0.2_sha256": "609622d78fcb18ae410c5d9f742cfe5245e96c48ef64150ebf62a182976700fe"
+    },
+    "model_implementation": {
+      "differing": [],
+      "files": 16,
+      "identical": true,
+      "v1.0.1_sha256": "c4b63e680a15ba4104c1b2307f54e60db1791190367c6a408546e8ab95ae8519",
+      "v1.0.2_sha256": "c4b63e680a15ba4104c1b2307f54e60db1791190367c6a408546e8ab95ae8519"
+    },
+    "protocol_and_policies": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "7c47dc8634c60c85c39ed45194750f1460a67b6d53fc83ba226f864a808b79c9",
+      "v1.0.2_sha256": "7c47dc8634c60c85c39ed45194750f1460a67b6d53fc83ba226f864a808b79c9"
+    },
+    "seed_policy": {
+      "differing": [],
+      "files": 1,
+      "identical": true,
+      "v1.0.1_sha256": "ee4fc4e4739912f8385da84c2d342da31283780406a8b52ca4ccecc5e3ce2cbb",
+      "v1.0.2_sha256": "ee4fc4e4739912f8385da84c2d342da31283780406a8b52ca4ccecc5e3ce2cbb"
+    },
+    "threshold_policy": {
+      "differing": [],
+      "files": 1,
+      "identical": true,
+      "v1.0.1_sha256": "0d5b21533afcf477e82dafb11df88e35daa52f99882980689b6eecac8d0288eb",
+      "v1.0.2_sha256": "0d5b21533afcf477e82dafb11df88e35daa52f99882980689b6eecac8d0288eb"
+    },
+    "training_objective_optimizer_loop": {
+      "differing": [],
+      "files": 2,
+      "identical": true,
+      "v1.0.1_sha256": "ea9cf005aef89494f93905b113180518247242c3a61ae297c707ccf628544c92",
+      "v1.0.2_sha256": "ea9cf005aef89494f93905b113180518247242c3a61ae297c707ccf628544c92"
+    }
+  },
+  "to_version": {
+    "file_sha256": "3bdfa611f4055a2fbe9d368aa59dfad6375fc63fad791b09cd213502f53469fb",
+    "manifest_sha256": "87af1817606fef2de956d72372c3d729956e9897fc91b5376dba0e120f984eca",
+    "protocol_version": "1.0.2",
+    "record": "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.2.json",
+    "source_fingerprint": "dec4aa55aa54d885916e53f5d34351d50570a7b0e3ee6fdf22a8273cf27985f6"
+  }
+}
