@@ -1,6 +1,7 @@
 # Amendment Request: protocol v1.0.2 (round-trip policy and stale pilot-audit check)
 
-Status: **REQUESTED, awaiting user approval.** Raised during FAZ 7A-R1 on 2026-11-27. The frozen v1.0.1 source is
+Status: **CONDITIONALLY APPROVED and IMPLEMENTED** (FAZ 7A-R2, D-100; AMENDMENT_IMPLEMENTATION_v1.0.2). The original
+request text below is kept unchanged. Original status: **REQUESTED, awaiting user approval.** Raised during FAZ 7A-R1 on 2026-11-27. The frozen v1.0.1 source is
 unchanged. All campaign results are preserved, nothing was retried, and the campaign authorisation `FAZ7A-HPO`
 (`9b5e04e0…`) is still active and unrevoked. Revoking it would block a resume: the ledger already holds this
 campaign's attempts, and a new campaign ID cannot account for them without a code change.

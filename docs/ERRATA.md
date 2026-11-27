@@ -221,3 +221,52 @@ here: date, phase, description, impact, action, affected runs.
   test suite did not.
 - **Response.** AMENDMENT_REQUEST_v1.0.2. The selection manifest, reuse audit and authorisation closure are deferred
   until the user decides.
+
+## E-10 resolution (FAZ 7A-R2)
+- **Approval.** AMENDMENT_REQUEST_v1.0.2 was conditionally approved in the FAZ 7A-R2 instruction (D-100).
+- **Order of actions.** The v1.0.1 campaign authorisation was revoked before any source change (D-101). The issued
+  record is kept byte-identical in `artifacts/manifests/authorizations/FAZ7A-HPO.issued.json`, with a revocation
+  record listing the campaign state at revocation.
+- **Implementation.** AMENDMENT_IMPLEMENTATION_v1.0.2: numerical validation policy (1e-5 for CUDA message-passing
+  models only, integrity checks systemic), recovery, single conditional replacement, restricted continuation,
+  cross-version provenance, corrected pilot audit. Evidence: NUMERICAL_VALIDATION_ASSESSMENT.
+- **Pilot audit.** `no_unauthorized_stages` now classifies every ledger attempt by its authority. With the real
+  ledger: 12 pilot, 125 authorised HPO, 0 unauthorised, 0 unknown. `test_provenance_and_pilot_commands` passes
+  again with its assertion unchanged.
+- **J125.** RECOVERED_VALIDATED by one validation-inference assessment (maximum difference 1.70e-6 ≤ 1e-5, every
+  integrity check passing); no replacement training (J125_RECOVERY_REPORT, D-102). J126–J132 completed under v1.0.2;
+  the campaign is complete (132 logical jobs, 132 training attempts).
+
+## E-11 (FAZ 7A-R2): operational notes
+- **Report timestamps rewritten by validation commands.** During the initial verification, `elliptic-gnn data
+  validate` rewrote the tracked `data/manifests/validation_report.json` (only `generated_at` changed), which made
+  the dataset-manifest hash check fail. `graph validate` and `graph leakage-check` likewise rewrote
+  `artifacts/manifests/graphs/graph_validation.json` and `leakage_sentinels.json` with identical content. All three
+  were restored to the committed bytes (LF line endings; a plain `git checkout` produced CRLF under
+  `core.autocrlf=true` and still failed the hash check), after which every check passed. Nothing else was changed.
+  Future verification runs should use the verify-only commands (`data manifest --verify`, `graph manifest`).
+- **Test changes.**
+  - `test_phase6c_cli.py::test_hpo_candidates_and_freeze_validate` and
+    `test_phase6c_execution_paths.py::test_freeze_sentinels_pass` now expect 20 freeze sentinels (F17–F20 added), as
+    previously done for F14–F16.
+  - `test_campaign_failures.py::test_injected_failures_and_timeouts` injected `campaign_runner.ROUNDTRIP_ATOL = -1`
+    to force a systemic round-trip failure. That constant no longer exists in the runner, and under the approved
+    v1.0.2 policy a pure tolerance breach with intact integrity is job-level. The injection now forces a round-trip
+    **integrity** violation (the validation inputs differ between the two inferences); the assertion (systemic
+    `INTEGRITY_FAILURE`, not retried) is unchanged. A new check asserts that a pure tolerance breach is
+    `NUMERICAL_TOLERANCE`, exit 10, not retried, with diagnostics in `failure.json`.
+  - No assertion was weakened.
+- **Session-guard message (FAZ 7A-R1).** The guard flagged `artifacts/metrics/phase7a/hpo_interim_results.json`
+  because I wrote it during that regression run; no test writes it. The FAZ 7A-R2 regression runs were checked
+  with `research historical-inventory` (see PHASE_7A_R2_REPORT).
+- **External scratch directory.** An earlier coverage command with a bash-style path created `C:\c\Users\...`
+  (two scratch coverage files, no project data). It is outside the repository and was not deleted; the user may
+  remove it.
+- **Campaign audit before the continuation.** With the parent revoked, v1.0.2 frozen and the compatibility record
+  written, but before the continuation authorisation existed, `research campaign-audit` reported `authorization:
+  FAIL`: without a continuation the audit uses its single-version rule (the authorisation must be bound to the current
+  freeze record and source), and the revoked parent is bound to v1.0.1. Every integrity check (ledger, attempt
+  provenance, artifacts, freeze record, test lock) passed. The cross-version rule applies once a continuation exists;
+  after the continuation authorisation (which executes nothing) was written, the audit passed, before any real-data
+  execution. The frozen code was not changed; a future amendment could apply the cross-version rule whenever a verified
+  compatibility record binds the parent's freeze record.

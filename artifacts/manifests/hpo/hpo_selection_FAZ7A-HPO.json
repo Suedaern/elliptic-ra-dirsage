@@ -1,0 +1,3112 @@
+{
+  "campaign_authorization_sha256": "f1bf339a086bdc767a188db54b8e6737cf2e0e78d2e77301bbf2de4f289b2282",
+  "campaign_id": "FAZ7A-HPO",
+  "compatibility_record_sha256": "09a219a8dfb1713a0709ea6a7bfb9afb4c8487f18c3dd10590ae1b6c6fadef1a",
+  "continuation_authorizations": [
+    {
+      "continuation_id": "FAZ7A-HPO-R2",
+      "current_sha256": "4a6df359eed7e61ecfdf2ad0ecd7d98a431f289a861a127dfb4621a683c55a52",
+      "issued_sha256": "4a6df359eed7e61ecfdf2ad0ecd7d98a431f289a861a127dfb4621a683c55a52",
+      "revoked": false
+    }
+  ],
+  "development_only": true,
+  "exactly_one_result_per_logical_job": true,
+  "freeze_record_sha256": "87af1817606fef2de956d72372c3d729956e9897fc91b5376dba0e120f984eca",
+  "grants_execution_authorization": false,
+  "inherited": {
+    "dirsage_uniform": "dirsage_g",
+    "ri_dirsage_g": "ra_dirsage",
+    "sp_dirsage": "ra_dirsage"
+  },
+  "jobs": {
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-0:clean:hpo": {
+      "attempt_id": "20261127T114332430510Z-603b681e0772",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C1",
+      "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J043",
+      "pooled_ap": 0.15498490392017894,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J043_mlp_F1_MLP-C1/20261127T114332430510Z-603b681e0772",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-1:clean:hpo": {
+      "attempt_id": "20261127T114346833664Z-0c6402dae03a",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C2",
+      "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J044",
+      "pooled_ap": 0.12695288891907988,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J044_mlp_F1_MLP-C2/20261127T114346833664Z-0c6402dae03a",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-2:clean:hpo": {
+      "attempt_id": "20261127T114359899759Z-00a375d2c6ba",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C3",
+      "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J045",
+      "pooled_ap": 0.15563338869682714,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J045_mlp_F1_MLP-C3/20261127T114359899759Z-00a375d2c6ba",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-3:clean:hpo": {
+      "attempt_id": "20261127T114413598147Z-005fc113b369",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C4",
+      "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J046",
+      "pooled_ap": 0.1557139259175083,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J046_mlp_F1_MLP-C4/20261127T114413598147Z-005fc113b369",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-4:clean:hpo": {
+      "attempt_id": "20261127T114427410291Z-3123d0543628",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C5",
+      "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J047",
+      "pooled_ap": 0.15893050761762223,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J047_mlp_F1_MLP-C5/20261127T114427410291Z-3123d0543628",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F1:s42:hpo-mlp-5:clean:hpo": {
+      "attempt_id": "20261127T114440450373Z-ad1c50b920ac",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C6",
+      "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J048",
+      "pooled_ap": 0.15654008088842003,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J048_mlp_F1_MLP-C6/20261127T114440450373Z-ad1c50b920ac",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-0:clean:hpo": {
+      "attempt_id": "20261127T114453839837Z-0a717fb31a29",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C1",
+      "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J049",
+      "pooled_ap": 0.38899874524045286,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J049_mlp_F2_MLP-C1/20261127T114453839837Z-0a717fb31a29",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-1:clean:hpo": {
+      "attempt_id": "20261127T114507307009Z-e7e5e5783ed1",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C2",
+      "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J050",
+      "pooled_ap": 0.5016276192513933,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J050_mlp_F2_MLP-C2/20261127T114507307009Z-e7e5e5783ed1",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-2:clean:hpo": {
+      "attempt_id": "20261127T114522590318Z-c6b4c812da03",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C3",
+      "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J051",
+      "pooled_ap": 0.3853035460494822,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J051_mlp_F2_MLP-C3/20261127T114522590318Z-c6b4c812da03",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-3:clean:hpo": {
+      "attempt_id": "20261127T114536406777Z-7f49ef5703ac",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C4",
+      "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J052",
+      "pooled_ap": 0.3399082547817965,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J052_mlp_F2_MLP-C4/20261127T114536406777Z-7f49ef5703ac",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-4:clean:hpo": {
+      "attempt_id": "20261127T114551211335Z-7ad36a16ff73",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C5",
+      "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J053",
+      "pooled_ap": 0.3547711367023807,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J053_mlp_F2_MLP-C5/20261127T114551211335Z-7ad36a16ff73",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F2:s42:hpo-mlp-5:clean:hpo": {
+      "attempt_id": "20261127T114605451431Z-4be12927e2e9",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C6",
+      "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J054",
+      "pooled_ap": 0.6403389102803735,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J054_mlp_F2_MLP-C6/20261127T114605451431Z-4be12927e2e9",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-0:clean:hpo": {
+      "attempt_id": "20261127T114625315590Z-5a4f88d66554",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C1",
+      "config_hash": "3829c006d8372ed635e7e4852f9018889c5670bf510830f5a406e2f8e24e29c5",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J055",
+      "pooled_ap": 0.5893312594067213,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J055_mlp_F3_MLP-C1/20261127T114625315590Z-5a4f88d66554",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-1:clean:hpo": {
+      "attempt_id": "20261127T114646306592Z-9579ba0ad2fc",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C2",
+      "config_hash": "97f04c17928154767f24a2e36268c1819ab9285d5b0896957b4af81998db04dc",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J056",
+      "pooled_ap": 0.6137594088385627,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J056_mlp_F3_MLP-C2/20261127T114646306592Z-9579ba0ad2fc",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-2:clean:hpo": {
+      "attempt_id": "20261127T114703369311Z-e8c0429289d9",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C3",
+      "config_hash": "61b14b77c3cc0f23667e253ab03633a475092ccb5ed1f4236b745f699143e4e5",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J057",
+      "pooled_ap": 0.559572763194689,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J057_mlp_F3_MLP-C3/20261127T114703369311Z-e8c0429289d9",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-3:clean:hpo": {
+      "attempt_id": "20261127T114720018930Z-5f7d34fa9ec3",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C4",
+      "config_hash": "a0920d709c25fe4866d417f90f26d84d055f1f9400e6108ea10dd102221a170a",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J058",
+      "pooled_ap": 0.5451089825468896,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J058_mlp_F3_MLP-C4/20261127T114720018930Z-5f7d34fa9ec3",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-4:clean:hpo": {
+      "attempt_id": "20261127T114734694496Z-a8d7a3d0f420",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C5",
+      "config_hash": "0e063f8957d772f6eba3f60a1498bebbc9c6e0669a4711b931ae9ca576079fee",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J059",
+      "pooled_ap": 0.5671764734421467,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J059_mlp_F3_MLP-C5/20261127T114734694496Z-a8d7a3d0f420",
+      "status": "COMPLETED"
+    },
+    "HPO-B:mlp:TX:F3:s42:hpo-mlp-5:clean:hpo": {
+      "attempt_id": "20261127T114752797493Z-398ac249f29d",
+      "attempt_no": 1,
+      "candidate_id": "MLP-C6",
+      "config_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "mlp",
+      "number": "J060",
+      "pooled_ap": 0.6639820118168945,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J060_mlp_F3_MLP-C6/20261127T114752797493Z-398ac249f29d",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-0:clean:hpo": {
+      "attempt_id": "20261127T113115396020Z-4dcba8481485",
+      "attempt_no": 1,
+      "candidate_id": "RF-C1",
+      "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J001",
+      "pooled_ap": 0.44086745794834287,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J001_rf_F1_RF-C1/20261127T113115396020Z-4dcba8481485",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-1:clean:hpo": {
+      "attempt_id": "20261127T113139431781Z-727215c07e28",
+      "attempt_no": 1,
+      "candidate_id": "RF-C2",
+      "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J002",
+      "pooled_ap": 0.4048916237877585,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J002_rf_F1_RF-C2/20261127T113139431781Z-727215c07e28",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-2:clean:hpo": {
+      "attempt_id": "20261127T113204539192Z-3eab880ca6f8",
+      "attempt_no": 1,
+      "candidate_id": "RF-C3",
+      "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J003",
+      "pooled_ap": 0.5549885624982502,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J003_rf_F1_RF-C3/20261127T113204539192Z-3eab880ca6f8",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-3:clean:hpo": {
+      "attempt_id": "20261127T113228795835Z-2969e5f2f1da",
+      "attempt_no": 1,
+      "candidate_id": "RF-C4",
+      "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J004",
+      "pooled_ap": 0.3615989064007873,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J004_rf_F1_RF-C4/20261127T113228795835Z-2969e5f2f1da",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-4:clean:hpo": {
+      "attempt_id": "20261127T113252552484Z-3de58634aff1",
+      "attempt_no": 1,
+      "candidate_id": "RF-C5",
+      "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J005",
+      "pooled_ap": 0.5011155187755069,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J005_rf_F1_RF-C5/20261127T113252552484Z-3de58634aff1",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F1:s42:hpo-rf-5:clean:hpo": {
+      "attempt_id": "20261127T113315625551Z-c04c589a595c",
+      "attempt_no": 1,
+      "candidate_id": "RF-C6",
+      "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J006",
+      "pooled_ap": 0.4216874313234753,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J006_rf_F1_RF-C6/20261127T113315625551Z-c04c589a595c",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-0:clean:hpo": {
+      "attempt_id": "20261127T113338348778Z-7af92ca0d244",
+      "attempt_no": 1,
+      "candidate_id": "RF-C1",
+      "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J007",
+      "pooled_ap": 0.7202445282428457,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J007_rf_F2_RF-C1/20261127T113338348778Z-7af92ca0d244",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-1:clean:hpo": {
+      "attempt_id": "20261127T113400450623Z-802eb84e8e70",
+      "attempt_no": 1,
+      "candidate_id": "RF-C2",
+      "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J008",
+      "pooled_ap": 0.7086998364920032,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J008_rf_F2_RF-C2/20261127T113400450623Z-802eb84e8e70",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-2:clean:hpo": {
+      "attempt_id": "20261127T113423040976Z-aaed11b685db",
+      "attempt_no": 1,
+      "candidate_id": "RF-C3",
+      "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J009",
+      "pooled_ap": 0.7170573177257314,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J009_rf_F2_RF-C3/20261127T113423040976Z-aaed11b685db",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-3:clean:hpo": {
+      "attempt_id": "20261127T113444905361Z-897e09e7cbd3",
+      "attempt_no": 1,
+      "candidate_id": "RF-C4",
+      "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J010",
+      "pooled_ap": 0.7025875968764199,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J010_rf_F2_RF-C4/20261127T113444905361Z-897e09e7cbd3",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-4:clean:hpo": {
+      "attempt_id": "20261127T113507632555Z-faa29826aa21",
+      "attempt_no": 1,
+      "candidate_id": "RF-C5",
+      "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J011",
+      "pooled_ap": 0.7076632984396248,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J011_rf_F2_RF-C5/20261127T113507632555Z-faa29826aa21",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F2:s42:hpo-rf-5:clean:hpo": {
+      "attempt_id": "20261127T113530648081Z-38d891c1de77",
+      "attempt_no": 1,
+      "candidate_id": "RF-C6",
+      "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J012",
+      "pooled_ap": 0.7095310103178976,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J012_rf_F2_RF-C6/20261127T113530648081Z-38d891c1de77",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-0:clean:hpo": {
+      "attempt_id": "20261127T113553269441Z-4242f6b3238b",
+      "attempt_no": 1,
+      "candidate_id": "RF-C1",
+      "config_hash": "bc2f7e0218df5cb7f6c66b12acfb97fa1d8b90397008fcc34e7887fb9073b6e1",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J013",
+      "pooled_ap": 0.5279067407532648,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J013_rf_F3_RF-C1/20261127T113553269441Z-4242f6b3238b",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-1:clean:hpo": {
+      "attempt_id": "20261127T113616246490Z-bc4a79bc3f93",
+      "attempt_no": 1,
+      "candidate_id": "RF-C2",
+      "config_hash": "ec560fcfb44a28ab7ce70b32f6389cb80bd18ea084621bdcc4db9a72b1cd57ec",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J014",
+      "pooled_ap": 0.5152948829128964,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J014_rf_F3_RF-C2/20261127T113616246490Z-bc4a79bc3f93",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-2:clean:hpo": {
+      "attempt_id": "20261127T113639801401Z-3cab1167e542",
+      "attempt_no": 1,
+      "candidate_id": "RF-C3",
+      "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J015",
+      "pooled_ap": 0.6063341422387353,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J015_rf_F3_RF-C3/20261127T113639801401Z-3cab1167e542",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-3:clean:hpo": {
+      "attempt_id": "20261127T113702390013Z-3770c8b758c7",
+      "attempt_no": 1,
+      "candidate_id": "RF-C4",
+      "config_hash": "7c168d60722acd28e169859e667fae2bf4bc8ff8619d76cab0a132bc8caab80e",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J016",
+      "pooled_ap": 0.44562906848681816,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J016_rf_F3_RF-C4/20261127T113702390013Z-3770c8b758c7",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-4:clean:hpo": {
+      "attempt_id": "20261127T113727106231Z-9307811feb48",
+      "attempt_no": 1,
+      "candidate_id": "RF-C5",
+      "config_hash": "e1e7e6331a1bf03949df32c4f8c9a4170cb75466aed4af6fe9efeef80d0fa4b0",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J017",
+      "pooled_ap": 0.5431651722198363,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J017_rf_F3_RF-C5/20261127T113727106231Z-9307811feb48",
+      "status": "COMPLETED"
+    },
+    "HPO-B:rf:TX:F3:s42:hpo-rf-5:clean:hpo": {
+      "attempt_id": "20261127T113750847911Z-b61d9261043f",
+      "attempt_no": 1,
+      "candidate_id": "RF-C6",
+      "config_hash": "87942ea7c905c74423ca4a52b34591f01df4153a3dd30d2aa6a45178a34492fe",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "rf",
+      "number": "J018",
+      "pooled_ap": 0.5163858391533113,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J018_rf_F3_RF-C6/20261127T113750847911Z-b61d9261043f",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-0:clean:hpo": {
+      "attempt_id": "20261127T113814573872Z-93c5a7f4f137",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C1",
+      "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J019",
+      "pooled_ap": 0.4436809929037203,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J019_xgb_F1_XGB-C1/20261127T113814573872Z-93c5a7f4f137",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-1:clean:hpo": {
+      "attempt_id": "20261127T113827576701Z-e593fdb146f0",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C2",
+      "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J020",
+      "pooled_ap": 0.5284780864245652,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J020_xgb_F1_XGB-C2/20261127T113827576701Z-e593fdb146f0",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-2:clean:hpo": {
+      "attempt_id": "20261127T113841690831Z-aa754b71e0f9",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C3",
+      "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J021",
+      "pooled_ap": 0.46289918900053406,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J021_xgb_F1_XGB-C3/20261127T113841690831Z-aa754b71e0f9",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-3:clean:hpo": {
+      "attempt_id": "20261127T113854411015Z-04edd2c8bee9",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C4",
+      "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J022",
+      "pooled_ap": 0.520158235686841,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J022_xgb_F1_XGB-C4/20261127T113854411015Z-04edd2c8bee9",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-4:clean:hpo": {
+      "attempt_id": "20261127T113907106240Z-35454c7c2f9d",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C5",
+      "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J023",
+      "pooled_ap": 0.46878170222705207,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J023_xgb_F1_XGB-C5/20261127T113907106240Z-35454c7c2f9d",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-5:clean:hpo": {
+      "attempt_id": "20261127T113920010454Z-741aee2f355b",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C6",
+      "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J024",
+      "pooled_ap": 0.520158235686841,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J024_xgb_F1_XGB-C6/20261127T113920010454Z-741aee2f355b",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-6:clean:hpo": {
+      "attempt_id": "20261127T113932751526Z-8ecd357ce576",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C7",
+      "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J025",
+      "pooled_ap": 0.46289918900053406,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J025_xgb_F1_XGB-C7/20261127T113932751526Z-8ecd357ce576",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F1:s42:hpo-xgb-7:clean:hpo": {
+      "attempt_id": "20261127T113945511947Z-04c3901f1621",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C8",
+      "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J026",
+      "pooled_ap": 0.5607977400436553,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J026_xgb_F1_XGB-C8/20261127T113945511947Z-04c3901f1621",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-0:clean:hpo": {
+      "attempt_id": "20261127T113958313706Z-a86e3e4adb38",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C1",
+      "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J027",
+      "pooled_ap": 0.7260822581654539,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J027_xgb_F2_XGB-C1/20261127T113958313706Z-a86e3e4adb38",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-1:clean:hpo": {
+      "attempt_id": "20261127T114011284612Z-a834631adf69",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C2",
+      "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J028",
+      "pooled_ap": 0.7227669776725383,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J028_xgb_F2_XGB-C2/20261127T114011284612Z-a834631adf69",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-2:clean:hpo": {
+      "attempt_id": "20261127T114023983989Z-989a0de14120",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C3",
+      "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J029",
+      "pooled_ap": 0.709232645282963,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J029_xgb_F2_XGB-C3/20261127T114023983989Z-989a0de14120",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-3:clean:hpo": {
+      "attempt_id": "20261127T114037381805Z-8fa93e33e52d",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C4",
+      "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J030",
+      "pooled_ap": 0.7206192380604586,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J030_xgb_F2_XGB-C4/20261127T114037381805Z-8fa93e33e52d",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-4:clean:hpo": {
+      "attempt_id": "20261127T114051574478Z-241b1bef54bb",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C5",
+      "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J031",
+      "pooled_ap": 0.722320725401045,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J031_xgb_F2_XGB-C5/20261127T114051574478Z-241b1bef54bb",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-5:clean:hpo": {
+      "attempt_id": "20261127T114105510268Z-168d75662793",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C6",
+      "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J032",
+      "pooled_ap": 0.7209458393820956,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J032_xgb_F2_XGB-C6/20261127T114105510268Z-168d75662793",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-6:clean:hpo": {
+      "attempt_id": "20261127T114118723225Z-2d61427f587b",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C7",
+      "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J033",
+      "pooled_ap": 0.7132008367357617,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J033_xgb_F2_XGB-C7/20261127T114118723225Z-2d61427f587b",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F2:s42:hpo-xgb-7:clean:hpo": {
+      "attempt_id": "20261127T114133025808Z-3d0c65ac1fbf",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C8",
+      "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J034",
+      "pooled_ap": 0.7225706070924693,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J034_xgb_F2_XGB-C8/20261127T114133025808Z-3d0c65ac1fbf",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-0:clean:hpo": {
+      "attempt_id": "20261127T114146973604Z-50afa5c04f2c",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C1",
+      "config_hash": "1c7bcb213b84f56ac821d48a6929f7e6e931f5cc0f2905f2c5d0be2ae704714d",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J035",
+      "pooled_ap": 0.6919697028472547,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J035_xgb_F3_XGB-C1/20261127T114146973604Z-50afa5c04f2c",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-1:clean:hpo": {
+      "attempt_id": "20261127T114200171040Z-6f209ae4f6ca",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C2",
+      "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J036",
+      "pooled_ap": 0.6919697028472547,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J036_xgb_F3_XGB-C2/20261127T114200171040Z-6f209ae4f6ca",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-2:clean:hpo": {
+      "attempt_id": "20261127T114213396516Z-598e70cf8d0c",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C3",
+      "config_hash": "29fd1826b45cd6d48ff60e4abef10d04c6d3a44d306685648fb101f11cd0ba59",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J037",
+      "pooled_ap": 0.6397723054644907,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J037_xgb_F3_XGB-C3/20261127T114213396516Z-598e70cf8d0c",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-3:clean:hpo": {
+      "attempt_id": "20261127T114226634083Z-11a22a881832",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C4",
+      "config_hash": "cefb1113789e4dec44c9464e9e49f02a5cca2a8303251d5a0d62931b36b8f56b",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J038",
+      "pooled_ap": 0.6750084908237102,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J038_xgb_F3_XGB-C4/20261127T114226634083Z-11a22a881832",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-4:clean:hpo": {
+      "attempt_id": "20261127T114239698090Z-2276c6ee770e",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C5",
+      "config_hash": "e423704abe09d100b5817dd97103e36bb2be7a8303845a9ffd6b87a89fc1a466",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J039",
+      "pooled_ap": 0.6034052682742311,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J039_xgb_F3_XGB-C5/20261127T114239698090Z-2276c6ee770e",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-5:clean:hpo": {
+      "attempt_id": "20261127T114253056461Z-c3a7b10ac6a8",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C6",
+      "config_hash": "9e392486d6188dd60b0b853bf4dd2e5b290a07141a2a761416fe93e5db0b3e67",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J040",
+      "pooled_ap": 0.6910374510938196,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J040_xgb_F3_XGB-C6/20261127T114253056461Z-c3a7b10ac6a8",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-6:clean:hpo": {
+      "attempt_id": "20261127T114305916662Z-8c616ea5b1db",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C7",
+      "config_hash": "5c4f50de243b47c17e4f70d0ee33dc84787db39b0df8877b2dab3f686c50983a",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J041",
+      "pooled_ap": 0.6163893384690835,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J041_xgb_F3_XGB-C7/20261127T114305916662Z-8c616ea5b1db",
+      "status": "COMPLETED"
+    },
+    "HPO-B:xgb:TX:F3:s42:hpo-xgb-7:clean:hpo": {
+      "attempt_id": "20261127T114319147197Z-11b2e8ed4726",
+      "attempt_no": 1,
+      "candidate_id": "XGB-C8",
+      "config_hash": "a3c61fa23b66574747d58ede1dcb64ed89b3e7e0a69bbb1fca49ee402c77d3e9",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "xgb",
+      "number": "J042",
+      "pooled_ap": 0.49018030457392925,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J042_xgb_F3_XGB-C8/20261127T114319147197Z-11b2e8ed4726",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T120051393866Z-7349a702b6eb",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J079",
+      "pooled_ap": 0.47616563151866426,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J079_dirsage_F1_GNN-C1/20261127T120051393866Z-7349a702b6eb",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T120110259600Z-fa38b9bbcfd8",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J080",
+      "pooled_ap": 0.3944791654564454,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J080_dirsage_F1_GNN-C2/20261127T120110259600Z-fa38b9bbcfd8",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T120124695261Z-e3b91c706039",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J081",
+      "pooled_ap": 0.3517359345459983,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J081_dirsage_F1_GNN-C3/20261127T120124695261Z-e3b91c706039",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T120139489668Z-c57c0409c554",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J082",
+      "pooled_ap": 0.48886204929396443,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J082_dirsage_F1_GNN-C4/20261127T120139489668Z-c57c0409c554",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T120156290818Z-193c6f3679dc",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J083",
+      "pooled_ap": 0.47025602348456375,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J083_dirsage_F1_GNN-C5/20261127T120156290818Z-193c6f3679dc",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T120211766730Z-a9e777ed0d4e",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J084",
+      "pooled_ap": 0.4732017638000239,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J084_dirsage_F1_GNN-C6/20261127T120211766730Z-a9e777ed0d4e",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T120227048567Z-5a386f0eaa7d",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J085",
+      "pooled_ap": 0.6859863740396431,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J085_dirsage_F2_GNN-C1/20261127T120227048567Z-5a386f0eaa7d",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T120312337740Z-d82773a800f4",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J086",
+      "pooled_ap": 0.7038651579516719,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J086_dirsage_F2_GNN-C2/20261127T120312337740Z-d82773a800f4",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T120334260524Z-7aca61739085",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J087",
+      "pooled_ap": 0.6906111702122596,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J087_dirsage_F2_GNN-C3/20261127T120334260524Z-7aca61739085",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T120358137633Z-2e57b85c431f",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J088",
+      "pooled_ap": 0.7087915079137508,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J088_dirsage_F2_GNN-C4/20261127T120358137633Z-2e57b85c431f",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T120430087543Z-980b6484a914",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J089",
+      "pooled_ap": 0.7128221534973791,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J089_dirsage_F2_GNN-C5/20261127T120430087543Z-980b6484a914",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T120458408688Z-11b62a5f6f86",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J090",
+      "pooled_ap": 0.7248783802613001,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J090_dirsage_F2_GNN-C6/20261127T120458408688Z-11b62a5f6f86",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T120523202311Z-44f2d6967cf1",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "0fcb00bdbb6574a3abc7ed38c5df836bafaefc6bf1cbfcce2033a6e1e4f5061f",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J091",
+      "pooled_ap": 0.5977716109412916,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J091_dirsage_F3_GNN-C1/20261127T120523202311Z-44f2d6967cf1",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T120541468861Z-faa7aac69c8c",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "6a282a92d2a38da553053b27b7680b3cac7b4dc481bf50a412a5170374b4a9af",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J092",
+      "pooled_ap": 0.7361827009780255,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J092_dirsage_F3_GNN-C2/20261127T120541468861Z-faa7aac69c8c",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T120602405819Z-7159df032267",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "a8eb386e7ca5e1e757fb8917a72b74ad90784bec539c1f755b68c0c205918667",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J093",
+      "pooled_ap": 0.7089704038018703,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J093_dirsage_F3_GNN-C3/20261127T120602405819Z-7159df032267",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T120623889285Z-9b3cf2a28152",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "c592ba5e2dd43faa6021b0d484be69b7f482c7f94b1326e1a6311f65055318fa",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J094",
+      "pooled_ap": 0.7414409936918384,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J094_dirsage_F3_GNN-C4/20261127T120623889285Z-9b3cf2a28152",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T120654891715Z-1588a6507db4",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "4ae1df5e2ec96dce92f25d86a4065629b9b18574c4d18987af5c6cd7bf786f32",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J095",
+      "pooled_ap": 0.7385086690456796,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J095_dirsage_F3_GNN-C5/20261127T120654891715Z-1588a6507db4",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T120716275558Z-e71ce371f826",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage",
+      "number": "J096",
+      "pooled_ap": 0.7702290649089003,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J096_dirsage_F3_GNN-C6/20261127T120716275558Z-e71ce371f826",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-0:clean:hpo": {
+      "attempt_id": "20261127T120743056399Z-b7f3dc0532fc",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J097",
+      "pooled_ap": 0.4681908513137444,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J097_dirsage_g_F1_GNN-C1/20261127T120743056399Z-b7f3dc0532fc",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-1:clean:hpo": {
+      "attempt_id": "20261127T120802713034Z-0149995cfe2b",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J098",
+      "pooled_ap": 0.31185504198867864,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J098_dirsage_g_F1_GNN-C2/20261127T120802713034Z-0149995cfe2b",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-2:clean:hpo": {
+      "attempt_id": "20261127T120818171411Z-84deadb9f72b",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J099",
+      "pooled_ap": 0.3520139570003666,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J099_dirsage_g_F1_GNN-C3/20261127T120818171411Z-84deadb9f72b",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-3:clean:hpo": {
+      "attempt_id": "20261127T120834408912Z-bb96658a02ea",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J100",
+      "pooled_ap": 0.4887558420332194,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J100_dirsage_g_F1_GNN-C4/20261127T120834408912Z-bb96658a02ea",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-4:clean:hpo": {
+      "attempt_id": "20261127T120854475978Z-8d81808cd758",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J101",
+      "pooled_ap": 0.47476474341099306,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J101_dirsage_g_F1_GNN-C5/20261127T120854475978Z-8d81808cd758",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-5:clean:hpo": {
+      "attempt_id": "20261127T120910062246Z-887363ec09ab",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J102",
+      "pooled_ap": 0.46929876701347206,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J102_dirsage_g_F1_GNN-C6/20261127T120910062246Z-887363ec09ab",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-0:clean:hpo": {
+      "attempt_id": "20261127T120926314047Z-feec94bda9e5",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J103",
+      "pooled_ap": 0.7074706686439493,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J103_dirsage_g_F2_GNN-C1/20261127T120926314047Z-feec94bda9e5",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-1:clean:hpo": {
+      "attempt_id": "20261127T121026417605Z-f6eb4e06c336",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J104",
+      "pooled_ap": 0.7464388438866504,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J104_dirsage_g_F2_GNN-C2/20261127T121026417605Z-f6eb4e06c336",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-2:clean:hpo": {
+      "attempt_id": "20261127T121057113730Z-c2359be6b59c",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J105",
+      "pooled_ap": 0.6840047133605168,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J105_dirsage_g_F2_GNN-C3/20261127T121057113730Z-c2359be6b59c",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-3:clean:hpo": {
+      "attempt_id": "20261127T121123553835Z-eead3978389d",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J106",
+      "pooled_ap": 0.6966871842324147,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J106_dirsage_g_F2_GNN-C4/20261127T121123553835Z-eead3978389d",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-4:clean:hpo": {
+      "attempt_id": "20261127T121202999424Z-6aa67c485939",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J107",
+      "pooled_ap": 0.7599633621059663,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J107_dirsage_g_F2_GNN-C5/20261127T121202999424Z-6aa67c485939",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-5:clean:hpo": {
+      "attempt_id": "20261127T121244778919Z-de6d5088eaa3",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J108",
+      "pooled_ap": 0.7934628636552924,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J108_dirsage_g_F2_GNN-C6/20261127T121244778919Z-de6d5088eaa3",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-0:clean:hpo": {
+      "attempt_id": "20261127T121317491383Z-1839bd728b3e",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "aa569aa051f978f20aac99adc5b18c7d4344f474c6ed33da30d500b803ec764e",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J109",
+      "pooled_ap": 0.6358419050552158,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J109_dirsage_g_F3_GNN-C1/20261127T121317491383Z-1839bd728b3e",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-1:clean:hpo": {
+      "attempt_id": "20261127T121339987631Z-84d5f107e50f",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "76c0d7e64582c0376398e9724606e43145dbc5ad949a93ca67965f9321f555a7",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J110",
+      "pooled_ap": 0.8009946576591757,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J110_dirsage_g_F3_GNN-C2/20261127T121339987631Z-84d5f107e50f",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-2:clean:hpo": {
+      "attempt_id": "20261127T121408772053Z-1aca75b94441",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "0cec6534b150618f93a1c80e1b710414dcf99364b4eba161ed2c5d1bbb51b29d",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J111",
+      "pooled_ap": 0.5966329642682131,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J111_dirsage_g_F3_GNN-C3/20261127T121408772053Z-1aca75b94441",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-3:clean:hpo": {
+      "attempt_id": "20261127T121427052128Z-83b943068983",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "8a2a1e402234913a43f7a7d1484aeae29ee76fcbd03ca0817fc6cea42af5c1dc",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J112",
+      "pooled_ap": 0.727097920690427,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J112_dirsage_g_F3_GNN-C4/20261127T121427052128Z-83b943068983",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-4:clean:hpo": {
+      "attempt_id": "20261127T121501867836Z-9329cfde4252",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "c7e359108fe31e1a62a2ed7fbdd5dd8b37e958fbdf72f8ae7c86f3151115a490",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J113",
+      "pooled_ap": 0.7643997391338675,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J113_dirsage_g_F3_GNN-C5/20261127T121501867836Z-9329cfde4252",
+      "status": "COMPLETED"
+    },
+    "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-5:clean:hpo": {
+      "attempt_id": "20261127T121528729916Z-aeb379ed2105",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "dirsage_g",
+      "number": "J114",
+      "pooled_ap": 0.7687009926325725,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J114_dirsage_g_F3_GNN-C6/20261127T121528729916Z-aeb379ed2105",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T121551300056Z-7121494c9f83",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J115",
+      "pooled_ap": 0.49000224898172506,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J115_ra_dirsage_F1_GNN-C1/20261127T121551300056Z-7121494c9f83",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T121623211300Z-dbf658e1633c",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J116",
+      "pooled_ap": 0.3627960638526883,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J116_ra_dirsage_F1_GNN-C2/20261127T121623211300Z-dbf658e1633c",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T121645090122Z-d5d358aca819",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J117",
+      "pooled_ap": 0.34672077827603676,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J117_ra_dirsage_F1_GNN-C3/20261127T121645090122Z-d5d358aca819",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T121704963931Z-d5686c994d02",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J118",
+      "pooled_ap": 0.49227046619507253,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J118_ra_dirsage_F1_GNN-C4/20261127T121704963931Z-d5686c994d02",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T121729436332Z-45aa9373e5b3",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J119",
+      "pooled_ap": 0.5168892106177038,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J119_ra_dirsage_F1_GNN-C5/20261127T121729436332Z-45aa9373e5b3",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T121751265054Z-c9f2a8fa7786",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J120",
+      "pooled_ap": 0.482457631705423,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J120_ra_dirsage_F1_GNN-C6/20261127T121751265054Z-c9f2a8fa7786",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T121812610505Z-ccb813296989",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J121",
+      "pooled_ap": 0.5859321745095655,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J121_ra_dirsage_F2_GNN-C1/20261127T121812610505Z-ccb813296989",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T121845678940Z-9bc401810603",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J122",
+      "pooled_ap": 0.7633784916693923,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J122_ra_dirsage_F2_GNN-C2/20261127T121845678940Z-9bc401810603",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T121924027116Z-91a927a4bfda",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J123",
+      "pooled_ap": 0.6690578561565381,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J123_ra_dirsage_F2_GNN-C3/20261127T121924027116Z-91a927a4bfda",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T121952941743Z-456c58d8c5cf",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J124",
+      "pooled_ap": 0.6331806084520054,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J124_ra_dirsage_F2_GNN-C4/20261127T121952941743Z-456c58d8c5cf",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T122024082539Z-bc5730de788d",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+      "fold": "F2",
+      "historical_attempts": [
+        "FAILED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J125",
+      "pooled_ap": 0.7564536518208871,
+      "reason": null,
+      "result_source": "recovered",
+      "run_dir": null,
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T193940231924Z-de65c7a0fcd5",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J126",
+      "pooled_ap": 0.7814754558125186,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J126_ra_dirsage_F2_GNN-C6/20261127T193940231924Z-de65c7a0fcd5",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-0:clean:hpo": {
+      "attempt_id": "20261127T194020057791Z-45e12bce776d",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d8650aa1d81b7f329db4a9a366097dd4cd2a6154dc2a2683deba663da7e64e41",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J127",
+      "pooled_ap": 0.6126600864657427,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J127_ra_dirsage_F3_GNN-C1/20261127T194020057791Z-45e12bce776d",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-1:clean:hpo": {
+      "attempt_id": "20261127T194047808274Z-9dea1c59b48a",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "44bc58067b50759fb8f91c340fed10847b9d6c337aa69d9d9373f8c058587ce8",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J128",
+      "pooled_ap": 0.7788896089173281,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J128_ra_dirsage_F3_GNN-C2/20261127T194047808274Z-9dea1c59b48a",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-2:clean:hpo": {
+      "attempt_id": "20261127T194119336155Z-384e8779c215",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "55f98c1e12d0a6331cda06b480710c01b9bc24f2891072f3ea9866009f656ed6",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J129",
+      "pooled_ap": 0.6910714593367944,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J129_ra_dirsage_F3_GNN-C3/20261127T194119336155Z-384e8779c215",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-3:clean:hpo": {
+      "attempt_id": "20261127T194148653364Z-5ee474ddfe4a",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "4c7d91c629d56f6620591d9ccfe8c76448f71dc2219dbd68c36a35e780a6506f",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J130",
+      "pooled_ap": 0.6618027078855372,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J130_ra_dirsage_F3_GNN-C4/20261127T194148653364Z-5ee474ddfe4a",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-4:clean:hpo": {
+      "attempt_id": "20261127T194219508237Z-02ad9c1372af",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "1df3e7b36fd6a8d9ac137dbc63f0a791483d07258f41b10f8782eadf762ea535",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J131",
+      "pooled_ap": 0.74231771423533,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J131_ra_dirsage_F3_GNN-C5/20261127T194219508237Z-02ad9c1372af",
+      "status": "COMPLETED"
+    },
+    "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-5:clean:hpo": {
+      "attempt_id": "20261127T194251531709Z-3ab55184ec4b",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "ra_dirsage",
+      "number": "J132",
+      "pooled_ap": 0.7657513415219226,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J132_ra_dirsage_F3_GNN-C6/20261127T194251531709Z-3ab55184ec4b",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-0:clean:hpo": {
+      "attempt_id": "20261127T114811825255Z-586c06103848",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J061",
+      "pooled_ap": 0.3736361306597672,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J061_sage_F1_GNN-C1/20261127T114811825255Z-586c06103848",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-1:clean:hpo": {
+      "attempt_id": "20261127T114849258699Z-650d07626581",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J062",
+      "pooled_ap": 0.3200097144842362,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J062_sage_F1_GNN-C2/20261127T114849258699Z-650d07626581",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-2:clean:hpo": {
+      "attempt_id": "20261127T114910119934Z-4153ec507611",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J063",
+      "pooled_ap": 0.3330194906755995,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J063_sage_F1_GNN-C3/20261127T114910119934Z-4153ec507611",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-3:clean:hpo": {
+      "attempt_id": "20261127T114932461760Z-04f4290f7b09",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J064",
+      "pooled_ap": 0.34307699209489295,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J064_sage_F1_GNN-C4/20261127T114932461760Z-04f4290f7b09",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-4:clean:hpo": {
+      "attempt_id": "20261127T115001528814Z-2ae326e6b26c",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J065",
+      "pooled_ap": 0.3607906637316164,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J065_sage_F1_GNN-C5/20261127T115001528814Z-2ae326e6b26c",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F1:s42:hpo-sage-5:clean:hpo": {
+      "attempt_id": "20261127T115023936006Z-7fae7c4828b7",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+      "fold": "F1",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J066",
+      "pooled_ap": 0.4367625345467991,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J066_sage_F1_GNN-C6/20261127T115023936006Z-7fae7c4828b7",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-0:clean:hpo": {
+      "attempt_id": "20261127T115043337663Z-42e4e73e6624",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J067",
+      "pooled_ap": 0.678929134119929,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J067_sage_F2_GNN-C1/20261127T115043337663Z-42e4e73e6624",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-1:clean:hpo": {
+      "attempt_id": "20261127T115229628132Z-93285894fa52",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J068",
+      "pooled_ap": 0.6688977668271915,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J068_sage_F2_GNN-C2/20261127T115229628132Z-93285894fa52",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-2:clean:hpo": {
+      "attempt_id": "20261127T115313087363Z-57b0ea3a0782",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J069",
+      "pooled_ap": 0.7133123131950905,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J069_sage_F2_GNN-C3/20261127T115313087363Z-57b0ea3a0782",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-3:clean:hpo": {
+      "attempt_id": "20261127T115451689594Z-52c19262f9fa",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J070",
+      "pooled_ap": 0.6667210870055298,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J070_sage_F2_GNN-C4/20261127T115451689594Z-52c19262f9fa",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-4:clean:hpo": {
+      "attempt_id": "20261127T115612561195Z-5aaa7aa83a6e",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J071",
+      "pooled_ap": 0.6677406885972647,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J071_sage_F2_GNN-C5/20261127T115612561195Z-5aaa7aa83a6e",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F2:s42:hpo-sage-5:clean:hpo": {
+      "attempt_id": "20261127T115658722428Z-a435c1729426",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+      "fold": "F2",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J072",
+      "pooled_ap": 0.7321145824795198,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J072_sage_F2_GNN-C6/20261127T115658722428Z-a435c1729426",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-0:clean:hpo": {
+      "attempt_id": "20261127T115754760244Z-045613df0165",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C1",
+      "config_hash": "d3e2fab80f76b23ef21a67b9e4445e7b34471b7cb2fb878139d012311d2348a3",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J073",
+      "pooled_ap": 0.6186265380561176,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J073_sage_F3_GNN-C1/20261127T115754760244Z-045613df0165",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-1:clean:hpo": {
+      "attempt_id": "20261127T115822047105Z-8b79c71106ab",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C2",
+      "config_hash": "67ab430003a8473e12baedd84773aa644213ab4bf8598ba12d0d7fc3ee29ad34",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J074",
+      "pooled_ap": 0.6171914089239268,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J074_sage_F3_GNN-C2/20261127T115822047105Z-8b79c71106ab",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-2:clean:hpo": {
+      "attempt_id": "20261127T115845321741Z-9b45d3e61cdd",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C3",
+      "config_hash": "ff647f1de82149e2182673dfad444377e47b7dcc6413998c596ab8ea1603c63e",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J075",
+      "pooled_ap": 0.6048934548084562,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J075_sage_F3_GNN-C3/20261127T115845321741Z-9b45d3e61cdd",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-3:clean:hpo": {
+      "attempt_id": "20261127T115926951790Z-f3bce6db13aa",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C4",
+      "config_hash": "5a5392332d68d8cf9e023f041c8252ae806bd46a3c9d709a7692ce4664a3e549",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J076",
+      "pooled_ap": 0.6201606739418111,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J076_sage_F3_GNN-C4/20261127T115926951790Z-f3bce6db13aa",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-4:clean:hpo": {
+      "attempt_id": "20261127T115956236440Z-7c0ba163bec5",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C5",
+      "config_hash": "62c54854b741d0c7fa1a6440a56d522a60b09e1cd42c89939f2972cca359cfbe",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J077",
+      "pooled_ap": 0.6320409441296142,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J077_sage_F3_GNN-C5/20261127T115956236440Z-7c0ba163bec5",
+      "status": "COMPLETED"
+    },
+    "HPO-G:sage:TX:F3:s42:hpo-sage-5:clean:hpo": {
+      "attempt_id": "20261127T120020917622Z-293bf5d82a7d",
+      "attempt_no": 1,
+      "candidate_id": "GNN-C6",
+      "config_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+      "fold": "F3",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "model": "sage",
+      "number": "J078",
+      "pooled_ap": 0.7074049434957858,
+      "reason": null,
+      "result_source": "original",
+      "run_dir": "artifacts/campaigns/FAZ7A-HPO/J078_sage_F3_GNN-C6/20261127T120020917622Z-293bf5d82a7d",
+      "status": "COMPLETED"
+    }
+  },
+  "logical_result_sources": {
+    "original": 131,
+    "recovered": 1
+  },
+  "manifest_sha256": "8d3a07e48bb0b5c172bede292f813fa72c2adc37505430fd2f49d983e9c45afe",
+  "models": {
+    "dirsage": {
+      "candidates": [
+        {
+          "candidate_id": "GNN-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.47616563151866426,
+            "F2": 0.6859863740396431,
+            "F3": 0.5977716109412916
+          },
+          "lr": 0.0003,
+          "n_params": 101505,
+          "score": 0.5866412054998663
+        },
+        {
+          "candidate_id": "GNN-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3944791654564454,
+            "F2": 0.7038651579516719,
+            "F3": 0.7361827009780255
+          },
+          "lr": 0.003,
+          "n_params": 6945,
+          "score": 0.6115090081287143
+        },
+        {
+          "candidate_id": "GNN-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3517359345459983,
+            "F2": 0.6906111702122596,
+            "F3": 0.7089704038018703
+          },
+          "lr": 0.001,
+          "n_params": 6945,
+          "score": 0.583772502853376
+        },
+        {
+          "candidate_id": "GNN-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.48886204929396443,
+            "F2": 0.7087915079137508,
+            "F3": 0.7414409936918384
+          },
+          "lr": 0.0003,
+          "n_params": 26177,
+          "score": 0.6463648502998512
+        },
+        {
+          "candidate_id": "GNN-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.47025602348456375,
+            "F2": 0.7128221534973791,
+            "F3": 0.7385086690456796
+          },
+          "lr": 0.001,
+          "n_params": 26177,
+          "score": 0.6405289486758742
+        },
+        {
+          "candidate_id": "GNN-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4732017638000239,
+            "F2": 0.7248783802613001,
+            "F3": 0.7702290649089003
+          },
+          "lr": 0.003,
+          "n_params": 101505,
+          "score": 0.6561030696567415
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T120716275558Z-e71ce371f826",
+        "attempt_no": 1,
+        "job_id": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-5:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J096_dirsage_F3_GNN-C6/20261127T120716275558Z-e71ce371f826"
+      },
+      "raw_highest_candidate": "GNN-C6",
+      "selected_candidate": "GNN-C6",
+      "selected_config": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "in_dim": 21,
+        "model_id": "dirsage",
+        "num_layers": 2,
+        "seed": 42,
+        "training": {
+          "batch_snapshots": 4,
+          "device": "cuda",
+          "loss": "weighted_bce",
+          "lr": 0.003,
+          "max_epochs": 300,
+          "min_delta": 0.0,
+          "optimizer": "adam",
+          "patience": 25,
+          "weight_decay": 0.0
+        }
+      },
+      "selected_configuration_hash": "60cdfbfba12b54315d104bc13503163f5d01701d8de33285dc06622c827579de",
+      "source_job_ids": {
+        "F1": "HPO-G:dirsage:TX:F1:s42:hpo-dirsage-5:clean:hpo",
+        "F2": "HPO-G:dirsage:TX:F2:s42:hpo-dirsage-5:clean:hpo",
+        "F3": "HPO-G:dirsage:TX:F3:s42:hpo-dirsage-5:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "GNN-C6"
+      ]
+    },
+    "dirsage_g": {
+      "candidates": [
+        {
+          "candidate_id": "GNN-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4681908513137444,
+            "F2": 0.7074706686439493,
+            "F3": 0.6358419050552158
+          },
+          "lr": 0.0003,
+          "n_params": 103815,
+          "score": 0.6038344750043031
+        },
+        {
+          "candidate_id": "GNN-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.31185504198867864,
+            "F2": 0.7464388438866504,
+            "F3": 0.8009946576591757
+          },
+          "lr": 0.003,
+          "n_params": 7527,
+          "score": 0.6197628478448349
+        },
+        {
+          "candidate_id": "GNN-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3520139570003666,
+            "F2": 0.6840047133605168,
+            "F3": 0.5966329642682131
+          },
+          "lr": 0.001,
+          "n_params": 7527,
+          "score": 0.5442172115430322
+        },
+        {
+          "candidate_id": "GNN-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4887558420332194,
+            "F2": 0.6966871842324147,
+            "F3": 0.727097920690427
+          },
+          "lr": 0.0003,
+          "n_params": 27335,
+          "score": 0.6375136489853537
+        },
+        {
+          "candidate_id": "GNN-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.47476474341099306,
+            "F2": 0.7599633621059663,
+            "F3": 0.7643997391338675
+          },
+          "lr": 0.001,
+          "n_params": 27335,
+          "score": 0.6663759482169422
+        },
+        {
+          "candidate_id": "GNN-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.46929876701347206,
+            "F2": 0.7934628636552924,
+            "F3": 0.7687009926325725
+          },
+          "lr": 0.003,
+          "n_params": 103815,
+          "score": 0.6771542077671123
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T121528729916Z-aeb379ed2105",
+        "attempt_no": 1,
+        "job_id": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-5:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J114_dirsage_g_F3_GNN-C6/20261127T121528729916Z-aeb379ed2105"
+      },
+      "raw_highest_candidate": "GNN-C6",
+      "selected_candidate": "GNN-C6",
+      "selected_config": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "dropout": 0.2,
+        "feature_set": "TX",
+        "fusion": "gate",
+        "hidden_dim": 128,
+        "in_dim": 21,
+        "model_id": "dirsage_g",
+        "num_layers": 2,
+        "proxy_dim": 4,
+        "proxy_mode": "none",
+        "seed": 42,
+        "training": {
+          "batch_snapshots": 4,
+          "device": "cuda",
+          "loss": "weighted_bce",
+          "lr": 0.003,
+          "max_epochs": 300,
+          "min_delta": 0.0,
+          "optimizer": "adam",
+          "patience": 25,
+          "weight_decay": 0.0
+        }
+      },
+      "selected_configuration_hash": "ccde67e77f765a28573192a13ba66e3f327cc4bcb12d3ce5ff1d7e417bd2e37f",
+      "source_job_ids": {
+        "F1": "HPO-G:dirsage_g:TX:F1:s42:hpo-dirsage_g-5:clean:hpo",
+        "F2": "HPO-G:dirsage_g:TX:F2:s42:hpo-dirsage_g-5:clean:hpo",
+        "F3": "HPO-G:dirsage_g:TX:F3:s42:hpo-dirsage_g-5:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "GNN-C6"
+      ]
+    },
+    "mlp": {
+      "candidates": [
+        {
+          "candidate_id": "MLP-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.15498490392017894,
+            "F2": 0.38899874524045286,
+            "F3": 0.5893312594067213
+          },
+          "lr": 0.0003,
+          "n_params": 35969,
+          "score": 0.3777716361891177
+        },
+        {
+          "candidate_id": "MLP-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.12695288891907988,
+            "F2": 0.5016276192513933,
+            "F3": 0.6137594088385627
+          },
+          "lr": 0.003,
+          "n_params": 2849,
+          "score": 0.41411330566967863
+        },
+        {
+          "candidate_id": "MLP-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.15563338869682714,
+            "F2": 0.3853035460494822,
+            "F3": 0.559572763194689
+          },
+          "lr": 0.001,
+          "n_params": 35969,
+          "score": 0.36683656598033276
+        },
+        {
+          "candidate_id": "MLP-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.1557139259175083,
+            "F2": 0.3399082547817965,
+            "F3": 0.5451089825468896
+          },
+          "lr": 0.001,
+          "n_params": 9793,
+          "score": 0.34691038774873145
+        },
+        {
+          "candidate_id": "MLP-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.15893050761762223,
+            "F2": 0.3547711367023807,
+            "F3": 0.5671764734421467
+          },
+          "lr": 0.001,
+          "n_params": 2849,
+          "score": 0.36029270592071655
+        },
+        {
+          "candidate_id": "MLP-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.15654008088842003,
+            "F2": 0.6403389102803735,
+            "F3": 0.6639820118168945
+          },
+          "lr": 0.003,
+          "n_params": 9793,
+          "score": 0.486953667661896
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T114752797493Z-398ac249f29d",
+        "attempt_no": 1,
+        "job_id": "HPO-B:mlp:TX:F3:s42:hpo-mlp-5:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J060_mlp_F3_MLP-C6/20261127T114752797493Z-398ac249f29d"
+      },
+      "raw_highest_candidate": "MLP-C6",
+      "selected_candidate": "MLP-C6",
+      "selected_config": {
+        "activation": "relu",
+        "dropout": 0.5,
+        "hidden_dim": 64,
+        "in_dim": 21,
+        "model_id": "mlp",
+        "num_layers": 2,
+        "seed": 42,
+        "training": {
+          "batch_snapshots": 4,
+          "device": "cuda",
+          "loss": "weighted_bce",
+          "lr": 0.003,
+          "max_epochs": 300,
+          "min_delta": 0.0,
+          "optimizer": "adam",
+          "patience": 25,
+          "weight_decay": 0.0001
+        }
+      },
+      "selected_configuration_hash": "3493a4773dd8f9c9af7beeb35aa9162e509b3ccd24183ab252c61a2848a4cab7",
+      "source_job_ids": {
+        "F1": "HPO-B:mlp:TX:F1:s42:hpo-mlp-5:clean:hpo",
+        "F2": "HPO-B:mlp:TX:F2:s42:hpo-mlp-5:clean:hpo",
+        "F3": "HPO-B:mlp:TX:F3:s42:hpo-mlp-5:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "MLP-C6"
+      ]
+    },
+    "ra_dirsage": {
+      "candidates": [
+        {
+          "candidate_id": "GNN-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.49000224898172506,
+            "F2": 0.5859321745095655,
+            "F3": 0.6126600864657427
+          },
+          "lr": 0.0003,
+          "n_params": 103839,
+          "score": 0.5628648366523444
+        },
+        {
+          "candidate_id": "GNN-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3627960638526883,
+            "F2": 0.7633784916693923,
+            "F3": 0.7788896089173281
+          },
+          "lr": 0.003,
+          "n_params": 7551,
+          "score": 0.6350213881464696
+        },
+        {
+          "candidate_id": "GNN-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.34672077827603676,
+            "F2": 0.6690578561565381,
+            "F3": 0.6910714593367944
+          },
+          "lr": 0.001,
+          "n_params": 7551,
+          "score": 0.5689500312564565
+        },
+        {
+          "candidate_id": "GNN-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.49227046619507253,
+            "F2": 0.6331806084520054,
+            "F3": 0.6618027078855372
+          },
+          "lr": 0.0003,
+          "n_params": 27359,
+          "score": 0.595751260844205
+        },
+        {
+          "candidate_id": "GNN-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.5168892106177038,
+            "F2": 0.7564536518208871,
+            "F3": 0.74231771423533
+          },
+          "lr": 0.001,
+          "n_params": 27359,
+          "score": 0.6718868588913068
+        },
+        {
+          "candidate_id": "GNN-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.482457631705423,
+            "F2": 0.7814754558125186,
+            "F3": 0.7657513415219226
+          },
+          "lr": 0.003,
+          "n_params": 103839,
+          "score": 0.6765614763466213
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T194251531709Z-3ab55184ec4b",
+        "attempt_no": 1,
+        "job_id": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-5:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J132_ra_dirsage_F3_GNN-C6/20261127T194251531709Z-3ab55184ec4b"
+      },
+      "raw_highest_candidate": "GNN-C6",
+      "selected_candidate": "GNN-C6",
+      "selected_config": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "dropout": 0.2,
+        "feature_set": "TX",
+        "fusion": "gate",
+        "hidden_dim": 128,
+        "in_dim": 21,
+        "model_id": "ra_dirsage",
+        "num_layers": 2,
+        "proxy_dim": 4,
+        "proxy_mode": "gate_aligned",
+        "seed": 42,
+        "training": {
+          "batch_snapshots": 4,
+          "device": "cuda",
+          "loss": "weighted_bce",
+          "lr": 0.003,
+          "max_epochs": 300,
+          "min_delta": 0.0,
+          "optimizer": "adam",
+          "patience": 25,
+          "weight_decay": 0.0
+        }
+      },
+      "selected_configuration_hash": "a17848484ef58edde2ef019c765158a04beb16f151650f1d61667417d5fed26b",
+      "source_job_ids": {
+        "F1": "HPO-G:ra_dirsage:TX:F1:s42:hpo-ra_dirsage-5:clean:hpo",
+        "F2": "HPO-G:ra_dirsage:TX:F2:s42:hpo-ra_dirsage-5:clean:hpo",
+        "F3": "HPO-G:ra_dirsage:TX:F3:s42:hpo-ra_dirsage-5:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "GNN-C6"
+      ]
+    },
+    "rf": {
+      "candidates": [
+        {
+          "candidate_id": "RF-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.44086745794834287,
+            "F2": 0.7202445282428457,
+            "F3": 0.5279067407532648
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.5630062423148178
+        },
+        {
+          "candidate_id": "RF-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4048916237877585,
+            "F2": 0.7086998364920032,
+            "F3": 0.5152948829128964
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.5429621143975527
+        },
+        {
+          "candidate_id": "RF-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.5549885624982502,
+            "F2": 0.7170573177257314,
+            "F3": 0.6063341422387353
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.626126674154239
+        },
+        {
+          "candidate_id": "RF-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3615989064007873,
+            "F2": 0.7025875968764199,
+            "F3": 0.44562906848681816
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.5032718572546752
+        },
+        {
+          "candidate_id": "RF-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.5011155187755069,
+            "F2": 0.7076632984396248,
+            "F3": 0.5431651722198363
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.583981329811656
+        },
+        {
+          "candidate_id": "RF-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4216874313234753,
+            "F2": 0.7095310103178976,
+            "F3": 0.5163858391533113
+          },
+          "lr": null,
+          "n_params": null,
+          "score": 0.5492014269315614
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T113639801401Z-3cab1167e542",
+        "attempt_no": 1,
+        "job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-2:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J015_rf_F3_RF-C3/20261127T113639801401Z-3cab1167e542"
+      },
+      "raw_highest_candidate": "RF-C3",
+      "selected_candidate": "RF-C3",
+      "selected_config": {
+        "class_weight": null,
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "model_id": "rf",
+        "n_estimators": 500,
+        "n_jobs": -1,
+        "seed": 42
+      },
+      "selected_configuration_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+      "source_job_ids": {
+        "F1": "HPO-B:rf:TX:F1:s42:hpo-rf-2:clean:hpo",
+        "F2": "HPO-B:rf:TX:F2:s42:hpo-rf-2:clean:hpo",
+        "F3": "HPO-B:rf:TX:F3:s42:hpo-rf-2:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "RF-C3"
+      ]
+    },
+    "sage": {
+      "candidates": [
+        {
+          "candidate_id": "GNN-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3736361306597672,
+            "F2": 0.678929134119929,
+            "F3": 0.6186265380561176
+          },
+          "lr": 0.0003,
+          "n_params": 68737,
+          "score": 0.5570639342786046
+        },
+        {
+          "candidate_id": "GNN-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3200097144842362,
+            "F2": 0.6688977668271915,
+            "F3": 0.6171914089239268
+          },
+          "lr": 0.003,
+          "n_params": 4897,
+          "score": 0.5353662967451182
+        },
+        {
+          "candidate_id": "GNN-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3330194906755995,
+            "F2": 0.7133123131950905,
+            "F3": 0.6048934548084562
+          },
+          "lr": 0.001,
+          "n_params": 4897,
+          "score": 0.5504084195597154
+        },
+        {
+          "candidate_id": "GNN-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.34307699209489295,
+            "F2": 0.6667210870055298,
+            "F3": 0.6201606739418111
+          },
+          "lr": 0.0003,
+          "n_params": 17985,
+          "score": 0.5433195843474112
+        },
+        {
+          "candidate_id": "GNN-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.3607906637316164,
+            "F2": 0.6677406885972647,
+            "F3": 0.6320409441296142
+          },
+          "lr": 0.001,
+          "n_params": 17985,
+          "score": 0.5535240988194984
+        },
+        {
+          "candidate_id": "GNN-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4367625345467991,
+            "F2": 0.7321145824795198,
+            "F3": 0.7074049434957858
+          },
+          "lr": 0.003,
+          "n_params": 68737,
+          "score": 0.6254273535073682
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T120020917622Z-293bf5d82a7d",
+        "attempt_no": 1,
+        "job_id": "HPO-G:sage:TX:F3:s42:hpo-sage-5:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J078_sage_F3_GNN-C6/20261127T120020917622Z-293bf5d82a7d"
+      },
+      "raw_highest_candidate": "GNN-C6",
+      "selected_candidate": "GNN-C6",
+      "selected_config": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "in_dim": 21,
+        "model_id": "sage",
+        "num_layers": 2,
+        "seed": 42,
+        "training": {
+          "batch_snapshots": 4,
+          "device": "cuda",
+          "loss": "weighted_bce",
+          "lr": 0.003,
+          "max_epochs": 300,
+          "min_delta": 0.0,
+          "optimizer": "adam",
+          "patience": 25,
+          "weight_decay": 0.0
+        }
+      },
+      "selected_configuration_hash": "fb7301278422a7d2efa8e3e279879ea35251f20872d1674df07b639a5ceae540",
+      "source_job_ids": {
+        "F1": "HPO-G:sage:TX:F1:s42:hpo-sage-5:clean:hpo",
+        "F2": "HPO-G:sage:TX:F2:s42:hpo-sage-5:clean:hpo",
+        "F3": "HPO-G:sage:TX:F3:s42:hpo-sage-5:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "GNN-C6"
+      ]
+    },
+    "xgb": {
+      "candidates": [
+        {
+          "candidate_id": "XGB-C1",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.4436809929037203,
+            "F2": 0.7260822581654539,
+            "F3": 0.6919697028472547
+          },
+          "lr": 0.05,
+          "n_params": null,
+          "score": 0.6205776513054763
+        },
+        {
+          "candidate_id": "XGB-C2",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.5284780864245652,
+            "F2": 0.7227669776725383,
+            "F3": 0.6919697028472547
+          },
+          "lr": 0.1,
+          "n_params": null,
+          "score": 0.6477382556481194
+        },
+        {
+          "candidate_id": "XGB-C3",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.46289918900053406,
+            "F2": 0.709232645282963,
+            "F3": 0.6397723054644907
+          },
+          "lr": 0.1,
+          "n_params": null,
+          "score": 0.6039680465826626
+        },
+        {
+          "candidate_id": "XGB-C4",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.520158235686841,
+            "F2": 0.7206192380604586,
+            "F3": 0.6750084908237102
+          },
+          "lr": 0.03,
+          "n_params": null,
+          "score": 0.6385953215236699
+        },
+        {
+          "candidate_id": "XGB-C5",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.46878170222705207,
+            "F2": 0.722320725401045,
+            "F3": 0.6034052682742311
+          },
+          "lr": 0.05,
+          "n_params": null,
+          "score": 0.5981692319674426
+        },
+        {
+          "candidate_id": "XGB-C6",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.520158235686841,
+            "F2": 0.7209458393820956,
+            "F3": 0.6910374510938196
+          },
+          "lr": 0.1,
+          "n_params": null,
+          "score": 0.6440471753875854
+        },
+        {
+          "candidate_id": "XGB-C7",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.46289918900053406,
+            "F2": 0.7132008367357617,
+            "F3": 0.6163893384690835
+          },
+          "lr": 0.05,
+          "n_params": null,
+          "score": 0.5974964547351265
+        },
+        {
+          "candidate_id": "XGB-C8",
+          "eligible": true,
+          "fold_ap": {
+            "F1": 0.5607977400436553,
+            "F2": 0.7225706070924693,
+            "F3": 0.49018030457392925
+          },
+          "lr": 0.05,
+          "n_params": null,
+          "score": 0.5911828839033513
+        }
+      ],
+      "f3_checkpoint": {
+        "attempt_id": "20261127T114200171040Z-6f209ae4f6ca",
+        "attempt_no": 1,
+        "job_id": "HPO-B:xgb:TX:F3:s42:hpo-xgb-1:clean:hpo",
+        "result_source": "original",
+        "run_dir": "artifacts/campaigns/FAZ7A-HPO/J036_xgb_F3_XGB-C2/20261127T114200171040Z-6f209ae4f6ca"
+      },
+      "raw_highest_candidate": "XGB-C2",
+      "selected_candidate": "XGB-C2",
+      "selected_config": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "early_stopping_rounds": 50,
+        "eval_metric": "sklearn_ap",
+        "learning_rate": 0.1,
+        "max_depth": 8,
+        "model_id": "xgb",
+        "n_estimators": 2000,
+        "n_jobs": -1,
+        "objective": "binary:logistic",
+        "scale_pos_weight_policy": "neg_pos_ratio",
+        "seed": 42,
+        "subsample": 1.0,
+        "tree_method": "hist"
+      },
+      "selected_configuration_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+      "source_job_ids": {
+        "F1": "HPO-B:xgb:TX:F1:s42:hpo-xgb-1:clean:hpo",
+        "F2": "HPO-B:xgb:TX:F2:s42:hpo-xgb-1:clean:hpo",
+        "F3": "HPO-B:xgb:TX:F3:s42:hpo-xgb-1:clean:hpo"
+      },
+      "status": "SELECTED",
+      "tie_break_explanation": "no tie within 0.002",
+      "tied_candidates": [
+        "XGB-C2"
+      ]
+    }
+  },
+  "schema_id": "hpo-selection/v1",
+  "selection_policy_sha256": "c268d62d218c94fe3f143c5d2826d750a1ab9583a069d9a8445e894953736b1e",
+  "selection_rule": "equal-weight mean of the three fold-level pooled validation APs; all folds COMPLETED and finite; ties < 0.002 -> fewer parameters -> lower learning rate -> lower candidate number"
+}

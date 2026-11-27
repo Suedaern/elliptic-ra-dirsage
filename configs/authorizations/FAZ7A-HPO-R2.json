@@ -12,9 +12,9 @@
   "approval_statement": "FAZ 7A-R2 instruction (2026-11-27), section 16: restricted continuation under protocol v1.0.2 - J125 artifact recovery and validation inference, one conditional J125 replacement only if recovery fails without a systemic finding, J126-J132 training; maximum 8 new training attempts; no FAZ 7B, FAZ 8 or final test",
   "approved_by_user": true,
   "approved_phase": "FAZ_7A",
-  "authorization_sha256": "4a6df359eed7e61ecfdf2ad0ecd7d98a431f289a861a127dfb4621a683c55a52",
+  "authorization_sha256": "ea55e689401914323c16ecb5252ebc9cab2ac7555fc13ddc1246011de9bc595d",
   "candidates_sha256": "b40c7378ef971ed3f386ec2af8ddf783eb7dec00937be42b718e94bc55363cdb",
-  "closed_at": null,
+  "closed_at": "2026-11-27T19:46:51Z",
   "compatibility_record_sha256": "09a219a8dfb1713a0709ea6a7bfb9afb4c8487f18c3dd10590ae1b6c6fadef1a",
   "continuation_id": "FAZ7A-HPO-R2",
   "dataset_manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
@@ -107,7 +107,7 @@
     "max_attempts": 1,
     "original_attempt_id": "20261127T122024082539Z-bc5730de788d"
   },
-  "revoked": false,
+  "revoked": true,
   "schema_id": "campaign-continuation/v1",
   "scope": "hpo",
   "source_fingerprint": "dec4aa55aa54d885916e53f5d34351d50570a7b0e3ee6fdf22a8273cf27985f6"
