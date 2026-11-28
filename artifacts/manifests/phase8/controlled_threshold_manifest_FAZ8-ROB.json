@@ -1,0 +1,11 @@
+{
+  "authorization_sha256": "0ed485099bb2f3cae5c153e666d839ded359a43f90d9fc8448562ed5f0b3d793",
+  "campaign_id": "FAZ8-ROB",
+  "development_only": true,
+  "exactly_one_result_per_operation": true,
+  "freeze_record_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+  "label": "DEVELOPMENT / VALIDATION",
+  "manifest_sha256": "cdfd897d598e8f35a84b2bfa4c331eae0a48eab7bc27937f10b4944eb5ae3d0f",
+  "schema_id": "controlled-threshold-manifest/v1",
+  "slots": []
+}

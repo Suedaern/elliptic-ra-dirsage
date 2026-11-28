@@ -1,0 +1,11 @@
+{
+  "authorization_sha256": "0ed485099bb2f3cae5c153e666d839ded359a43f90d9fc8448562ed5f0b3d793",
+  "campaign_id": "FAZ8-ROB",
+  "development_only": true,
+  "exactly_one_result_per_operation": true,
+  "freeze_record_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+  "label": "DEVELOPMENT / VALIDATION",
+  "manifest_sha256": "4f3429f39bb47dd95603909433f5f58bed5dd502c3fe0559d84d63753e294bec",
+  "schema_id": "controlled-checkpoint-manifest/v1",
+  "slots": []
+}
