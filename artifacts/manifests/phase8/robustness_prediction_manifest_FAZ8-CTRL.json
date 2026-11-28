@@ -1,0 +1,11 @@
+{
+  "authorization_sha256": "06a48fdb64a707dd98a4fec5e2a988f699a4807884bfee173e9e1718fa0c3771",
+  "campaign_id": "FAZ8-CTRL",
+  "development_only": true,
+  "entries": [],
+  "exactly_one_result_per_operation": true,
+  "freeze_record_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+  "label": "DEVELOPMENT / VALIDATION",
+  "manifest_sha256": "f022b8346acaa6fdf45d7065b0f606c0d7e7dee098ee33026bbaebbbd3b3932c",
+  "schema_id": "robustness-prediction-manifest/v1"
+}
