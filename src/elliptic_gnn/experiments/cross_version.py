@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 from dataclasses import dataclass
 from datetime import datetime
@@ -32,12 +33,14 @@ from elliptic_gnn.config.hashing import config_hash
 from elliptic_gnn.errors import IntegrityError
 
 __all__ = [
-    "COMPATIBILITY_RECORD",
     "SEMANTIC_SCOPE",
     "Authority",
     "build_compatibility_record",
     "classify_ledger_attempts",
+    "compatibility_chain",
+    "compatibility_record_path",
     "compatibility_sha256",
+    "freeze_records",
     "historical_inventory",
     "job_provenance",
     "load_authorities",
@@ -46,8 +49,6 @@ __all__ = [
 ]
 
 FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
-PREVIOUS_FREEZE = FREEZE_DIR / "protocol_freeze_v1.0.1.json"
-COMPATIBILITY_RECORD = FREEZE_DIR / "compatibility_v1.0.1_v1.0.2.json"
 AUTH_DIR = Path("configs") / "authorizations"
 
 #: Scientific semantics that must be byte-identical (LF-normalised) between the two versions.
@@ -124,7 +125,7 @@ def _digest(files: dict[str, str]) -> str:
     return config_hash(files)
 
 
-def freeze_commit(root: Path, record: Path = PREVIOUS_FREEZE) -> str:
+def freeze_commit(root: Path, record: Path) -> str:
     """The commit that added a freeze record (it contains every file that record binds)."""
     out = _git(root, "log", "--diff-filter=A", "--format=%H", "--", record.as_posix()).decode().split()
     if not out:
@@ -132,33 +133,78 @@ def freeze_commit(root: Path, record: Path = PREVIOUS_FREEZE) -> str:
     return out[-1]
 
 
-def _semantic_comparison(root: Path, commit: str) -> dict[str, Any]:
+def _version_of(name: str) -> str:
+    m = re.match(r"protocol_freeze_v(.+)\.json$", name)
+    if not m:
+        raise IntegrityError(f"not a freeze record name: {name}")
+    return m.group(1)
+
+
+def previous_freeze_path() -> Path:
+    from elliptic_gnn.config.freeze import PREVIOUS_MANIFEST
+
+    return FREEZE_DIR / PREVIOUS_MANIFEST
+
+
+def compatibility_record_path() -> Path:
+    """The compatibility record of the latest transition (previous freeze record -> current one)."""
+    from elliptic_gnn.config.freeze import FREEZE_MANIFEST
+
+    return (
+        FREEZE_DIR / f"compatibility_v{_version_of(previous_freeze_path().name)}"
+        f"_v{_version_of(FREEZE_MANIFEST.name)}.json"
+    )
+
+
+def freeze_records(root: Path) -> dict[str, dict[str, Any]]:
+    """Every freeze record on disk by ``manifest_sha256`` (name, file hash, body)."""
+    from elliptic_gnn.config.freeze import file_sha256
+
+    out: dict[str, dict[str, Any]] = {}
+    for p in sorted((Path(root) / FREEZE_DIR).glob("protocol_freeze_*.json")):
+        body = json.loads(p.read_text(encoding="utf-8"))
+        out[str(body.get("manifest_sha256"))] = {"name": p.name, "file_sha256": file_sha256(p), "body": body}
+    return out
+
+
+def _semantic_comparison(root: Path, old_commit: str, new_commit: str | None) -> dict[str, Any]:
     out = {}
     for cat, prefixes in SEMANTIC_SCOPE.items():
-        old, new = _files_at_commit(root, commit, prefixes), _files_in_tree(root, prefixes)
+        old = _files_at_commit(root, old_commit, prefixes)
+        new = _files_at_commit(root, new_commit, prefixes) if new_commit else _files_in_tree(root, prefixes)
         differing = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
         out[cat] = {
             "files": len(new),
-            "v1.0.1_sha256": _digest(old),
-            "v1.0.2_sha256": _digest(new),
+            "from_sha256": _digest(old),
+            "to_sha256": _digest(new),
             "identical": not differing and bool(new),
             "differing": differing,
         }
     return out
 
 
-def _changed_implementation(root: Path, commit: str) -> list[dict[str, Any]]:
-    old, new = _files_at_commit(root, commit, ("src/",)), _files_in_tree(root, ("src/",))
+def _changed_implementation(root: Path, old_commit: str, new_commit: str | None) -> list[dict[str, Any]]:
+    old = _files_at_commit(root, old_commit, ("src/",))
+    new = _files_at_commit(root, new_commit, ("src/",)) if new_commit else _files_in_tree(root, ("src/",))
     return [
-        {"path": k, "v1.0.1_sha256": old.get(k), "v1.0.2_sha256": new.get(k)}
+        {"path": k, "from_sha256": old.get(k), "to_sha256": new.get(k)}
         for k in sorted(set(old) | set(new))
         if old.get(k) != new.get(k)
     ]
 
 
+def _hash_values(entry: dict[str, Any]) -> tuple[Any, ...]:
+    """Digest values of a semantic or file entry, independent of the version labels used as keys."""
+    return tuple(v for k, v in entry.items() if k.endswith("_sha256"))
+
+
 def build_compatibility_record(root: Path) -> dict[str, Any]:
+    """Compatibility record of the latest transition (previous freeze record -> current freeze record)."""
+    import yaml
+
     from elliptic_gnn.config.freeze import (
         BOUND_FILES,
+        CURRENT_AMENDMENT_KEY,
         FREEZE_MANIFEST,
         compare_freeze_records,
         file_sha256,
@@ -169,26 +215,29 @@ def build_compatibility_record(root: Path) -> dict[str, Any]:
     v = verify_freeze_manifest(root)
     if not v["passed"]:
         raise IntegrityError(f"current freeze record does not verify: {v['mismatches']}")
-    old = json.loads((root / PREVIOUS_FREEZE).read_text(encoding="utf-8"))
+    prev = previous_freeze_path()
+    old = json.loads((root / prev).read_text(encoding="utf-8"))
     new = json.loads((root / FREEZE_MANIFEST).read_text(encoding="utf-8"))
-    if new["supersedes"].get(PREVIOUS_FREEZE.name, {}).get("sha256") != file_sha256(root / PREVIOUS_FREEZE):
-        raise IntegrityError("the current freeze record does not supersede the bound v1.0.1 record")
-    commit = freeze_commit(root)
+    if new["supersedes"].get(prev.name, {}).get("sha256") != file_sha256(root / prev):
+        raise IntegrityError(f"the current freeze record does not supersede the bound {prev.name}")
+    commit = freeze_commit(root, prev)
     cmp = compare_freeze_records(old, new)
-    semantic = _semantic_comparison(root, commit)
-    changed = _changed_implementation(root, commit)
-    revocation = root / "artifacts" / "manifests" / "authorizations" / "FAZ7A-HPO.revocation.json"
-    rev = json.loads(revocation.read_text(encoding="utf-8")) if revocation.is_file() else None
-    amendment = BOUND_FILES["numerical_validation_amendment"]
+    semantic = _semantic_comparison(root, commit, None)
+    changed = _changed_implementation(root, commit, None)
+    revocations = sorted((root / "artifacts" / "manifests" / "authorizations").glob("*.revocation.json"))
+    amendment = BOUND_FILES[CURRENT_AMENDMENT_KEY]
+    disclosure = (yaml.safe_load((root / amendment).read_text(encoding="utf-8")) or {}).get(
+        "compatibility_disclosure", {}
+    )
     compatible = bool(cmp["scientifically_equivalent"]) and all(s["identical"] for s in semantic.values())
     body: dict[str, Any] = {
         "schema_id": "cross-version-compatibility/v1",
-        "campaign_id": "FAZ7A-HPO",
+        "campaign_id": "protocol",
         "from_version": {
             "protocol_version": old["protocol_version"],
-            "record": PREVIOUS_FREEZE.as_posix(),
+            "record": prev.as_posix(),
             "manifest_sha256": old["manifest_sha256"],
-            "file_sha256": file_sha256(root / PREVIOUS_FREEZE),
+            "file_sha256": file_sha256(root / prev),
             "freeze_commit": commit,
             "source_fingerprint": old["source_fingerprint"],
         },
@@ -211,17 +260,8 @@ def build_compatibility_record(root: Path) -> dict[str, Any]:
         },
         "semantic_scope": semantic,
         "changed_implementation_files": changed,
-        "changed_policy": {
-            "numerical_acceptance": "checkpoint round-trip tolerance 1e-6 (all paths) -> 1e-5 for CUDA "
-            "message-passing neural models only; 1e-6 kept for RF, XGBoost, MLP and every CPU path",
-            "failure_classification": "an isolated tolerance breach with every integrity check passing is "
-            "job-level; integrity failures stay systemic",
-            "changed_after_partial_execution": True,
-            "jobs_validated_under_previous_policy": 124,
-            "note": "the two versions are scientifically equivalent but not identical: the numerical "
-            "acceptance criterion changed after 125 of 132 HPO attempts",
-        },
-        "historical_authorization": rev,
+        "changed_policy": disclosure,
+        "historical_authorization": [json.loads(p.read_text(encoding="utf-8")) for p in revocations],
         "compatible": compatible,
     }
     body["record_sha256"] = config_hash(body)
@@ -232,7 +272,7 @@ def write_compatibility_record(root: Path) -> Path:
     from elliptic_gnn.infrastructure.atomic import atomic_write_json
 
     root = Path(root)
-    path = root / COMPATIBILITY_RECORD
+    path = root / compatibility_record_path()
     if path.exists():
         raise IntegrityError(f"{path.name} exists; a compatibility record is never overwritten")
     body = build_compatibility_record(root)
@@ -242,45 +282,162 @@ def write_compatibility_record(root: Path) -> Path:
     return path
 
 
+def verify_link(root: Path, path: Path, records: dict[str, dict[str, Any]], *, head_sha: str) -> list[str]:
+    """Integrity and semantics of one compatibility record (one transition). Empty list = verified."""
+    from elliptic_gnn.config.freeze import compare_freeze_records, file_sha256
+
+    root = Path(root)
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    problems: list[str] = []
+    if config_hash({k: v for k, v in rec.items() if k != "record_sha256"}) != rec.get("record_sha256"):
+        return [f"{path.name}: record self-hash mismatch"]
+    fv, tv = rec.get("from_version", {}), rec.get("to_version", {})
+    old, new = records.get(fv.get("manifest_sha256", "")), records.get(tv.get("manifest_sha256", ""))
+    if old is None or new is None:
+        return [f"{path.name}: a freeze record of the transition is missing"]
+    if old["file_sha256"] != fv.get("file_sha256") or new["file_sha256"] != tv.get("file_sha256"):
+        problems.append(f"{path.name}: freeze record file hash differs")
+    if new["body"]["supersedes"].get(old["name"], {}).get("sha256") != old["file_sha256"]:
+        problems.append(f"{path.name}: the newer record does not supersede the older one")
+    amend = rec.get("amendment") or {"path": "", "sha256": None}
+    bound = {v["path"]: v["sha256"] for v in new["body"]["bound_files"].values()}
+    if bound.get(amend["path"]) != amend["sha256"]:
+        problems.append(
+            f"{path.name}: amendment is not the one bound by the newer freeze record (unapproved transition)"
+        )
+    elif not (root / amend["path"]).is_file() or file_sha256(root / amend["path"]) != amend["sha256"]:
+        problems.append(f"{path.name}: amendment record changed")
+    if (
+        not rec.get("compatible")
+        or not compare_freeze_records(old["body"], new["body"])["scientifically_equivalent"]
+    ):
+        problems.append(f"{path.name}: transition is not scientifically equivalent")
+    try:
+        to_commit = (
+            None if tv["manifest_sha256"] == head_sha else freeze_commit(root, FREEZE_DIR / new["name"])
+        )
+        semantic = _semantic_comparison(root, str(fv.get("freeze_commit")), to_commit)
+    except IntegrityError as exc:
+        return [*problems, f"{path.name}: {exc}"]
+    stored = rec.get("semantic_scope", {})
+    for cat, cur in semantic.items():
+        if cat not in stored:
+            problems.append(f"{path.name}: semantic category {cat} not recorded")
+        elif (
+            not stored[cat]["identical"]
+            or not cur["identical"]
+            or set(_hash_values(stored[cat])) != set(_hash_values(cur))
+        ):
+            problems.append(f"{path.name}: {cat} changed (model, training, data or preprocessing semantics)")
+    return problems
+
+
+def compatibility_chain(root: Path, *, head: Path | None = None) -> dict[str, Any]:
+    """Verified chain of compatibility records ending at the current freeze record.
+
+    Every transition is verified on its own (compatibility is not assumed to be transitive): integrity, the
+    two
+    freeze records, the approved amendment bound by the newer record, scientific equivalence and byte-
+    identical
+    scientific-semantics sources between the two freeze commits. Missing links, corrupted records, cycles and
+    ambiguous (branching) chains fail. ``accepted_freezes`` lists the current record and every predecessor
+    reachable through verified links.
+    """
+    from elliptic_gnn.config.freeze import FREEZE_MANIFEST
+
+    root = Path(root)
+    records = freeze_records(root)
+    cur = root / (head or FREEZE_MANIFEST)  # ``head``: readiness before a new record exists
+    if not cur.is_file():
+        return {
+            "passed": False,
+            "problems": ["current freeze record missing"],
+            "links": [],
+            "accepted_freezes": [],
+            "head_record_sha256": None,
+        }
+    head_sha = str(json.loads(cur.read_text(encoding="utf-8"))["manifest_sha256"])
+    by_to: dict[str, list[Path]] = {}
+    for p in sorted((root / FREEZE_DIR).glob("compatibility_*.json")):
+        try:
+            to = json.loads(p.read_text(encoding="utf-8"))["to_version"]["manifest_sha256"]
+        except (KeyError, json.JSONDecodeError):
+            return {
+                "passed": False,
+                "problems": [f"{p.name}: unreadable compatibility record"],
+                "links": [],
+                "accepted_freezes": [head_sha],
+                "head_record_sha256": None,
+            }
+        by_to.setdefault(str(to), []).append(p)
+    problems: list[str] = []
+    links: list[dict[str, Any]] = []
+    accepted = [head_sha]
+    node = head_sha
+    seen = {head_sha}
+    while node in by_to:
+        cands = by_to[node]
+        if len(cands) > 1:
+            problems.append(f"ambiguous chain: {len(cands)} records end at {node[:12]}")
+            break
+        path = cands[0]
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        link_problems = verify_link(root, path, records, head_sha=head_sha)
+        problems += link_problems
+        links.append(
+            {
+                "record": path.name,
+                "record_sha256": rec.get("record_sha256"),
+                "from": rec["from_version"]["protocol_version"],
+                "to": rec["to_version"]["protocol_version"],
+                "verified": not link_problems,
+                "numerical_policy_changed": bool(
+                    (rec.get("changed_policy") or {}).get("numerical_acceptance")
+                )
+                and "unchanged" not in str((rec.get("changed_policy") or {}).get("numerical_acceptance")),
+            }
+        )
+        node = rec["from_version"]["manifest_sha256"]
+        if node in seen:
+            problems.append("cyclic compatibility chain")
+            break
+        seen.add(node)
+        if link_problems:
+            break
+        accepted.append(node)
+    prev = root / previous_freeze_path()
+    if head is None and prev.is_file():
+        prev_sha = json.loads(prev.read_text(encoding="utf-8"))["manifest_sha256"]
+        if prev_sha not in accepted:
+            problems.append(f"missing compatibility link from {prev.name} to the current freeze record")
+    head = links[0]["record_sha256"] if links else None
+    return {
+        "passed": not problems,
+        "problems": problems,
+        "links": links,
+        "accepted_freezes": accepted,
+        "head_record_sha256": head,
+    }
+
+
 def compatibility_sha256(root: Path) -> str | None:
-    path = Path(root) / COMPATIBILITY_RECORD
+    """Hash of the latest verified-or-not compatibility record (the chain head), if present."""
+    path = Path(root) / compatibility_record_path()
     if not path.is_file():
         return None
     return str(json.loads(path.read_text(encoding="utf-8"))["record_sha256"])
 
 
 def verify_compatibility(root: Path) -> dict[str, Any]:
-    """Recompute the compatibility record and compare it with the stored one (change-control facts only)."""
-    root = Path(root)
-    path = root / COMPATIBILITY_RECORD
-    if not path.is_file():
-        return {"passed": False, "mismatches": ["compatibility record missing"]}
-    stored = json.loads(path.read_text(encoding="utf-8"))
-    mismatches: list[str] = []
-    if config_hash({k: v for k, v in stored.items() if k != "record_sha256"}) != stored.get("record_sha256"):
-        mismatches.append("record self-hash")
-    try:
-        current = build_compatibility_record(root)
-    except IntegrityError as exc:
-        return {"passed": False, "mismatches": [str(exc)], "record_sha256": stored.get("record_sha256")}
-    for key in (
-        "from_version",
-        "to_version",
-        "amendment",
-        "scientific_equivalence",
-        "semantic_scope",
-        "changed_implementation_files",
-        "historical_authorization",
-    ):
-        if stored.get(key) != current.get(key):
-            mismatches.append(key)
-    if not stored.get("compatible"):
-        mismatches.append("record states incompatibility")
+    """Chain verification (kept under its v1.0.2 name and result keys for the existing callers)."""
+    chain = compatibility_chain(root)
     return {
-        "passed": not mismatches,
-        "mismatches": mismatches,
-        "record_sha256": stored.get("record_sha256"),
-        "compatible": stored.get("compatible"),
+        "passed": chain["passed"] and bool(chain["links"]),
+        "mismatches": chain["problems"] or ([] if chain["links"] else ["compatibility record missing"]),
+        "record_sha256": chain["head_record_sha256"],
+        "compatible": chain["passed"],
+        "links": chain["links"],
+        "accepted_freezes": chain["accepted_freezes"],
     }
 
 
@@ -329,6 +486,26 @@ def load_authorities(root: Path) -> list[Authority]:
                     a.expires_at,
                     a.closed_at,
                     frozenset(a.allowed_job_ids),
+                )
+            )
+        elif schema == "main-campaign-authorization/v1":
+            from elliptic_gnn.training.main_authorization import MainCampaignAuthorization
+
+            m = MainCampaignAuthorization.model_validate(raw)
+            out.append(
+                Authority(
+                    "main",
+                    m.campaign_id,
+                    m.campaign_id,
+                    m.issued_hash(),
+                    m.body_hash() == m.authorization_sha256,
+                    m.protocol_freeze_sha256,
+                    m.source_fingerprint,
+                    m.environment_fingerprint,
+                    m.issued_at,
+                    m.expires_at,
+                    m.closed_at,
+                    frozenset(m.allowed_job_ids),
                 )
             )
         elif schema == "campaign-continuation/v1":
@@ -389,11 +566,15 @@ def job_provenance(
 
 
 def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None) -> dict[str, Any]:
-    """Every research-ledger attempt as PILOT, AUTHORIZED_HPO, UNAUTHORIZED or UNKNOWN (never by stage alone).
+    """Every research-ledger attempt as PILOT, AUTHORIZED_HPO, AUTHORIZED_MAIN, UNAUTHORIZED or UNKNOWN
+    (never by
+    stage alone).
 
-    Pilot attempts are validated by the pilot audit's own checks; an HPO attempt is AUTHORIZED_HPO only when
-    its append-only campaign context names a sealed authority that covered the job when it started and its
-    ledger identity is the job's frozen identity. DEV and TEST attempts have no authority yet (UNAUTHORIZED).
+    Pilot attempts are validated by the pilot audit's own checks; an HPO or DEV attempt is authorised only
+    when its
+    append-only campaign context names a sealed authority that covered the job when it started and its ledger
+    identity is the job's frozen identity (HPO candidates, or the selected configuration of a main campaign).
+    TEST attempts have no authority (UNAUTHORIZED).
     """
     from elliptic_gnn.experiments.campaign_runner import LEDGER_FILE, campaign_hashes, run_identity
     from elliptic_gnn.experiments.hpo_campaign import hpo_specs
@@ -401,7 +582,7 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
 
     root = Path(root)
     authorities = load_authorities(root)
-    counts = {"PILOT": 0, "AUTHORIZED_HPO": 0, "UNAUTHORIZED": 0, "UNKNOWN": 0}
+    counts = {"PILOT": 0, "AUTHORIZED_HPO": 0, "AUTHORIZED_MAIN": 0, "UNAUTHORIZED": 0, "UNKNOWN": 0}
     problems: list[str] = []
     db = root / LEDGER_FILE
     if not db.is_file():
@@ -413,7 +594,7 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
             if stage == "pilot":
                 counts["PILOT"] += 1
                 continue
-            if stage != "hpo":
+            if stage not in ("hpo", "dev"):
                 counts["UNAUTHORIZED"] += 1
                 problems.append(f"{rec.attempt_id}: {stage} attempt without an authority")
                 continue
@@ -427,20 +608,39 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
             )
             if ctx is None:
                 counts["UNKNOWN"] += 1
-                problems.append(f"{rec.attempt_id}: HPO attempt without a campaign context")
+                problems.append(f"{rec.attempt_id}: {stage} attempt without a campaign context")
                 continue
             if keys is None:
                 h = campaign_hashes(root, require_freeze=False)
                 keys = {s.job.job_id: run_identity(s, h).run_key() for s in hpo_specs(root, "provenance")}
+                keys |= _main_keys(root, h)
             ok, why, _ = job_provenance(authorities, ctx, rec.start_time or rec.planned_at, rec.attempt_no)
             if keys.get(ctx.get("job_id")) != rec.run_key:
                 ok, why = False, [*why, "ledger identity is not the job's frozen identity"]
             if ok:
-                counts["AUTHORIZED_HPO"] += 1
+                counts["AUTHORIZED_HPO" if stage == "hpo" else "AUTHORIZED_MAIN"] += 1
             else:
                 counts["UNAUTHORIZED"] += 1
                 problems.append(f"{rec.attempt_id}: {why}")
     return {"counts": counts, "problems": problems[:20], "authorities": len(authorities)}
+
+
+def _main_keys(root: Path, h: dict[str, str]) -> dict[str, str]:
+    """Frozen run keys of every active main-campaign kind (empty when its selection manifest is absent)."""
+    from elliptic_gnn.experiments.campaign_kinds import CAMPAIGN_KINDS
+    from elliptic_gnn.experiments.campaign_runner import run_identity
+    from elliptic_gnn.experiments.main_campaign import main_specs
+
+    keys: dict[str, str] = {}
+    for phase, kind in CAMPAIGN_KINDS.items():
+        if kind.active and kind.config_source == "selection_manifest":
+            try:
+                keys |= {
+                    s.job.job_id: run_identity(s, h).run_key() for s in main_specs(root, "provenance", phase)
+                }
+            except IntegrityError:
+                continue
+    return keys
 
 
 # ---------------------------------------------------------------- historical artifact inventory

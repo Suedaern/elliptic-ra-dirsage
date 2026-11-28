@@ -1,5 +1,6 @@
-"""Freeze and authorisation sentinels F1-F20 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
-amendment v1.0.2 F17-F20 (continuation, recovery, replacement, numerical policy). Synthetic fixtures plus
+"""Freeze and authorisation sentinels F1-F24 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
+amendment v1.0.2 F17-F20 (continuation, recovery, replacement, numerical policy), amendment v1.0.3 F21-F24
+(main campaign). Synthetic fixtures plus
 read-only checks of the frozen files; no real-data model, no authorisation is created on disk."""
 
 from __future__ import annotations
@@ -20,6 +21,8 @@ __all__ = [
     "campaign_fixture",
     "continuation_fixture",
     "fixture_continuation_context",
+    "fixture_main_context",
+    "main_fixture",
     "run_freeze_sentinels",
 ]
 
@@ -189,6 +192,161 @@ def fixture_continuation_context(**kw: Any) -> Any:
         "parent_revoked": True,
     }
     return ContinuationContext(**{**base, **kw})
+
+
+def main_fixture(jobs: list[Any], *, with_reuse: bool = False, cfg_hash: str = "c" * 64, **kw: Any) -> Any:
+    """Synthetic main-campaign fixture only (never written to disk, never used for real data)."""
+    from elliptic_gnn.training.main_authorization import seal_main
+
+    slots = (
+        [
+            {
+                "slot_id": "E1-TX:rf:TX:F3:s42:reuse",
+                "model_id": "rf",
+                "feature_set": "TX",
+                "fold": "F3",
+                "seed": 42,
+                "config_hash": cfg_hash,
+                "source_campaign_id": "SYNTH-CAMPAIGN",
+                "source_job_id": "HPO-B:rf:TX:F3:s42:hpo-rf-0:clean:hpo",
+                "source_attempt_id": "a1",
+                "source_checkpoint_sha256": "e" * 64,
+                "source_predictions_sha256": "f" * 64,
+                "source_freeze_record_sha256": FIX["parent_freeze"],
+                "source_authorization_sha256": FIX["parent"],
+            }
+        ]
+        if with_reuse
+        else []
+    )
+    fields = {
+        "campaign_id": "SYNTH-MAIN",
+        "approved_phase": "FAZ_7B",
+        "scope": "main_experiment",
+        "protocol_freeze_sha256": FIX["protocol"],
+        "compatibility_chain_head_sha256": FIX["compat"],
+        "plan_sha256": FIX["plan"],
+        "matrix_sha256": FIX["matrix"],
+        "selection_campaign_id": "SYNTH-CAMPAIGN",
+        "selection_manifest_sha256": FIX["candidates"],
+        "selection_manifest_file_sha256": FIX["order"],
+        "selected_config_hashes": {"rf": cfg_hash},
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "dataset_manifest_sha256": FIX["dataset"],
+        "graph_artifact_root": "artifacts/graphs/synthetic",
+        "graph_index_sha256": FIX["index"],
+        "scaler_manifest_sha256": FIX["parent_revoked"],
+        "proxy_scaler_manifest_sha256": FIX["parent_freeze"],
+        "allowed_job_ids": [j.job_id for j in jobs],
+        "job_config_hashes": {j.job_id: cfg_hash for j in jobs},
+        "job_devices": {j.job_id: j.device for j in jobs},
+        "job_models": {j.job_id: j.model_id for j in jobs},
+        "job_folds": {j.job_id: j.fold for j in jobs},
+        "job_feature_sets": {j.job_id: j.feature_set for j in jobs},
+        "job_seeds": {j.job_id: j.seed for j in jobs},
+        "job_destinations": {j.job_id: f"artifacts/campaigns/SYNTH-MAIN/{i}" for i, j in enumerate(jobs)},
+        "reuse_slots": slots,
+        "validation_operations": ["clean_validation_inference", "validation_threshold_selection"],
+        "max_training_runs": len(jobs),
+        "max_reuse_registrations": len(slots),
+        "issued_at": NOW - timedelta(hours=1),
+        "expires_at": NOW + timedelta(days=1),
+        "approved_by_user": True,
+        "approval_statement": "SYNTHETIC TEST FIXTURE - not a user approval",
+        "approval_reference": "SYNTHETIC TEST FIXTURE",
+        **kw,
+    }
+    return seal_main(fields)
+
+
+def fixture_main_context(**kw: Any) -> Any:
+    from elliptic_gnn.training.main_authorization import MainCampaignContext
+
+    base = {
+        "protocol_freeze_sha256": FIX["protocol"],
+        "compatibility_chain_head_sha256": FIX["compat"],
+        "plan_sha256": FIX["plan"],
+        "matrix_sha256": FIX["matrix"],
+        "selection_manifest_sha256": FIX["candidates"],
+        "selection_manifest_file_sha256": FIX["order"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "dataset_manifest_sha256": FIX["dataset"],
+        "graph_artifact_root": "artifacts/graphs/synthetic",
+        "graph_index_sha256": FIX["index"],
+        "scaler_manifest_sha256": FIX["parent_revoked"],
+        "proxy_scaler_manifest_sha256": FIX["parent_freeze"],
+        "selected_config_hashes": {"rf": "c" * 64},
+    }
+    return MainCampaignContext(**{**base, **kw})
+
+
+def _main_sentinels(plan_jobs: list[Any]) -> dict[str, dict[str, Any]]:
+    """F21-F24 (amendment v1.0.3): main campaign configuration, dependencies, reuse and the chain."""
+    from elliptic_gnn.errors import IntegrityError
+    from elliptic_gnn.experiments.main_campaign import verify_adaptation
+    from elliptic_gnn.training.main_authorization import MainCampaignGuard
+
+    job = next(j for j in plan_jobs if j.experiment_id == "E7-FS" and j.model_id == "rf")
+    a = main_fixture([job], with_reuse=True)
+    dest = a.job_destinations[job.job_id]
+
+    def g(**ctx: Any) -> MainCampaignGuard:
+        return MainCampaignGuard(a, fixture_main_context(**ctx), clock=lambda: NOW)
+
+    base = {"model_id": "mlp", "in_dim": 21, "hidden_dim": 64, "seed": 42}
+    refused = []
+    for proposed in ({**base, "hidden_dim": 128}, {**base, "in_dim": 165}):
+        try:
+            verify_adaptation("mlp", base, proposed, "LOCAL")
+            refused.append(False)
+        except IntegrityError:
+            refused.append(True)
+    verify_adaptation("mlp", base, {**base, "in_dim": 93, "seed": 7}, "LOCAL")
+    deps = frozenset(job.depends_on) | {"selection:rf"}
+    f22 = (
+        _code(lambda: g().authorize_train(job, "c" * 64, dest)),
+        _code(lambda: g(satisfied_dependencies=deps).authorize_train(job, "c" * 64, dest)),
+        _code(
+            lambda: g(satisfied_dependencies=deps, selection_manifest_sha256="9" * 64).authorize_train(
+                job, "c" * 64, dest
+            )
+        ),
+    )
+    slot = a.reuse_slots[0].slot_id
+    f23 = (
+        _code(lambda: g(satisfied_dependencies=deps).authorize_reuse(slot)),
+        _code(
+            lambda: g(satisfied_dependencies=deps, registered_reuse_slots=frozenset({slot})).authorize_reuse(
+                slot
+            )
+        ),
+        _code(lambda: g(satisfied_dependencies=deps).authorize_reuse("E1-TX:rf:TX:F3:s123:reuse")),
+        _code(lambda: g(satisfied_dependencies=deps).authorize_request("final_test")),
+    )
+    f24 = _code(
+        lambda: g(satisfied_dependencies=deps, compatibility_chain_head_sha256=None).authorize_train(
+            job, "c" * 64, dest
+        )
+    )
+    return {
+        "F21_selected_configuration_only_feature_dimension_and_seed": _r(
+            all(refused),
+            "a changed hyperparameter or a wrong input dimension is refused; in_dim and seed allowed",
+        ),
+        "F22_selection_dependency_and_manifest_binding": _r(
+            f22 == ("DEPENDENCY", "ALLOWED", "SELECTION_MANIFEST"),
+            f"unsatisfied selection dependency or a different selection manifest is refused {f22}",
+        ),
+        "F23_reuse_once_authorised_slots_only_no_final_test": _r(
+            f23 == ("ALLOWED", "DUPLICATE_REUSE", "REUSE_SLOT", "SCOPE"),
+            f"reuse registered once, only for authorised slots; final test refused {f23}",
+        ),
+        "F24_compatibility_chain_bound": _r(
+            f24 == "COMPATIBILITY", f"a missing or different compatibility chain refuses execution {f24}"
+        ),
+    }
 
 
 def _code(fn: Any) -> str:
@@ -375,6 +533,7 @@ def run_freeze_sentinels(root: Path) -> dict[str, dict[str, Any]]:
         "a job whose model/fold/feature set/seed differs from its authorised binding is refused",
     )
     res.update(_continuation_sentinels(hpo_jobs))
+    res.update(_main_sentinels(plan.jobs))
     return res
 
 

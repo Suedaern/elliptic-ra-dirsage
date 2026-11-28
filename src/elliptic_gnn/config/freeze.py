@@ -49,7 +49,13 @@ FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
 #: acceptance criterion for CUDA message-passing models (1e-6 -> 1e-5, integrity checks unchanged or stricter)
 #: and adds artifact recovery, restricted continuation and cross-version provenance. Earlier records are kept
 #: unchanged and their hashes are recorded under ``supersedes``.
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.2.json"
+#: v1.0.3 (D-105, implementation only) adds main-development campaign execution; scientific content and the
+#: numerical policy are those of v1.0.2.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.3.json"
+#: The record this one supersedes directly (the from-side of the latest compatibility record).
+PREVIOUS_MANIFEST = "protocol_freeze_v1.0.2.json"
+#: Bound-file key of the amendment introduced by the current version.
+CURRENT_AMENDMENT_KEY = "main_campaign_amendment"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
@@ -59,8 +65,12 @@ SUPERSEDED_MANIFESTS = {
     "acceptance for CUDA message-passing models, recovery, continuation, cross-version provenance; "
     "ERRATA E-10, D-100); scientific content identical; the numerical acceptance criterion changed after "
     "partial HPO execution",
+    "protocol_freeze_v1.0.2.json": "implementation amendment v1.0.3 (main-development campaign execution: "
+    "campaign kinds, selected-configuration resolution, main-campaign authorisation, reuse registration, "
+    "compatibility chain, aggregation; ERRATA E-12, D-105); scientific content and numerical policy "
+    "identical",
 }
-PROTOCOL_VERSION = "1.0.2"
+PROTOCOL_VERSION = "1.0.3"
 #: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
 SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
 IMPLEMENTATION_FILES = (
@@ -76,6 +86,9 @@ IMPLEMENTATION_FILES = (
     "src/elliptic_gnn/experiments/pilot_audit.py",
     "src/elliptic_gnn/training/continuation_authorization.py",
     "src/elliptic_gnn/training/freeze_sentinels.py",
+    "src/elliptic_gnn/experiments/campaign_kinds.py",
+    "src/elliptic_gnn/experiments/main_campaign.py",
+    "src/elliptic_gnn/training/main_authorization.py",
 )
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -95,7 +108,10 @@ BOUND_FILES = {
     "sp_permutation_manifest": "artifacts/manifests/graphs/sp_permutation_manifest.json",
     "implementation_amendment": "configs/protocols/amendment_v1.0.1.yaml",
     "numerical_validation_amendment": "configs/protocols/amendment_v1.0.2.yaml",
+    "main_campaign_amendment": "configs/protocols/amendment_v1.0.3.yaml",
 }
+#: Research artifacts bound by hash when present (``None`` when absent, e.g. in synthetic repositories).
+BOUND_ARTIFACTS = {"hpo_selection_manifest": "artifacts/manifests/hpo/hpo_selection_FAZ7A-HPO.json"}
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
     "docs/STATISTICAL_ANALYSIS_PLAN.md",
@@ -143,6 +159,7 @@ APPROVALS = (
     "D-97",
     "D-98",
     "D-100",
+    "D-105",
 )
 
 
@@ -196,7 +213,8 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "scientific_protocol_version": SCIENTIFIC_PROTOCOL_VERSION,
         "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; "
         "v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version "
-        "provenance); scientific content unchanged; numerical acceptance criterion changed",
+        "provenance; v1.0.3 main-development campaign execution); scientific content unchanged; numerical "
+        "acceptance criterion changed in v1.0.2 only",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],
@@ -215,6 +233,10 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
             "specifications": _model_specs(),
         },
         "source_fingerprint": tree_fingerprint(root, "src"),
+        "bound_artifacts": {
+            k: {"path": v, "sha256": file_sha256(root / v) if (root / v).is_file() else None}
+            for k, v in BOUND_ARTIFACTS.items()
+        },
         "implementation_files": {
             f: file_sha256(root / f) if (root / f).is_file() else None for f in IMPLEMENTATION_FILES
         },
@@ -281,6 +303,7 @@ def verify_freeze_manifest(root: Path, *, check_environment: bool = True) -> dic
         "grants_execution_authorization",
         "supersedes",
         "scientific_protocol_version",
+        "bound_artifacts",
     ):
         if stored.get(key) != current.get(key):
             mismatches.append(key)

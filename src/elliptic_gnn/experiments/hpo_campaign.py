@@ -391,13 +391,7 @@ def write_selection_manifest(root: Path, campaign_id: str) -> tuple[Path, dict[s
 # ---------------------------------------------------------------- reuse audit
 def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
     """Seven planned F3 seed-42 checkpoint reuses: ELIGIBLE or INELIGIBLE with reasons (no training)."""
-    from elliptic_gnn.experiments.cross_version import (
-        COMPATIBILITY_RECORD,
-        job_provenance,
-        load_authorities,
-        verify_compatibility,
-    )
-    from elliptic_gnn.experiments.hpo_continuation import continuations_for
+    from elliptic_gnn.experiments.cross_version import compatibility_chain, job_provenance, load_authorities
     from elliptic_gnn.experiments.plan import load_plan, reuse_allowed
     from elliptic_gnn.models.baselines import make_baseline
     from elliptic_gnn.models.gnn.networks import count_parameters
@@ -412,11 +406,9 @@ def reuse_audit(root: Path, campaign_id: str) -> dict[str, Any]:
     h = campaign_hashes(root)
     authorities = load_authorities(root)
     accepted_freezes = {h["protocol_freeze_sha256"]}
-    if continuations_for(root, campaign_id):
-        comp = verify_compatibility(root)
-        if comp["passed"]:  # the v1.0.1 record is accepted only through a verified compatibility record
-            stored = json.loads((root / COMPATIBILITY_RECORD).read_text(encoding="utf-8"))
-            accepted_freezes.add(stored["from_version"]["manifest_sha256"])
+    chain = compatibility_chain(root)
+    if chain["passed"]:  # earlier records are accepted only through a verified compatibility chain (v1.0.3)
+        accepted_freezes |= set(chain["accepted_freezes"])
     plan = load_plan(root)
     reuse_jobs = {j.model_id: j for j in plan.jobs if j.operation == "reuse_checkpoint"}
     _, specs = _authorized_specs(root, campaign_id)
@@ -534,10 +526,11 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
     from elliptic_gnn.config.loader import load_research_config
     from elliptic_gnn.config.schema import Stage
     from elliptic_gnn.experiments.cross_version import (
-        COMPATIBILITY_RECORD,
+        classify_ledger_attempts,
+        compatibility_chain,
+        freeze_records,
         job_provenance,
         load_authorities,
-        verify_compatibility,
     )
     from elliptic_gnn.experiments.hpo_continuation import continuations_for
     from elliptic_gnn.infrastructure.paths import audit_log_path
@@ -554,7 +547,12 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
     conts = continuations_for(root, campaign_id)
     sealed = auth.schema_id == "campaign-authorization/v2" and auth.body_hash() == auth.authorization_sha256
     same_plan = auth.plan_sha256 == h["plan_sha256"] and auth.matrix_sha256 == h["matrix_sha256"]
-    if not conts:
+    chain = compatibility_chain(root)
+    accepted = set(chain["accepted_freezes"]) if chain["passed"] else {h["protocol_freeze_sha256"]}
+    # v1.0.3: a completed, revoked campaign bound to an earlier freeze record is audited through the verified
+    # chain; no new execution authorisation is needed to establish compatibility
+    cross = bool(conts) or (auth.revoked and auth.protocol_freeze_sha256 != h["protocol_freeze_sha256"])
+    if not cross:
         bound = (
             sealed
             and same_plan
@@ -563,23 +561,31 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
         )
         detail: dict[str, Any] = {"revoked": auth.revoked, "closed_at": str(auth.closed_at)}
     else:
-        comp = verify_compatibility(root)
-        checks["compatibility"] = {"passed": comp["passed"], "detail": comp}
-        prev = (
-            json.loads((root / COMPATIBILITY_RECORD).read_text(encoding="utf-8"))["from_version"][
-                "manifest_sha256"
-            ]
-            if (root / COMPATIBILITY_RECORD).is_file()
-            else None
-        )
+        checks["compatibility"] = {
+            "passed": chain["passed"] and bool(chain["links"]),
+            "detail": {"links": chain["links"], "problems": chain["problems"][:3]},
+        }
+        records = freeze_records(root)
+
+        def source_of(freeze_sha: str) -> str | None:
+            value = records.get(freeze_sha, {}).get("body", {}).get("source_fingerprint")
+            return None if value is None else str(value)
+
+        prev = auth.protocol_freeze_sha256 if auth.protocol_freeze_sha256 in accepted else None
         issued = seal_campaign(auth.model_dump(mode="python") | {"revoked": False, "closed_at": None})
-        parent_ok = sealed and same_plan and auth.revoked and auth.protocol_freeze_sha256 == prev
+        parent_ok = (
+            sealed
+            and same_plan
+            and auth.revoked
+            and prev is not None
+            and auth.source_fingerprint == source_of(auth.protocol_freeze_sha256)
+        )
         cont_ok = [
             c.body_hash() == c.authorization_sha256
             and c.parent_authorization_sha256 == issued.authorization_sha256
             and c.parent_revoked_authorization_sha256 == auth.authorization_sha256
-            and c.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
-            and c.source_fingerprint == h["source_fingerprint"]
+            and c.protocol_freeze_sha256 in accepted
+            and c.source_fingerprint == source_of(c.protocol_freeze_sha256)
             and (c.plan_sha256, c.matrix_sha256) == (h["plan_sha256"], h["matrix_sha256"])
             for c in conts
         ]
@@ -643,9 +649,13 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
                 "authority; "
                 f"unbacked {unbacked[:5]}",
             }
+            cls = classify_ledger_attempts(root)["counts"]
             checks["no_unauthorized_stages"] = {
-                "passed": stages.get(Stage.DEV.value, 0) == 0 and stages.get(Stage.TEST.value, 0) == 0,
-                "detail": stages,
+                "passed": stages.get(Stage.TEST.value, 0) == 0
+                and cls["UNAUTHORIZED"] == 0
+                and cls["UNKNOWN"] == 0
+                and cls["AUTHORIZED_MAIN"] == stages.get(Stage.DEV.value, 0),
+                "detail": {"stages": stages, "classification": cls},
             }
         except IntegrityError as exc:
             checks["ledger"] = {"passed": False, "detail": str(exc)}

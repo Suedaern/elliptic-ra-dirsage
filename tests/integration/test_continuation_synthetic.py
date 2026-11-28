@@ -23,20 +23,19 @@ from typing import Any
 
 import pytest
 
-import elliptic_gnn.config.freeze as fz
 from elliptic_gnn.cli.main import EXIT_FAILED, EXIT_OK
 from elliptic_gnn.errors import IntegrityError
 from elliptic_gnn.experiments import campaign_runner as cr
+from tests.integration.synthetic_eras import era
 from tests.integration.test_campaign_synthetic import REPO, cli, commit, git
 from tests.unit.test_data_phase2 import lic_root, synth_repo  # noqa: F401 - fixtures
 from tests.unit.test_graphs_phase3 import graph_repo  # noqa: F401 - fixture
 
 CAMPAIGN = "SYNTH-HPO"
 CONT = "SYNTH-HPO-R2"
-V102 = fz.FREEZE_MANIFEST
-V101 = fz.FREEZE_DIR / "protocol_freeze_v1.0.1.json"
-V102_SUPERSEDED = dict(fz.SUPERSEDED_MANIFESTS)
-V101_SUPERSEDED = {k: v for k, v in V102_SUPERSEDED.items() if k != V101.name}
+# v1.0.3: the initial campaign runs in the "1.0.2" era and the continuation in the current "1.0.3" era
+# (child processes see the real freeze constants); the continuation logic is version-agnostic.
+INITIAL, CURRENT = "1.0.2", "1.0.3"
 
 
 @pytest.fixture
@@ -48,11 +47,10 @@ def v101_repo(graph_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # noq
     shutil.copytree(REPO / "docs", root / "docs", dirs_exist_ok=True)
     shutil.copy2(REPO / ".gitignore", root / ".gitignore")
     shutil.copytree(REPO / "src", root / "src", ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
-    monkeypatch.setattr(fz, "FREEZE_MANIFEST", V101)  # the "v1.0.1" era of this synthetic repository
-    monkeypatch.setattr(fz, "SUPERSEDED_MANIFESTS", V101_SUPERSEDED)  # a record never supersedes itself
+    era(monkeypatch, INITIAL)  # the initial era of this synthetic repository
     assert cli(root, "freeze-build") == EXIT_OK
     git(root, "init", "-q")
-    commit(root, "synthetic repository at v1.0.1")
+    commit(root, "synthetic repository at the initial era")
     return root
 
 
@@ -105,12 +103,11 @@ def transition(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     commit(root, "revocation")
     marker = root / "src" / "elliptic_gnn" / "experiments" / "campaign_runner.py"
     marker.write_text(
-        marker.read_text(encoding="utf-8") + "\n# synthetic v1.0.2 implementation change\n", "utf-8"
+        marker.read_text(encoding="utf-8") + "\n# synthetic implementation change (next era)\n", "utf-8"
     )
-    monkeypatch.setattr(fz, "FREEZE_MANIFEST", V102)
-    monkeypatch.setattr(fz, "SUPERSEDED_MANIFESTS", V102_SUPERSEDED)
+    era(monkeypatch, CURRENT)
     assert cli(root, "freeze-build") == EXIT_OK
-    commit(root, "v1.0.2 freeze")
+    commit(root, "next-era freeze")
     assert cli(root, "compatibility-build") == EXIT_OK
     assert cli(root, "compatibility-build") == EXIT_FAILED  # never overwritten
     commit(root, "compatibility record")
@@ -153,7 +150,7 @@ def test_synthetic_continuation_recovery_path(
     # a continuation cannot be issued while the parent is active
     from elliptic_gnn.experiments.hpo_continuation import create_continuation_authorization
 
-    monkeypatch.setattr(fz, "FREEZE_MANIFEST", V101)
+    era(monkeypatch, INITIAL)
     with pytest.raises(IntegrityError):
         create_continuation_authorization(
             root, CAMPAIGN, CONT, approval_statement="x" * 12, approval_reference="s", recovery_job_id=ra_f2

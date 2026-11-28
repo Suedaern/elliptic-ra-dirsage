@@ -128,3 +128,14 @@ Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F13 there are **67
 | F20 | The 1e-5 tolerance applies only to CUDA message-passing models (1e-6 for RF, XGBoost, the MLP and CPU paths); an integrity failure is systemic even with zero prediction difference |
 
 Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F16 there are **71 sentinels**.
+
+## Amendment v1.0.3 main-campaign sentinels F21–F24 (`research freeze-validate`)
+
+| ID | Check |
+|---|---|
+| F21 | A selected configuration may change only its input dimension (to the feature set's dimension), the feature-set identity and the seed; any other change or a wrong dimension is refused |
+| F22 | A training job is refused while `selection:<model>` is unsatisfied (DEPENDENCY) or when the live selection manifest differs from the authorised one (SELECTION_MANIFEST) |
+| F23 | A reuse slot is registered once (DUPLICATE_REUSE) and only when authorised (REUSE_SLOT); a main-campaign authorisation never covers the final test (SCOPE) |
+| F24 | A missing or different compatibility-chain head refuses execution (COMPATIBILITY) |
+
+Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F20 there are **75 sentinels**.

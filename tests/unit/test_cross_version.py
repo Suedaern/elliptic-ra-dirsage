@@ -164,9 +164,16 @@ def test_classify_ledger_attempts_mixed(tmp_path: Path, jobs: list[Any]) -> None
         ledger.plan(identity(jobs[0], Stage.DEV))
         del pilot
     rep = cv.classify_ledger_attempts(tmp_path, job_keys=keys)
-    assert rep["counts"] == {"PILOT": 1, "AUTHORIZED_HPO": 1, "UNAUTHORIZED": 3, "UNKNOWN": 1}
+    # v1.0.3: DEV attempts can be authorised by a main campaign; one without a campaign context is UNKNOWN
+    assert rep["counts"] == {
+        "PILOT": 1,
+        "AUTHORIZED_HPO": 1,
+        "AUTHORIZED_MAIN": 0,
+        "UNAUTHORIZED": 2,
+        "UNKNOWN": 2,
+    }
     assert any("not the job's frozen identity" in p for p in rep["problems"])
-    assert any("dev attempt without an authority" in p for p in rep["problems"])
+    assert any("dev attempt without a campaign context" in p for p in rep["problems"])
 
 
 def test_historical_inventory(tmp_path: Path, jobs: list[Any]) -> None:
@@ -187,16 +194,16 @@ def test_historical_inventory(tmp_path: Path, jobs: list[Any]) -> None:
 def test_compatibility_requires_records(tmp_path: Path) -> None:
     assert cv.compatibility_sha256(tmp_path) is None
     rep = cv.verify_compatibility(tmp_path)
-    assert not rep["passed"] and rep["mismatches"] == ["compatibility record missing"]
+    assert not rep["passed"] and rep["mismatches"] == ["current freeze record missing"]
     with pytest.raises(IntegrityError, match="does not verify"):
         cv.build_compatibility_record(tmp_path)
     with pytest.raises(IntegrityError):
-        cv.freeze_commit(tmp_path)
-    path = tmp_path / cv.COMPATIBILITY_RECORD
+        cv.freeze_commit(tmp_path, cv.FREEZE_DIR / "protocol_freeze_v1.0.1.json")
+    path = tmp_path / cv.compatibility_record_path()
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps({"record_sha256": "0" * 64, "compatible": True}), encoding="utf-8")
     assert cv.compatibility_sha256(tmp_path) == "0" * 64
     bad = cv.verify_compatibility(tmp_path)
-    assert not bad["passed"] and "does not verify" in bad["mismatches"][0]
+    assert not bad["passed"] and bad["mismatches"] == ["current freeze record missing"]
     with pytest.raises(IntegrityError, match="never overwritten"):
         cv.write_compatibility_record(tmp_path)

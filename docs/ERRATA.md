@@ -283,3 +283,24 @@ here: date, phase, description, impact, action, affected runs.
   caught it before execution. The FAZ 7A-R2 readiness statement ("FAZ 7B technically ready") covered the selected
   configurations and reuse eligibility, not the executable path; it was overstated in that respect.
 - **Response.** STOP; AMENDMENT_REQUEST_v1.0.3. Frozen code unchanged; no authorisation created.
+
+## E-12 resolution (FAZ 7B-R1)
+- **Approval.** AMENDMENT_REQUEST_v1.0.3 approved in the FAZ 7B-R1 instruction (D-105).
+- **Implementation.** AMENDMENT_IMPLEMENTATION_v1.0.3 (blockers B1–B7). Implementation only; the numerical validation
+  policy of v1.0.2 is unchanged.
+- **Acceptance.** Synthetic main campaign and negative paths (SYNTHETIC_MAIN_CAMPAIGN_VALIDATION), full real-plan dry
+  run (98 training specs, 7 eligible reuses, 105 slots, no model executed), scientific equivalence
+  (SCIENTIFIC_EQUIVALENCE_AUDIT_v1.0.3), compatibility chain (COMPATIBILITY_CHAIN_AUDIT), freeze v1.0.3
+  (PROTOCOL_FREEZE_v1.0.3). Future-phase gaps are listed in REMAINING_PHASE_EXECUTABLE_READINESS before any further
+  phase is authorised.
+
+## E-13 (FAZ 7B-R1): test adaptations for v1.0.3
+- `test_phase6c_cli.py::test_hpo_candidates_and_freeze_validate` and
+  `test_phase6c_execution_paths.py::test_freeze_sentinels_pass` now expect 24 freeze sentinels (F21–F24 added).
+- `test_continuation_synthetic.py`: the synthetic eras moved one version forward (initial campaign in the "1.0.2" era,
+  continuation in the current "1.0.3" era) through the shared helper `tests/integration/synthetic_eras.py`, because
+  child processes started by the CLI see the real freeze constants (now v1.0.3). Every assertion is unchanged.
+- `test_cross_version.py`: `freeze_commit` takes the record path explicitly; with no records at all the first reported
+  problem is now the missing current freeze record; DEV attempts can now be authorised by a main campaign, so a DEV
+  attempt without a campaign context is UNKNOWN (previously UNAUTHORIZED); the counts gain `AUTHORIZED_MAIN`.
+- No assertion was weakened; the classification change follows from the approved main-campaign authority.

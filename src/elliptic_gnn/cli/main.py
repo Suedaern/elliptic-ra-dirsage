@@ -1085,6 +1085,168 @@ def cmd_research_historical_inventory(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def cmd_research_main_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import main_plan_readiness
+
+    rep = main_plan_readiness(_root(args), args.campaign, args.phase)
+    _emit(
+        args,
+        rep,
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep['training_specs']}/{rep['plan_training_jobs']} "
+        f"training specs, {rep['reuse_eligible']}/{rep['reuse_specs']} reuses eligible, "
+        f"{rep['logical_slots']} logical slots; "
+        f"by feature set {rep['by_feature_set']}; problems {rep['problems'][:5]}; no model executed",
+    )
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_main_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import create_main_authorization, load_main_authorization
+
+    root = _root(args)
+    jobs = [j for j in args.jobs.split(",") if j] if args.jobs else None
+    slots = [s for s in args.reuse_slots.split(",") if s] if args.reuse_slots is not None else None
+    path = create_main_authorization(
+        root,
+        args.campaign,
+        args.phase,
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        job_ids=jobs,
+        reuse_slot_ids=slots,
+        valid_hours=args.valid_hours,
+    )
+    auth = load_main_authorization(root, args.campaign)
+    assert auth is not None
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"main-campaign authorisation written: {path.relative_to(root).as_posix()} (sha256 "
+        f"{auth.authorization_sha256[:12]}, {len(auth.allowed_job_ids)} training jobs, "
+        f"{len(auth.reuse_slots)} "
+        f"reuse slots, expires {auth.expires_at})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_main_dry_run(args: argparse.Namespace) -> int:
+    from collections import Counter
+
+    from elliptic_gnn.experiments.main_campaign import destination, guard_for
+    from elliptic_gnn.training.campaign_authorization import CampaignAuthorizationError
+
+    guard, auth, specs, _, _ = guard_for(_root(args), args.campaign)
+    by_id = {s.job.job_id: s for s in specs}
+    decisions: Counter[str] = Counter()
+    for jid in auth.allowed_job_ids:
+        s = by_id[jid]
+        try:
+            guard.authorize_train(s.job, s.config_hash, destination(s))
+            decisions["WOULD_EXECUTE"] += 1
+        except CampaignAuthorizationError as exc:
+            decisions[exc.code] += 1
+    reuse: Counter[str] = Counter()
+    for slot in auth.reuse_slots:
+        try:
+            guard.authorize_reuse(slot.slot_id)
+            reuse["WOULD_REGISTER"] += 1
+        except CampaignAuthorizationError as exc:
+            reuse[exc.code] += 1
+    payload = {"training": dict(decisions), "reuse": dict(reuse), "executes": "nothing"}
+    _emit(args, payload, f"main dry run: training {dict(decisions)}; reuse {dict(reuse)}; nothing executed")
+    return EXIT_OK
+
+
+def cmd_research_main_register_reuse(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import register_reuse
+
+    code, out = register_reuse(_root(args), args.campaign, args.slot)
+    _emit(args, out, json.dumps(out, default=str))
+    return code
+
+
+def cmd_research_main_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import execute_main
+
+    res = execute_main(_root(args), args.campaign, timeout_s=args.timeout)
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    bad = ("FAILED_SYSTEMIC", "FAILED_TIMEOUT", "REVIEW_REQUIRED", "REUSE_INELIGIBLE", "DENIED")
+    return EXIT_FAILED if any(r.get("status") in bad for r in res) else EXIT_OK
+
+
+def cmd_research_main_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import run_main_job
+
+    code, summary = run_main_job(_root(args), args.campaign, args.job)
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_main_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import main_status
+
+    rep = main_status(_root(args), args.campaign)
+    _emit(
+        args,
+        rep,
+        f"{args.campaign}: {rep['counts']}; reuse {rep['reuse_registered']}/{rep['reuse_authorized']}; "
+        f"revoked {rep['revoked']}",
+    )
+    return EXIT_OK
+
+
+def cmd_research_main_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import audit_main
+
+    rep = audit_main(_root(args), args.campaign)
+    lines = ["PASSED" if rep["passed"] else "FAILED"]
+    lines += [f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in rep["checks"].items()]
+    lines.append(f"  slots: {rep['slot_status_counts']}")
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_main_aggregate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import write_main_manifests
+
+    root = _root(args)
+    paths = write_main_manifests(root, args.campaign)
+    body = json.loads(paths["main_development_summary"].read_text(encoding="utf-8"))
+    s = body["summary"]
+    _emit(
+        args,
+        body,
+        f"main manifests written: {[p.name for p in paths.values()]}; slots {s['slot_status_counts']}; "
+        f"eligible {s['eligible_slots']}/{s['slots']}",
+    )
+    return EXIT_OK if s["eligible_slots"] == s["slots"] else EXIT_FAILED
+
+
+def cmd_research_main_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.main_campaign import close_main_authorization
+
+    auth = close_main_authorization(_root(args), args.campaign)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"main-campaign authorisation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_compatibility_chain(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.cross_version import compatibility_chain
+
+    rep = compatibility_chain(_root(args))
+    links = " <- ".join(f"{x['to']}<-{x['from']}({'ok' if x['verified'] else 'FAIL'})" for x in rep["links"])
+    _emit(
+        args,
+        rep,
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: {links or 'no links'}; problems {rep['problems'][:3]}",
+    )
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
 def cmd_research_hpo_candidates(args: argparse.Namespace) -> int:
     """Final HPO candidate lists (FAZ 6C); --write creates the frozen YAML once (never overwritten)."""
     import yaml
@@ -1686,11 +1848,75 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--compare")
     json_flag(p)
     p.set_defaults(func=cmd_research_historical_inventory)
+
+    def main_campaign_arg(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--campaign", required=True, help="main campaign ID, e.g. FAZ7B-MAIN")
+
+    p = rs.add_parser(
+        "main-plan-validate", help="executable resolution of the whole main plan (no execution)"
+    )
+    p.add_argument("--campaign", default="FAZ7B-MAIN")
+    p.add_argument("--phase", default="FAZ_7B", choices=["FAZ_7B"])
+    json_flag(p)
+    p.set_defaults(func=cmd_research_main_plan_validate)
+    p = rs.add_parser("main-authorize", help="write a sealed main-campaign-authorization/v1 file (once)")
+    main_campaign_arg(p)
+    p.add_argument("--phase", default="FAZ_7B", choices=["FAZ_7B"])
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--jobs", help="comma-separated job IDs (default: every training job)")
+    p.add_argument(
+        "--reuse-slots", help="comma-separated reuse slot IDs (default: every reuse slot; empty: none)"
+    )
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_main_authorize)
+    for name, fn, hlp in (
+        (
+            "main-dry-run",
+            cmd_research_main_dry_run,
+            "guard decisions for the main campaign; executes nothing",
+        ),
+        ("main-status", cmd_research_main_status, "main campaign jobs, attempts and reuse registrations"),
+        (
+            "main-audit",
+            cmd_research_main_audit,
+            "authorisation, ledger, artifacts, thresholds, reuse, chain, test lock",
+        ),
+        (
+            "main-aggregate",
+            cmd_research_main_aggregate,
+            "immutable main checkpoint, threshold and summary manifests",
+        ),
+        ("main-close", cmd_research_main_close, "close and revoke a main-campaign authorisation"),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        main_campaign_arg(p)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("main-register-reuse", help="register one authorised historical checkpoint reuse slot")
+    main_campaign_arg(p)
+    p.add_argument("--slot", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_main_register_reuse)
+    p = rs.add_parser("main-execute", help="register reuses, then run the training jobs (one process each)")
+    main_campaign_arg(p)
+    p.add_argument("--timeout", type=float, default=7200.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_main_execute)
+    p = rs.add_parser("main-run", help="execute one main-campaign training job (used by main-execute)")
+    main_campaign_arg(p)
+    p.add_argument("--job", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_main_run)
+    p = rs.add_parser("compatibility-chain", help="verify the chain of compatibility records")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_compatibility_chain)
     p = rs.add_parser("hpo-candidates", help="final HPO candidate lists (FAZ 6C)")
     p.add_argument("--write", action="store_true", help="create the frozen candidate file (once)")
     json_flag(p)
     p.set_defaults(func=cmd_research_hpo_candidates)
-    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F20")
+    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F24")
     json_flag(p)
     p.set_defaults(func=cmd_research_freeze_validate)
     p = rs.add_parser("freeze-build", help="write the protocol freeze manifest (once; grants no execution)")

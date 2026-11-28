@@ -1,0 +1,39 @@
+"""Synthetic freeze-record eras for multi-version tests (amendments v1.0.2 and v1.0.3).
+
+A synthetic repository is frozen several times, once per era, with the freeze constants of that era: the
+record
+name, the record it supersedes directly, the amendment key of that version and the superseded records that
+existed
+then (a record never supersedes itself or a later one). The last era must be the current one, because child
+processes started by the CLI see the real constants.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+import elliptic_gnn.config.freeze as fz
+
+ALL_SUPERSEDED = dict(fz.SUPERSEDED_MANIFESTS)
+ORDER = [
+    "protocol_freeze_v1.0.0.json",
+    "protocol_freeze_v1.0.0_r2.json",
+    "protocol_freeze_v1.0.1.json",
+    "protocol_freeze_v1.0.2.json",
+]
+ERAS = {
+    "1.0.1": ("protocol_freeze_v1.0.1.json", "protocol_freeze_v1.0.0_r2.json", "implementation_amendment"),
+    "1.0.2": ("protocol_freeze_v1.0.2.json", "protocol_freeze_v1.0.1.json", "numerical_validation_amendment"),
+    "1.0.3": ("protocol_freeze_v1.0.3.json", "protocol_freeze_v1.0.2.json", "main_campaign_amendment"),
+}
+assert fz.FREEZE_MANIFEST.name == ERAS["1.0.3"][0], "the last synthetic era must be the current version"
+
+
+def era(monkeypatch: pytest.MonkeyPatch, version: str) -> None:
+    name, previous, key = ERAS[version]
+    keep = ORDER[: ORDER.index(previous) + 1]
+    monkeypatch.setattr(fz, "FREEZE_MANIFEST", fz.FREEZE_DIR / name)
+    monkeypatch.setattr(fz, "PROTOCOL_VERSION", version)
+    monkeypatch.setattr(fz, "PREVIOUS_MANIFEST", previous)
+    monkeypatch.setattr(fz, "CURRENT_AMENDMENT_KEY", key)
+    monkeypatch.setattr(fz, "SUPERSEDED_MANIFESTS", {k: v for k, v in ALL_SUPERSEDED.items() if k in keep})

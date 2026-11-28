@@ -39,6 +39,7 @@ import yaml
 
 from elliptic_gnn.config.schema import Stage
 from elliptic_gnn.errors import IntegrityError
+from elliptic_gnn.experiments.campaign_kinds import spec_builders
 from elliptic_gnn.experiments.numerical_validation import (
     MAX_NUMERICAL_FAILURES,
     NumericalToleranceError,
@@ -97,7 +98,8 @@ LEDGER_FILE = Path("artifacts") / "manifests" / "ledger.sqlite"
 STAGES = {"hpo": Stage.HPO, "dev": Stage.DEV}
 #: Campaign kinds with an implemented spec builder (phase -> "module:function").
 #: Building specs authorises nothing.
-SPEC_BUILDERS = {"FAZ_7A": "elliptic_gnn.experiments.hpo_campaign:hpo_specs"}
+#: Derived from the campaign-kind registry (amendment v1.0.3): only active kinds have an executable builder.
+SPEC_BUILDERS = spec_builders()
 
 
 @dataclass(frozen=True)

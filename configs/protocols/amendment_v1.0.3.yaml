@@ -1,0 +1,43 @@
+# Protocol amendment v1.0.3 (implementation only: main-development campaign execution). Bound by
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.3.json. Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.3
+supersedes_freeze_record: protocol_freeze_v1.0.2.json
+scientific_protocol_version: 1.0.0
+type: implementation_only
+request: docs/AMENDMENT_REQUEST_v1.0.3.md
+approval:
+  decision: D-105
+  statement: "FAZ 7B-R1 instruction (2026-11-28): AMENDMENT_REQUEST_v1.0.3 APPROVED; resolution of blockers B1-B7; ERRATA E-12 acknowledged; implementation-only amendment v1.0.3; synthetic end-to-end main campaign; remaining-phase readiness inventory; conditional FAZ 7B execution (98 new training jobs, 7 reuses, 105 slots)"
+reason: "ERRATA E-12: the frozen v1.0.2 source had no main-development campaign path (no FAZ_7B kind, no selected-configuration resolution, unsatisfiable selection dependencies, no binding for the selection manifest and reuses, no reuse registration, single-step cross-version acceptance, no aggregation)"
+resolved_blockers:
+  B1: "campaign kind registry (experiments/campaign_kinds.py) with FAZ_7A and FAZ_7B; spec builders derived from it"
+  B2: "selected configurations from the immutable selection manifest; only in_dim, feature_set and seed may differ (main_campaign.adapt_selected_config)"
+  B3: "selection:<model> and hpo_checkpoint:<model>:F3:s42:selected satisfied only by verified manifest, scalers and reuse sources"
+  B4: "separate main-campaign-authorization/v1 schema (training/main_authorization.py); historical v1/v2/continuation records untouched"
+  B5: "write-once reuse records; no training attempt; no artifact copy"
+  B6: "verified multi-link compatibility chain (cross_version.compatibility_chain); every transition verified on its own"
+  B7: "immutable main checkpoint, validation threshold and development summary manifests (main_campaign.write_main_manifests)"
+compatibility_disclosure:
+  numerical_acceptance: "unchanged from v1.0.2 (1e-5 CUDA message passing, 1e-6 elsewhere)"
+  scientific_methodology: "unchanged"
+  note: "implementation-only transition; historical HPO artifacts trained under v1.0.1 and v1.0.2 are accepted through the verified chain"
+added:
+  - src/elliptic_gnn/experiments/campaign_kinds.py
+  - src/elliptic_gnn/experiments/main_campaign.py
+  - src/elliptic_gnn/training/main_authorization.py
+changed:
+  - "src/elliptic_gnn/experiments/campaign_runner.py: spec builders from the campaign-kind registry"
+  - "src/elliptic_gnn/experiments/cross_version.py: generic compatibility records and verified chain; main authorities"
+  - "src/elliptic_gnn/experiments/hpo_campaign.py: reuse audit and campaign audit accept the verified chain (historical audits no longer depend on a new authorisation)"
+  - "src/elliptic_gnn/experiments/hpo_continuation.py: version check through the chain"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.3 record, previous record and amendment key, bound HPO selection manifest"
+  - "src/elliptic_gnn/cli/main.py: main-* commands, compatibility-chain"
+  - "src/elliptic_gnn/training/freeze_sentinels.py: sentinels F21-F24"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6 and PF1-PF8
+  - model architectures, training objective, optimiser, early stopping and checkpoint selection
+  - dataset, temporal partitions, feature mapping, graph construction, scalers and proxy definitions
+  - HPO candidates, selection rule and the seven selected configurations (manifest 8d3a07e4)
+  - seed, threshold, numerical-acceptance, robustness, E2-TOPO and statistical (Method D) policies
+  - experiment matrix (265 logical training runs; FAZ 7B 98 new + 7 reuses; FAZ 8 25)
