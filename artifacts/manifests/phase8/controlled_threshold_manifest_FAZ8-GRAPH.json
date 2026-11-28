@@ -1,0 +1,11 @@
+{
+  "authorization_sha256": "fc64df89601a12133511bfb71392ef16a77a8495c2834cf2984eb64c885cd5b5",
+  "campaign_id": "FAZ8-GRAPH",
+  "development_only": true,
+  "exactly_one_result_per_operation": true,
+  "freeze_record_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+  "label": "DEVELOPMENT / VALIDATION",
+  "manifest_sha256": "6e5f842a6b7e75c2d6a04da2ffa7e3d8a410e10d2310f088eb095f1421bd128f",
+  "schema_id": "controlled-threshold-manifest/v1",
+  "slots": []
+}

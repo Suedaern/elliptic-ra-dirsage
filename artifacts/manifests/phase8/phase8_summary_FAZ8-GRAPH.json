@@ -1,0 +1,48 @@
+{
+  "authorization_sha256": "fc64df89601a12133511bfb71392ef16a77a8495c2834cf2984eb64c885cd5b5",
+  "campaign_id": "FAZ8-GRAPH",
+  "development_only": true,
+  "exactly_one_result_per_operation": true,
+  "freeze_record_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+  "label": "DEVELOPMENT / VALIDATION",
+  "manifest_sha256": "86948b423b7d4acb3ff0fdac8df9ca043d90bda7cdee40d667d97ec0532cede1",
+  "rows": [
+    {
+      "attempt_id": "20261128T173540811402Z-fd373fc61dc9",
+      "eligible": true,
+      "experiment_id": "E2-TOPO",
+      "gates": null,
+      "graph_variant": "p2_max_rewired",
+      "historical_attempts": [
+        "COMPLETED"
+      ],
+      "metrics": null,
+      "model_id": "e2_topo_graphs",
+      "op_id": "E2-TOPO:graphs:p2_max_rewired:seed404",
+      "operation": "graph_build",
+      "perturbation": null,
+      "reasons": [],
+      "resources": null,
+      "roundtrip": null,
+      "run_dir": "artifacts/campaigns/FAZ8-GRAPH/G001_e2_topo_graphs_s404_E2-TOPO/20261128T173540811402Z-fd373fc61dc9",
+      "seed": 404,
+      "status": "COMPLETED",
+      "training": null
+    }
+  ],
+  "schema_id": "phase8-summary/v1",
+  "summary": {
+    "controlled_training": {},
+    "label": "DEVELOPMENT / VALIDATION (F3 validation; not test evidence)",
+    "paired_ra_dirsage": {},
+    "robustness_by_seed": {},
+    "robustness_summary": {},
+    "s_cost": {},
+    "secondary_metrics_by_level": {},
+    "status_counts": {
+      "graph_build": {
+        "COMPLETED": 1
+      }
+    }
+  }
+}
