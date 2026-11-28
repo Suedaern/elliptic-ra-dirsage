@@ -1,0 +1,84 @@
+{
+ "historical_files_compared": 1508,
+ "modified": [],
+ "removed": [],
+ "added_count": 2365,
+ "added_prefixes": [
+  [
+   "artifacts/campaigns/FAZ8-CTRL",
+   150
+  ],
+  [
+   "artifacts/campaigns/FAZ8-GRAPH",
+   3
+  ],
+  [
+   "artifacts/campaigns/FAZ8-ROB",
+   2196
+  ],
+  [
+   "artifacts/manifests/phase8",
+   13
+  ],
+  [
+   "configs/authorizations/FAZ8-CTRL.json",
+   1
+  ],
+  [
+   "configs/authorizations/FAZ8-GRAPH.json",
+   1
+  ],
+  [
+   "configs/authorizations/FAZ8-ROB.json",
+   1
+  ]
+ ],
+ "historical_attempts_changed": [],
+ "ledger_status": {
+  "COMPLETED": 816,
+  "FAILED": 1
+ },
+ "open_attempts": 0,
+ "ledger_by_stage_experiment": {
+  "dev/E-UNI": 5,
+  "dev/E1-TX": 28,
+  "dev/E2-TOPO": 11,
+  "dev/E4-REL": 5,
+  "dev/E4-SP": 5,
+  "dev/E5-ROB": 540,
+  "dev/E7-FS": 70,
+  "dev/S-COST": 9,
+  "hpo/HPO-B": 60,
+  "hpo/HPO-G": 72,
+  "pilot/PIL": 9,
+  "pilot/PIL-PERT": 2,
+  "pilot/PIL-REPEAT": 1
+ },
+ "classification": {
+  "PILOT": 12,
+  "AUTHORIZED_HPO": 132,
+  "AUTHORIZED_MAIN": 98,
+  "AUTHORIZED_OPERATIONS": 575,
+  "UNAUTHORIZED": 0,
+  "UNKNOWN": 0
+ },
+ "active_authorizations": [],
+ "authorities": 6,
+ "freeze": true,
+ "chain": true,
+ "manifests": {
+  "controlled_checkpoint_manifest_FAZ8-CTRL.json": "d69ae4ec132aeed94ffddfd120e31973d8af99050819fc2e8e4c3fac418fdbd5",
+  "controlled_checkpoint_manifest_FAZ8-GRAPH.json": "56bf940f423dc2ee8c93c952cb94ad0928ace96baa273ec703027a5162d185ad",
+  "controlled_checkpoint_manifest_FAZ8-ROB.json": "4f3429f39bb47dd95603909433f5f58bed5dd502c3fe0559d84d63753e294bec",
+  "controlled_threshold_manifest_FAZ8-CTRL.json": "cffb799f354d9ec815ee7149194367e6e4dcf894178b5c934067f24cb89e9179",
+  "controlled_threshold_manifest_FAZ8-GRAPH.json": "6e5f842a6b7e75c2d6a04da2ffa7e3d8a410e10d2310f088eb095f1421bd128f",
+  "controlled_threshold_manifest_FAZ8-ROB.json": "cdfd897d598e8f35a84b2bfa4c331eae0a48eab7bc27937f10b4944eb5ae3d0f",
+  "execution_order.json": null,
+  "phase8_summary_FAZ8-CTRL.json": "ce6a2c72b8cd7dc55b64ad7279549c720e906dfb362f3f100608a811c80dd2a2",
+  "phase8_summary_FAZ8-GRAPH.json": "86948b423b7d4acb3ff0fdac8df9ca043d90bda7cdee40d667d97ec0532cede1",
+  "phase8_summary_FAZ8-ROB.json": "f133f1027630ac6e169b27d21e48f191d203003d3a643a1917a9b8708b7385b6",
+  "robustness_prediction_manifest_FAZ8-CTRL.json": "f022b8346acaa6fdf45d7065b0f606c0d7e7dee098ee33026bbaebbbd3b3932c",
+  "robustness_prediction_manifest_FAZ8-GRAPH.json": "3078647aca65a4d054ca5a6cc176188b4c48f2c7f1c8cdcacf9b8b09acd6a8f8",
+  "robustness_prediction_manifest_FAZ8-ROB.json": "0fdd0be929ecc80e4a9923ef5f01f976cc130aef04106c346d146ed044cdeea9"
+ }
+}
