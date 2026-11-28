@@ -103,9 +103,9 @@
   "approval_statement": "FAZ 7B-R1 instruction (2026-11-28) section 20: frozen main multi-seed development campaign under protocol v1.0.3 - 98 new training jobs (E1-TX 28, E7-FS 70), 7 TX/F3/seed-42 checkpoint reuses, 105 logical slots, clean F3 validation inference and validation-only thresholds; no HPO, no FAZ 8, no final test",
   "approved_by_user": true,
   "approved_phase": "FAZ_7B",
-  "authorization_sha256": "a7c8971fac6d1106ea6c913a99cfd687cd34ae6f729f3bacc910c28bb8c0525e",
+  "authorization_sha256": "2a3b06d067d7c4c2fcbcfca3249cd1677db38d5503e291dd391699d1a9dae624",
   "campaign_id": "FAZ7B-MAIN",
-  "closed_at": null,
+  "closed_at": "2026-11-28T12:29:31Z",
   "compatibility_chain_head_sha256": "7fdf71504c8783269b9d4b0eeb87533beca1e7dd79864254b5d6842f4dfa4c5b",
   "dataset_manifest_sha256": "4c8ceeb0f1e309a6dda1965d24792cc7b80fc0d86107eb8e24ff694292deadfd",
   "environment_fingerprint": "6c7472f837e6a2402d97d1c989cd5738eb3a45ecb89b72c645bb2d3771bbc556",
@@ -926,7 +926,7 @@
       "source_predictions_sha256": "5b5dc59b1a387ae2b2b3fd31780e329fa245fc26078f490115fbb7df7b88ce6b"
     }
   ],
-  "revoked": false,
+  "revoked": true,
   "scaler_manifest_sha256": "86ed5c6a2f8e0b1b06cb01b5c63e7ffbe3d59b12df5dc8f96305d3031d745563",
   "schema_id": "main-campaign-authorization/v1",
   "scope": "main_experiment",

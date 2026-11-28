@@ -13,3 +13,5 @@ Tarih: 2026-11-28. HEAD `45c3182`, protokol v1.0.2 (`87af1817…`). Ayrıntılı
   (ERRATA E-12, AMENDMENT_REQUEST_v1.0.3).
 - **Yapılmayanlar:** FAZ 7B yetkisi oluşturulmadı. Gerçek veride model çalıştırılmadı. Kaynak dosyalar değişmedi.
 - **Bütçe:** gerçek eğitim denemesi 142; planlanan bütçe 265.
+
+**Sonraki durum (FAZ 7B-R1):** v1.0.3 değişikliğiyle engel kaldırıldı ve FAZ 7B tamamlandı; bkz. PHASE_7B_R1_REPORT.

@@ -1,0 +1,3662 @@
+[
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.05293813708779419,
+    "mean_when_available": 0.07425108901746189,
+    "median": 0.0214000241830945,
+    "std": 0.07285937317863701
+   },
+   "out": {
+    "mean": 0.28618618779166743,
+    "mean_when_available": 0.35305479449033306,
+    "median": 0.35451923310756683,
+    "std": 0.2004986302574348
+   },
+   "self": {
+    "mean": 0.6608756746648292,
+    "mean_when_available": 0.6608756746648292,
+    "median": 0.598442554473877,
+    "std": 0.20338470452192592
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.09248229291211095,
+    "out": 0.0,
+    "self": 0.9075177069045822
+   },
+   "self_in_out": {
+    "in": 0.06765588528590297,
+    "out": 0.33649553627986867,
+    "self": 0.5958485780392867
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.38325899838949085,
+    "self": 0.6167410008642175
+   }
+  },
+  "normalised_entropy": 0.6737464177117406,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.376981231260288e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.1712415002553409,
+    "mean_when_available": 0.24018351567332868,
+    "median": 0.0959821417927742,
+    "std": 0.22828618285154093
+   },
+   "out": {
+    "mean": 0.16065645261346162,
+    "mean_when_available": 0.1981945086122814,
+    "median": 0.012623595539480448,
+    "std": 0.23743432516187474
+   },
+   "self": {
+    "mean": 0.668102047420024,
+    "mean_when_available": 0.668102047420024,
+    "median": 0.7048625648021698,
+    "std": 0.29044013256261075
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.41203359425072755,
+    "out": 0.0,
+    "self": 0.5879664062679327
+   },
+   "self_in_out": {
+    "in": 0.17801613023615487,
+    "out": 0.2604065514774725,
+    "self": 0.561577318466512
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.08471930315314291,
+    "self": 0.9152806971822759
+   }
+  },
+  "normalised_entropy": 0.5226971401764251,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.376981231260288e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.15414013051877745,
+    "mean_when_available": 0.21619711576423792,
+    "median": 0.07736172527074814,
+    "std": 0.17624527825091174
+   },
+   "out": {
+    "mean": 0.21385960844137583,
+    "mean_when_available": 0.2638288056131387,
+    "median": 0.24658812582492828,
+    "std": 0.14168424611074004
+   },
+   "self": {
+    "mean": 0.6320002606328579,
+    "mean_when_available": 0.6320002606328579,
+    "median": 0.6435577273368835,
+    "std": 0.20449115576703547
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.21782157001764052,
+    "out": 0.0,
+    "self": 0.7821784298783728
+   },
+   "self_in_out": {
+    "in": 0.21560946358198502,
+    "out": 0.25440292893911287,
+    "self": 0.5299876072974294
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.28102167122173705,
+    "self": 0.7189783277599978
+   }
+  },
+  "normalised_entropy": 0.7608784546996542,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.2438858121299745e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.2173810931570804,
+    "mean_when_available": 0.3048989591747665,
+    "median": 0.05295759625732899,
+    "std": 0.31555388648430255
+   },
+   "out": {
+    "mean": 0.32955512876890536,
+    "mean_when_available": 0.406557070970316,
+    "median": 0.3797655999660492,
+    "std": 0.26153097837929434
+   },
+   "self": {
+    "mean": 0.4530637782262278,
+    "mean_when_available": 0.4530637782262278,
+    "median": 0.39712047576904297,
+    "std": 0.2703018246120827
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.48824356653875495,
+    "out": 0.0,
+    "self": 0.5117564350598719
+   },
+   "self_in_out": {
+    "in": 0.23857338651178492,
+    "out": 0.3874654385297024,
+    "self": 0.37396117489075686
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.4413803433461076,
+    "self": 0.5586196562529289
+   }
+  },
+  "normalised_entropy": 0.6910517400059636,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.2438858121299745e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.036246787776683435,
+    "mean_when_available": 0.05083978420585774,
+    "median": 0.002725348575040698,
+    "std": 0.06328931797848047
+   },
+   "out": {
+    "mean": 0.24172223370335516,
+    "mean_when_available": 0.2982016504793985,
+    "median": 0.1268310248851776,
+    "std": 0.2656268726828686
+   },
+   "self": {
+    "mean": 0.7220309788812697,
+    "mean_when_available": 0.7220309788812697,
+    "median": 0.8366452753543854,
+    "std": 0.28417400555224615
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.06238386241048287,
+    "out": 0.0,
+    "self": 0.9376161386138809
+   },
+   "self_in_out": {
+    "in": 0.04666367229945218,
+    "out": 0.38352610471631565,
+    "self": 0.5698102232190273
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.14256924348380023,
+    "self": 0.8574307566707574
+   }
+  },
+  "normalised_entropy": 0.44809412053036207,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.331063685938716e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.24015084552335608,
+    "mean_when_available": 0.3368358387640506,
+    "median": 0.13269733637571335,
+    "std": 0.2868159890341015
+   },
+   "out": {
+    "mean": 0.2708721233282267,
+    "mean_when_available": 0.33416253444217286,
+    "median": 0.29189853370189667,
+    "std": 0.19805967332769392
+   },
+   "self": {
+    "mean": 0.48897703115059,
+    "mean_when_available": 0.48897703115059,
+    "median": 0.5066365897655487,
+    "std": 0.22746207527250573
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5390605901245533,
+    "out": 0.0,
+    "self": 0.46093941016460166
+   },
+   "self_in_out": {
+    "in": 0.2636803059482605,
+    "out": 0.27596081436277026,
+    "self": 0.4603588798688466
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.440322882823544,
+    "self": 0.559677116665132
+   }
+  },
+  "normalised_entropy": 0.7917365091772985,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.331063685938716e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.149122917187442,
+    "mean_when_available": 0.20915996685461982,
+    "median": 0.0740494467318058,
+    "std": 0.19167531012804506
+   },
+   "out": {
+    "mean": 0.33495516863065355,
+    "mean_when_available": 0.41321885286251897,
+    "median": 0.3507062941789627,
+    "std": 0.2653733184258183
+   },
+   "self": {
+    "mean": 0.5159219144734986,
+    "mean_when_available": 0.5159219144734986,
+    "median": 0.4501134902238846,
+    "std": 0.2744171495937435
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.23206244093987266,
+    "out": 0.0,
+    "self": 0.7679375591182084
+   },
+   "self_in_out": {
+    "in": 0.2008749142918911,
+    "out": 0.3263301797264714,
+    "self": 0.4727949062509227
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.571704406174925,
+    "self": 0.4282955943114425
+   }
+  },
+  "normalised_entropy": 0.731630903660095,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3731187209486961e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.22092032766392952,
+    "mean_when_available": 0.3098630933675867,
+    "median": 0.10167324915528297,
+    "std": 0.28391304058438854
+   },
+   "out": {
+    "mean": 0.23689762145915677,
+    "mean_when_available": 0.2922497472882809,
+    "median": 0.054671308025717735,
+    "std": 0.2849730540274034
+   },
+   "self": {
+    "mean": 0.5421820505045305,
+    "mean_when_available": 0.5421820505045305,
+    "median": 0.5043188035488129,
+    "std": 0.36348016746562106
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5709864014972735,
+    "out": 0.0,
+    "self": 0.42901359890476753
+   },
+   "self_in_out": {
+    "in": 0.21540079531389758,
+    "out": 0.33286812870796184,
+    "self": 0.451731075237116
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.21816153277644285,
+    "self": 0.7818384670125815
+   }
+  },
+  "normalised_entropy": 0.5336540437399058,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3731187209486961e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.07497172067068875,
+    "mean_when_available": 0.10515541746547602,
+    "median": 0.008249592036008835,
+    "std": 0.17498637181542212
+   },
+   "out": {
+    "mean": 0.19733253469113074,
+    "mean_when_available": 0.24344011155545417,
+    "median": 0.0560428760945797,
+    "std": 0.24000674650871764
+   },
+   "self": {
+    "mean": 0.7276957447817202,
+    "mean_when_available": 0.7276957447817202,
+    "median": 0.8387354910373688,
+    "std": 0.28796763235789186
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.2321783838657597,
+    "out": 0.0,
+    "self": 0.7678216166809827
+   },
+   "self_in_out": {
+    "in": 0.059204401458095725,
+    "out": 0.3339923269999022,
+    "self": 0.606803271281652
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.07827223120461897,
+    "self": 0.9217277694095686
+   }
+  },
+  "normalised_entropy": 0.4360768020563334,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3795215636491776e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "TX",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.22611285286404975,
+    "mean_when_available": 0.31714613489623233,
+    "median": 0.12739752233028412,
+    "std": 0.282147827389559
+   },
+   "out": {
+    "mean": 0.39182218711154576,
+    "mean_when_available": 0.4833730894382715,
+    "median": 0.4138016700744629,
+    "std": 0.2804469112073727
+   },
+   "self": {
+    "mean": 0.3820649605330917,
+    "mean_when_available": 0.3820649605330917,
+    "median": 0.3532780855894089,
+    "std": 0.23605053471317844
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5284156934690554,
+    "out": 0.0,
+    "self": 0.4715843073805096
+   },
+   "self_in_out": {
+    "in": 0.24071861046526244,
+    "out": 0.3900499663682716,
+    "self": 0.3692314233640382
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.6535951248632158,
+    "self": 0.3464048759880222
+   }
+  },
+  "normalised_entropy": 0.7563629219455137,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3795215636491776e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.2325125061959961,
+    "mean_when_available": 0.3261222956637182,
+    "median": 0.1322808638215065,
+    "std": 0.27085601725479774
+   },
+   "out": {
+    "mean": 0.2903538334195841,
+    "mean_when_available": 0.3581962280515634,
+    "median": 0.25719843804836273,
+    "std": 0.25770322501539367
+   },
+   "self": {
+    "mean": 0.4771336603120526,
+    "mean_when_available": 0.4771336603120526,
+    "median": 0.42777128517627716,
+    "std": 0.260975285779743
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.500208605430174,
+    "out": 0.0,
+    "self": 0.4997913945085787
+   },
+   "self_in_out": {
+    "in": 0.2631459455323903,
+    "out": 0.28994845693565025,
+    "self": 0.44690559704392013
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.4826806444576943,
+    "self": 0.5173193562207902
+   }
+  },
+  "normalised_entropy": 0.7406269278510744,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3472163118422031e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.0028131267658529817,
+    "mean_when_available": 0.003945694680610791,
+    "median": 7.849051144148689e-06,
+    "std": 0.009602891501269958
+   },
+   "out": {
+    "mean": 0.15298534891848298,
+    "mean_when_available": 0.18873101926835728,
+    "median": 0.01407976308837533,
+    "std": 0.2655061222804725
+   },
+   "self": {
+    "mean": 0.8442015245898339,
+    "mean_when_available": 0.8442015245898339,
+    "median": 0.9760112762451172,
+    "std": 0.2646027055935854
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.012595843164249792,
+    "out": 0.0,
+    "self": 0.9874041569845252
+   },
+   "self_in_out": {
+    "in": 0.0008164722832583692,
+    "out": 0.2323634387255648,
+    "self": 0.766820089437158
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.1091451780942486,
+    "self": 0.8908548219492766
+   }
+  },
+  "normalised_entropy": 0.22463478175974655,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3472163118422031e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.23575269654202222,
+    "mean_when_available": 0.33066699018927936,
+    "median": 0.14014869928359985,
+    "std": 0.2719038301717906
+   },
+   "out": {
+    "mean": 0.249973150490512,
+    "mean_when_available": 0.308380428683632,
+    "median": 0.223857082426548,
+    "std": 0.2254369039365667
+   },
+   "self": {
+    "mean": 0.5142741526795404,
+    "mean_when_available": 0.5142741526795404,
+    "median": 0.5034583806991577,
+    "std": 0.26447971529827363
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.444243995352719,
+    "out": 0.0,
+    "self": 0.5557560038914131
+   },
+   "self_in_out": {
+    "in": 0.2895800991314126,
+    "out": 0.266599976856952,
+    "self": 0.443819923388239
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.3845882678230995,
+    "self": 0.6154117328096442
+   }
+  },
+  "normalised_entropy": 0.7385768758393029,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4122713309916435e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.004542872238444166,
+    "mean_when_available": 0.006371837573586388,
+    "median": 7.2172153977589915e-06,
+    "std": 0.015833940934261534
+   },
+   "out": {
+    "mean": 0.12635918152805808,
+    "mean_when_available": 0.15588353585684175,
+    "median": 2.576599626991083e-06,
+    "std": 0.2996105159120278
+   },
+   "self": {
+    "mean": 0.8690979467328782,
+    "mean_when_available": 0.8690979467328782,
+    "median": 0.9991181492805481,
+    "std": 0.2985714642100368
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.019643748706376855,
+    "out": 0.0,
+    "self": 0.9803562518298913
+   },
+   "self_in_out": {
+    "in": 0.0015706758766570585,
+    "out": 0.19477398864488413,
+    "self": 0.8036553364041007
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.08494707536984404,
+    "self": 0.9150529243276925
+   }
+  },
+  "normalised_entropy": 0.0983915693611311,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4122713309916435e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.044502120995175906,
+    "mean_when_available": 0.06241872361316123,
+    "median": 0.0002577742125140503,
+    "std": 0.13421294111120047
+   },
+   "out": {
+    "mean": 0.15329332309040877,
+    "mean_when_available": 0.1891109529011319,
+    "median": 0.012925552669912577,
+    "std": 0.24794256272798748
+   },
+   "self": {
+    "mean": 0.8022045566680125,
+    "mean_when_available": 0.8022045566680125,
+    "median": 0.9309951663017273,
+    "std": 0.2606537749741516
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.21772780103699987,
+    "out": 0.0,
+    "self": 0.782272198746352
+   },
+   "self_in_out": {
+    "in": 0.006235104972852623,
+    "out": 0.22752644803178193,
+    "self": 0.7662384481539992
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.11904081853484651,
+    "self": 0.8809591821201691
+   }
+  },
+  "normalised_entropy": 0.3380057173583011,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3721637515118346e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.06501334846725752,
+    "mean_when_available": 0.09118779371400715,
+    "median": 0.002502194489352405,
+    "std": 0.13668147240029338
+   },
+   "out": {
+    "mean": 0.20134068243665607,
+    "mean_when_available": 0.24838477988310062,
+    "median": 0.09528861939907074,
+    "std": 0.24159509052987477
+   },
+   "self": {
+    "mean": 0.7336459691732741,
+    "mean_when_available": 0.7336459691732741,
+    "median": 0.8171189725399017,
+    "std": 0.27264731863869124
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.1911417684560383,
+    "out": 0.0,
+    "self": 0.8088582325765968
+   },
+   "self_in_out": {
+    "in": 0.0550290830214965,
+    "out": 0.2197963457050722,
+    "self": 0.7251745713024125
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.30053028568390694,
+    "self": 0.6994697138507662
+   }
+  },
+  "normalised_entropy": 0.4805440124125214,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3721637515118346e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.03919185078615569,
+    "mean_when_available": 0.05497053280616649,
+    "median": 0.00018219633784610778,
+    "std": 0.11109551231406374
+   },
+   "out": {
+    "mean": 0.2362182239797642,
+    "mean_when_available": 0.29141160572975533,
+    "median": 0.0765770822763443,
+    "std": 0.2885279637936615
+   },
+   "self": {
+    "mean": 0.7245899258535972,
+    "mean_when_available": 0.7245899258535972,
+    "median": 0.8210117816925049,
+    "std": 0.28607159560449713
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.17636746759900856,
+    "out": 0.0,
+    "self": 0.8236325324327153
+   },
+   "self_in_out": {
+    "in": 0.011054754014368985,
+    "out": 0.3169769152706182,
+    "self": 0.6719683316513445
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.24478030061312056,
+    "self": 0.7552196998163747
+   }
+  },
+  "normalised_entropy": 0.4255681949325619,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3601129467133433e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.1853423773323061,
+    "mean_when_available": 0.25996142129417904,
+    "median": 0.06972205266356468,
+    "std": 0.2610585308702922
+   },
+   "out": {
+    "mean": 0.3050778505740542,
+    "mean_when_available": 0.37636057375481513,
+    "median": 0.2706713527441025,
+    "std": 0.28598617465634674
+   },
+   "self": {
+    "mean": 0.5095797723664411,
+    "mean_when_available": 0.5095797723664411,
+    "median": 0.4737822264432907,
+    "std": 0.30034600648509036
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4625640898697461,
+    "out": 0.0,
+    "self": 0.5374359102807048
+   },
+   "self_in_out": {
+    "in": 0.18666917556346485,
+    "out": 0.3426421891128977,
+    "self": 0.47068863559840796
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.43786314542382376,
+    "self": 0.5621368549261179
+   }
+  },
+  "normalised_entropy": 0.658232057367721,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3601129467133433e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.266814930114642,
+    "mean_when_available": 0.37423491299428435,
+    "median": 0.16017668694257736,
+    "std": 0.2915545705016779
+   },
+   "out": {
+    "mean": 0.2447881304281812,
+    "mean_when_available": 0.30198390687152044,
+    "median": 0.19602066278457642,
+    "std": 0.23160123239965655
+   },
+   "self": {
+    "mean": 0.4883969396532351,
+    "mean_when_available": 0.4883969396532351,
+    "median": 0.4454561918973923,
+    "std": 0.2558082545691193
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.48734237864180624,
+    "out": 0.0,
+    "self": 0.5126576214647867
+   },
+   "self_in_out": {
+    "in": 0.33331787954896963,
+    "out": 0.22081854446443222,
+    "self": 0.44586357655268827
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.45003010100257834,
+    "self": 0.5499698985775724
+   }
+  },
+  "normalised_entropy": 0.7425954678435845,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4033867046236992e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "LOCAL",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.01456523286431395,
+    "mean_when_available": 0.020429211556399696,
+    "median": 2.9163718551217244e-08,
+    "std": 0.07747304048019252
+   },
+   "out": {
+    "mean": 0.08669294859547282,
+    "mean_when_available": 0.10694912073260728,
+    "median": 2.3591004492118373e-06,
+    "std": 0.23750594990076057
+   },
+   "self": {
+    "mean": 0.8987418193844636,
+    "mean_when_available": 0.8987418193844636,
+    "median": 0.999944269657135,
+    "std": 0.24946335301918654
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.06525490283102481,
+    "out": 0.0,
+    "self": 0.9347450974979874
+   },
+   "self_in_out": {
+    "in": 0.004213356143204239,
+    "out": 0.13089383661983642,
+    "self": 0.8648928084056422
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.06327378988305059,
+    "self": 0.9367262107094081
+   }
+  },
+  "normalised_entropy": 0.11288584003805173,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4033867046236992e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.0016579649784010206,
+    "mean_when_available": 0.0023254634932643415,
+    "median": 1.998670541070169e-05,
+    "std": 0.004888170430745822
+   },
+   "out": {
+    "mean": 0.16432577180159402,
+    "mean_when_available": 0.2027211796647243,
+    "median": 0.03086217399686575,
+    "std": 0.23054320623775287
+   },
+   "self": {
+    "mean": 0.8340162635055322,
+    "mean_when_available": 0.8340162635055322,
+    "median": 0.9670721888542175,
+    "std": 0.23042948217865153
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.005606690350333262,
+    "out": 0.0,
+    "self": 0.9943933098982081
+   },
+   "self_in_out": {
+    "in": 0.0011384678490444994,
+    "out": 0.27468516610525673,
+    "self": 0.7241763667315575
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.07145836026666225,
+    "self": 0.9285416393130623
+   }
+  },
+  "normalised_entropy": 0.27121566846002104,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.332512624685478e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.2072795094091928,
+    "mean_when_available": 0.29073046675430525,
+    "median": 0.10930636525154114,
+    "std": 0.25869134953260936
+   },
+   "out": {
+    "mean": 0.26229446245327004,
+    "mean_when_available": 0.323580667019486,
+    "median": 0.21992859989404678,
+    "std": 0.2481752089888456
+   },
+   "self": {
+    "mean": 0.5304260284457211,
+    "mean_when_available": 0.5304260284457211,
+    "median": 0.5175368785858154,
+    "std": 0.2537426411164719
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5406756231665263,
+    "out": 0.0,
+    "self": 0.4593243767620777
+   },
+   "self_in_out": {
+    "in": 0.2003119053811433,
+    "out": 0.2058789657976188,
+    "self": 0.5938091293827199
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.5382694011281453,
+    "self": 0.4617305989684833
+   }
+  },
+  "normalised_entropy": 0.7316882829422903,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.332512624685478e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.25452756326599,
+    "mean_when_available": 0.3570006388044616,
+    "median": 0.1466384306550026,
+    "std": 0.2920214443208203
+   },
+   "out": {
+    "mean": 0.27777977284800515,
+    "mean_when_available": 0.3426841853311807,
+    "median": 0.22049996256828308,
+    "std": 0.26707436459237166
+   },
+   "self": {
+    "mean": 0.46769266412560334,
+    "mean_when_available": 0.46769266412560334,
+    "median": 0.4437451511621475,
+    "std": 0.28728586182193017
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.45362372623457375,
+    "out": 0.0,
+    "self": 0.5463762741730193
+   },
+   "self_in_out": {
+    "in": 0.32204688860473657,
+    "out": 0.27967036890929914,
+    "self": 0.39828274264096913
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.4576218314189658,
+    "self": 0.5423781688640824
+   }
+  },
+  "normalised_entropy": 0.7036576721527328,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3506360119208694e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.000983045587043854,
+    "mean_when_available": 0.0013788208162815367,
+    "median": 3.777326362808253e-08,
+    "std": 0.005280531301568331
+   },
+   "out": {
+    "mean": 0.06983117817114944,
+    "mean_when_available": 0.0861475267149522,
+    "median": 3.876115670209401e-06,
+    "std": 0.21560548197047158
+   },
+   "self": {
+    "mean": 0.9291857761167964,
+    "mean_when_available": 0.9291857761167964,
+    "median": 0.9998712539672852,
+    "std": 0.21540897723645702
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.004854204125227869,
+    "out": 0.0,
+    "self": 0.9951457956246733
+   },
+   "self_in_out": {
+    "in": 0.00012158837566976978,
+    "out": 0.11150982132945704,
+    "self": 0.8883685902750792
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.039886522257462594,
+    "self": 0.9601134775081503
+   }
+  },
+  "normalised_entropy": 0.07267254600552646,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3506360119208694e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.14752687691417665,
+    "mean_when_available": 0.20692135902055225,
+    "median": 0.0555893499404192,
+    "std": 0.2217973075974057
+   },
+   "out": {
+    "mean": 0.22624082536132717,
+    "mean_when_available": 0.279102945951441,
+    "median": 0.2133885845541954,
+    "std": 0.2082135060566052
+   },
+   "self": {
+    "mean": 0.6262322975948142,
+    "mean_when_available": 0.6262322975948142,
+    "median": 0.61505126953125,
+    "std": 0.23936065610965993
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4548411941611038,
+    "out": 0.0,
+    "self": 0.5451588058877054
+   },
+   "self_in_out": {
+    "in": 0.1172354649186088,
+    "out": 0.26733367891245097,
+    "self": 0.6154308562609279
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.3005701721321796,
+    "self": 0.6994298272160361
+   }
+  },
+  "normalised_entropy": 0.6790673636843768,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3463613868225366e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 1.1375784295081728e-05,
+    "mean_when_available": 1.595568750250394e-05,
+    "median": 9.45248157524503e-10,
+    "std": 8.277420891217339e-05
+   },
+   "out": {
+    "mean": 8.245380514539577e-05,
+    "mean_when_available": 0.00010171948358229346,
+    "median": 9.661843591857178e-07,
+    "std": 0.00041207876835723214
+   },
+   "self": {
+    "mean": 0.9999061716583802,
+    "mean_when_available": 0.9999061716583802,
+    "median": 0.9999971389770508,
+    "std": 0.0004198035227089599
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 5.164110643897225e-05,
+    "out": 0.0,
+    "self": 0.9999483586186837
+   },
+   "self_in_out": {
+    "in": 3.0463585579071614e-06,
+    "out": 5.532067446447691e-05,
+    "self": 0.9999416357871236
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.00018635123903055443,
+    "self": 0.9998136481455966
+   }
+  },
+  "normalised_entropy": 0.0009742476269669248,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3463613868225366e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.004045585522197963,
+    "mean_when_available": 0.005674342681124227,
+    "median": 1.1065133094234625e-06,
+    "std": 0.028292708117950573
+   },
+   "out": {
+    "mean": 0.04651750753782717,
+    "mean_when_available": 0.05738651886276765,
+    "median": 0.000814791361335665,
+    "std": 0.12327194237984633
+   },
+   "self": {
+    "mean": 0.949436907427105,
+    "mean_when_available": 0.949436907427105,
+    "median": 0.9976592063903809,
+    "std": 0.12738164354289863
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.015622554170660625,
+    "out": 0.0,
+    "self": 0.984377445575097
+   },
+   "self_in_out": {
+    "in": 0.002075541311929699,
+    "out": 0.07298688476203521,
+    "self": 0.9249375749249248
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.028931341309875916,
+    "self": 0.9710686587329892
+   }
+  },
+  "normalised_entropy": 0.12216961238913691,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.409064012136696e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.11999765534104195,
+    "mean_when_available": 0.16830884271272864,
+    "median": 0.04667874425649643,
+    "std": 0.16397905054152997
+   },
+   "out": {
+    "mean": 0.28905964258008693,
+    "mean_when_available": 0.356599644078047,
+    "median": 0.2783633917570114,
+    "std": 0.24321734525026573
+   },
+   "self": {
+    "mean": 0.5909427027622426,
+    "mean_when_available": 0.5909427027622426,
+    "median": 0.5659171342849731,
+    "std": 0.25169217371971137
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.30222491297133525,
+    "out": 0.0,
+    "self": 0.6977750869428344
+   },
+   "self_in_out": {
+    "in": 0.11986422153527077,
+    "out": 0.32902388768908153,
+    "self": 0.5511118920319317
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.40689801844118584,
+    "self": 0.5931019817047406
+   }
+  },
+  "normalised_entropy": 0.7113613317529962,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.409064012136696e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.19787808229614254,
+    "mean_when_available": 0.277544014796153,
+    "median": 0.11169366911053658,
+    "std": 0.25094188800926653
+   },
+   "out": {
+    "mean": 0.29372576103764775,
+    "mean_when_available": 0.3623560207425313,
+    "median": 0.27539965510368347,
+    "std": 0.2551076562462327
+   },
+   "self": {
+    "mean": 0.5083961570976115,
+    "mean_when_available": 0.5083961570976115,
+    "median": 0.5012819468975067,
+    "std": 0.2559464377573746
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4710811425005239,
+    "out": 0.0,
+    "self": 0.5289188576437052
+   },
+   "self_in_out": {
+    "in": 0.20753126115646092,
+    "out": 0.306572078411985,
+    "self": 0.48589666108117013
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.46410632543830094,
+    "self": 0.5358936747845651
+   }
+  },
+  "normalised_entropy": 0.736071956253066,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.441521817469038e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "dirsage_g",
+  "feature_set": "FULL",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 2.434224109092026e-05,
+    "mean_when_available": 3.414245399548023e-05,
+    "median": 1.7544836694582955e-08,
+    "std": 0.00018386772095116267
+   },
+   "out": {
+    "mean": 0.007038633793372506,
+    "mean_when_available": 0.008683240189148629,
+    "median": 0.0010529139544814825,
+    "std": 0.025430173552189697
+   },
+   "self": {
+    "mean": 0.9929370244758836,
+    "mean_when_available": 0.9929370244758836,
+    "median": 0.9989223480224609,
+    "std": 0.025427543407009964
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.00010009048304721037,
+    "out": 0.0,
+    "self": 0.9998999098011873
+   },
+   "self_in_out": {
+    "in": 1.0285516746339866e-05,
+    "out": 0.0034909116349133235,
+    "self": 0.9964988037163667
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.018154084134587897,
+    "self": 0.9818459158725478
+   }
+  },
+  "normalised_entropy": 0.0389952051552277,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.441521817469038e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.3187769159482745,
+    "mean_when_available": 0.4471168511943107,
+    "median": 0.2742436081171036,
+    "std": 0.28977005135136086
+   },
+   "out": {
+    "mean": 0.30576193835346954,
+    "mean_when_available": 0.37720450152169493,
+    "median": 0.25548556447029114,
+    "std": 0.25769707750223514
+   },
+   "self": {
+    "mean": 0.3754611457138355,
+    "mean_when_available": 0.3754611457138355,
+    "median": 0.3690815269947052,
+    "std": 0.24056984387666222
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.486050481243832,
+    "out": 0.0,
+    "self": 0.5139495198225659
+   },
+   "self_in_out": {
+    "in": 0.4330324701699121,
+    "out": 0.2651956007153341,
+    "self": 0.30177192877752496
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.5815095274761743,
+    "self": 0.41849047248955734
+   }
+  },
+  "normalised_entropy": 0.7936724372488806,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3174940249882638e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.0060266003573504895,
+    "mean_when_available": 0.008452916257030008,
+    "median": 0.0021376870572566986,
+    "std": 0.009875801755917383
+   },
+   "out": {
+    "mean": 0.279394191851327,
+    "mean_when_available": 0.34467582012612774,
+    "median": 0.22443938255310059,
+    "std": 0.2783920981547635
+   },
+   "self": {
+    "mean": 0.714579207893523,
+    "mean_when_available": 0.714579207893523,
+    "median": 0.773078054189682,
+    "std": 0.2781974129270863
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.015783826272806695,
+    "out": 0.0,
+    "self": 0.9842161737450181
+   },
+   "self_in_out": {
+    "in": 0.005800933131222088,
+    "out": 0.4009474734166019,
+    "self": 0.5932515935072511
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.24203592719577116,
+    "self": 0.7579640730480611
+   }
+  },
+  "normalised_entropy": 0.4249502079061346,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3174940249882638e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.2161233024739213,
+    "mean_when_available": 0.30313478058597904,
+    "median": 0.1950143575668335,
+    "std": 0.22965969214316784
+   },
+   "out": {
+    "mean": 0.3124073936683416,
+    "mean_when_available": 0.38540269542682765,
+    "median": 0.3230162262916565,
+    "std": 0.2267957078187968
+   },
+   "self": {
+    "mean": 0.471469303596949,
+    "mean_when_available": 0.471469303596949,
+    "median": 0.4443102329969406,
+    "std": 0.23225358323634965
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.401275493122371,
+    "out": 0.0,
+    "self": 0.5987245057315597
+   },
+   "self_in_out": {
+    "in": 0.26763202403308695,
+    "out": 0.33637828194611047,
+    "self": 0.3959896937868457
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.47482357177214995,
+    "self": 0.5251764285022664
+   }
+  },
+  "normalised_entropy": 0.8187415834834674,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3332100934349e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.004917182075591373,
+    "mean_when_available": 0.0068968449608323035,
+    "median": 0.0004635418008547276,
+    "std": 0.014678396776263843
+   },
+   "out": {
+    "mean": 0.33569580358258383,
+    "mean_when_available": 0.414132540286653,
+    "median": 0.24351215362548828,
+    "std": 0.33457919843229644
+   },
+   "self": {
+    "mean": 0.6593870145821228,
+    "mean_when_available": 0.6593870145821228,
+    "median": 0.7560334801673889,
+    "std": 0.3313985079976175
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.02202689851627314,
+    "out": 0.0,
+    "self": 0.977973101992477
+   },
+   "self_in_out": {
+    "in": 0.0014234935439893885,
+    "out": 0.498781525246621,
+    "self": 0.49979498155766927
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.25973219402163106,
+    "self": 0.7402678058445716
+   }
+  },
+  "normalised_entropy": 0.3927133235952678,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3332100934349e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.2740920105786483,
+    "mean_when_available": 0.38444175401749725,
+    "median": 0.2502777874469757,
+    "std": 0.27218005338610923
+   },
+   "out": {
+    "mean": 0.35609503424041516,
+    "mean_when_available": 0.43929813700267745,
+    "median": 0.3126622438430786,
+    "std": 0.2917966315141766
+   },
+   "self": {
+    "mean": 0.3698129554900344,
+    "mean_when_available": 0.3698129554900344,
+    "median": 0.3190273195505142,
+    "std": 0.256883762714508
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4292758483821478,
+    "out": 0.0,
+    "self": 0.5707241517025012
+   },
+   "self_in_out": {
+    "in": 0.36822285875619226,
+    "out": 0.35717295733953075,
+    "self": 0.2746041840912361
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.5890950445859598,
+    "self": 0.4109049560940206
+   }
+  },
+  "normalised_entropy": 0.7593528835111033,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4036413631401956e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.05261128585493394,
+    "mean_when_available": 0.0737926471205299,
+    "median": 0.002449041814543307,
+    "std": 0.11666002036994047
+   },
+   "out": {
+    "mean": 0.15907496613239494,
+    "mean_when_available": 0.19624350116195438,
+    "median": 0.023638008162379265,
+    "std": 0.2330810116299074
+   },
+   "self": {
+    "mean": 0.7883137476459454,
+    "mean_when_available": 0.7883137476459454,
+    "median": 0.8979816734790802,
+    "std": 0.2530712409107486
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.17051124283505703,
+    "out": 0.0,
+    "self": 0.8294887567888756
+   },
+   "self_in_out": {
+    "in": 0.038804346454614634,
+    "out": 0.21408357032221745,
+    "self": 0.7471120828318767
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.16370308904668543,
+    "self": 0.8362969106375605
+   }
+  },
+  "normalised_entropy": 0.39578929804233204,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4036413631401956e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.08455114659748014,
+    "mean_when_available": 0.11859153075459228,
+    "median": 0.018346996046602726,
+    "std": 0.1721047590171667
+   },
+   "out": {
+    "mean": 0.3595925230338061,
+    "mean_when_available": 0.44361282876579555,
+    "median": 0.4204861670732498,
+    "std": 0.2485137332920191
+   },
+   "self": {
+    "mean": 0.5558563307894442,
+    "mean_when_available": 0.5558563307894442,
+    "median": 0.48938462138175964,
+    "std": 0.24731212178821363
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.24122428786032019,
+    "out": 0.0,
+    "self": 0.7587757121279955
+   },
+   "self_in_out": {
+    "in": 0.0742286887860245,
+    "out": 0.4176808595186403,
+    "self": 0.508090452161807
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.49091292377565526,
+    "self": 0.5090870768469672
+   }
+  },
+  "normalised_entropy": 0.6914731732002534,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3162792811272084e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.21814296892612636,
+    "mean_when_available": 0.30596756696226485,
+    "median": 0.15451961755752563,
+    "std": 0.2532156969195262
+   },
+   "out": {
+    "mean": 0.26188974831236184,
+    "mean_when_available": 0.32308138971701306,
+    "median": 0.2005002424120903,
+    "std": 0.26270817721532297
+   },
+   "self": {
+    "mean": 0.5199672831013235,
+    "mean_when_available": 0.5199672831013235,
+    "median": 0.44953304529190063,
+    "std": 0.29955566181814924
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5688720042968105,
+    "out": 0.0,
+    "self": 0.43112799625242404
+   },
+   "self_in_out": {
+    "in": 0.21086093899782754,
+    "out": 0.3452060664822457,
+    "self": 0.44393299450017826
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.2827258230770925,
+    "self": 0.7172741777803736
+   }
+  },
+  "normalised_entropy": 0.679591167475944,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3162792811272084e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.1944134643690406,
+    "mean_when_available": 0.2726845378997502,
+    "median": 0.14611130207777023,
+    "std": 0.22800505948019847
+   },
+   "out": {
+    "mean": 0.2407685394227144,
+    "mean_when_available": 0.29702512151810795,
+    "median": 0.21517783403396606,
+    "std": 0.2307545099116611
+   },
+   "self": {
+    "mean": 0.564817996660163,
+    "mean_when_available": 0.564817996660163,
+    "median": 0.5242415368556976,
+    "std": 0.27040399310179053
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.3318678870303724,
+    "out": 0.0,
+    "self": 0.6681321130625829
+   },
+   "self_in_out": {
+    "in": 0.2512747479984374,
+    "out": 0.31929732963312824,
+    "self": 0.42942792311101546
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.2564004566544707,
+    "self": 0.7435995435041342
+   }
+  },
+  "normalised_entropy": 0.6948821585406436,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3979297364130616e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "TX",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.09454254712375282,
+    "mean_when_available": 0.13260548006782638,
+    "median": 0.04981973394751549,
+    "std": 0.12034290841327902
+   },
+   "out": {
+    "mean": 0.44059022725768054,
+    "mean_when_available": 0.5435359873207641,
+    "median": 0.49707262217998505,
+    "std": 0.3104826923674592
+   },
+   "self": {
+    "mean": 0.46486722547756365,
+    "mean_when_available": 0.46486722547756365,
+    "median": 0.3918888419866562,
+    "std": 0.29410902357923735
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.18815802831311357,
+    "out": 0.0,
+    "self": 0.81184197194298
+   },
+   "self_in_out": {
+    "in": 0.11250914547565728,
+    "out": 0.46373501807874973,
+    "self": 0.42375583659605415
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.689093518684883,
+    "self": 0.31090648038046087
+   }
+  },
+  "normalised_entropy": 0.6636909968591358,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3979297364130616e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.2672727913805626,
+    "mean_when_available": 0.3748771097069706,
+    "median": 0.16244559735059738,
+    "std": 0.29874480813621895
+   },
+   "out": {
+    "mean": 0.3019080001229045,
+    "mean_when_available": 0.372450074410904,
+    "median": 0.2638790011405945,
+    "std": 0.27205355780026325
+   },
+   "self": {
+    "mean": 0.4308192083842058,
+    "mean_when_available": 0.4308192083842058,
+    "median": 0.39404428005218506,
+    "std": 0.27088321084952244
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.45801353673210565,
+    "out": 0.0,
+    "self": 0.5419864638232228
+   },
+   "self_in_out": {
+    "in": 0.34480220752754986,
+    "out": 0.29611321984091243,
+    "self": 0.3590845722162762
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.5116890361534853,
+    "self": 0.4883109638461953
+   }
+  },
+  "normalised_entropy": 0.7308865712135172,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4080433174967766e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.021182488050105537,
+    "mean_when_available": 0.029710580922243112,
+    "median": 0.00011026534048141912,
+    "std": 0.0641369924035473
+   },
+   "out": {
+    "mean": 0.14063939733771322,
+    "mean_when_available": 0.17350038416408972,
+    "median": 0.005682645831257105,
+    "std": 0.25814534757817026
+   },
+   "self": {
+    "mean": 0.8381781151855975,
+    "mean_when_available": 0.8381781151855975,
+    "median": 0.9730141460895538,
+    "std": 0.26220862871881234
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.08369653936427225,
+    "out": 0.0,
+    "self": 0.9163034612032869
+   },
+   "self_in_out": {
+    "in": 0.010180965838888337,
+    "out": 0.18722434876050795,
+    "self": 0.8025946861835404
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.1484677758366777,
+    "self": 0.8515322243584368
+   }
+  },
+  "normalised_entropy": 0.26320410806106415,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4080433174967766e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.1932829257780587,
+    "mean_when_available": 0.27109884323472155,
+    "median": 0.05287474952638149,
+    "std": 0.29356923523968226
+   },
+   "out": {
+    "mean": 0.26518045961897035,
+    "mean_when_available": 0.3271409895636954,
+    "median": 0.2214031144976616,
+    "std": 0.24833871024459697
+   },
+   "self": {
+    "mean": 0.5415366151476741,
+    "mean_when_available": 0.5415366151476741,
+    "median": 0.5421239137649536,
+    "std": 0.29824348285749497
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.38179825061698736,
+    "out": 0.0,
+    "self": 0.6182017497220176
+   },
+   "self_in_out": {
+    "in": 0.2310529335478049,
+    "out": 0.30753842987661106,
+    "self": 0.46140863716361746
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.3628961968446562,
+    "self": 0.6371038037567408
+   }
+  },
+  "normalised_entropy": 0.6374678978871154,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3781391317024827e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.1270401955998928,
+    "mean_when_available": 0.178186717387498,
+    "median": 0.02021236252039671,
+    "std": 0.21289351062480197
+   },
+   "out": {
+    "mean": 0.20543292901093863,
+    "mean_when_available": 0.25343319708462836,
+    "median": 0.020837110467255116,
+    "std": 0.28584475797319925
+   },
+   "self": {
+    "mean": 0.6675268754453586,
+    "mean_when_available": 0.6675268754453586,
+    "median": 0.772388756275177,
+    "std": 0.33127962438822256
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4049345765222628,
+    "out": 0.0,
+    "self": 0.595065423079559
+   },
+   "self_in_out": {
+    "in": 0.09615986192966863,
+    "out": 0.29112860825747083,
+    "self": 0.6127115301348954
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.18467650094182494,
+    "self": 0.8153234989292729
+   }
+  },
+  "normalised_entropy": 0.46950790165982553,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3781391317024827e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.22069349752242412,
+    "mean_when_available": 0.3095449411628571,
+    "median": 0.11432602256536484,
+    "std": 0.27075796537032004
+   },
+   "out": {
+    "mean": 0.2980549946158974,
+    "mean_when_available": 0.3676967979584543,
+    "median": 0.26546166837215424,
+    "std": 0.2712335019344533
+   },
+   "self": {
+    "mean": 0.4812515078414318,
+    "mean_when_available": 0.4812515078414318,
+    "median": 0.4211086481809616,
+    "std": 0.29522109240701044
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4517423552027022,
+    "out": 0.0,
+    "self": 0.5482576452547566
+   },
+   "self_in_out": {
+    "in": 0.2581045140186647,
+    "out": 0.31382215889914267,
+    "self": 0.4280733268177321
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.46596452000609184,
+    "self": 0.5340354801038999
+   }
+  },
+  "normalised_entropy": 0.6969748879263556,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3493263395503163e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.02880588199417051,
+    "mean_when_available": 0.04040316161160893,
+    "median": 2.3947557565406896e-05,
+    "std": 0.0975657012571059
+   },
+   "out": {
+    "mean": 0.15657005190092702,
+    "mean_when_available": 0.1931533031826913,
+    "median": 0.006321623222902417,
+    "std": 0.27477523604522053
+   },
+   "self": {
+    "mean": 0.8146240665723163,
+    "mean_when_available": 0.8146240665723163,
+    "median": 0.9672309756278992,
+    "std": 0.2776216030052566
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.14403616933270486,
+    "out": 0.0,
+    "self": 0.8559638305525846
+   },
+   "self_in_out": {
+    "in": 0.002913547476173274,
+    "out": 0.2216256583405863,
+    "self": 0.7754607950683419
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.14121952633423077,
+    "self": 0.8587804737554277
+   }
+  },
+  "normalised_entropy": 0.2776148996736291,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3493263395503163e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.05028556745222399,
+    "mean_when_available": 0.0705305919435074,
+    "median": 0.002637949655763805,
+    "std": 0.12558042399021677
+   },
+   "out": {
+    "mean": 0.3152233738226137,
+    "mean_when_available": 0.3888766411903427,
+    "median": 0.29044221341609955,
+    "std": 0.28256516295059037
+   },
+   "self": {
+    "mean": 0.6344910589085093,
+    "mean_when_available": 0.6344910589085093,
+    "median": 0.6302459836006165,
+    "std": 0.2825488489949524
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.0901531650287205,
+    "out": 0.0,
+    "self": 0.909846835694868
+   },
+   "self_in_out": {
+    "in": 0.06343205539143862,
+    "out": 0.33627580470049345,
+    "self": 0.600292140038425
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.484820938357088,
+    "self": 0.5151790615664392
+   }
+  },
+  "normalised_entropy": 0.5539169433906838,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4193597053235862e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.16305853588499855,
+    "mean_when_available": 0.22870608089164457,
+    "median": 0.017679098062217236,
+    "std": 0.2634352460378996
+   },
+   "out": {
+    "mean": 0.042445278648147726,
+    "mean_when_available": 0.05236279656206048,
+    "median": 0.0001157606893684715,
+    "std": 0.11716554589439235
+   },
+   "self": {
+    "mean": 0.794496186112616,
+    "mean_when_available": 0.794496186112616,
+    "median": 0.9505486488342285,
+    "std": 0.28891638768492106
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.4883163780689435,
+    "out": 0.0,
+    "self": 0.5116836231629137
+   },
+   "self_in_out": {
+    "in": 0.13479112000431823,
+    "out": 0.05560759578522647,
+    "self": 0.8096012844736147
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.04644425986780201,
+    "self": 0.9535557410891011
+   }
+  },
+  "normalised_entropy": 0.3167313932821281,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4193597053235862e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.0143419252200724,
+    "mean_when_available": 0.020116000010187544,
+    "median": 0.00015531580720562488,
+    "std": 0.06670170306791548
+   },
+   "out": {
+    "mean": 0.19177855040956365,
+    "mean_when_available": 0.23658841548213203,
+    "median": 0.1283401995897293,
+    "std": 0.20793789790076597
+   },
+   "self": {
+    "mean": 0.7938795242552852,
+    "mean_when_available": 0.7938795242552852,
+    "median": 0.8449527323246002,
+    "std": 0.2091402102939688
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.003956718558531571,
+    "out": 0.0,
+    "self": 0.996043281529025
+   },
+   "self_in_out": {
+    "in": 0.02596167832880653,
+    "out": 0.23726292811841548,
+    "self": 0.736775393694545
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.2353580996708846,
+    "self": 0.7646418996118414
+   }
+  },
+  "normalised_entropy": 0.4096828599702621,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4458314012699702e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "LOCAL",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.2339166373037527,
+    "mean_when_available": 0.3280917314922083,
+    "median": 0.08060439303517342,
+    "std": 0.3065296893954952
+   },
+   "out": {
+    "mean": 0.17197257810148364,
+    "mean_when_available": 0.21215469442498322,
+    "median": 0.054497359320521355,
+    "std": 0.22330203208360536
+   },
+   "self": {
+    "mean": 0.5941107838203313,
+    "mean_when_available": 0.5941107838203313,
+    "median": 0.5882461667060852,
+    "std": 0.3137641016870376
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.5298400564074884,
+    "out": 0.0,
+    "self": 0.47015994185893667
+   },
+   "self_in_out": {
+    "in": 0.2551085476604734,
+    "out": 0.24531887005666592,
+    "self": 0.49957258141092453
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.15166300390385745,
+    "self": 0.8483369961324398
+   }
+  },
+  "normalised_entropy": 0.5512528404040935,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.4458314012699702e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 42,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.19033433804340175,
+    "mean_when_available": 0.2669631508510111,
+    "median": 0.10036839544773102,
+    "std": 0.23527336546766206
+   },
+   "out": {
+    "mean": 0.25799012295349844,
+    "mean_when_available": 0.3182706004882014,
+    "median": 0.22813285142183304,
+    "std": 0.23707088570015453
+   },
+   "self": {
+    "mean": 0.5516755387649488,
+    "mean_when_available": 0.5516755387649488,
+    "median": 0.5290169715881348,
+    "std": 0.25266965227807137
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.45299312255488644,
+    "out": 0.0,
+    "self": 0.5470068772403335
+   },
+   "self_in_out": {
+    "in": 0.19966613795745777,
+    "out": 0.2690730756500578,
+    "self": 0.5312607863386677
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.4080072331717913,
+    "self": 0.591992766231811
+   }
+  },
+  "normalised_entropy": 0.733721897412771,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.363514456897974e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 42,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.0016703557687926937,
+    "mean_when_available": 0.002342842829428797,
+    "median": 3.357418520977262e-08,
+    "std": 0.007626700368751741
+   },
+   "out": {
+    "mean": 0.08322223776746727,
+    "mean_when_available": 0.10266746371913579,
+    "median": 2.450934857733955e-06,
+    "std": 0.2386558329288342
+   },
+   "self": {
+    "mean": 0.9151074067227118,
+    "mean_when_available": 0.9151074067227118,
+    "median": 0.9998733997344971,
+    "std": 0.23853165315022123
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.007271396249978971,
+    "out": 0.0,
+    "self": 0.992728603689858
+   },
+   "self_in_out": {
+    "in": 0.0005599208623314821,
+    "out": 0.13022245925467413,
+    "self": 0.8692176202171832
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.05240695729923857,
+    "self": 0.9475930430331154
+   }
+  },
+  "normalised_entropy": 0.07819216639669559,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.363514456897974e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 123,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.029337466976219886,
+    "mean_when_available": 0.04114876328922434,
+    "median": 0.0017871168092824519,
+    "std": 0.1180821058044544
+   },
+   "out": {
+    "mean": 0.34003130713103114,
+    "mean_when_available": 0.4194810524776866,
+    "median": 0.2871822565793991,
+    "std": 0.31923532975787017
+   },
+   "self": {
+    "mean": 0.6306312256746177,
+    "mean_when_available": 0.6306312256746177,
+    "median": 0.6760897040367126,
+    "std": 0.3240857911708184
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.06389831709900874,
+    "out": 0.0,
+    "self": 0.9361016822358761
+   },
+   "self_in_out": {
+    "in": 0.03291903018741711,
+    "out": 0.4643444173628496,
+    "self": 0.502736552530269
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.3376499581514042,
+    "self": 0.6623500413806317
+   }
+  },
+  "normalised_entropy": 0.4530671635928679,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.35740265250206e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 123,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.3354288556464007,
+    "mean_when_available": 0.47047288003961085,
+    "median": 0.2055772915482521,
+    "std": 0.35801049483204866
+   },
+   "out": {
+    "mean": 0.1650784225234459,
+    "mean_when_available": 0.20364969039396977,
+    "median": 0.058497343212366104,
+    "std": 0.22802465029627544
+   },
+   "self": {
+    "mean": 0.49949272211331464,
+    "mean_when_available": 0.49949272211331464,
+    "median": 0.4865329712629318,
+    "std": 0.32278962722347776
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.6505200173527338,
+    "out": 0.0,
+    "self": 0.3494799821836393
+   },
+   "self_in_out": {
+    "in": 0.40534017905476094,
+    "out": 0.2172872123088821,
+    "self": 0.3773726090811833
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.17877475412798757,
+    "self": 0.8212252463530568
+   }
+  },
+  "normalised_entropy": 0.5698009761528395,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.35740265250206e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 2026,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.19478904017312723,
+    "mean_when_available": 0.2732113209336109,
+    "median": 0.08911550417542458,
+    "std": 0.2596217158971256
+   },
+   "out": {
+    "mean": 0.24911988147466313,
+    "mean_when_available": 0.30732778977271863,
+    "median": 0.2147812470793724,
+    "std": 0.2329712279342571
+   },
+   "self": {
+    "mean": 0.5560910779309702,
+    "mean_when_available": 0.5560910779309702,
+    "median": 0.5333368480205536,
+    "std": 0.2686050477190792
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.3777553809921209,
+    "out": 0.0,
+    "self": 0.6222446191054832
+   },
+   "self_in_out": {
+    "in": 0.235392130330813,
+    "out": 0.2577466609068819,
+    "self": 0.5068612081797561
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.39776411891141067,
+    "self": 0.6022358806192257
+   }
+  },
+  "normalised_entropy": 0.6932459535070165,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.414009602740407e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 2026,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.027268754585127678,
+    "mean_when_available": 0.03824718502537701,
+    "median": 3.4045946222249768e-06,
+    "std": 0.12054747838648187
+   },
+   "out": {
+    "mean": 0.10001735435888849,
+    "mean_when_available": 0.1233868299554334,
+    "median": 0.00022077415633248165,
+    "std": 0.24941462052070754
+   },
+   "self": {
+    "mean": 0.8727138911388634,
+    "mean_when_available": 0.8727138911388634,
+    "median": 0.9977811574935913,
+    "std": 0.26966158306502247
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.1353927199258559,
+    "out": 0.0,
+    "self": 0.8646072809934778
+   },
+   "self_in_out": {
+    "in": 0.003104437569847147,
+    "out": 0.14187269223321836,
+    "self": 0.855022870101473
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.08966848663392385,
+    "self": 0.9103315132223246
+   }
+  },
+  "normalised_entropy": 0.15634406176446866,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.414009602740407e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 3407,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.040841722424943175,
+    "mean_when_available": 0.05728464457243114,
+    "median": 0.00015109009109437466,
+    "std": 0.15570724693323806
+   },
+   "out": {
+    "mean": 0.14444135013161594,
+    "mean_when_available": 0.17819067922225104,
+    "median": 0.010228460654616356,
+    "std": 0.24312119145994576
+   },
+   "self": {
+    "mean": 0.8147169273868817,
+    "mean_when_available": 0.8147169273868817,
+    "median": 0.9551571905612946,
+    "std": 0.2695717525848093
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.17463169215158333,
+    "out": 0.0,
+    "self": 0.8253683080517564
+   },
+   "self_in_out": {
+    "in": 0.014833927079847105,
+    "out": 0.21078052129435526,
+    "self": 0.7743855517988106
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.11874657716910841,
+    "self": 0.8812534221840987
+   }
+  },
+  "normalised_entropy": 0.28531601931588446,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3899989426136017e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 3407,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.09701925794811857,
+    "mean_when_available": 0.13607931738071694,
+    "median": 0.03144845366477966,
+    "std": 0.15274097475695547
+   },
+   "out": {
+    "mean": 0.33272382061620676,
+    "mean_when_available": 0.4104661409977157,
+    "median": 0.38624270260334015,
+    "std": 0.27114468158806226
+   },
+   "self": {
+    "mean": 0.570256921051551,
+    "mean_when_available": 0.570256921051551,
+    "median": 0.5095748603343964,
+    "std": 0.2725489989349831
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.27850981925735135,
+    "out": 0.0,
+    "self": 0.7214901808348354
+   },
+   "self_in_out": {
+    "in": 0.08455456987129478,
+    "out": 0.38492839879776863,
+    "self": 0.5305170307067877
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.45704716308986976,
+    "self": 0.542952836649525
+   }
+  },
+  "normalised_entropy": 0.6704108878518514,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3899989426136017e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 5678,
+  "layer": 1,
+  "channels": {
+   "in": {
+    "mean": 0.17701448233087577,
+    "mean_when_available": 0.2482807066507117,
+    "median": 0.06545208767056465,
+    "std": 0.23731302526408438
+   },
+   "out": {
+    "mean": 0.257439893772437,
+    "mean_when_available": 0.3175918079442941,
+    "median": 0.18749337643384933,
+    "std": 0.2685805657515169
+   },
+   "self": {
+    "mean": 0.5655456238953163,
+    "mean_when_available": 0.5655456238953163,
+    "median": 0.5731627941131592,
+    "std": 0.29195022366373324
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.37386025041411847,
+    "out": 0.0,
+    "self": 0.6261397500469014
+   },
+   "self_in_out": {
+    "in": 0.2028518539856953,
+    "out": 0.26680726469809846,
+    "self": 0.5303408812704723
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.4102231734099498,
+    "self": 0.5897768263644935
+   }
+  },
+  "normalised_entropy": 0.6552322151219665,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3853423297405243e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ },
+ {
+  "model": "ra_dirsage",
+  "feature_set": "FULL",
+  "seed": 5678,
+  "layer": 2,
+  "channels": {
+   "in": {
+    "mean": 0.00045440890734245275,
+    "mean_when_available": 0.0006373544307661607,
+    "median": 1.360801149985491e-06,
+    "std": 0.0016526228683629207
+   },
+   "out": {
+    "mean": 0.19403873105648778,
+    "mean_when_available": 0.23937669684528334,
+    "median": 0.09407930076122284,
+    "std": 0.2337793103056408
+   },
+   "self": {
+    "mean": 0.8055068603858357,
+    "mean_when_available": 0.8055068603858357,
+    "median": 0.9055484235286713,
+    "std": 0.23366436017208322
+   }
+  },
+  "by_pattern": {
+   "self_in": {
+    "in": 0.0012942299706548888,
+    "out": 0.0,
+    "self": 0.998705769889555
+   },
+   "self_in_out": {
+    "in": 0.00039972733620465245,
+    "out": 0.2155647435013007,
+    "self": 0.7840355297772822
+   },
+   "self_only": null,
+   "self_out": {
+    "in": 0.0,
+    "out": 0.2828098678785353,
+    "self": 0.7171901323105104
+   }
+  },
+  "normalised_entropy": 0.35364690583717623,
+  "availability": {
+   "self_in": 3738,
+   "self_in_out": 10333,
+   "self_only": 0,
+   "self_out": 5665
+  },
+  "validation": {
+   "finite": true,
+   "isolated_nodes": 0,
+   "isolated_nodes_self_weight_one": true,
+   "masked_channels_exactly_zero": true,
+   "max_abs_sum_deviation": 1.3853423297405243e-07,
+   "passed": true,
+   "sums_to_one": true,
+   "weights_in_unit_interval": true
+  }
+ }
+]
