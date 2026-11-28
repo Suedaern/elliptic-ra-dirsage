@@ -1,0 +1,997 @@
+{
+ "campaign_id": "FAZ7B-MAIN",
+ "authorization_sha256": "a7c8971fac6d1106ea6c913a99cfd687cd34ae6f729f3bacc910c28bb8c0525e",
+ "recorded_at": "2026-11-28T11:17:57.635400+00:00",
+ "policy": "reuse registrations first, then training jobs in frozen plan order (E1-TX by model then seed, E7-FS by feature set, model, seed); outcome-independent",
+ "reuse_slots": [
+  "E1-TX:dirsage:TX:F3:s42:reuse",
+  "E1-TX:dirsage_g:TX:F3:s42:reuse",
+  "E1-TX:mlp:TX:F3:s42:reuse",
+  "E1-TX:ra_dirsage:TX:F3:s42:reuse",
+  "E1-TX:rf:TX:F3:s42:reuse",
+  "E1-TX:sage:TX:F3:s42:reuse",
+  "E1-TX:xgb:TX:F3:s42:reuse"
+ ],
+ "jobs": [
+  {
+   "number": "M001",
+   "job_id": "E1-TX:rf:TX:F3:s123:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "166c97cef3c76f067ae343f647935f44708abcde0337f921a6530b3d4aa97ddc",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M001_rf_F3_RF-C3"
+  },
+  {
+   "number": "M002",
+   "job_id": "E1-TX:rf:TX:F3:s2026:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "03826206dcc5074bcdceb99c283d704146336486cae8c7146d6a47385666fcd4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M002_rf_F3_RF-C3"
+  },
+  {
+   "number": "M003",
+   "job_id": "E1-TX:rf:TX:F3:s3407:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "ef7d29787180b3d5bafdd5ae7d52f4d74ec4530a8d46f791e0109c77b412793d",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M003_rf_F3_RF-C3"
+  },
+  {
+   "number": "M004",
+   "job_id": "E1-TX:rf:TX:F3:s5678:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "55f67cc7457e529d9e0148aec5c23ec0db25c6e2bb3612f8e46f97f842d0b83a",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M004_rf_F3_RF-C3"
+  },
+  {
+   "number": "M005",
+   "job_id": "E1-TX:xgb:TX:F3:s123:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "0d6e80b7533bf3b4891033f0951aa92a3910b16a8bea48a415e58944adc14183",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M005_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M006",
+   "job_id": "E1-TX:xgb:TX:F3:s2026:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "e995392d9fa267e788a71ee507f4eb28fa5754923193199ad3496aeab4a51f7f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M006_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M007",
+   "job_id": "E1-TX:xgb:TX:F3:s3407:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "25296f842f03981d4336ab8003963271339f1deae6d5746f71b5cbda6b78dd87",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M007_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M008",
+   "job_id": "E1-TX:xgb:TX:F3:s5678:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "8ad23098a11a76e830c0ae28332545cfe38d114d8c4c93980d3e0c994a911117",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M008_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M009",
+   "job_id": "E1-TX:mlp:TX:F3:s123:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "186e58fffc5fd391972bd826e3e2b8413a230e7d7e30e652ed89b12de977c89f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M009_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M010",
+   "job_id": "E1-TX:mlp:TX:F3:s2026:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "e79f9070684ce4044dcc067a370efa517ac4dcb3b14653bf16f2cf6927745e53",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M010_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M011",
+   "job_id": "E1-TX:mlp:TX:F3:s3407:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "bec5261e1c557819e18f2ce502f63376063fb623406a7865abf39cd8c4b6b4c4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M011_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M012",
+   "job_id": "E1-TX:mlp:TX:F3:s5678:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "6ef77336f917e0bffa9c77dcd7a81b91336abb719adc4baa88e2527fa5e30390",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M012_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M013",
+   "job_id": "E1-TX:sage:TX:F3:s123:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "48323db59bce448eff84b6a5041ed3526b83bc9e8ced96c883fd74d9af580cb6",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M013_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M014",
+   "job_id": "E1-TX:sage:TX:F3:s2026:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "294d79c8839a8b05d739f5f3554a354cb995a6e09234d3485bf1e745d4996a42",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M014_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M015",
+   "job_id": "E1-TX:sage:TX:F3:s3407:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "46c41e2cc2956faa3afbae8760648349bc667d2afbd137d2daefe8b6948b2354",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M015_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M016",
+   "job_id": "E1-TX:sage:TX:F3:s5678:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "1593c46e6a67433361ec8d2dc832b3584814933ef024232956ec463536d496db",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M016_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M017",
+   "job_id": "E1-TX:dirsage:TX:F3:s123:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "36a4a41a1a572aace536041eeb14b06f652168e27cf256df94f80f9316cd42ae",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M017_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M018",
+   "job_id": "E1-TX:dirsage:TX:F3:s2026:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "26c06898a7693bb7b061af4fc8ff0f00bbf13e0cf3fd7448a306ceaf59f65308",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M018_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M019",
+   "job_id": "E1-TX:dirsage:TX:F3:s3407:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "560435035af6eb1f6f21ec32fb2f3ca07125b1218b7d4cbf004bfc64bbc29a1e",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M019_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M020",
+   "job_id": "E1-TX:dirsage:TX:F3:s5678:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "160bb1c21e20f466d33813ef3f9b5dc4feba784637f7677c34a1119a1f19e6d5",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M020_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M021",
+   "job_id": "E1-TX:dirsage_g:TX:F3:s123:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "f22ac1005ff62a136b7166e66e3ca4d702640fee7ec9d4a042520a4ca88c487f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M021_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M022",
+   "job_id": "E1-TX:dirsage_g:TX:F3:s2026:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "86120c206cfb34fc973fc14b280486da43bc5ea787aa2d53eb842ba19a102fb4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M022_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M023",
+   "job_id": "E1-TX:dirsage_g:TX:F3:s3407:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "afd7b4981544992ac41ec7b46b5f1b195ded930d5fb7dfb19bf00d6ceb71aca3",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M023_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M024",
+   "job_id": "E1-TX:dirsage_g:TX:F3:s5678:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "5ca73b2b82eaa272385e89f790b5abbf92d70dda02da0a380526ff5bb89ffa66",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M024_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M025",
+   "job_id": "E1-TX:ra_dirsage:TX:F3:s123:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "TX",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "d61ef6cd49098e53d3b1604f83d93483dc4ff59ff930ed474fc89d65310c0862",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M025_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M026",
+   "job_id": "E1-TX:ra_dirsage:TX:F3:s2026:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "TX",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "feb6229474fc121efdfbda0e4d1a674eec83e50fdceadbabaac425a7bcd6f50f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M026_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M027",
+   "job_id": "E1-TX:ra_dirsage:TX:F3:s3407:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "TX",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "a117aef89167cb779240dab95788ab4f10ab142cdd6e87f241af4ceb3cadd715",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M027_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M028",
+   "job_id": "E1-TX:ra_dirsage:TX:F3:s5678:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "TX",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "215061a80cb4088322ee883e5c8af5d101cdc4a43854dacce9569e488153997f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M028_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M029",
+   "job_id": "E7-FS:rf:LOCAL:F3:s42:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cpu",
+   "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M029_rf_F3_RF-C3"
+  },
+  {
+   "number": "M030",
+   "job_id": "E7-FS:rf:LOCAL:F3:s123:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "166c97cef3c76f067ae343f647935f44708abcde0337f921a6530b3d4aa97ddc",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M030_rf_F3_RF-C3"
+  },
+  {
+   "number": "M031",
+   "job_id": "E7-FS:rf:LOCAL:F3:s2026:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "03826206dcc5074bcdceb99c283d704146336486cae8c7146d6a47385666fcd4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M031_rf_F3_RF-C3"
+  },
+  {
+   "number": "M032",
+   "job_id": "E7-FS:rf:LOCAL:F3:s3407:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "ef7d29787180b3d5bafdd5ae7d52f4d74ec4530a8d46f791e0109c77b412793d",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M032_rf_F3_RF-C3"
+  },
+  {
+   "number": "M033",
+   "job_id": "E7-FS:rf:LOCAL:F3:s5678:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "55f67cc7457e529d9e0148aec5c23ec0db25c6e2bb3612f8e46f97f842d0b83a",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M033_rf_F3_RF-C3"
+  },
+  {
+   "number": "M034",
+   "job_id": "E7-FS:rf:FULL:F3:s42:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cpu",
+   "config_hash": "29be2221a59f4e888a3bd4db9fe6480adfadd6b5d72d8e99bde8366bfecf6891",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M034_rf_F3_RF-C3"
+  },
+  {
+   "number": "M035",
+   "job_id": "E7-FS:rf:FULL:F3:s123:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "166c97cef3c76f067ae343f647935f44708abcde0337f921a6530b3d4aa97ddc",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M035_rf_F3_RF-C3"
+  },
+  {
+   "number": "M036",
+   "job_id": "E7-FS:rf:FULL:F3:s2026:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "03826206dcc5074bcdceb99c283d704146336486cae8c7146d6a47385666fcd4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M036_rf_F3_RF-C3"
+  },
+  {
+   "number": "M037",
+   "job_id": "E7-FS:rf:FULL:F3:s3407:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "ef7d29787180b3d5bafdd5ae7d52f4d74ec4530a8d46f791e0109c77b412793d",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M037_rf_F3_RF-C3"
+  },
+  {
+   "number": "M038",
+   "job_id": "E7-FS:rf:FULL:F3:s5678:selected-rf:clean:final",
+   "model": "rf",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "55f67cc7457e529d9e0148aec5c23ec0db25c6e2bb3612f8e46f97f842d0b83a",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M038_rf_F3_RF-C3"
+  },
+  {
+   "number": "M039",
+   "job_id": "E7-FS:xgb:LOCAL:F3:s42:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cpu",
+   "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M039_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M040",
+   "job_id": "E7-FS:xgb:LOCAL:F3:s123:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "0d6e80b7533bf3b4891033f0951aa92a3910b16a8bea48a415e58944adc14183",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M040_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M041",
+   "job_id": "E7-FS:xgb:LOCAL:F3:s2026:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "e995392d9fa267e788a71ee507f4eb28fa5754923193199ad3496aeab4a51f7f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M041_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M042",
+   "job_id": "E7-FS:xgb:LOCAL:F3:s3407:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "25296f842f03981d4336ab8003963271339f1deae6d5746f71b5cbda6b78dd87",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M042_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M043",
+   "job_id": "E7-FS:xgb:LOCAL:F3:s5678:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "8ad23098a11a76e830c0ae28332545cfe38d114d8c4c93980d3e0c994a911117",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M043_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M044",
+   "job_id": "E7-FS:xgb:FULL:F3:s42:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cpu",
+   "config_hash": "dd62bbc2beb4642bef5cea735aab99a5c031f0a7af3ef7e3cfa54d5b2558797b",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M044_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M045",
+   "job_id": "E7-FS:xgb:FULL:F3:s123:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cpu",
+   "config_hash": "0d6e80b7533bf3b4891033f0951aa92a3910b16a8bea48a415e58944adc14183",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M045_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M046",
+   "job_id": "E7-FS:xgb:FULL:F3:s2026:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cpu",
+   "config_hash": "e995392d9fa267e788a71ee507f4eb28fa5754923193199ad3496aeab4a51f7f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M046_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M047",
+   "job_id": "E7-FS:xgb:FULL:F3:s3407:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cpu",
+   "config_hash": "25296f842f03981d4336ab8003963271339f1deae6d5746f71b5cbda6b78dd87",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M047_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M048",
+   "job_id": "E7-FS:xgb:FULL:F3:s5678:selected-xgb:clean:final",
+   "model": "xgb",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cpu",
+   "config_hash": "8ad23098a11a76e830c0ae28332545cfe38d114d8c4c93980d3e0c994a911117",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M048_xgb_F3_XGB-C2"
+  },
+  {
+   "number": "M049",
+   "job_id": "E7-FS:mlp:LOCAL:F3:s42:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "be3310d81e22e24a1736bbacf6abba9dfa6af65a14334631b7fb45551cbbb020",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M049_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M050",
+   "job_id": "E7-FS:mlp:LOCAL:F3:s123:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "f5d0356f63415926a8690e3de1fe44dc8a969e532bafcfa24fdf5e71d168f6ae",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M050_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M051",
+   "job_id": "E7-FS:mlp:LOCAL:F3:s2026:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "9b6d5b347ca22d98f0718bee6be3357d0d0ca89d14bbd75c72c1776f337880a1",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M051_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M052",
+   "job_id": "E7-FS:mlp:LOCAL:F3:s3407:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "9672073d7aa54b134c7d9b695a28cd47cb623eddf65db9c78c7bd632ee95ad25",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M052_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M053",
+   "job_id": "E7-FS:mlp:LOCAL:F3:s5678:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "d11da0f777acade4f6de55bdcf8a2ef2f8441345a5d25f91ee17e983a9ee5ad1",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M053_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M054",
+   "job_id": "E7-FS:mlp:FULL:F3:s42:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "f5c0c67a58de6c29f44abb9018016fb576a43ca28196af5adf18fb80fdefcbb6",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M054_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M055",
+   "job_id": "E7-FS:mlp:FULL:F3:s123:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "c5644151250817e29b63887b69ea16a9f6ec4de1961a0cc1379ff422fac8a41a",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M055_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M056",
+   "job_id": "E7-FS:mlp:FULL:F3:s2026:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "d71ef6e56edd554faa1be420d8679c78ecc648769985222dd081cdad328f3e74",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M056_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M057",
+   "job_id": "E7-FS:mlp:FULL:F3:s3407:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "8e0acec44e7eb800f1744f9f1dd6a794cb85c7a89cf2bd0484995e48127b3777",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M057_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M058",
+   "job_id": "E7-FS:mlp:FULL:F3:s5678:selected-mlp:clean:final",
+   "model": "mlp",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "3f740be1953c2e927533016fb2114c8f3b742da48155ef35bbad3b95138f57a4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M058_mlp_F3_MLP-C6"
+  },
+  {
+   "number": "M059",
+   "job_id": "E7-FS:sage:LOCAL:F3:s42:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "aec06bd0614938d86b1737d7adbe54e62e217a3090961d008c74dbd529a494eb",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M059_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M060",
+   "job_id": "E7-FS:sage:LOCAL:F3:s123:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "0391f7424204dc26fff250c820cbba680fa7ea8edea3f0b43cca4e390d5c022d",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M060_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M061",
+   "job_id": "E7-FS:sage:LOCAL:F3:s2026:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "2d94687b5f3d57cbe83b9fb09a7541042967c2224fcdcc7b94d142b72b18ccc0",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M061_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M062",
+   "job_id": "E7-FS:sage:LOCAL:F3:s3407:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "88d266a4264d4096e7d540acc8d8f75aa17731f8fe8a1e234bdf7def9943f71c",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M062_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M063",
+   "job_id": "E7-FS:sage:LOCAL:F3:s5678:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "997b5a1de3ce6d91be80c4b0ce3ebdb8e381d29261862c3796717a68c1fd2de5",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M063_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M064",
+   "job_id": "E7-FS:sage:FULL:F3:s42:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "9b255f31d07a2e8850faa522d7ac904ca044745c2815332b88ce828ee7800894",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M064_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M065",
+   "job_id": "E7-FS:sage:FULL:F3:s123:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "e6508e13ca7e0fc52f2a8f8a1ade306fe10ca5f848cb11a3bc6cf316da1d0cc1",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M065_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M066",
+   "job_id": "E7-FS:sage:FULL:F3:s2026:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "577862eb0a6c5b76ac2a88ddbafdd6fa954c667efae1173ec4c333039752aedc",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M066_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M067",
+   "job_id": "E7-FS:sage:FULL:F3:s3407:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "6c92f39748198aa638c904208c9af200e5f83b7af1a1da015fd7ba59f2f02348",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M067_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M068",
+   "job_id": "E7-FS:sage:FULL:F3:s5678:selected-sage:clean:final",
+   "model": "sage",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "0cef2deb7b85fde44e8e6efa54e17c835981089eaab0a70511c556a7f1f99f23",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M068_sage_F3_GNN-C6"
+  },
+  {
+   "number": "M069",
+   "job_id": "E7-FS:dirsage:LOCAL:F3:s42:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "d4312eaa7c52b5927f6ac4f1f917bebc92c4434f0698e28143de19a17a3dcdb4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M069_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M070",
+   "job_id": "E7-FS:dirsage:LOCAL:F3:s123:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "3997a41f2f6fad385b82f69bd313664b5315b9924ba273f206d73999b6cf0c68",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M070_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M071",
+   "job_id": "E7-FS:dirsage:LOCAL:F3:s2026:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "2387883ed322dd839126afa67968ead4de5045be5ed94d56dccf18968ec88189",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M071_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M072",
+   "job_id": "E7-FS:dirsage:LOCAL:F3:s3407:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "f7beae42bcfd24caa367f7b056a5bb4261c31ba516ab55f309933c475aac42ff",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M072_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M073",
+   "job_id": "E7-FS:dirsage:LOCAL:F3:s5678:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "ff7d275d90646c633fea729ffb471b0606e390e3564a226593350681103ff6b3",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M073_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M074",
+   "job_id": "E7-FS:dirsage:FULL:F3:s42:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "fad67aa9c8f86e23db5e7d4276ef08b3b0635bd02a6d19d74bf7815333ddc3c1",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M074_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M075",
+   "job_id": "E7-FS:dirsage:FULL:F3:s123:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "22bc4bb3f3454ac7dfd3d872760087a71903bf850ca95eef0f0f9b21c036b884",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M075_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M076",
+   "job_id": "E7-FS:dirsage:FULL:F3:s2026:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "19070aa08123cc2db9d4cd82f9ccd6b25f5bce94467b02b980f883aef52ad58d",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M076_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M077",
+   "job_id": "E7-FS:dirsage:FULL:F3:s3407:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "e3adbb5e9812efab05a7b9f405182de9532e74c1de40f37b4ae8a712b0ad8419",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M077_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M078",
+   "job_id": "E7-FS:dirsage:FULL:F3:s5678:selected-dirsage:clean:final",
+   "model": "dirsage",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "578801480877d449cc955706c0ffb81c3708fbee989536fa2c50972795e4c5cb",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M078_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M079",
+   "job_id": "E7-FS:dirsage_g:LOCAL:F3:s42:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "8277c9e671a03a575d8c965e73fd6967eefe5ab8306e17c270bd5a5769b33edc",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M079_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M080",
+   "job_id": "E7-FS:dirsage_g:LOCAL:F3:s123:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "985b60703006e93902fd1494f09951e35e941b25e873536a16ca349ec9bf8aec",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M080_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M081",
+   "job_id": "E7-FS:dirsage_g:LOCAL:F3:s2026:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "3355586339e7401546303f18a56d0fb99da14131cf8a85b8b19f3b9ef07b0a29",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M081_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M082",
+   "job_id": "E7-FS:dirsage_g:LOCAL:F3:s3407:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "9058308ab30ff8acd9f5cf9d9e400d7405945fb619ee9873b46951c141ea926b",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M082_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M083",
+   "job_id": "E7-FS:dirsage_g:LOCAL:F3:s5678:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "69cdc41af1b5d51bd18f618cc262f042fba2c6848b61959504f7fa1e93b14a31",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M083_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M084",
+   "job_id": "E7-FS:dirsage_g:FULL:F3:s42:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "23efb80d472c69e3655820ec8f9f33cdb60d2f3eee320c09e8e167605d8af964",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M084_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M085",
+   "job_id": "E7-FS:dirsage_g:FULL:F3:s123:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "f2fafbe79def197b627d33290379a8cff8b5126e5004bc801ae2938e9ef38aa4",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M085_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M086",
+   "job_id": "E7-FS:dirsage_g:FULL:F3:s2026:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "14b8baa3fa7c6e557aa22628cd0df91d158e93ce64eea18c57ad28f184734d18",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M086_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M087",
+   "job_id": "E7-FS:dirsage_g:FULL:F3:s3407:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "c511daddaf733a3f160b9ed1cfd69e7f18c6fae9bdd7597133862b18c20ed768",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M087_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M088",
+   "job_id": "E7-FS:dirsage_g:FULL:F3:s5678:selected-dirsage_g:clean:final",
+   "model": "dirsage_g",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "6d0598bf13f3b7dc64b850fe8bce22ba2a23f8b4094c3694389468cd5ebf8735",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M088_dirsage_g_F3_GNN-C6"
+  },
+  {
+   "number": "M089",
+   "job_id": "E7-FS:ra_dirsage:LOCAL:F3:s42:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "LOCAL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "cd343e5088ab1342a8b4d738faef4df9ea3b2bbfdc13bff767f9a6b000de1b7f",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M089_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M090",
+   "job_id": "E7-FS:ra_dirsage:LOCAL:F3:s123:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "LOCAL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "3515c30827d35ce7f61e49005b11087d5949cd7605307ce8ccc92546848d6581",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M090_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M091",
+   "job_id": "E7-FS:ra_dirsage:LOCAL:F3:s2026:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "LOCAL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "8b9d6dc397fb35b8d7d83225efea154ddd69da175d448913a14e59d3447cc2e1",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M091_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M092",
+   "job_id": "E7-FS:ra_dirsage:LOCAL:F3:s3407:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "LOCAL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "409f0c5423dc10d1d5a94d85d72f88dca88bf6f8d7e1b27929e7967e900efd8a",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M092_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M093",
+   "job_id": "E7-FS:ra_dirsage:LOCAL:F3:s5678:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "LOCAL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "b1d70c9b16269799c0ce4d499aad489c96bb33c64549b06f9fdfc189e820c499",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M093_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M094",
+   "job_id": "E7-FS:ra_dirsage:FULL:F3:s42:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "FULL",
+   "seed": 42,
+   "device": "cuda",
+   "config_hash": "a558e389b65ee4bf113296af072734bc817d2490f23438a38e27753b2e9a3c9e",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M094_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M095",
+   "job_id": "E7-FS:ra_dirsage:FULL:F3:s123:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "FULL",
+   "seed": 123,
+   "device": "cuda",
+   "config_hash": "765d5f67c186cc3d09abf959168028b31708ca37a784883e256b6e0b155bfb84",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M095_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M096",
+   "job_id": "E7-FS:ra_dirsage:FULL:F3:s2026:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "FULL",
+   "seed": 2026,
+   "device": "cuda",
+   "config_hash": "6f34a968f1d445ff6818ad06a8f6f0cc5587878eac79457216dfb894c86e5119",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M096_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M097",
+   "job_id": "E7-FS:ra_dirsage:FULL:F3:s3407:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "FULL",
+   "seed": 3407,
+   "device": "cuda",
+   "config_hash": "097915e6a2358a86dd668ddf9c07a525925696863051180157799d0a8d6ea978",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M097_ra_dirsage_F3_GNN-C6"
+  },
+  {
+   "number": "M098",
+   "job_id": "E7-FS:ra_dirsage:FULL:F3:s5678:selected-ra_dirsage:clean:final",
+   "model": "ra_dirsage",
+   "feature_set": "FULL",
+   "seed": 5678,
+   "device": "cuda",
+   "config_hash": "38b2bbeff89ef485502272698d9b2809cc691c6dc03d9ba98147a2f55f1e8b6e",
+   "destination": "artifacts/campaigns/FAZ7B-MAIN/M098_ra_dirsage_F3_GNN-C6"
+  }
+ ]
+}
