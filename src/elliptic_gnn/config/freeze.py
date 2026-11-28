@@ -51,11 +51,14 @@ FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
 #: unchanged and their hashes are recorded under ``supersedes``.
 #: v1.0.3 (D-105, implementation only) adds main-development campaign execution; scientific content and the
 #: numerical policy are those of v1.0.2.
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.3.json"
+#: v1.0.4 (D-107, implementation only) adds FAZ 8 execution (E2-TOPO graphs, controlled training,
+#: robustness and
+#: cost inference, operations authorisation) and binds the FAZ 7B checkpoint, threshold and summary manifests.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.4.json"
 #: The record this one supersedes directly (the from-side of the latest compatibility record).
-PREVIOUS_MANIFEST = "protocol_freeze_v1.0.2.json"
+PREVIOUS_MANIFEST = "protocol_freeze_v1.0.3.json"
 #: Bound-file key of the amendment introduced by the current version.
-CURRENT_AMENDMENT_KEY = "main_campaign_amendment"
+CURRENT_AMENDMENT_KEY = "phase8_amendment"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
@@ -69,8 +72,14 @@ SUPERSEDED_MANIFESTS = {
     "campaign kinds, selected-configuration resolution, main-campaign authorisation, reuse registration, "
     "compatibility chain, aggregation; ERRATA E-12, D-105); scientific content and numerical policy "
     "identical",
+    "protocol_freeze_v1.0.3.json": "implementation amendment v1.0.4 (FAZ 8 execution: E2-TOPO graph "
+    "construction, "
+    "inheritance resolution, SP and rewired-graph training paths, robustness and cost inference, operations "
+    "authorisation, robustness aggregation; bound FAZ 7B manifests; ERRATA E-15, D-107); scientific "
+    "content and "
+    "numerical policy identical",
 }
-PROTOCOL_VERSION = "1.0.3"
+PROTOCOL_VERSION = "1.0.4"
 #: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
 SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
 IMPLEMENTATION_FILES = (
@@ -89,6 +98,9 @@ IMPLEMENTATION_FILES = (
     "src/elliptic_gnn/experiments/campaign_kinds.py",
     "src/elliptic_gnn/experiments/main_campaign.py",
     "src/elliptic_gnn/training/main_authorization.py",
+    "src/elliptic_gnn/experiments/e2_topo.py",
+    "src/elliptic_gnn/experiments/phase8_campaign.py",
+    "src/elliptic_gnn/training/operations_authorization.py",
 )
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -109,9 +121,15 @@ BOUND_FILES = {
     "implementation_amendment": "configs/protocols/amendment_v1.0.1.yaml",
     "numerical_validation_amendment": "configs/protocols/amendment_v1.0.2.yaml",
     "main_campaign_amendment": "configs/protocols/amendment_v1.0.3.yaml",
+    "phase8_amendment": "configs/protocols/amendment_v1.0.4.yaml",
 }
 #: Research artifacts bound by hash when present (``None`` when absent, e.g. in synthetic repositories).
-BOUND_ARTIFACTS = {"hpo_selection_manifest": "artifacts/manifests/hpo/hpo_selection_FAZ7A-HPO.json"}
+BOUND_ARTIFACTS = {
+    "hpo_selection_manifest": "artifacts/manifests/hpo/hpo_selection_FAZ7A-HPO.json",
+    "main_checkpoint_manifest": "artifacts/manifests/main/main_checkpoint_manifest_FAZ7B-MAIN.json",
+    "main_threshold_manifest": "artifacts/manifests/main/validation_threshold_manifest_FAZ7B-MAIN.json",
+    "main_development_summary": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+}
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
     "docs/STATISTICAL_ANALYSIS_PLAN.md",
@@ -160,6 +178,7 @@ APPROVALS = (
     "D-98",
     "D-100",
     "D-105",
+    "D-107",
 )
 
 
@@ -213,8 +232,8 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "scientific_protocol_version": SCIENTIFIC_PROTOCOL_VERSION,
         "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; "
         "v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version "
-        "provenance; v1.0.3 main-development campaign execution); scientific content unchanged; numerical "
-        "acceptance criterion changed in v1.0.2 only",
+        "provenance; v1.0.3 main-development campaign execution; v1.0.4 FAZ 8 execution); scientific content "
+        "unchanged; numerical acceptance criterion changed in v1.0.2 only",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],

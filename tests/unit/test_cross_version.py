@@ -169,6 +169,7 @@ def test_classify_ledger_attempts_mixed(tmp_path: Path, jobs: list[Any]) -> None
         "PILOT": 1,
         "AUTHORIZED_HPO": 1,
         "AUTHORIZED_MAIN": 0,
+        "AUTHORIZED_OPERATIONS": 0,
         "UNAUTHORIZED": 2,
         "UNKNOWN": 2,
     }

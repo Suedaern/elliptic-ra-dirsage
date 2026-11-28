@@ -1,0 +1,48 @@
+# Protocol amendment v1.0.4 (implementation only: FAZ 8 execution). Bound by
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.4.json. Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.4
+supersedes_freeze_record: protocol_freeze_v1.0.3.json
+scientific_protocol_version: 1.0.0
+type: implementation_only
+request: docs/REMAINING_PHASE_EXECUTABLE_READINESS.md
+approval:
+  decision: D-107
+  statement: "FAZ 8 instruction (2026-11-28): implementation-only amendment v1.0.4 APPROVED to resolve the FAZ 8 blockers of REMAINING_PHASE_EXECUTABLE_READINESS.md; after all amendment gates pass, execute FAZ 8 (1 E2-TOPO graph construction, 25 controlled training jobs, 540 E5-ROB and 9 S-COST inference jobs) without another approval; budget 265 unchanged; FAZ 9 and the final test not authorised"
+reason: "ERRATA E-15: the frozen v1.0.3 source had no FAZ 8 path (no E2-TOPO graph producer, no rewired-graph training, no inherits: resolution, SP jobs refused by the job body, no inference campaign kind or authorisation, no robustness aggregation)"
+resolved_blockers:
+  R1_e2_graphs: "experiments/e2_topo.py: one shared directed degree-preserving rewiring of steps 1-34 (target 1.0, seed 404, 100 x |E| attempts) with per-snapshot hashes, ratios, attempts and invariant checks; FAILED with no fallback; original graphs never modified; no test graphs"
+  R2_rewired_training: "campaign_runner.train_job_body: graph_variant p2_max_rewired trains and validates on the verified E2-TOPO graphs (apply_e2_topology); models/ and graphs/ unchanged"
+  R3_controlled_training: "FAZ_8 campaign kind and phase8_campaign.phase8_specs: E2-TOPO, E4-REL, E4-SP and E-UNI jobs from the frozen plan through the shared engine"
+  R4_inherits: "phase8_campaign.inherited_config: the parent's selected configuration under the child's model ID per hpo_selection.inheritance; only model_id, proxy_mode and fusion may differ"
+  R5_sp_path: "train_job_body: SP-DirSAGE uses AdapterRequest.sp_model_seed and verifies every permutation against the SP manifest"
+  R6_inference_authorization: "training/operations_authorization.py: operations-campaign-authorization/v1 with typed graph_build, train and inference operations, per-type limits, checkpoint and perturbation bindings"
+  R7_s_cost: "S-COST inference operations on seed-42 TX checkpoints (benchmark_inference)"
+  R8_frozen_thresholds: "inference uses the clean-validation thresholds of the main threshold manifest or of the controlled run, verified against the checkpoint hash; no retuning"
+  R9_rda_aggregation: "phase8_campaign.summarize_phase8 with statistics.robustness (realisation mean per level, per-seed RDA, seed summaries, paired effects); condition status from the perturbation manifest (ACHIEVED / PARTIAL / FAILED_REWIRING)"
+  R10_gate_diagnostics: "gate diagnostics recorded for every gated model on every perturbed graph"
+  R11_manifests: "immutable controlled checkpoint, controlled threshold, robustness prediction and FAZ 8 summary manifests"
+compatibility_disclosure:
+  numerical_acceptance: "unchanged from v1.0.2 (1e-5 CUDA message passing, 1e-6 elsewhere)"
+  scientific_methodology: "unchanged"
+  note: "implementation-only transition; FAZ 7B checkpoints and thresholds (v1.0.3) are consumed through the verified chain and bound by hash"
+added:
+  - src/elliptic_gnn/experiments/e2_topo.py
+  - src/elliptic_gnn/experiments/phase8_campaign.py
+  - src/elliptic_gnn/training/operations_authorization.py
+changed:
+  - "src/elliptic_gnn/experiments/campaign_runner.py: optional ledger identity; E2-TOPO and SP paths in the job body"
+  - "src/elliptic_gnn/experiments/campaign_kinds.py: FAZ_8 kind; checkpoint_campaign field"
+  - "src/elliptic_gnn/experiments/main_campaign.py: main context and audit consider only their own experiments' DEV attempts"
+  - "src/elliptic_gnn/experiments/cross_version.py: operations authorities; AUTHORIZED_OPERATIONS classification"
+  - "src/elliptic_gnn/experiments/pilot_audit.py, hpo_campaign.py: DEV attempts = main + operations attempts"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.4 record, previous record and amendment key; bound FAZ 7B manifests"
+  - "src/elliptic_gnn/cli/main.py: phase8-* and e2-verify commands"
+  - "src/elliptic_gnn/training/freeze_sentinels.py: sentinels F25-F28"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6 and PF1-PF8
+  - model architectures (src/elliptic_gnn/models unchanged), training objective, optimiser, early stopping and checkpoint selection
+  - dataset, temporal partitions, feature mapping, graph construction (src/elliptic_gnn/graphs unchanged), scalers and proxy definitions
+  - HPO candidates, selection rule, the seven selected configurations and the inheritance policy
+  - seed, threshold, numerical-acceptance, robustness, E2-TOPO and statistical policies
+  - experiment matrix (265 logical training runs; FAZ 8 25 training jobs, 549 inference jobs)

@@ -304,3 +304,35 @@ here: date, phase, description, impact, action, affected runs.
   problem is now the missing current freeze record; DEV attempts can now be authorised by a main campaign, so a DEV
   attempt without a campaign context is UNKNOWN (previously UNAUTHORIZED); the counts gain `AUTHORIZED_MAIN`.
 - No assertion was weakened; the classification change follows from the approved main-campaign authority.
+
+## E-14 (FAZ 8 §3): inaccurate prose range in FEATURE_SET_SENSITIVITY.md §1
+- **What was found.** The pre-FAZ 8 consistency audit (RESULT_CONSISTENCY_AUDIT_7B.md) recomputed every FAZ 7B value
+  from the registered prediction artifacts. All tables, manifests, rankings, Kendall τ values, paired comparisons and
+  threshold provenance reproduce exactly (105/105 pooled APs, difference 0). One prose sentence is inaccurate:
+  "TX is lower than LOCAL and FULL for every model and every seed (−0.18 to −0.37 on average)". The per-model means of
+  the seed-paired differences span −0.374 to −0.175 (TX − LOCAL) and −0.374 to −0.152 (TX − FULL); the correct
+  summary is "−0.15 to −0.37". The claim "every model and every seed" is correct (all 70 differences negative).
+- **Impact.** None on any number, table, manifest, ranking or decision; the underlying table in
+  MAIN_DEVELOPMENT_RESULTS.md §2 is correct.
+- **Response.** The original document is preserved unchanged; this entry and RESULT_CONSISTENCY_AUDIT_7B.md are the
+  correction. No new inference was run.
+
+## E-15 (FAZ 8): no FAZ 8 executor in the frozen v1.0.3 source
+- **What was found.** As inventoried in REMAINING_PHASE_EXECUTABLE_READINESS.md (FAZ 7B-R1): no producer of the
+  E2-TOPO rewired graphs, no rewired-graph training path, no `inherits:` configuration resolution, SP-DirSAGE jobs
+  refused by the job body, no inference campaign kind or authorisation schema, no robustness aggregation.
+- **Response.** Implementation-only amendment v1.0.4, approved in the FAZ 8 instruction (D-107):
+  AMENDMENT_IMPLEMENTATION_v1.0.4.md (items R1–R11). `src/elliptic_gnn/models` and `src/elliptic_gnn/graphs` unchanged.
+- **Test adaptations.** `tests/integration/synthetic_eras.py` gains the "1.0.4" era (the last era must be the current
+  version) and binds per era the research artifacts of that version (v1.0.4 also binds the FAZ 7B manifests);
+  `test_main_campaign_synthetic.py` builds its chain through a shared `build_chain` helper and therefore runs the main
+  campaign in the current "1.0.4" era (three verified links, four accepted freeze records instead of two and three);
+  freeze sentinels F25–F28 are added (28 instead of 24). DEV attempts may now also be authorised by an operations
+  authority; the classification gains `AUTHORIZED_OPERATIONS`, and the pilot and HPO audits require
+  `AUTHORIZED_MAIN + AUTHORIZED_OPERATIONS` = DEV attempts (`test_cross_version.py` expects the new zero count).
+  `test_continuation_synthetic.py` moves its two eras one version forward ("1.0.3" → current "1.0.4"); the main
+  negative path removes the oldest link of a now three-link chain (three accepted freeze records remain) and the head
+  link `compatibility_v1.0.3_v1.0.4.json`. `test_campaign_runner_unit.py`: FAZ_8 is registered, so the
+  "no campaign runner" example is FAZ_9; an SP-DirSAGE job is no longer refused by kind (the approved SP path) but is
+  still refused before any data is loaded, now by the missing grant, and an unknown graph variant is refused.
+  No assertion was weakened.

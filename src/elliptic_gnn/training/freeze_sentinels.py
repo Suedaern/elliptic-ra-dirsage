@@ -1,6 +1,6 @@
-"""Freeze and authorisation sentinels F1-F24 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
+"""Freeze and authorisation sentinels F1-F28 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
 amendment v1.0.2 F17-F20 (continuation, recovery, replacement, numerical policy), amendment v1.0.3 F21-F24
-(main campaign). Synthetic fixtures plus
+(main campaign), amendment v1.0.4 F25-F28 (operations campaigns, E2-TOPO graphs). Synthetic fixtures plus
 read-only checks of the frozen files; no real-data model, no authorisation is created on disk."""
 
 from __future__ import annotations
@@ -22,7 +22,9 @@ __all__ = [
     "continuation_fixture",
     "fixture_continuation_context",
     "fixture_main_context",
+    "fixture_operations_context",
     "main_fixture",
+    "operations_fixture",
     "run_freeze_sentinels",
 ]
 
@@ -349,6 +351,185 @@ def _main_sentinels(plan_jobs: list[Any]) -> dict[str, dict[str, Any]]:
     }
 
 
+OPS_LIVE = {
+    "protocol_freeze_sha256": FIX["protocol"],
+    "compatibility_chain_head_sha256": FIX["compat"],
+    "plan_sha256": FIX["plan"],
+    "matrix_sha256": FIX["matrix"],
+    "selection_manifest_sha256": FIX["candidates"],
+    "main_checkpoint_manifest_sha256": FIX["order"],
+    "main_threshold_manifest_sha256": FIX["parent"],
+    "perturbation_manifest_sha256": FIX["parent_revoked"],
+    "sp_manifest_sha256": FIX["parent_freeze"],
+    "source_fingerprint": FIX["source"],
+    "environment_fingerprint": FIX["env"],
+    "dataset_manifest_sha256": FIX["dataset"],
+    "graph_artifact_root": "artifacts/graphs/synthetic",
+    "graph_index_sha256": FIX["index"],
+    "scaler_manifest_sha256": FIX["parent_revoked"],
+    "proxy_scaler_manifest_sha256": FIX["parent_freeze"],
+}
+
+
+def _ops() -> list[dict[str, Any]]:
+    common = {"feature_set": "TX", "fold": "F3", "seed": 42, "config_hash": "c" * 64}
+    return [
+        {
+            **common,
+            "op_id": "G",
+            "operation": "graph_build",
+            "experiment_id": "E2-TOPO",
+            "model_id": "e2_topo_graphs",
+            "seed": 404,
+            "device": "cpu",
+            "graph_variant": "p2_max_rewired",
+            "destination": "artifacts/campaigns/S/G",
+        },
+        {
+            **common,
+            "op_id": "T",
+            "operation": "train",
+            "experiment_id": "E2-TOPO",
+            "model_id": "sage",
+            "device": "cuda",
+            "graph_variant": "p2_max_rewired",
+            "destination": "artifacts/campaigns/S/T",
+            "depends_on": ["artifact:e2"],
+        },
+        {
+            **common,
+            "op_id": "I",
+            "operation": "inference",
+            "experiment_id": "E5-ROB",
+            "model_id": "sage",
+            "device": "cuda",
+            "graph_variant": "P1-100-s101",
+            "perturbation": ["P1", 0.1, 101],
+            "checkpoint_ref": "main:slot",
+            "checkpoint_sha256": "f" * 64,
+            "destination": "artifacts/campaigns/S/I",
+        },
+    ]
+
+
+def operations_fixture(**kw: Any) -> Any:
+    """Synthetic operations-campaign fixture only (never written to disk, never used for real data)."""
+    from elliptic_gnn.training.operations_authorization import seal_operations
+
+    ops = kw.pop("operations", _ops())
+    fields = {
+        "campaign_id": "SYNTH-OPS",
+        "approved_phase": "FAZ_8",
+        "scope": "main_experiment",
+        **OPS_LIVE,
+        "operations": ops,
+        "max_graph_builds": sum(o["operation"] == "graph_build" for o in ops),
+        "max_training_runs": sum(o["operation"] == "train" for o in ops),
+        "max_inference_evals": sum(o["operation"] == "inference" for o in ops),
+        "issued_at": NOW - timedelta(hours=1),
+        "expires_at": NOW + timedelta(days=1),
+        "approved_by_user": True,
+        "approval_statement": "SYNTHETIC TEST FIXTURE - not a user approval",
+        "approval_reference": "SYNTHETIC TEST FIXTURE",
+        **kw,
+    }
+    return seal_operations(fields)
+
+
+def fixture_operations_context(**kw: Any) -> Any:
+    from elliptic_gnn.training.operations_authorization import OperationsContext
+
+    live = dict(OPS_LIVE) | kw.pop("live", {})
+    return OperationsContext(live=live, **kw)
+
+
+def _operations_sentinels() -> dict[str, dict[str, Any]]:
+    """F25-F28 (amendment v1.0.4): operation binding, dependencies, no retry, scope, E2-TOPO invariants."""
+    import numpy as np
+
+    from elliptic_gnn.experiments.e2_topo import E2_STEPS, validate_rewired
+    from elliptic_gnn.training.operations_authorization import OperationsGuard
+
+    a = operations_fixture()
+    ops = {o.op_id: o for o in a.operations}
+
+    def bind(op_id: str, **kw: Any) -> dict[str, Any]:
+        o = ops[op_id]
+        b = {
+            k: getattr(o, k)
+            for k in (
+                "operation",
+                "experiment_id",
+                "model_id",
+                "feature_set",
+                "fold",
+                "seed",
+                "device",
+                "config_hash",
+                "graph_variant",
+                "destination",
+            )
+        }
+        return b | {"perturbation": o.perturbation, "checkpoint_sha256": o.checkpoint_sha256} | kw
+
+    def g(**ctx: Any) -> OperationsGuard:
+        return OperationsGuard(a, fixture_operations_context(**ctx), clock=lambda: NOW)
+
+    f25 = (
+        _code(lambda: g().authorize("I", binding=bind("I"))),
+        _code(lambda: g().authorize("I", binding=bind("I", perturbation=["P2", 0.1, 101]))),
+        _code(lambda: g().authorize("I", binding=bind("I", checkpoint_sha256="0" * 64))),
+        _code(lambda: g().authorize("I", binding=bind("I", graph_variant="clean"))),
+    )
+    f26 = (
+        _code(lambda: g().authorize("T", binding=bind("T"))),
+        _code(lambda: g(satisfied_dependencies=frozenset({"artifact:e2"})).authorize("T", binding=bind("T"))),
+        _code(lambda: g(attempted_ops=frozenset({"G"})).authorize("G", binding=bind("G"))),
+        _code(lambda: g(consumed={"inference": 1}).authorize("I", binding=bind("I"))),
+    )
+    tampered = a.model_copy(update={"max_inference_evals": 99})
+    f27 = (
+        _code(lambda: g().authorize_request("final_test")),
+        _code(
+            lambda: OperationsGuard(tampered, fixture_operations_context(), clock=lambda: NOW).authorize(
+                "I", binding=bind("I")
+            )
+        ),
+        _code(
+            lambda: g(live={"main_checkpoint_manifest_sha256": "0" * 64}).authorize("I", binding=bind("I"))
+        ),
+        _code(lambda: g(live={"perturbation_manifest_sha256": "0" * 64}).authorize("I", binding=bind("I"))),
+    )
+    ei = np.array([[0, 1, 2, 3], [1, 2, 3, 0]], dtype=np.int64)
+    good = np.array([[0, 1, 2, 3], [2, 3, 0, 1]], dtype=np.int64)
+    bad_degree = np.array([[0, 0, 2, 3], [1, 2, 3, 0]], dtype=np.int64)
+    self_loop = np.array([[0, 1, 2, 3], [0, 2, 3, 1]], dtype=np.int64)
+    f28 = (
+        all(validate_rewired(ei, good, 4).values()),
+        not all(validate_rewired(ei, bad_degree, 4).values()),
+        not all(validate_rewired(ei, self_loop, 4).values()),
+        max(E2_STEPS) < 35,
+    )
+    return {
+        "F25_operation_binding_perturbation_and_checkpoint": _r(
+            f25 == ("ALLOWED", "PERTURBATION", "CHECKPOINT", "JOB_BINDING"),
+            f"an operation with another perturbation, checkpoint or graph variant is refused {f25}",
+        ),
+        "F26_operation_dependencies_no_retry_and_limits": _r(
+            f26 == ("DEPENDENCY", "ALLOWED", "NOT_RETRIED", "COUNT"),
+            f"unmet dependencies, attempted operations and exhausted limits are refused {f26}",
+        ),
+        "F27_operations_scope_seal_and_manifest_binding": _r(
+            f27 == ("SCOPE", "TAMPERED", "MAIN_MANIFEST", "PERTURBATION_MANIFEST"),
+            f"final test, edited records and changed checkpoint or perturbation manifests are refused {f27}",
+        ),
+        "F28_e2_topo_graph_invariants_development_only": _r(
+            all(f28),
+            f"degree-preserving, loop-free rewiring accepted; violations refused; steps < 35 only {f28}",
+        ),
+    }
+
+
 def _code(fn: Any) -> str:
     try:
         fn()
@@ -534,6 +715,7 @@ def run_freeze_sentinels(root: Path) -> dict[str, dict[str, Any]]:
     )
     res.update(_continuation_sentinels(hpo_jobs))
     res.update(_main_sentinels(plan.jobs))
+    res.update(_operations_sentinels())
     return res
 
 

@@ -454,8 +454,11 @@ def main_context(
     completed: set[str] = set()
     consumed = 0
     issued = auth.issued_hash()
+    own = set(
+        _kind(auth.approved_phase).experiments
+    )  # v1.0.4: other DEV campaigns (FAZ 8) are audited separately
     for rec in ledger.attempts():
-        if rec.identity.stage.value != "dev":
+        if rec.identity.stage.value != "dev" or rec.identity.experiment_id not in own:
             continue
         spec = keys.get(rec.run_key)
         if spec is None:
@@ -1446,7 +1449,12 @@ def audit_main(root: Path, campaign_id: str) -> dict[str, Any]:
     with Ledger(root / LEDGER_FILE) as ledger:
         per_job = {j: ledger.attempts(run_identity(by_id[j], h).run_key()) for j in auth.allowed_job_ids}
         open_ = sum(a.status in (RunStatus.PLANNED, RunStatus.RUNNING) for a in ledger.attempts())
-        dev = [a for a in ledger.attempts() if a.identity.stage.value == "dev"]
+        own = set(_kind(auth.approved_phase).experiments)
+        dev = [
+            a
+            for a in ledger.attempts()
+            if a.identity.stage.value == "dev" and a.identity.experiment_id in own
+        ]
         unbacked = []
         for a in dev:
             ctx = _context_event(ledger, a.attempt_id)

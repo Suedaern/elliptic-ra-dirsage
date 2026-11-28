@@ -11,9 +11,11 @@ shared engine (``campaign_runner``: provenance, preflight, ledger, job body, pro
 validation)
 is the same for every kind; a new kind is added here with its spec builder instead of a new runner.
 
-Only kinds with ``active=True`` can be built into executable specs. Future phases (FAZ 8 onwards) are not
-registered: their operations (E2-TOPO rewiring, perturbed inference, final test) are not implemented
-(REMAINING_PHASE_EXECUTABLE_READINESS.md).
+Only kinds with ``active=True`` can be built into executable specs. Amendment v1.0.4 registers FAZ_8
+(E2-TOPO graph
+construction, controlled training, E5-ROB and S-COST inference; ``operations-campaign-authorization/v1``).
+FAZ 9
+onwards (final test) is not registered (REMAINING_PHASE_EXECUTABLE_READINESS.md).
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ class CampaignKind:
     experiments: tuple[str, ...] = ()
     dependency_kinds: tuple[str, ...] = ()
     selection_campaign: str | None = None
+    checkpoint_campaign: str | None = None  # campaign whose immutable checkpoint manifests the kind consumes
     reuse: bool = False
     active: bool = True
 
@@ -67,6 +70,19 @@ CAMPAIGN_KINDS: dict[str, CampaignKind] = {
         dependency_kinds=("selection", "hpo_checkpoint"),
         selection_campaign="FAZ7A-HPO",
         reuse=True,
+    ),
+    "FAZ_8": CampaignKind(
+        phase="FAZ_8",
+        stage="dev",
+        scope="main_experiment",
+        authorization_schema="operations-campaign-authorization/v1",
+        spec_builder="elliptic_gnn.experiments.phase8_campaign:phase8_specs",
+        config_source="selection_manifest_inheritance",
+        operations=("graph_build", "train", "inference"),
+        experiments=("E2-TOPO", "E4-REL", "E4-SP", "E-UNI", "E5-ROB", "S-COST"),
+        dependency_kinds=("selection", "e2_topo_graphs", "checkpoint"),
+        selection_campaign="FAZ7A-HPO",
+        checkpoint_campaign="FAZ7B-MAIN",
     ),
 }
 

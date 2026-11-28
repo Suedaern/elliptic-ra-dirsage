@@ -23,7 +23,7 @@ STATEMENT = "SYNTHETIC TEST FIXTURE - refusal paths"
 
 def test_spec_and_hash_refusals(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(IntegrityError, match="no campaign runner"):
-        cr.load_specs(ROOT, "FAZ_8", "X")
+        cr.load_specs(ROOT, "FAZ_9", "X")  # FAZ_8 is registered since v1.0.4; FAZ 9 is not
     with pytest.raises(IntegrityError, match="not in the FAZ_7A plan"):
         cr.load_specs(ROOT, "FAZ_7A", "X", ["nope"])
     monkeypatch.setattr(fz, "FREEZE_MANIFEST", tmp_path / "absent.json")
@@ -61,11 +61,17 @@ def test_authorisation_lifecycle_refusals(tmp_path: Path, monkeypatch: pytest.Mo
 
 
 def test_sp_jobs_refused_before_loading(tmp_path: Path) -> None:
+    """v1.0.4: SP-DirSAGE has a training path (FAZ 8); without an active grant no data is loaded."""
+    from elliptic_gnn.training.authorization import TrainingNotAuthorizedError
+
     ra = next(s for s in hcmp.hpo_specs(ROOT, "X") if s.job.model_id == "ra_dirsage")
     sp = cr.CampaignJobSpec("X", "J1", ra.job, "C", hc.candidate_config("sp_dirsage", hc.ANCHOR))
     assert sp.slug == f"J1_ra_dirsage_{ra.job.fold}_C"
-    with pytest.raises(IntegrityError, match="SP-DirSAGE"):
+    with pytest.raises(TrainingNotAuthorizedError, match="no active pilot grant"):
         cr.train_job_body(ROOT, sp, tmp_path, "a", {"fingerprint": "f"}, {})
+    rewired = cr.CampaignJobSpec("X", "J2", replace(ra.job, graph_variant="p1_rewired"), "C", ra.config)
+    with pytest.raises(IntegrityError, match="has no training path"):
+        cr.train_job_body(ROOT, rewired, tmp_path, "a", {"fingerprint": "f"}, {})
     assert hcmp._verified_record(ROOT, tmp_path / "missing") == (None, "run record missing")
 
 

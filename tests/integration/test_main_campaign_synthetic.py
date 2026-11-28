@@ -50,11 +50,20 @@ def next_era(root: Path, monkeypatch: pytest.MonkeyPatch, version: str) -> None:
 
 @pytest.fixture
 def chain_repo(graph_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # noqa: F811
+    root = build_chain(graph_repo, monkeypatch, "1.0.3")
+    next_era(root, monkeypatch, "1.0.4")
+    return root
+
+
+def build_chain(repo: Path, monkeypatch: pytest.MonkeyPatch, last: str) -> Path:
+    """Synthetic repository: HPO in the 1.0.1 era, selection, then one freeze and compatibility record per
+    era up to
+    ``last``."""
     from elliptic_gnn.experiments.campaign_runner import create_campaign_authorization
     from elliptic_gnn.experiments.hpo_campaign import hpo_specs
     from elliptic_gnn.graphs.pipeline import GraphPipeline
 
-    root = graph_repo
+    root = repo
     GraphPipeline(root).build()
     shutil.copytree(REPO / "docs", root / "docs", dirs_exist_ok=True)
     shutil.copy2(REPO / ".gitignore", root / ".gitignore")
@@ -80,8 +89,10 @@ def chain_repo(graph_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # no
     assert cli(root, "hpo-select", "--campaign", HPO) == EXIT_OK
     assert cli(root, "campaign-close", "--campaign", HPO, "--reason", "synthetic HPO complete") == EXIT_OK
     commit(root, "HPO selection and closure")
-    next_era(root, monkeypatch, "1.0.2")
-    next_era(root, monkeypatch, "1.0.3")
+    for version in ("1.0.2", "1.0.3", "1.0.4"):
+        if version > last:
+            break
+        next_era(root, monkeypatch, version)
     return root
 
 
@@ -101,10 +112,11 @@ def test_synthetic_main_campaign_end_to_end(chain_repo: Path, capsys: pytest.Cap
     assert cli(root, "compatibility-chain", "--json") == EXIT_OK
     chain = json.loads(capsys.readouterr().out)
     assert [(x["from"], x["to"], x["verified"]) for x in chain["links"]] == [
+        ("1.0.3", "1.0.4", True),
         ("1.0.2", "1.0.3", True),
         ("1.0.1", "1.0.2", True),
     ]
-    assert len(chain["accepted_freezes"]) == 3
+    assert len(chain["accepted_freezes"]) == 4
     assert cli(root, "main-plan-validate", "--campaign", MAIN, "--json") == EXIT_OK
     ready = json.loads(capsys.readouterr().out)
     assert ready["training_specs"] == 98 and ready["reuse_eligible"] == 7 and ready["logical_slots"] == 105
@@ -314,11 +326,11 @@ def test_synthetic_main_campaign_negative_paths(chain_repo: Path, monkeypatch: p
     from elliptic_gnn.experiments.cross_version import compatibility_chain
 
     fdir = root / "artifacts/manifests/protocol_freeze"
-    old_link, head_link = fdir / "compatibility_v1.0.1_v1.0.2.json", fdir / "compatibility_v1.0.2_v1.0.3.json"
+    old_link, head_link = fdir / "compatibility_v1.0.1_v1.0.2.json", fdir / "compatibility_v1.0.3_v1.0.4.json"
     old_bytes, head_bytes = old_link.read_bytes(), head_link.read_bytes()
     old_link.unlink()
     chain = compatibility_chain(root)
-    assert chain["passed"] and len(chain["accepted_freezes"]) == 2
+    assert chain["passed"] and len(chain["accepted_freezes"]) == 3  # 1.0.4, 1.0.3, 1.0.2
     _, why = mc.verify_reuse_source(root, src, mc.main_hashes(root))
     assert "source freeze record is not in the verified compatibility chain" in why
     old_link.write_bytes(old_bytes)

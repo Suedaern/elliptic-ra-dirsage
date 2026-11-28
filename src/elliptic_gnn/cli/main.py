@@ -1234,6 +1234,136 @@ def cmd_research_main_close(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+# ---------------------------------------------------------------- FAZ 8 (amendment v1.0.4)
+def cmd_research_e2_verify(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.e2_topo import verify_e2_graphs
+
+    rep = verify_e2_graphs(_root(args))
+    _emit(
+        args,
+        rep,
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: E2-TOPO graphs; pooled achieved ratio "
+        f"{rep.get('pooled_achieved_ratio')}; problems {rep['problems'][:5]}",
+    )
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_phase8_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import phase8_plan_readiness
+
+    rep = phase8_plan_readiness(_root(args), args.campaign)
+    _emit(
+        args,
+        rep,
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: graph builds {rep['graph_builds']}, training specs "
+        f"{rep['training_specs']}, robustness specs {rep['robustness_specs']}, "
+        f"cost specs {rep['cost_specs']}; "
+        f"final checkpoint slots after FAZ 8 {rep['final_checkpoint_slots_after_phase8']}; problems "
+        f"{rep['problems'][:5]}; no model executed",
+    )
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_phase8_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import (
+        create_phase8_authorization,
+        load_phase8_authorization,
+        phase8_specs,
+    )
+
+    root = _root(args)
+    if args.ops:
+        ops = [o for o in args.ops.split(",") if o]
+    else:
+        ops = [s.op_id for s in phase8_specs(root, args.campaign) if s.operation == args.operation]
+    path = create_phase8_authorization(
+        root,
+        args.campaign,
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        op_ids=ops,
+        valid_hours=args.valid_hours,
+    )
+    auth = load_phase8_authorization(root, args.campaign)
+    assert auth is not None
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"operations authorisation written: {path.relative_to(root).as_posix()} (sha256 "
+        f"{auth.authorization_sha256[:12]}; graph builds {auth.max_graph_builds}, training "
+        f"{auth.max_training_runs}, inference {auth.max_inference_evals}; expires {auth.expires_at})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_phase8_dry_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import phase8_dry_run
+
+    rep = phase8_dry_run(_root(args), args.campaign)
+    _emit(args, rep, f"FAZ 8 dry run: {rep}; nothing executed")
+    return EXIT_OK
+
+
+def cmd_research_phase8_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import execute_phase8
+
+    res = execute_phase8(_root(args), args.campaign, timeout_s=args.timeout)
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    bad = ("FAILED_SYSTEMIC", "FAILED_TIMEOUT", "REVIEW_REQUIRED", "DENIED")
+    return EXIT_FAILED if any(r.get("status") in bad for r in res) else EXIT_OK
+
+
+def cmd_research_phase8_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import run_phase8_op
+
+    code, summary = run_phase8_op(_root(args), args.campaign, args.op)
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_phase8_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import phase8_status
+
+    rep = phase8_status(_root(args), args.campaign)
+    _emit(args, rep, f"{args.campaign}: {rep['counts']}; revoked {rep['revoked']}")
+    return EXIT_OK
+
+
+def cmd_research_phase8_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import audit_phase8
+
+    rep = audit_phase8(_root(args), args.campaign)
+    lines = ["PASSED" if rep["passed"] else "FAILED"]
+    lines += [f"  {k}: {'PASS' if v['passed'] else 'FAIL'} - {v['detail']}" for k, v in rep["checks"].items()]
+    lines.append(f"  operations: {rep['status_counts']}")
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_phase8_aggregate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import write_phase8_manifests
+
+    root = _root(args)
+    paths = write_phase8_manifests(root, args.campaign)
+    body = json.loads(paths["phase8_summary"].read_text(encoding="utf-8"))
+    counts = body["summary"]["status_counts"]
+    ok = all(set(v) <= {"COMPLETED"} for v in counts.values())
+    _emit(args, body, f"FAZ 8 manifests written: {[p.name for p in paths.values()]}; operations {counts}")
+    return EXIT_OK if ok else EXIT_FAILED
+
+
+def cmd_research_phase8_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.experiments.phase8_campaign import close_phase8_authorization
+
+    auth = close_phase8_authorization(_root(args), args.campaign)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"operations authorisation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
 def cmd_research_compatibility_chain(args: argparse.Namespace) -> int:
     from elliptic_gnn.experiments.cross_version import compatibility_chain
 
@@ -1912,11 +2042,65 @@ def build_parser() -> argparse.ArgumentParser:
     p = rs.add_parser("compatibility-chain", help="verify the chain of compatibility records")
     json_flag(p)
     p.set_defaults(func=cmd_research_compatibility_chain)
+    # FAZ 8 (amendment v1.0.4): operations campaigns (graph construction, controlled training, inference)
+    p = rs.add_parser("e2-verify", help="re-verify the E2-TOPO graphs against their manifest")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_e2_verify)
+    p = rs.add_parser(
+        "phase8-plan-validate", help="executable resolution of the whole FAZ 8 plan (no execution)"
+    )
+    p.add_argument("--campaign", default="FAZ8-PLAN")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_phase8_plan_validate)
+    p = rs.add_parser(
+        "phase8-authorize", help="write a sealed operations-campaign-authorization/v1 file (once)"
+    )
+    p.add_argument("--campaign", required=True)
+    p.add_argument("--operation", choices=["graph_build", "train", "inference"])
+    p.add_argument("--ops", help="comma-separated operation IDs (default: every operation of --operation)")
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_phase8_authorize)
+    for name, fn, hlp in (
+        (
+            "phase8-dry-run",
+            cmd_research_phase8_dry_run,
+            "guard decisions for a FAZ 8 campaign; executes nothing",
+        ),
+        ("phase8-status", cmd_research_phase8_status, "FAZ 8 operations and attempts"),
+        (
+            "phase8-audit",
+            cmd_research_phase8_audit,
+            "authorisation, ledger, artifacts, provenance, chain, test lock",
+        ),
+        (
+            "phase8-aggregate",
+            cmd_research_phase8_aggregate,
+            "immutable FAZ 8 checkpoint, threshold, robustness manifests",
+        ),
+        ("phase8-close", cmd_research_phase8_close, "close and revoke an operations authorisation"),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        p.add_argument("--campaign", required=True)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("phase8-execute", help="run the authorised operations in order (one process each)")
+    p.add_argument("--campaign", required=True)
+    p.add_argument("--timeout", type=float, default=7200.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_phase8_execute)
+    p = rs.add_parser("phase8-run", help="execute one authorised FAZ 8 operation (used by phase8-execute)")
+    p.add_argument("--campaign", required=True)
+    p.add_argument("--op", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_phase8_run)
     p = rs.add_parser("hpo-candidates", help="final HPO candidate lists (FAZ 6C)")
     p.add_argument("--write", action="store_true", help="create the frozen candidate file (once)")
     json_flag(p)
     p.set_defaults(func=cmd_research_hpo_candidates)
-    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F24")
+    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F28")
     json_flag(p)
     p.set_defaults(func=cmd_research_freeze_validate)
     p = rs.add_parser("freeze-build", help="write the protocol freeze manifest (once; grants no execution)")

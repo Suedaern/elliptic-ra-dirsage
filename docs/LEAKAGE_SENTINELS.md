@@ -139,3 +139,12 @@ Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F16 there are **71
 | F24 | A missing or different compatibility-chain head refuses execution (COMPATIBILITY) |
 
 Together with S1–S12, M1–M13, A1–A12, R1–R14 and F1–F20 there are **75 sentinels**.
+
+## Amendment v1.0.4 operations-campaign sentinels F25–F28 (`research freeze-validate`)
+
+| ID | Check |
+|---|---|
+| F25 | An operation whose perturbation (PERTURBATION), checkpoint hash (CHECKPOINT) or graph variant (JOB_BINDING) differs from the authorised operation is refused |
+| F26 | An operation with unmet dependencies (DEPENDENCY), an already attempted operation (NOT_RETRIED) and an exhausted per-type limit (COUNT) are refused |
+| F27 | An operations authorisation never covers the final test (SCOPE); an edited record (TAMPERED) and a changed main checkpoint or perturbation manifest (MAIN_MANIFEST, PERTURBATION_MANIFEST) refuse execution |
+| F28 | E2-TOPO graphs: degree-preserving, loop-free and duplicate-free rewirings are accepted, violations refused; only development steps (< 35) are rewired |

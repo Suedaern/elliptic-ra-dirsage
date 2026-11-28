@@ -654,7 +654,8 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
                 "passed": stages.get(Stage.TEST.value, 0) == 0
                 and cls["UNAUTHORIZED"] == 0
                 and cls["UNKNOWN"] == 0
-                and cls["AUTHORIZED_MAIN"] == stages.get(Stage.DEV.value, 0),
+                and cls["AUTHORIZED_MAIN"] + cls.get("AUTHORIZED_OPERATIONS", 0)
+                == stages.get(Stage.DEV.value, 0),
                 "detail": {"stages": stages, "classification": cls},
             }
         except IntegrityError as exc:

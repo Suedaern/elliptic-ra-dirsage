@@ -508,6 +508,26 @@ def load_authorities(root: Path) -> list[Authority]:
                     frozenset(m.allowed_job_ids),
                 )
             )
+        elif schema == "operations-campaign-authorization/v1":
+            from elliptic_gnn.training.operations_authorization import OperationsAuthorization
+
+            o = OperationsAuthorization.model_validate(raw)
+            out.append(
+                Authority(
+                    "operations",
+                    o.campaign_id,
+                    o.campaign_id,
+                    o.issued_hash(),
+                    o.body_hash() == o.authorization_sha256,
+                    o.protocol_freeze_sha256,
+                    o.source_fingerprint,
+                    o.environment_fingerprint,
+                    o.issued_at,
+                    o.expires_at,
+                    o.closed_at,
+                    frozenset(op.op_id for op in o.operations),
+                )
+            )
         elif schema == "campaign-continuation/v1":
             c = ContinuationAuthorization.model_validate(raw)
             out.append(
@@ -566,7 +586,9 @@ def job_provenance(
 
 
 def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None) -> dict[str, Any]:
-    """Every research-ledger attempt as PILOT, AUTHORIZED_HPO, AUTHORIZED_MAIN, UNAUTHORIZED or UNKNOWN
+    """Every research-ledger attempt as PILOT, AUTHORIZED_HPO, AUTHORIZED_MAIN, AUTHORIZED_OPERATIONS
+    (v1.0.4),
+    UNAUTHORIZED or UNKNOWN
     (never by
     stage alone).
 
@@ -582,7 +604,14 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
 
     root = Path(root)
     authorities = load_authorities(root)
-    counts = {"PILOT": 0, "AUTHORIZED_HPO": 0, "AUTHORIZED_MAIN": 0, "UNAUTHORIZED": 0, "UNKNOWN": 0}
+    counts = {
+        "PILOT": 0,
+        "AUTHORIZED_HPO": 0,
+        "AUTHORIZED_MAIN": 0,
+        "AUTHORIZED_OPERATIONS": 0,
+        "UNAUTHORIZED": 0,
+        "UNKNOWN": 0,
+    }
     problems: list[str] = []
     db = root / LEDGER_FILE
     if not db.is_file():
@@ -614,10 +643,13 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
                 h = campaign_hashes(root, require_freeze=False)
                 keys = {s.job.job_id: run_identity(s, h).run_key() for s in hpo_specs(root, "provenance")}
                 keys |= _main_keys(root, h)
-            ok, why, _ = job_provenance(authorities, ctx, rec.start_time or rec.planned_at, rec.attempt_no)
+                keys |= _operations_keys(root)
+            ok, why, auth = job_provenance(authorities, ctx, rec.start_time or rec.planned_at, rec.attempt_no)
             if keys.get(ctx.get("job_id")) != rec.run_key:
                 ok, why = False, [*why, "ledger identity is not the job's frozen identity"]
-            if ok:
+            if ok and stage == "dev" and auth is not None and auth.kind == "operations":
+                counts["AUTHORIZED_OPERATIONS"] += 1
+            elif ok:
                 counts["AUTHORIZED_HPO" if stage == "hpo" else "AUTHORIZED_MAIN"] += 1
             else:
                 counts["UNAUTHORIZED"] += 1
@@ -641,6 +673,16 @@ def _main_keys(root: Path, h: dict[str, str]) -> dict[str, str]:
             except IntegrityError:
                 continue
     return keys
+
+
+def _operations_keys(root: Path) -> dict[str, str]:
+    """Frozen run keys of every FAZ 8 operation (empty when its manifests are absent; amendment v1.0.4)."""
+    from elliptic_gnn.experiments.phase8_campaign import operation_run_keys
+
+    try:
+        return operation_run_keys(root)
+    except (IntegrityError, FileNotFoundError, KeyError):
+        return {}
 
 
 # ---------------------------------------------------------------- historical artifact inventory

@@ -469,8 +469,14 @@ def train_job_body(
     cfg = spec.config
     fold_id, fs = spec.job.fold, spec.job.feature_set
     uses_proxies = bool(getattr(cfg, "uses_proxies", False))
-    if getattr(cfg, "proxy_mode", None) == "gate_shuffled":
-        raise IntegrityError("SP-DirSAGE jobs are not part of an implemented campaign kind")
+    # amendment v1.0.4: SP-DirSAGE uses the frozen per-snapshot permutations (verified against the SP
+    # manifest); E2-TOPO jobs train and validate on the verified rewired graphs (no clean-graph fallback)
+    sp = getattr(cfg, "proxy_mode", None) == "gate_shuffled"
+    e2 = spec.job.graph_variant == "p2_max_rewired"
+    if spec.job.graph_variant not in ("clean", "p2_max_rewired"):
+        raise IntegrityError(
+            f"{spec.job.job_id}: graph variant {spec.job.graph_variant} has no training path"
+        )
     t_all = time.perf_counter()
     inner = PipelineArtifactSource(root, purpose=f"campaign {spec.campaign_id} {spec.job.job_id}")
     t_src = time.perf_counter() - t_all
@@ -479,11 +485,22 @@ def train_job_body(
         t0 = time.perf_counter()
         fold = build_fold(
             source,
-            AdapterRequest(fold_id, fs, with_proxies=uses_proxies, purpose="pilot"),  # grant-gated purpose
+            AdapterRequest(  # grant-gated purpose
+                fold_id,
+                fs,
+                with_proxies=uses_proxies,
+                purpose="pilot",
+                sp_model_seed=cfg.seed if sp else None,
+            ),
             _expected_identity(root, inner, fold_id, fs, uses_proxies),
         )
         fold_s = time.perf_counter() - t0
         checks = _fold_checks(root, inner, fold, spec)
+        graph_treatment = None
+        if e2:
+            from elliptic_gnn.experiments.e2_topo import apply_e2_topology
+
+            fold, graph_treatment = apply_e2_topology(root, fold)
         model: Any = make_baseline(cfg)
     finally:
         inner.close()
@@ -502,6 +519,11 @@ def train_job_body(
     inputs_first = inputs_sha256(fold.split("val"))
     with ResourceMonitor(device=mon_device, sample_interval_s=0.02) as pmon:
         val = model.predict(fold, "val")
+    sp_check = (
+        sp_manifest_check(root, model, cfg.seed, fold_id, fs, [s.step for s in fold.snapshots])
+        if sp
+        else None
+    )
     t0 = time.perf_counter()
     meta_path = save_checkpoint(
         model,
@@ -535,7 +557,7 @@ def train_job_body(
             dataset_manifest_sha256=fold.dataset_manifest_sha256,
             graph_artifact_sha256=fold.graph_artifact_root,
             preprocessing_hash=fold.preprocessing_hash,
-            perturbation="clean",
+            perturbation=spec.job.graph_variant,
             synthetic=False,
             n_rows=int(val.node_ids.size),
         ),
@@ -661,6 +683,9 @@ def train_job_body(
         "complexity": model.complexity(),
         "gates": gates,
         "extra": extra,
+        "graph_variant": spec.job.graph_variant,
+        "graph_treatment": graph_treatment,
+        "sp_permutations": sp_check,
         "resources": {
             **timings,
             "fold_construction_s": fold_s + t_src,
@@ -678,6 +703,25 @@ def train_job_body(
         "cuda_process_peak_reserved_bytes": int(torch.cuda.max_memory_reserved()) if mon_device else None,
     }
     return record, [ck["artifact_file"], meta_path.name, "predictions_val.npz", "run_record.json"]
+
+
+def sp_manifest_check(
+    root: Path, model: Any, seed: int, fold: str, feature_set: str, steps: list[int]
+) -> dict[str, Any]:
+    """SP-DirSAGE: every step's permutation equals the frozen SP manifest entry (amendment v1.0.4)."""
+    from elliptic_gnn.config.freeze import BOUND_FILES
+
+    body = json.loads((Path(root) / BOUND_FILES["sp_permutation_manifest"]).read_text(encoding="utf-8"))
+    want = {
+        e["snapshot"]: e["permutation_sha256"]
+        for e in body["entries"]
+        if e["model_seed"] == seed and e["fold"] == fold and e["feature_set"] == feature_set
+    }
+    got = dict(getattr(model, "permutation_hashes", {}))
+    bad = [t for t in steps if t not in want or got.get(t) != want[t]]
+    if bad:
+        raise IntegrityError(f"SP permutations differ from the SP manifest at steps {bad[:5]}")
+    return {"steps": len(steps), "matches_sp_manifest": True, "model_seed": seed}
 
 
 # ---------------------------------------------------------------- one job (child process)
@@ -711,8 +755,12 @@ def execute_authorized_job(
     extra_context: dict[str, Any] | None = None,
     plan_kwargs: dict[str, Any] | None = None,
     body: Callable[..., tuple[dict[str, Any], list[str]]] | None = None,
+    identity: RunIdentity | None = None,
 ) -> tuple[int, dict[str, Any]]:
-    """Provenance, preflight, ledger, context event and the job body for one already-authorised job."""
+    """Provenance, preflight, ledger, context event and the job body for one already-authorised job.
+
+    ``identity`` (amendment v1.0.4): the ledger identity of an operation whose identity is not derived from
+    its plan job alone (FAZ 8 inference on perturbed graphs); default: :func:`run_identity`."""
     from elliptic_gnn.experiments.executor import gpu_diagnostics
     from elliptic_gnn.infrastructure.environment import environment_fingerprint
     from elliptic_gnn.infrastructure.provenance import collect_provenance, require_clean_for_campaign
@@ -720,7 +768,7 @@ def execute_authorized_job(
 
     body = body or train_job_body
     job_id = spec.job.job_id
-    identity = run_identity(spec, h)
+    identity = identity or run_identity(spec, h)
     cdir = campaign_dir(root, paths_campaign)
     with _Lock(cdir / ".execution.lock"):
         require_clean_for_campaign(root, runtime_paths(paths_campaign))
@@ -860,8 +908,10 @@ def launch_job_process(
     *,
     timeout_s: float = 7200.0,
     command: list[str] | None = None,
+    identity: RunIdentity | None = None,
 ) -> dict[str, Any]:
     """Run one ``research <args>`` child process; map its exit code, cross-checked with the ledger."""
+    run_key = (identity or run_identity(spec, h)).run_key()
     base = command or [sys.executable, "-m", "elliptic_gnn.cli.main"]
     cdir = campaign_dir(root, campaign_id)
     logs = cdir / "logs"
@@ -886,7 +936,7 @@ def launch_job_process(
     if rc == "TIMEOUT":
         (cdir / ".execution.lock").unlink(missing_ok=True)
         with Ledger(root / LEDGER_FILE) as ledger:
-            for rec in ledger.attempts(run_identity(spec, h).run_key()):
+            for rec in ledger.attempts(run_key):
                 if rec.status == RunStatus.RUNNING:
                     ledger.fail(rec.attempt_id, f"TIMEOUT: wall-clock limit {timeout_s:.0f} s exceeded")
                 elif rec.status == RunStatus.PLANNED:
@@ -895,7 +945,7 @@ def launch_job_process(
     else:
         status = {EXIT_COMPLETED: "COMPLETED", EXIT_JOB_FAILURE: "FAILED_JOB"}.get(int(rc), "FAILED_SYSTEMIC")
         with Ledger(root / LEDGER_FILE) as ledger:
-            atts = ledger.attempts(run_identity(spec, h).run_key())
+            atts = ledger.attempts(run_key)
         if status == "COMPLETED" and not (atts and atts[-1].status == RunStatus.COMPLETED):
             status = "FAILED_SYSTEMIC"  # exit code and ledger disagree: never trust the exit code alone
         if status == "FAILED_JOB":

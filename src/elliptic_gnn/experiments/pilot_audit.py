@@ -147,7 +147,7 @@ def audit_pilot(root: Path) -> dict[str, Any]:
         and counts["UNKNOWN"] == 0
         and counts["PILOT"] == stages["pilot"]
         and counts["AUTHORIZED_HPO"] == stages["hpo"]
-        and counts.get("AUTHORIZED_MAIN", 0) == stages["dev"]
+        and counts.get("AUTHORIZED_MAIN", 0) + counts.get("AUTHORIZED_OPERATIONS", 0) == stages["dev"]
         and stages["test"] == 0,
         {"stages": stages, "classification": counts, "problems": cls["problems"]},
     )
