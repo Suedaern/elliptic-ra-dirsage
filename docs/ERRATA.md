@@ -336,3 +336,20 @@ here: date, phase, description, impact, action, affected runs.
   "no campaign runner" example is FAZ_9; an SP-DirSAGE job is no longer refused by kind (the approved SP path) but is
   still refused before any data is loaded, now by the missing grant, and an unknown graph variant is refused.
   No assertion was weakened.
+
+## E-16 (FAZ 8, after the v1.0.4 freeze): `main-audit` has no cross-version mode
+- **What was found.** In the post-commit verification of v1.0.4, `research main-audit --campaign FAZ7B-MAIN` reports
+  FAILED on a single check, `authorization`: the strict binding requires the FAZ 7B authorisation to be bound to the
+  *current* freeze record, and it is (correctly) bound to v1.0.3. Every integrity check passes (ledger 98/98, attempt
+  provenance 98 backed, artifacts and thresholds 0 failures, reuse 7/7, freeze record, compatibility chain 3 links,
+  final test LOCKED 0/1). v1.0.3 added a cross-version mode for revoked campaigns to the HPO audit but not to the main
+  audit; v1.0.4 did not add it either (an omission in the amendment).
+- **Equivalent verification.** The HPO audit's cross-version rules applied read-only to FAZ7B-MAIN
+  (`artifacts/metrics/phase8/main_cross_version_audit.json`): sealed; revoked and closed; bound freeze record v1.0.3
+  is in the verified chain; its source fingerprint equals that record's; its chain head is a verified link; selection
+  manifest, plan and matrix unchanged. PASSED.
+- **Impact.** None on any FAZ 7B or FAZ 8 artifact: FAZ 8 consumes FAZ 7B checkpoints only through hash-verified
+  manifests bound by the v1.0.4 freeze record and re-verifies every checkpoint and threshold before use.
+- **Response.** The bound source is not edited after the freeze (a frozen record is never overwritten). The
+  cross-version mode for `audit_main` is deferred to the next implementation amendment; until then the strict audit
+  result and the equivalent verification are reported together.

@@ -1,0 +1,24 @@
+{
+ "sealed": true,
+ "revoked": true,
+ "closed_at": "2026-11-28 12:29:31+00:00",
+ "bound_freeze_in_verified_chain": true,
+ "bound_freeze_is_v1_0_3": "1.0.3",
+ "source_fingerprint_equals_bound_freeze_record": true,
+ "bound_chain_head_is_a_verified_link": true,
+ "selection_plan_matrix_unchanged": true,
+ "chain_passed": true,
+ "links": 3,
+ "strict_audit_other_checks_passed": {
+  "authorization": false,
+  "ledger": true,
+  "attempt_provenance": true,
+  "no_test_attempts": true,
+  "artifacts_and_thresholds": true,
+  "reuse_records": true,
+  "freeze_record": true,
+  "compatibility_chain": true,
+  "final_test_lock": true
+ },
+ "passed_cross_version": true
+}

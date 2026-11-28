@@ -1,0 +1,68 @@
+{
+  "documents": {
+    "docs/CONTROLLED_ABLATION_MODELS.md": true,
+    "docs/CUDA_DETERMINISM_ASSESSMENT.md": true,
+    "docs/EVALUATION_METRICS.md": true,
+    "docs/EXPERIMENT_MATRIX.md": true,
+    "docs/HPO_CANDIDATE_MATRIX.md": true,
+    "docs/HPO_PROTOCOL.md": true,
+    "docs/PROPOSED_ARCHITECTURE.md": true,
+    "docs/RESEARCH_PROTOCOL.md": true,
+    "docs/STATISTICAL_ANALYSIS_PLAN.md": true,
+    "docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md": true,
+    "docs/THRESHOLD_SELECTION.md": true
+  },
+  "file_level": {
+    "dataset_manifest": true,
+    "executed_pilot_plan": true,
+    "experiment_matrix": true,
+    "feature_mapping": true,
+    "graph_construction_manifest": true,
+    "hpo_candidate_lists": true,
+    "implementation_amendment": true,
+    "license_record": true,
+    "main_campaign_amendment": true,
+    "numerical_validation_amendment": true,
+    "perturbation_manifest": true,
+    "project_config": true,
+    "protocol_policies": true,
+    "proxy_scaler_manifest": true,
+    "research_protocol": true,
+    "scaler_manifest": true,
+    "sp_permutation_manifest": true,
+    "temporal_partitions": true
+  },
+  "implementation_only": {
+    "added_bound_files": [
+      "phase8_amendment"
+    ],
+    "protocol_version": [
+      "1.0.3",
+      "1.0.4"
+    ],
+    "removed_bound_files": [],
+    "source_fingerprint_changed": true
+  },
+  "policy_sections": {
+    "claim_boundaries": true,
+    "determinism_policy": true,
+    "e2_topo_protocol": true,
+    "final_checkpoint_policy": true,
+    "hpo_selection": true,
+    "robustness_protocol": true,
+    "seed_policy": true,
+    "statistical_analysis": true,
+    "threshold_policy": true,
+    "training_limits": true
+  },
+  "scientifically_equivalent": true,
+  "semantic": {
+    "environment": true,
+    "experiment_matrix_status": true,
+    "graph_artifacts": true,
+    "hpo_candidates": true,
+    "model_architecture_fingerprint": true,
+    "model_parameter_counts": true,
+    "research_protocol_status": true
+  }
+}
