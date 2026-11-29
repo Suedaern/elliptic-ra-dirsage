@@ -375,3 +375,13 @@ here: date, phase, description, impact, action, affected runs.
   campaign is now `OPEN` (consumed 1/1) until it is closed, instead of `LOCKED_CAMPAIGN_LIMIT_REACHED`; the test now also
   closes it and checks `LOCKED_CAMPAIGN_LIMIT_REACHED` and the refusal of a further campaign (stricter).
 - No assertion was weakened.
+
+## E-18 (FAZ 9A, after the v1.0.5 freeze): four bound source files not in `ruff format` layout
+- **What was found.** The frozen-state quality gate `ruff format --check` reports that four bound files would be
+  reformatted (`experiments/hpo_continuation.py`, `experiments/main_campaign.py`, `experiments/phase8_campaign.py`,
+  `finaltest/campaign.py`): after the closure-timestamp change (`.replace(microsecond=0)` removed with a text
+  substitution) a wrapped expression now fits on one line. `ruff check` (lint) and `mypy --strict` pass; the 707-test
+  regression passes.
+- **Impact.** Cosmetic only (whitespace / line breaks); no behaviour or semantic difference.
+- **Response.** The bound source is not reformatted after the freeze (that would change the source fingerprint of a
+  record that is never overwritten). Formatting is normalised in the next implementation amendment.

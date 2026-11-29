@@ -1,0 +1,24 @@
+{
+ "e2": {
+  "pooled_achieved_ratio": 0.9940960068348603,
+  "statuses": {
+   "BELOW_TARGET": 34
+  },
+  "verify": true,
+  "policy": "failure_policy FAILED only on generator error or invalid graph; BELOW_TARGET is reported, not a failure (e2_topo_protocol)",
+  "e2_training_permitted": true
+ },
+ "conditions": {
+  "ACHIEVED_EXACT_COUNT": 9,
+  "ACHIEVED": 9
+ },
+ "recomputed_predictions": 549,
+ "max_abs_pooled_ap_difference": 0.0,
+ "thresholds_bound_to_checkpoint": 549,
+ "rda_recomputed": 60,
+ "rda_nominal": 60,
+ "max_abs_robustness_difference": 0.0,
+ "max_abs_paired_rda_difference": 0.0,
+ "final_checkpoint_slots_eligible": 130,
+ "passed": true
+}
