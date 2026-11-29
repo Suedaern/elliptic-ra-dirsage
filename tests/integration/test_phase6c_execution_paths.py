@@ -220,7 +220,7 @@ def test_freeze_sentinels_pass() -> None:
     from elliptic_gnn.training.freeze_sentinels import run_freeze_sentinels
 
     res = run_freeze_sentinels(ROOT)
-    assert len(res) == 28 and all(v["passed"] for v in res.values()), res
+    assert len(res) == 32 and all(v["passed"] for v in res.values()), res
 
 
 def test_determinism_benchmark_small(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

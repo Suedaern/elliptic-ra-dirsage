@@ -626,7 +626,7 @@ def close_main_authorization(root: Path, campaign_id: str) -> MainCampaignAuthor
         raise IntegrityError("main-campaign authorisation was edited without re-sealing")
     closed = seal_main(
         auth.model_dump(mode="python")
-        | {"revoked": True, "closed_at": datetime.now(tz=UTC).replace(microsecond=0)}
+        | {"revoked": True, "closed_at": datetime.now(tz=UTC)}
     )
     authorization_path(root, campaign_id).write_text(
         json.dumps(closed.model_dump(mode="json"), indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -1433,17 +1433,36 @@ def audit_main(root: Path, campaign_id: str) -> dict[str, Any]:
     checks: dict[str, dict[str, Any]] = {}
     auth, specs, slots, h, _ = _setup(root, campaign_id)
     sealed = auth.body_hash() == auth.authorization_sha256
-    bound = (
-        auth.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
-        and auth.compatibility_chain_head_sha256 == h["compatibility_chain_head_sha256"]
-        and auth.selection_manifest_sha256 == h["selection_manifest_sha256"]
+    same_inputs = (
+        auth.selection_manifest_sha256 == h["selection_manifest_sha256"]
         and auth.plan_sha256 == h["plan_sha256"]
         and auth.matrix_sha256 == h["matrix_sha256"]
     )
-    checks["authorization"] = {
-        "passed": sealed and bound,
-        "detail": {"revoked": auth.revoked, "closed_at": str(auth.closed_at)},
-    }
+    if auth.revoked and auth.protocol_freeze_sha256 != h["protocol_freeze_sha256"]:
+        # v1.0.5 (ERRATA E-16): a completed, revoked campaign is audited against its original freeze record
+        from elliptic_gnn.experiments.historical_audit import historical_binding
+
+        hist = historical_binding(
+            root,
+            sealed=sealed,
+            protocol_freeze_sha256=auth.protocol_freeze_sha256,
+            source_fingerprint=auth.source_fingerprint,
+            environment_fingerprint=auth.environment_fingerprint,
+            compatibility_chain_head_sha256=auth.compatibility_chain_head_sha256,
+            revoked=auth.revoked,
+            closed_at=auth.closed_at,
+        )
+        checks["authorization"] = {"passed": hist["passed"] and same_inputs, "detail": hist}
+    else:
+        bound = (
+            auth.protocol_freeze_sha256 == h["protocol_freeze_sha256"]
+            and auth.compatibility_chain_head_sha256 == h["compatibility_chain_head_sha256"]
+            and same_inputs
+        )
+        checks["authorization"] = {
+            "passed": sealed and bound,
+            "detail": {"revoked": auth.revoked, "closed_at": str(auth.closed_at)},
+        }
     authorities = load_authorities(root)
     by_id = {s.job.job_id: s for s in specs}
     with Ledger(root / LEDGER_FILE) as ledger:
@@ -1464,6 +1483,10 @@ def audit_main(root: Path, campaign_id: str) -> dict[str, Any]:
             ):
                 unbacked.append(a.attempt_id)
         test_attempts = sum(a.identity.stage.value == "test" for a in ledger.attempts())
+    if test_attempts:  # v1.0.5: test attempts are legitimate only when backed by a final-test authority
+        from elliptic_gnn.experiments.cross_version import classify_ledger_attempts
+
+        test_attempts -= classify_ledger_attempts(root)["counts"].get("AUTHORIZED_TEST", 0)
     total = sum(len(v) for v in per_job.values())
     checks["ledger"] = {
         "passed": all(len(v) <= 1 for v in per_job.values())
@@ -1508,8 +1531,10 @@ def audit_main(root: Path, campaign_id: str) -> dict[str, Any]:
         root / cfg.test_access.campaign_registry,
         campaigns_allowed=cfg.test_access.campaigns_allowed,
     ).status()
+    from elliptic_gnn.experiments.historical_audit import lock_consistent
+
     checks["final_test_lock"] = {
-        "passed": st["state"] == "LOCKED" and st["campaigns_executed"] == 0,
+        "passed": lock_consistent(root, st),  # v1.0.5: LOCKED 0/1 or an authorised final campaign
         "detail": f"{st['state']} {st['campaigns_executed']}/{st['campaigns_allowed']}",
     }
     return {

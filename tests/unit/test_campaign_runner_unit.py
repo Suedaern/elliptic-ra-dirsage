@@ -23,7 +23,7 @@ STATEMENT = "SYNTHETIC TEST FIXTURE - refusal paths"
 
 def test_spec_and_hash_refusals(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(IntegrityError, match="no campaign runner"):
-        cr.load_specs(ROOT, "FAZ_9", "X")  # FAZ_8 is registered since v1.0.4; FAZ 9 is not
+        cr.load_specs(ROOT, "FAZ_10", "X")  # FAZ_8 / FAZ_9 are registered (v1.0.4 / v1.0.5); FAZ 10 is not
     with pytest.raises(IntegrityError, match="not in the FAZ_7A plan"):
         cr.load_specs(ROOT, "FAZ_7A", "X", ["nope"])
     monkeypatch.setattr(fz, "FREEZE_MANIFEST", tmp_path / "absent.json")

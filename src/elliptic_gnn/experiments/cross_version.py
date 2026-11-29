@@ -528,6 +528,26 @@ def load_authorities(root: Path) -> list[Authority]:
                     frozenset(op.op_id for op in o.operations),
                 )
             )
+        elif schema == "final-test-campaign-authorization/v1":
+            from elliptic_gnn.training.final_test_authorization import FinalTestAuthorization
+
+            f = FinalTestAuthorization.model_validate(raw)
+            out.append(
+                Authority(
+                    "final_test",
+                    f.authorization_id,
+                    f.test_campaign_id,
+                    f.issued_hash(),
+                    f.body_hash() == f.authorization_sha256,
+                    f.protocol_freeze_sha256,
+                    f.source_fingerprint,
+                    f.environment_fingerprint,
+                    f.issued_at,
+                    f.expires_at,
+                    f.closed_at,
+                    frozenset(op.op_id for op in f.operations),
+                )
+            )
         elif schema == "campaign-continuation/v1":
             c = ContinuationAuthorization.model_validate(raw)
             out.append(
@@ -609,6 +629,7 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
         "AUTHORIZED_HPO": 0,
         "AUTHORIZED_MAIN": 0,
         "AUTHORIZED_OPERATIONS": 0,
+        "AUTHORIZED_TEST": 0,
         "UNAUTHORIZED": 0,
         "UNKNOWN": 0,
     }
@@ -623,7 +644,7 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
             if stage == "pilot":
                 counts["PILOT"] += 1
                 continue
-            if stage not in ("hpo", "dev"):
+            if stage not in ("hpo", "dev", "test"):
                 counts["UNAUTHORIZED"] += 1
                 problems.append(f"{rec.attempt_id}: {stage} attempt without an authority")
                 continue
@@ -636,7 +657,8 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
                 None,
             )
             if ctx is None:
-                counts["UNKNOWN"] += 1
+                # a test-stage attempt without an authority context stays UNAUTHORIZED (never merely unknown)
+                counts["UNAUTHORIZED" if stage == "test" else "UNKNOWN"] += 1
                 problems.append(f"{rec.attempt_id}: {stage} attempt without a campaign context")
                 continue
             if keys is None:
@@ -644,10 +666,20 @@ def classify_ledger_attempts(root: Path, job_keys: dict[str, str] | None = None)
                 keys = {s.job.job_id: run_identity(s, h).run_key() for s in hpo_specs(root, "provenance")}
                 keys |= _main_keys(root, h)
                 keys |= _operations_keys(root)
+                keys |= _final_test_keys(root)
             ok, why, auth = job_provenance(authorities, ctx, rec.start_time or rec.planned_at, rec.attempt_no)
             if keys.get(ctx.get("job_id")) != rec.run_key:
                 ok, why = False, [*why, "ledger identity is not the job's frozen identity"]
-            if ok and stage == "dev" and auth is not None and auth.kind == "operations":
+            if stage == "test":  # v1.0.5: only a final-test authority can back a test-stage attempt
+                if ok and auth is not None and auth.kind == "final_test":
+                    counts["AUTHORIZED_TEST"] += 1
+                else:
+                    counts["UNAUTHORIZED"] += 1
+                    problems.append(f"{rec.attempt_id}: test attempt without a final-test authority {why}")
+            elif ok and auth is not None and auth.kind == "final_test":
+                counts["UNAUTHORIZED"] += 1
+                problems.append(f"{rec.attempt_id}: {stage} attempt claims a final-test authority")
+            elif ok and stage == "dev" and auth is not None and auth.kind == "operations":
                 counts["AUTHORIZED_OPERATIONS"] += 1
             elif ok:
                 counts["AUTHORIZED_HPO" if stage == "hpo" else "AUTHORIZED_MAIN"] += 1
@@ -673,6 +705,19 @@ def _main_keys(root: Path, h: dict[str, str]) -> dict[str, str]:
             except IntegrityError:
                 continue
     return keys
+
+
+def _final_test_keys(root: Path) -> dict[str, str]:
+    """Frozen run keys of every final test operation (empty when the final test plan is absent; v1.0.5)."""
+    from elliptic_gnn.finaltest.campaign import operation_run_keys
+    from elliptic_gnn.finaltest.plan import CHECKPOINT_MANIFEST, load_final_manifest
+
+    try:
+        if load_final_manifest(root, CHECKPOINT_MANIFEST) is None:
+            return {}
+        return operation_run_keys(root)
+    except (IntegrityError, FileNotFoundError, KeyError):
+        return {}
 
 
 def _operations_keys(root: Path) -> dict[str, str]:

@@ -15,7 +15,9 @@ Only kinds with ``active=True`` can be built into executable specs. Amendment v1
 (E2-TOPO graph
 construction, controlled training, E5-ROB and S-COST inference; ``operations-campaign-authorization/v1``).
 FAZ 9
-onwards (final test) is not registered (REMAINING_PHASE_EXECUTABLE_READINESS.md).
+is registered by v1.0.5 (final test: test graph construction and inference under the single-campaign lock
+and a
+``final-test-campaign-authorization/v1`` record; FINAL_TEST_EXECUTION_GUIDE.md).
 """
 
 from __future__ import annotations
@@ -82,6 +84,18 @@ CAMPAIGN_KINDS: dict[str, CampaignKind] = {
         experiments=("E2-TOPO", "E4-REL", "E4-SP", "E-UNI", "E5-ROB", "S-COST"),
         dependency_kinds=("selection", "e2_topo_graphs", "checkpoint"),
         selection_campaign="FAZ7A-HPO",
+        checkpoint_campaign="FAZ7B-MAIN",
+    ),
+    "FAZ_9": CampaignKind(
+        phase="FAZ_9",
+        stage="test",
+        scope="final_test",
+        authorization_schema="final-test-campaign-authorization/v1",
+        spec_builder="elliptic_gnn.finaltest.plan:final_specs",
+        config_source="final_checkpoint_manifest",
+        operations=("test_graph_build", "test_inference"),
+        experiments=("TEST-GRAPH", "TEST-CLEAN", "TEST-ROB"),
+        dependency_kinds=("test_graph", "slot"),
         checkpoint_campaign="FAZ7B-MAIN",
     ),
 }

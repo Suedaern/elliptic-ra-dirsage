@@ -148,7 +148,7 @@ def audit_pilot(root: Path) -> dict[str, Any]:
         and counts["PILOT"] == stages["pilot"]
         and counts["AUTHORIZED_HPO"] == stages["hpo"]
         and counts.get("AUTHORIZED_MAIN", 0) + counts.get("AUTHORIZED_OPERATIONS", 0) == stages["dev"]
-        and stages["test"] == 0,
+        and stages["test"] == counts.get("AUTHORIZED_TEST", 0),
         {"stages": stages, "classification": counts, "problems": cls["problems"]},
     )
     ck_ok, pred_ok, res_ok, only_ok, auth_ok = [], [], [], [], []
@@ -204,8 +204,10 @@ def audit_pilot(root: Path) -> dict[str, Any]:
         root / cfg.test_access.campaign_registry,
         campaigns_allowed=cfg.test_access.campaigns_allowed,
     ).status()
+    from elliptic_gnn.experiments.historical_audit import lock_consistent
+
     checks["final_test_lock"] = _check(
-        st["state"] == "LOCKED" and st["campaigns_executed"] == 0,
+        lock_consistent(root, st),  # v1.0.5: LOCKED 0/1 or an authorised final campaign
         f"{st['state']}, campaigns {st['campaigns_executed']}/{st['campaigns_allowed']}",
     )
     probe = [

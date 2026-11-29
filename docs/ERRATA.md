@@ -353,3 +353,25 @@ here: date, phase, description, impact, action, affected runs.
 - **Response.** The bound source is not edited after the freeze (a frozen record is never overwritten). The
   cross-version mode for `audit_main` is deferred to the next implementation amendment; until then the strict audit
   result and the equivalent verification are reported together.
+
+## E-16 resolution (FAZ 9A, amendment v1.0.5)
+- **Approval.** FAZ 9A instruction (D-109): separate active-execution and historical-audit semantics.
+- **Implementation.** `experiments/historical_audit.py`; `audit_main` and `audit_phase8` audit a revoked authorisation
+  bound to an earlier freeze record against that record (HISTORICAL_AUDIT_CORRECTION_E16.md). Active guards unchanged;
+  no historical record rewritten; no new execution authorisation created.
+- **Result.** Historical audits of FAZ7B-MAIN (v1.0.3) and FAZ8-GRAPH / FAZ8-CTRL / FAZ8-ROB (v1.0.4) pass.
+
+## E-17 (FAZ 9A): test adaptations for v1.0.5
+- `tests/integration/synthetic_eras.py` gains the "1.0.5" era (last era = current version) and binds the final test
+  plan and checkpoint manifest only from 1.0.5 (FAZ 7B manifests from 1.0.4).
+- `test_main_campaign_synthetic.py`: the chain ends at 1.0.5 (four links, five accepted records; after removing the
+  oldest link four remain; head link `compatibility_v1.0.4_v1.0.5.json`).
+- `test_continuation_synthetic.py`: eras "1.0.4" → current "1.0.5"; `test_phase8_synthetic.py`: the fixture moves on
+  to the current "1.0.5" era before the CLI runs FAZ 8.
+- Sentinels: 32 instead of 28 (F29–F32). `test_campaign_runner_unit.py`: FAZ_9 is registered, the "no campaign runner"
+  example is FAZ_10. `test_cross_version.py`: the counts gain `AUTHORIZED_TEST` (0); a test-stage attempt without a
+  campaign context remains UNAUTHORIZED.
+- `test_test_access.py::test_valid_synthetic_authorization_and_single_campaign`: after the first grant the single
+  campaign is now `OPEN` (consumed 1/1) until it is closed, instead of `LOCKED_CAMPAIGN_LIMIT_REACHED`; the test now also
+  closes it and checks `LOCKED_CAMPAIGN_LIMIT_REACHED` and the refusal of a further campaign (stricter).
+- No assertion was weakened.

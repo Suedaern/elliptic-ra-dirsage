@@ -255,6 +255,7 @@ def runtime_paths(campaign_id: str) -> tuple[str, ...]:
     return (
         "artifacts/manifests/test_access_audit.jsonl",
         "artifacts/manifests/ledger.jsonl",
+        "artifacts/manifests/test_campaigns.json",  # v1.0.5: single-campaign lock registry
         f"{CAMPAIGNS_ROOT.as_posix()}/{campaign_id}/",
     )
 
@@ -342,7 +343,7 @@ def close_campaign_authorization(root: Path, campaign_id: str, reason: str) -> C
         raise IntegrityError("campaign authorisation was edited without re-sealing")
     body = auth.model_dump(mode="python") | {
         "revoked": True,
-        "closed_at": datetime.now(tz=UTC).replace(microsecond=0),
+        "closed_at": datetime.now(tz=UTC),
     }
     closed = seal_campaign(body)
     authorization_path(root, campaign_id).write_text(

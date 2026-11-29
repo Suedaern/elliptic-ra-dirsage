@@ -1364,6 +1364,214 @@ def cmd_research_phase8_close(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+# ---------------------------------------------------------------- FAZ 9 final test (amendment v1.0.5)
+def _test_auth_path(args: argparse.Namespace, root: Path) -> Path:
+    if getattr(args, "test_authorization", None):
+        return Path(args.test_authorization)
+    _, cfg = _project_config(args)
+    return root / cfg.test_access.authorization_file
+
+
+def cmd_research_final_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.plan import final_plan_readiness
+
+    rep = final_plan_readiness(_root(args))
+    _emit(
+        args,
+        rep,
+        f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep['clean_specs']} clean + {rep['robustness_specs']} "
+        f"robustness = {rep['inference_specs']} inference specs, {rep['graph_operations']} graph operations; "
+        f"eligible slots {rep['eligible_checkpoint_slots']}/{rep['design_slots']}, thresholds "
+        f"{rep['valid_threshold_dependencies']}/{rep['design_slots']}; problems {rep['problems'][:3]}; "
+        "no test data, "
+        "no model executed",
+    )
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_final_plan_write(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.plan import write_final_plan
+
+    root = _root(args)
+    paths = write_final_plan(root, require_complete=not args.allow_incomplete)
+    _emit(
+        args,
+        {k: str(v) for k, v in paths.items()},
+        f"final test plan written: {[p.name for p in paths.values()]}",
+    )
+    return EXIT_OK
+
+
+def cmd_research_final_sign(args: argparse.Namespace) -> int:
+    """Sign a test-access authorisation for the final test plan (the key stays outside the repository)."""
+    import hashlib
+    from datetime import UTC, datetime, timedelta
+
+    from elliptic_gnn.finaltest.plan import FINAL_DIR, PLAN_MANIFEST, load_final_manifest
+    from elliptic_gnn.infrastructure.test_access import (
+        AUTHORIZATION_STATEMENT,
+        REQUIRED_PHASE,
+        load_key,
+        sign_authorization,
+    )
+
+    root = _root(args)
+    out = _test_auth_path(args, root)
+    if out.exists():
+        _emit(args, {"error": "exists"}, f"{out} exists; a signed authorisation is never overwritten")
+        return EXIT_FAILED
+    plan = load_final_manifest(root, PLAN_MANIFEST)
+    if plan is None:
+        _emit(args, {"error": "no plan"}, "final test plan missing")
+        return EXIT_FAILED
+    now = datetime.now(tz=UTC).replace(microsecond=0)
+    signed = sign_authorization(
+        {
+            "campaign_id": args.campaign,
+            "approved_phase": REQUIRED_PHASE,
+            "experiment_manifest_sha256": hashlib.sha256(
+                (root / FINAL_DIR / PLAN_MANIFEST).read_bytes()
+            ).hexdigest(),
+            "frozen_config_hashes": plan["frozen_config_hashes"],
+            "authorized_by": args.authorized_by,
+            "authorized_at": now.isoformat(),
+            "expires_at": (now + timedelta(hours=args.valid_hours)).isoformat(),
+            "statement": AUTHORIZATION_STATEMENT,
+        },
+        load_key(Path(args.key), root),
+    )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("x", encoding="utf-8") as fh:
+        fh.write(json.dumps(signed, indent=2, sort_keys=True) + "\n")
+    _emit(args, {"path": str(out)}, f"signed test-access authorisation written: {out}")
+    return EXIT_OK
+
+
+def cmd_research_final_authorize(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import create_final_authorization, load_final_authorization
+    from elliptic_gnn.finaltest.plan import final_specs
+
+    root = _root(args)
+    if args.ops:
+        ops = [o for o in args.ops.split(",") if o]
+    else:
+        ops = [sp.op_id for sp in final_specs(root, args.campaign)]
+    path = create_final_authorization(
+        root,
+        args.authorization,
+        args.campaign,
+        op_ids=ops,
+        test_auth=_test_auth_path(args, root),
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        valid_hours=args.valid_hours,
+        continuation_of=args.continuation_of,
+    )
+    auth = load_final_authorization(root, args.authorization)
+    assert auth is not None
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"final-test authorisation written: {path.relative_to(root).as_posix()} "
+        f"(graph {auth.max_graph_builds}, inference {auth.max_inference_evals}, expires {auth.expires_at})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_final_dry_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import final_dry_run
+
+    root = _root(args)
+    rep = final_dry_run(root, args.authorization, _test_auth_path(args, root))
+    _emit(args, rep, f"final test dry run: {rep}; nothing executed")
+    return EXIT_OK
+
+
+def cmd_research_final_execute(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import execute_final
+
+    root = _root(args)
+    res = execute_final(
+        root,
+        args.authorization,
+        _test_auth_path(args, root),
+        Path(args.key),
+        timeout_s=args.timeout,
+        stop_after=args.stop_after,
+    )
+    _emit(args, res, "\n".join(json.dumps(r, default=str) for r in res))
+    return (
+        EXIT_FAILED
+        if any(r.get("status") in ("FAILED_SYSTEMIC", "FAILED_TIMEOUT", "DENIED") for r in res)
+        else EXIT_OK
+    )
+
+
+def cmd_research_final_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import run_final_op
+
+    root = _root(args)
+    code, summary = run_final_op(
+        root, args.authorization, args.op, _test_auth_path(args, root), Path(args.key)
+    )
+    _emit(args, summary, json.dumps(summary, default=str))
+    return code
+
+
+def cmd_research_final_status(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import final_status
+
+    rep = final_status(_root(args), args.authorization)
+    _emit(
+        args,
+        rep,
+        f"{args.authorization}: {rep['counts']}; lock {rep['lock']['state']}; revoked {rep['revoked']}",
+    )
+    return EXIT_OK
+
+
+def cmd_research_final_audit(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import audit_final
+
+    rep = audit_final(_root(args), args.authorization)
+    lines = ["PASSED" if rep["passed"] else "FAILED"]
+    lines += [f"  {k}: {'PASS' if v['passed'] else 'FAIL'}" for k, v in rep["checks"].items()]
+    _emit(args, rep, "\n".join(lines))
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_final_aggregate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import write_final_manifests
+
+    paths = write_final_manifests(_root(args), args.authorization)
+    _emit(
+        args,
+        {k: str(v) for k, v in paths.items()},
+        f"final test manifests written: {[p.name for p in paths.values()]}",
+    )
+    return EXIT_OK
+
+
+def cmd_research_final_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import close_final
+
+    auth = close_final(_root(args), args.authorization)
+    _emit(
+        args,
+        auth.model_dump(mode="json"),
+        f"final-test authorisation closed at {auth.closed_at} (revoked {auth.revoked})",
+    )
+    return EXIT_OK
+
+
+def cmd_research_final_lock_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.finaltest.campaign import close_lock
+
+    st = close_lock(_root(args), args.campaign, args.reason)
+    _emit(args, st, f"final test lock: {st['state']}; campaigns {st['campaign_states']}")
+    return EXIT_OK
+
+
 def cmd_research_compatibility_chain(args: argparse.Namespace) -> int:
     from elliptic_gnn.experiments.cross_version import compatibility_chain
 
@@ -2039,6 +2247,85 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--job", required=True)
     json_flag(p)
     p.set_defaults(func=cmd_research_main_run)
+    # FAZ 9 final test (amendment v1.0.5)
+    p = rs.add_parser("final-plan-validate", help="resolve the 670-evaluation final test plan (no test data)")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_final_plan_validate)
+    p = rs.add_parser(
+        "final-plan-write", help="write the final checkpoint manifest and final test plan (once)"
+    )
+    p.add_argument("--allow-incomplete", action="store_true", help="synthetic repositories only")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_final_plan_write)
+    p = rs.add_parser("final-sign", help="sign a test-access authorisation for the final test plan")
+    p.add_argument("--campaign", required=True)
+    p.add_argument("--key", required=True, help="HMAC key file outside the repository")
+    p.add_argument("--authorized-by", required=True)
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    p.add_argument("--test-authorization")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_final_sign)
+    p = rs.add_parser(
+        "final-authorize", help="write a sealed final-test-campaign-authorization/v1 file (once)"
+    )
+    p.add_argument("--authorization", required=True)
+    p.add_argument("--campaign", required=True, help="test campaign identity (immutable)")
+    p.add_argument("--ops", help="comma-separated operation IDs (default: all 673)")
+    p.add_argument("--continuation-of")
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    p.add_argument("--test-authorization")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_final_authorize)
+    for name, fn, hlp in (
+        (
+            "final-dry-run",
+            cmd_research_final_dry_run,
+            "guard decisions for a final test campaign; executes nothing",
+        ),
+        ("final-status", cmd_research_final_status, "final test operations, attempts and lock state"),
+        (
+            "final-audit",
+            cmd_research_final_audit,
+            "authorisation, ledger, artifacts, provenance, chain, lock",
+        ),
+        ("final-aggregate", cmd_research_final_aggregate, "immutable final prediction and metric manifests"),
+        ("final-close", cmd_research_final_close, "close and revoke a final-test authorisation"),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        p.add_argument("--authorization", required=True)
+        p.add_argument("--test-authorization")
+        json_flag(p)
+        p.set_defaults(func=fn)
+    for name, fn, hlp in (
+        (
+            "final-execute",
+            cmd_research_final_execute,
+            "open or continue the single campaign; run never-attempted operations",
+        ),
+        ("final-run", cmd_research_final_run, "execute one final test operation (used by final-execute)"),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        p.add_argument("--authorization", required=True)
+        p.add_argument("--key", required=True)
+        p.add_argument("--test-authorization")
+        if name == "final-execute":
+            p.add_argument("--timeout", type=float, default=7200.0)
+            p.add_argument(
+                "--stop-after",
+                type=int,
+                help="stop after N operations (interruption; continuation runs the rest)",
+            )
+        else:
+            p.add_argument("--op", required=True)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("final-lock-close", help="close the single test campaign permanently")
+    p.add_argument("--campaign", required=True)
+    p.add_argument("--reason", required=True)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_final_lock_close)
     p = rs.add_parser("compatibility-chain", help="verify the chain of compatibility records")
     json_flag(p)
     p.set_defaults(func=cmd_research_compatibility_chain)
@@ -2100,7 +2387,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--write", action="store_true", help="create the frozen candidate file (once)")
     json_flag(p)
     p.set_defaults(func=cmd_research_hpo_candidates)
-    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F28")
+    p = rs.add_parser("freeze-validate", help="freeze and authorisation sentinels F1-F32")
     json_flag(p)
     p.set_defaults(func=cmd_research_freeze_validate)
     p = rs.add_parser("freeze-build", help="write the protocol freeze manifest (once; grants no execution)")

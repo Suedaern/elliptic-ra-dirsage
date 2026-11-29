@@ -15,6 +15,16 @@ following hold:
    configuration hash is in that set;
 7. the campaign has not been executed before and the campaign limit (1) is not exhausted.
 
+Lock lifecycle (amendment v1.0.5; FINAL_TEST_LOCK_LIFECYCLE.md): the first grant **opens** the single campaign
+(registry state ``OPEN``, campaign identity and manifest hash immutable). Further processes of the same
+campaign obtain
+process grants with ``mode="continue"``: the signed authorisation is verified again and must name the open
+campaign and
+the same manifest; nothing is added to the registry. :meth:`TestAccessGuard.close_campaign` closes the
+campaign
+permanently (``CLOSED``); a closed or consumed campaign can never be continued and no second campaign can
+open.
+
 An environment variable or a CLI flag alone can never unlock the test period: a valid signature
 over the exact manifest hash and configuration hashes is required. Every request, granted or
 denied, is appended to an audit log (never including the key or the signature).
@@ -98,6 +108,7 @@ class AccessRequest:
     config_hashes: tuple[str, ...]
     authorization_path: Path
     key_path: Path
+    mode: Literal["open", "continue"] = "open"
 
 
 @dataclass(frozen=True)
@@ -188,9 +199,15 @@ class TestAccessGuard:
 
     def status(self) -> dict[str, Any]:
         consumed = self._consumed()
-        state = "LOCKED" if len(consumed) < self.campaigns_allowed else "LOCKED_CAMPAIGN_LIMIT_REACHED"
+        open_ = [c for c in consumed if c.get("state") == "OPEN"]
+        if open_:
+            state = "OPEN"
+        else:
+            state = "LOCKED" if len(consumed) < self.campaigns_allowed else "LOCKED_CAMPAIGN_LIMIT_REACHED"
         return {
             "state": state,
+            "open_campaign": open_[0].get("campaign_id") if open_ else None,
+            "campaign_states": {c.get("campaign_id"): c.get("state", "CONSUMED") for c in consumed},
             "required_phase": REQUIRED_PHASE,
             "campaigns_allowed": self.campaigns_allowed,
             "campaigns_executed": len(consumed),
@@ -276,6 +293,24 @@ class TestAccessGuard:
                 "CONFIG_HASH_NOT_FROZEN", f"{len(not_frozen)} requested configuration(s) not frozen"
             )
         consumed = self._consumed()
+        context["mode"] = request.mode
+        if request.mode == "continue":
+            # v1.0.5: a further process of the open campaign (same identity, same manifest);
+            # the registry is unchanged
+            mine = [c for c in consumed if c.get("campaign_id") == auth.campaign_id]
+            if not mine:
+                raise TestAccessDenied("CAMPAIGN_NOT_OPEN", f"campaign {auth.campaign_id} was never opened")
+            if mine[-1].get("state") != "OPEN":
+                raise TestAccessDenied(
+                    "CAMPAIGN_CLOSED", f"campaign {auth.campaign_id} is {mine[-1].get('state', 'CONSUMED')}"
+                )
+            if mine[-1].get("manifest_sha256") != manifest_sha:
+                raise TestAccessDenied(
+                    "MANIFEST_MISMATCH", "the open campaign was opened for another manifest"
+                )
+            return self._issue(auth.campaign_id, manifest_sha, request, now)
+        if request.mode != "open":
+            raise TestAccessDenied("WRONG_MODE", f"unknown access mode {request.mode!r}")
         if any(c.get("campaign_id") == auth.campaign_id for c in consumed):
             raise TestAccessDenied(
                 "CAMPAIGN_ALREADY_EXECUTED", f"campaign {auth.campaign_id} was already executed"
@@ -284,23 +319,54 @@ class TestAccessGuard:
             raise TestAccessDenied(
                 "CAMPAIGN_LIMIT_REACHED", "the single allowed test campaign was already used"
             )
-        grant = TestAccessGrant(
-            grant_id=secrets.token_hex(16),
-            campaign_id=auth.campaign_id,
-            manifest_sha256=manifest_sha,
-            config_hashes=tuple(sorted(request.config_hashes)),
-            issued_at=now.astimezone(UTC).isoformat(timespec="seconds"),
-        )
+        grant = self._issue(auth.campaign_id, manifest_sha, request, now)
         record = {
             "campaign_id": auth.campaign_id,
             "manifest_sha256": manifest_sha,
             "issued_at": grant.issued_at,
+            "state": "OPEN",
+            "opened_at": grant.issued_at,
         }
         self.campaign_registry.parent.mkdir(parents=True, exist_ok=True)
         atomic_write_json(self.campaign_registry, {"campaigns": [*consumed, record]}, overwrite=True)
+        return grant
+
+    def _issue(
+        self, campaign_id: str, manifest_sha: str, request: AccessRequest, now: datetime
+    ) -> TestAccessGrant:
+        grant = TestAccessGrant(
+            grant_id=secrets.token_hex(16),
+            campaign_id=campaign_id,
+            manifest_sha256=manifest_sha,
+            config_hashes=tuple(sorted(request.config_hashes)),
+            issued_at=now.astimezone(UTC).isoformat(timespec="seconds"),
+        )
         with _GRANT_LOCK:
             _ISSUED_GRANTS.add(grant.grant_id)
         return grant
+
+    def close_campaign(self, campaign_id: str, reason: str) -> dict[str, Any]:
+        """Close the open campaign permanently (v1.0.5); a closed campaign cannot be continued or reopened."""
+        consumed = self._consumed()
+        mine = [c for c in consumed if c.get("campaign_id") == campaign_id]
+        if not mine or mine[-1].get("state") != "OPEN":
+            raise TestAccessDenied("CAMPAIGN_NOT_OPEN", f"campaign {campaign_id} is not open")
+        ts = self._clock().astimezone(UTC).isoformat(timespec="seconds")
+        updated = [
+            (c | {"state": "CLOSED", "closed_at": ts, "close_reason": reason}) if c is mine[-1] else c
+            for c in consumed
+        ]
+        atomic_write_json(self.campaign_registry, {"campaigns": updated}, overwrite=True)
+        self.audit_log.parent.mkdir(parents=True, exist_ok=True)
+        with self.audit_log.open("a", encoding="utf-8") as fh:
+            fh.write(
+                json.dumps(
+                    {"ts": ts, "event": "test_campaign_closed", "campaign_id": campaign_id, "reason": reason},
+                    sort_keys=True,
+                )
+                + "\n"
+            )
+        return self.status()
 
 
 def assert_test_access(grant: TestAccessGrant | None, config_hash: str | None = None) -> None:

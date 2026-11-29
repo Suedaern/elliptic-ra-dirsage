@@ -54,11 +54,14 @@ FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
 #: v1.0.4 (D-107, implementation only) adds FAZ 8 execution (E2-TOPO graphs, controlled training,
 #: robustness and
 #: cost inference, operations authorisation) and binds the FAZ 7B checkpoint, threshold and summary manifests.
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.4.json"
+#: v1.0.5 (D-109, implementation only) adds the final test infrastructure (lock lifecycle, final test plan and
+#: checkpoint manifest, test data path, final-test authorisation) and historical-audit semantics (ERRATA
+#: E-16).
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.5.json"
 #: The record this one supersedes directly (the from-side of the latest compatibility record).
-PREVIOUS_MANIFEST = "protocol_freeze_v1.0.3.json"
+PREVIOUS_MANIFEST = "protocol_freeze_v1.0.4.json"
 #: Bound-file key of the amendment introduced by the current version.
-CURRENT_AMENDMENT_KEY = "phase8_amendment"
+CURRENT_AMENDMENT_KEY = "final_test_amendment"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
@@ -78,8 +81,12 @@ SUPERSEDED_MANIFESTS = {
     "authorisation, robustness aggregation; bound FAZ 7B manifests; ERRATA E-15, D-107); scientific "
     "content and "
     "numerical policy identical",
+    "protocol_freeze_v1.0.4.json": "implementation amendment v1.0.5 (final test infrastructure: "
+    "single-campaign lock lifecycle, final test plan and checkpoint manifest, locked-test data path, "
+    "final-test authorisation; "
+    "historical-audit semantics, ERRATA E-16; D-109); scientific content and numerical policy identical",
 }
-PROTOCOL_VERSION = "1.0.4"
+PROTOCOL_VERSION = "1.0.5"
 #: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
 SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
 IMPLEMENTATION_FILES = (
@@ -101,6 +108,13 @@ IMPLEMENTATION_FILES = (
     "src/elliptic_gnn/experiments/e2_topo.py",
     "src/elliptic_gnn/experiments/phase8_campaign.py",
     "src/elliptic_gnn/training/operations_authorization.py",
+    "src/elliptic_gnn/experiments/historical_audit.py",
+    "src/elliptic_gnn/finaltest/plan.py",
+    "src/elliptic_gnn/finaltest/data.py",
+    "src/elliptic_gnn/finaltest/campaign.py",
+    "src/elliptic_gnn/training/final_test_authorization.py",
+    "src/elliptic_gnn/infrastructure/test_access.py",
+    "src/elliptic_gnn/training/authorization.py",
 )
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -122,6 +136,7 @@ BOUND_FILES = {
     "numerical_validation_amendment": "configs/protocols/amendment_v1.0.2.yaml",
     "main_campaign_amendment": "configs/protocols/amendment_v1.0.3.yaml",
     "phase8_amendment": "configs/protocols/amendment_v1.0.4.yaml",
+    "final_test_amendment": "configs/protocols/amendment_v1.0.5.yaml",
 }
 #: Research artifacts bound by hash when present (``None`` when absent, e.g. in synthetic repositories).
 BOUND_ARTIFACTS = {
@@ -129,6 +144,8 @@ BOUND_ARTIFACTS = {
     "main_checkpoint_manifest": "artifacts/manifests/main/main_checkpoint_manifest_FAZ7B-MAIN.json",
     "main_threshold_manifest": "artifacts/manifests/main/validation_threshold_manifest_FAZ7B-MAIN.json",
     "main_development_summary": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+    "final_checkpoint_manifest": "artifacts/manifests/finaltest/final_checkpoint_manifest.json",
+    "final_test_plan": "artifacts/manifests/finaltest/final_test_plan.json",
 }
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
@@ -179,6 +196,7 @@ APPROVALS = (
     "D-100",
     "D-105",
     "D-107",
+    "D-109",
 )
 
 
@@ -232,8 +250,9 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "scientific_protocol_version": SCIENTIFIC_PROTOCOL_VERSION,
         "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; "
         "v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version "
-        "provenance; v1.0.3 main-development campaign execution; v1.0.4 FAZ 8 execution); scientific content "
-        "unchanged; numerical acceptance criterion changed in v1.0.2 only",
+        "provenance; v1.0.3 main-development campaign execution; v1.0.4 FAZ 8 execution; v1.0.5 final test "
+        "infrastructure); scientific content unchanged; numerical acceptance criterion changed in v1.0.2 "
+        "only",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],

@@ -185,7 +185,8 @@ def test_valid_synthetic_authorization_and_single_campaign(env: Setup) -> None:
     with pytest.raises(TestAccessDenied, match="CONFIG_HASH_NOT_GRANTED"):
         assert_test_access(grant, CFG_C)
     st = env.guard.status()
-    assert st["state"] == "LOCKED_CAMPAIGN_LIMIT_REACHED" and st["campaign_ids"] == ["C1"]
+    # v1.0.5 lock lifecycle (ERRATA E-17): the campaign is OPEN until closed; it is consumed (1/1)
+    assert st["state"] == "OPEN" and st["campaign_ids"] == ["C1"] and st["campaigns_executed"] == 1
     # duplicate execution of the same campaign
     denied(env, "CAMPAIGN_ALREADY_EXECUTED")
     # a second, differently named campaign hits the limit of one
@@ -193,6 +194,9 @@ def test_valid_synthetic_authorization_and_single_campaign(env: Setup) -> None:
     denied(env, "CAMPAIGN_LIMIT_REACHED")
     entries = env.audit_entries()
     assert [e["outcome"] for e in entries] == ["granted", "denied", "denied"]
+    st = env.guard.close_campaign("C1", "synthetic campaign complete")
+    assert st["state"] == "LOCKED_CAMPAIGN_LIMIT_REACHED" and st["campaign_ids"] == ["C1"]
+    denied(env, "CAMPAIGN_LIMIT_REACHED")
     raw = env.audit.read_text()
     assert "signature" not in raw and env.key.hex() not in raw
 

@@ -97,5 +97,7 @@ def assert_fold_allowed(fold: FoldData, *, inference: bool = False) -> None:
     ):
         if inference and grant.operation not in ("train", "inference"):
             raise TrainingNotAuthorizedError("real_inference", "grant does not cover inference")
+        if not inference and grant.operation != "train":  # v1.0.5: no fit under an inference-only grant
+            raise TrainingNotAuthorizedError("real_fit", "grant covers inference only; training refused")
         return
     assert_authorized("real_inference" if inference else "real_fit")

@@ -298,7 +298,7 @@ def close_authorization(root: Path, reason: str, *, revoke: bool = True) -> Pilo
         raise IntegrityError("pilot authorisation was edited without re-sealing")
     body = auth.model_dump(mode="python") | {
         "revoked": revoke or auth.revoked,
-        "closed_at": datetime.now(tz=UTC).replace(microsecond=0),
+        "closed_at": datetime.now(tz=UTC),
         "closure_reason": reason,
     }
     closed = seal(body)

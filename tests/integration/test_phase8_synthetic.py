@@ -58,6 +58,7 @@ def p8_repo(graph_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # noqa:
     mc.close_main_authorization(root, MAIN)
     commit(root, "main manifests (TX, seeds 42 and 123)")
     next_era(root, monkeypatch, "1.0.4")
+    next_era(root, monkeypatch, "1.0.5")  # v1.0.5: the current era (child processes see the real constants)
     return root
 
 

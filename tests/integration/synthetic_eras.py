@@ -1,4 +1,4 @@
-"""Synthetic freeze-record eras for multi-version tests (amendments v1.0.2, v1.0.3 and v1.0.4).
+"""Synthetic freeze-record eras for multi-version tests (amendments v1.0.2 to v1.0.5).
 
 A synthetic repository is frozen several times, once per era, with the freeze constants of that era: the
 record
@@ -25,14 +25,18 @@ ORDER = [
     "protocol_freeze_v1.0.1.json",
     "protocol_freeze_v1.0.2.json",
     "protocol_freeze_v1.0.3.json",
+    "protocol_freeze_v1.0.4.json",
 ]
 ERAS = {
     "1.0.1": ("protocol_freeze_v1.0.1.json", "protocol_freeze_v1.0.0_r2.json", "implementation_amendment"),
     "1.0.2": ("protocol_freeze_v1.0.2.json", "protocol_freeze_v1.0.1.json", "numerical_validation_amendment"),
     "1.0.3": ("protocol_freeze_v1.0.3.json", "protocol_freeze_v1.0.2.json", "main_campaign_amendment"),
     "1.0.4": ("protocol_freeze_v1.0.4.json", "protocol_freeze_v1.0.3.json", "phase8_amendment"),
+    "1.0.5": ("protocol_freeze_v1.0.5.json", "protocol_freeze_v1.0.4.json", "final_test_amendment"),
 }
-assert fz.FREEZE_MANIFEST.name == ERAS["1.0.4"][0], "the last synthetic era must be the current version"
+assert fz.FREEZE_MANIFEST.name == ERAS["1.0.5"][0], "the last synthetic era must be the current version"
+#: Research artifacts bound per version (v1.0.4 binds the FAZ 7B manifests; v1.0.5 also the final test plan).
+FINAL_KEYS = ("final_checkpoint_manifest", "final_test_plan")
 
 
 def era(monkeypatch: pytest.MonkeyPatch, version: str) -> None:
@@ -43,9 +47,10 @@ def era(monkeypatch: pytest.MonkeyPatch, version: str) -> None:
     monkeypatch.setattr(fz, "PREVIOUS_MANIFEST", previous)
     monkeypatch.setattr(fz, "CURRENT_AMENDMENT_KEY", key)
     monkeypatch.setattr(fz, "SUPERSEDED_MANIFESTS", {k: v for k, v in ALL_SUPERSEDED.items() if k in keep})
-    bound = (
-        ALL_BOUND_ARTIFACTS
-        if version >= "1.0.4"
-        else {"hpo_selection_manifest": ALL_BOUND_ARTIFACTS["hpo_selection_manifest"]}
-    )
+    if version >= "1.0.5":
+        bound = ALL_BOUND_ARTIFACTS
+    elif version >= "1.0.4":
+        bound = {k: v for k, v in ALL_BOUND_ARTIFACTS.items() if k not in FINAL_KEYS}
+    else:
+        bound = {"hpo_selection_manifest": ALL_BOUND_ARTIFACTS["hpo_selection_manifest"]}
     monkeypatch.setattr(fz, "BOUND_ARTIFACTS", bound)

@@ -1,6 +1,8 @@
-"""Freeze and authorisation sentinels F1-F28 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
+"""Freeze and authorisation sentinels F1-F32 (LEAKAGE_SENTINELS.md): FAZ 6C F1-F13, amendment v1.0.1 F14-F16,
 amendment v1.0.2 F17-F20 (continuation, recovery, replacement, numerical policy), amendment v1.0.3 F21-F24
-(main campaign), amendment v1.0.4 F25-F28 (operations campaigns, E2-TOPO graphs). Synthetic fixtures plus
+(main campaign), amendment v1.0.4 F25-F28 (operations campaigns, E2-TOPO graphs), amendment v1.0.5 F29-F32
+(final test lock,
+final-test authorisation, test data boundary, historical audits). Synthetic fixtures plus
 read-only checks of the frozen files; no real-data model, no authorisation is created on disk."""
 
 from __future__ import annotations
@@ -530,6 +532,162 @@ def _operations_sentinels() -> dict[str, dict[str, Any]]:
     }
 
 
+def _final_test_sentinels() -> dict[str, dict[str, Any]]:
+    """F29-F32 (amendment v1.0.5): final-test authorisation, lock, test data boundary, historical evidence."""
+    import tempfile
+
+    import numpy as np
+
+    from elliptic_gnn.errors import TestAccessDenied
+    from elliptic_gnn.graphs.snapshot import build_snapshot
+    from elliptic_gnn.infrastructure.test_access import TestAccessGuard, assert_test_access
+    from elliptic_gnn.training.final_test_authorization import FinalTestContext, FinalTestGuard, seal_final
+
+    live = {
+        "protocol_freeze_sha256": FIX["protocol"],
+        "compatibility_chain_head_sha256": FIX["compat"],
+        "plan_sha256": FIX["plan"],
+        "matrix_sha256": FIX["matrix"],
+        "final_test_plan_sha256": FIX["candidates"],
+        "final_checkpoint_manifest_sha256": FIX["order"],
+        "main_threshold_manifest_sha256": FIX["parent"],
+        "controlled_threshold_manifest_sha256": FIX["parent_revoked"],
+        "policy_sections_sha256": FIX["parent_freeze"],
+        "source_fingerprint": FIX["source"],
+        "environment_fingerprint": FIX["env"],
+        "dataset_manifest_sha256": FIX["dataset"],
+        "test_access_authorization_sha256": FIX["index"],
+    }
+    op = {
+        "op_id": "TEST-CLEAN:x",
+        "operation": "test_inference",
+        "experiment_id": "TEST-CLEAN",
+        "model_id": "rf",
+        "feature_set": "TX",
+        "fold": "F3",
+        "seed": 42,
+        "device": "cpu",
+        "config_hash": "c" * 64,
+        "graph_condition": "clean",
+        "slot_id": "x",
+        "checkpoint_sha256": "f" * 64,
+        "destination": "d/x",
+    }
+    a = seal_final(
+        {
+            "authorization_id": "SYNTH-FT",
+            "test_campaign_id": "SYNTH-T",
+            "approved_phase": "FAZ_9",
+            "scope": "final_test",
+            **live,
+            "test_steps": list(range(35, 50)),
+            "operations": [op],
+            "max_graph_builds": 0,
+            "max_inference_evals": 1,
+            "issued_at": NOW - timedelta(hours=1),
+            "expires_at": NOW + timedelta(days=1),
+            "approved_by_user": True,
+            "approval_statement": "SYNTHETIC TEST FIXTURE - not a user approval",
+            "approval_reference": "SYNTHETIC TEST FIXTURE",
+        }
+    )
+    b = {
+        k: op[k]
+        for k in (
+            "operation",
+            "experiment_id",
+            "model_id",
+            "feature_set",
+            "fold",
+            "seed",
+            "device",
+            "config_hash",
+            "graph_condition",
+            "slot_id",
+            "destination",
+            "checkpoint_sha256",
+        )
+    }
+    b |= {"perturbation": None, "graph_artifact_root": "artifacts/finaltest/SYNTH-T/graphs"}
+
+    def g(lock: str = "OPEN", campaign: str | None = "SYNTH-T", **kw: Any) -> FinalTestGuard:
+        return FinalTestGuard(
+            a,
+            FinalTestContext(
+                live | kw.pop("live", {}),
+                frozenset({"slot:x"}),
+                lock_state=lock,
+                lock_campaign=campaign,
+                **kw,
+            ),
+            clock=lambda: NOW,
+        )
+
+    f29 = (
+        _code(lambda: g().authorize("TEST-CLEAN:x", binding=b)),
+        _code(lambda: g(lock="LOCKED", campaign=None).authorize("TEST-CLEAN:x", binding=b)),
+        _code(lambda: g(campaign="OTHER").authorize("TEST-CLEAN:x", binding=b)),
+        _code(
+            lambda: g(lock="LOCKED_CAMPAIGN_LIMIT_REACHED", campaign=None).authorize(
+                "TEST-CLEAN:x", binding=b
+            )
+        ),
+        _code(lambda: g(attempted_ops=frozenset({"TEST-CLEAN:x"})).authorize("TEST-CLEAN:x", binding=b)),
+    )
+    f30 = (
+        _code(lambda: g().authorize("TEST-CLEAN:x", binding=b | {"feature_set": "LOCAL"})),
+        _code(lambda: g().authorize("TEST-CLEAN:x", binding=b | {"checkpoint_sha256": "0" * 64})),
+        _code(
+            lambda: g(live={"test_access_authorization_sha256": "0" * 64}).authorize(
+                "TEST-CLEAN:x", binding=b
+            )
+        ),
+        _code(lambda: g().authorize_request("main_experiment")),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        guard = TestAccessGuard(Path(tmp), Path(tmp) / "audit.jsonl", Path(tmp) / "registry.json")
+        no_grant = refused = False
+        try:
+            build_snapshot(35, np.array([1]), np.array(["unknown"]), np.zeros(0), np.zeros(0))
+        except TestAccessDenied:
+            no_grant = True
+        try:
+            assert_test_access(None)
+        except TestAccessDenied:
+            refused = True
+        locked = guard.status()["state"] == "LOCKED"
+    from elliptic_gnn.experiments.historical_audit import compatible_for_use
+
+    link = {
+        "verified": True,
+        "from_manifest_sha256": "a",
+        "to_manifest_sha256": "b",
+        "record_body": {
+            "compatible": True,
+            "semantic_scope": {"training_objective_optimizer_loop": {"identical": False}},
+        },
+    }
+    use = compatible_for_use([link], {"a": {}}, "a")
+    return {
+        "F29_final_test_lock_and_campaign_identity": _r(
+            f29 == ("ALLOWED", "LOCK_NOT_OPEN", "CAMPAIGN_IDENTITY", "LOCK_CLOSED", "NOT_RETRIED"),
+            f"operations run only while the campaign's own lock is OPEN; never retried {f29}",
+        ),
+        "F30_final_test_binding_and_scope": _r(
+            f30 == ("JOB_BINDING", "CHECKPOINT", "TEST_ACCESS_AUTHORIZATION", "SCOPE"),
+            f"feature set, checkpoint and signed authorisation bound; no other scope {f30}",
+        ),
+        "F31_test_data_boundary_fail_closed": _r(
+            no_grant and refused and locked,
+            "test snapshots and test access are refused without a grant; a fresh lock is LOCKED",
+        ),
+        "F32_historical_audit_rejects_changed_semantics": _r(
+            any("changes" in p for p in use),
+            f"a transition that changes training semantics makes historical artifacts unusable {use}",
+        ),
+    }
+
+
 def _code(fn: Any) -> str:
     try:
         fn()
@@ -716,6 +874,7 @@ def run_freeze_sentinels(root: Path) -> dict[str, dict[str, Any]]:
     res.update(_continuation_sentinels(hpo_jobs))
     res.update(_main_sentinels(plan.jobs))
     res.update(_operations_sentinels())
+    res.update(_final_test_sentinels())
     return res
 
 

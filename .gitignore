@@ -65,6 +65,8 @@ artifacts/manifests/*.sqlite
 artifacts/manifests/*.sqlite-*
 # Test-access authorisation files are never committed; the HMAC key lives outside the repository.
 artifacts/test_access/
+# v1.0.5: locked-test graphs, features, perturbations and per-operation run records (never committed)
+artifacts/finaltest/
 # artifacts/manifests, metrics, tables, figures are small and committed
 # unless a file exceeds the size policy in docs/REPRODUCIBILITY.md.
 

@@ -651,7 +651,7 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
             }
             cls = classify_ledger_attempts(root)["counts"]
             checks["no_unauthorized_stages"] = {
-                "passed": stages.get(Stage.TEST.value, 0) == 0
+                "passed": stages.get(Stage.TEST.value, 0) == cls.get("AUTHORIZED_TEST", 0)
                 and cls["UNAUTHORIZED"] == 0
                 and cls["UNKNOWN"] == 0
                 and cls["AUTHORIZED_MAIN"] + cls.get("AUTHORIZED_OPERATIONS", 0)
@@ -672,8 +672,10 @@ def audit_campaign(root: Path, campaign_id: str) -> dict[str, Any]:
         root / cfg.test_access.campaign_registry,
         campaigns_allowed=cfg.test_access.campaigns_allowed,
     ).status()
+    from elliptic_gnn.experiments.historical_audit import lock_consistent
+
     checks["final_test_lock"] = {
-        "passed": st["state"] == "LOCKED" and st["campaigns_executed"] == 0,
+        "passed": lock_consistent(root, st),  # v1.0.5: LOCKED 0/1 or an authorised final campaign
         "detail": f"{st['state']} {st['campaigns_executed']}/{st['campaigns_allowed']}",
     }
     return {"passed": all(c["passed"] for c in checks.values()), "checks": checks}

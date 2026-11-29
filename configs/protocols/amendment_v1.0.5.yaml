@@ -1,0 +1,51 @@
+# Protocol amendment v1.0.5 (implementation only: final test infrastructure, historical-audit semantics). Bound by
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.5.json. Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.5
+supersedes_freeze_record: protocol_freeze_v1.0.4.json
+scientific_protocol_version: 1.0.0
+type: implementation_only
+request: docs/REMAINING_PHASE_EXECUTABLE_READINESS.md
+approval:
+  decision: D-109
+  statement: "FAZ 9A instruction (2026-11-29): implementation-only amendment v1.0.5 APPROVED: resolution of ERRATA E-16 and of the final test infrastructure blockers T1-T10, synthetic end-to-end final campaign, final checkpoint and threshold readiness, full executable dry run. NOT approved: real locked-test access, real test graphs, real test inference or metrics, opening the real lock, an active real final-test authorisation, training, HPO, architecture changes. FAZ 9B requires separate explicit approval."
+reason: "ERRATA E-16 (strict main audit after a version change) and REMAINING_PHASE_EXECUTABLE_READINESS T1-T10 (no executable final test path)"
+resolved_blockers:
+  E16: "experiments/historical_audit.py: historical audits verify an authorisation against its original freeze record, its source and environment, every compatibility transition and compatibility for current use; active execution checks unchanged"
+  T1: "finaltest/plan.py: final checkpoint manifest (130 slots, strict reload, threshold provenance) and 670 + 3 operation specs from phase9_test_evals"
+  T2: "finaltest/data.py: fail-closed test data path (live TestAccessGrant only; audited); F3 training-only scalers"
+  T3: "test snapshots 35-49 with the frozen graph construction (build_snapshot with the grant); write-once store with hash manifests"
+  T4: "E2 test graphs with the frozen E2 rule (seed 404, target 1.0, 100 x |E|), one shared realisation"
+  T5: "18 P1/P2 test conditions (frozen generators and seeds; classify_condition statuses)"
+  T6: "clean and perturbed test inference with frozen thresholds; evaluation mode only; fit refused under the inference grant"
+  T7: "single-campaign lock lifecycle (OPEN / continuation / CLOSED) in TestAccessGuard; final-test-campaign-authorization/v1 with continuation of the same campaign identity"
+  T8_T9: "FAZ 10 analysis orchestration remains planned (FINAL_TEST_EXECUTABLE_READINESS.md); not part of FAZ 9"
+  T10: "write-once final prediction and metric manifests"
+compatibility_disclosure:
+  numerical_acceptance: "unchanged from v1.0.2"
+  scientific_methodology: "unchanged"
+  note: "implementation-only transition; models, graphs, data, metrics, thresholds and statistics code unchanged"
+added:
+  - src/elliptic_gnn/experiments/historical_audit.py
+  - src/elliptic_gnn/finaltest/__init__.py
+  - src/elliptic_gnn/finaltest/plan.py
+  - src/elliptic_gnn/finaltest/data.py
+  - src/elliptic_gnn/finaltest/campaign.py
+  - src/elliptic_gnn/training/final_test_authorization.py
+changed:
+  - "src/elliptic_gnn/infrastructure/test_access.py: lock lifecycle (open / continue / close); default behaviour unchanged"
+  - "src/elliptic_gnn/training/authorization.py: fit requires a training grant (stricter)"
+  - "src/elliptic_gnn/experiments/main_campaign.py, phase8_campaign.py: historical-audit mode for revoked campaigns of earlier freeze records; test attempts only with a final-test authority"
+  - "src/elliptic_gnn/experiments/cross_version.py: final-test authorities; AUTHORIZED_TEST classification"
+  - "src/elliptic_gnn/experiments/pilot_audit.py, hpo_campaign.py: test attempts equal AUTHORIZED_TEST"
+  - "src/elliptic_gnn/experiments/campaign_runner.py: lock registry is an approved runtime path"
+  - "src/elliptic_gnn/experiments/campaign_kinds.py: FAZ_9 kind"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.5 record; binds the final checkpoint manifest and final test plan"
+  - "src/elliptic_gnn/cli/main.py: final-* commands"
+  - "src/elliptic_gnn/training/freeze_sentinels.py: sentinels F29-F32"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6 and PF1-PF8; Method D and claim boundaries
+  - model architectures and implementations (src/elliptic_gnn/models), training objective, optimiser, checkpoint selection
+  - dataset, temporal partitions (test 35-49), feature mapping, graph construction (src/elliptic_gnn/graphs), scalers, proxies
+  - selected HPO configurations and inheritance; seed, threshold (0.5 / F1-optimal / low-FPR 0.01), numerical-acceptance, E2-TOPO, P1/P2 and RDA policies
+  - experiment matrix (265 training runs; 130 final checkpoints; 670 locked-test evaluations)
