@@ -1,0 +1,272 @@
+{
+  "amendment": {
+    "path": "configs/protocols/amendment_v1.0.5.yaml",
+    "sha256": "b16f83b6dc196c035c8b8b92944f60963a0170f65f4e7d03c8aba2d6f0b2acfa"
+  },
+  "campaign_id": "protocol",
+  "changed_implementation_files": [
+    {
+      "from_sha256": "e48fec3dec174b089c907efeaa1c20be2e7e77a764c4da030a304b49d306bcf2",
+      "path": "src/elliptic_gnn/cli/main.py",
+      "to_sha256": "cd08e1ec57f4f5f68c36b0f7479d95a45f28e307529f1fd72cb92896895aee8e"
+    },
+    {
+      "from_sha256": "26824594bcbe7f9995542e3bb7fa206ebfcc599a8a10c7042e2b2017b5e9d73b",
+      "path": "src/elliptic_gnn/config/freeze.py",
+      "to_sha256": "817d09b3f38c160086b362ae25be83c08e4ac7fbd57c26a9a57317cb7c91b1f1"
+    },
+    {
+      "from_sha256": "959fe183ad3545014cec875b8ac6ffc425cc1585c7a9d65e1f330618ff673029",
+      "path": "src/elliptic_gnn/experiments/campaign_kinds.py",
+      "to_sha256": "a5e160e8f30c3a92d96588d85b0a4790b07156047cb234f41e91632fde955f02"
+    },
+    {
+      "from_sha256": "09c884b7aa8f4397b53b61c15673faeab8eb337ada7b569600288f0e2ee16460",
+      "path": "src/elliptic_gnn/experiments/campaign_runner.py",
+      "to_sha256": "48718b83433d7dfcba42eea80e064c8c867cdfb73336b06b9d791e5b27f0f25b"
+    },
+    {
+      "from_sha256": "ea765bf614a629d59c15c13bd873e98dc5f524c7d727b5c62f21303f91931c4c",
+      "path": "src/elliptic_gnn/experiments/cross_version.py",
+      "to_sha256": "ab57e5a11bb5732c09c9e1a3c31a1d946a775ef52c45c44843be4da2bade5933"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/experiments/historical_audit.py",
+      "to_sha256": "7869364dc649e935d90df2e434ccda00d1866b84e9a9f470a68000d379d0722e"
+    },
+    {
+      "from_sha256": "f3c40900f493a8a006417c4a3b7fc57e108ca4954f5e2c3840c5b3926fd26c10",
+      "path": "src/elliptic_gnn/experiments/hpo_campaign.py",
+      "to_sha256": "22cac35b99444a34229018af5669bfffbf746be21c38aa75a60ae862e17051c8"
+    },
+    {
+      "from_sha256": "f4e1f38d3b9e51f701cea16f8a7cc9383613759cf32eedfc375a65d7eca4d01c",
+      "path": "src/elliptic_gnn/experiments/hpo_continuation.py",
+      "to_sha256": "639b669851e0d7196633534a0502071a5b6d970c11e0fe167ebebaffb27b5f0c"
+    },
+    {
+      "from_sha256": "677d9d2c5a6ad1f3df474b51e107b905353d5225e07f61d1ac7d068dcde89f3a",
+      "path": "src/elliptic_gnn/experiments/main_campaign.py",
+      "to_sha256": "1698be219e37c626164b322efd443799e7bdd46e558df221281894067da8b513"
+    },
+    {
+      "from_sha256": "33f59704bbd96b473662b3987edef26e4effd79b927a28adf96da18433cbd64e",
+      "path": "src/elliptic_gnn/experiments/phase8_campaign.py",
+      "to_sha256": "b1eb14c9efca5826431ce8c8bf8fca9a089fdc1a8f6b6e563dfcd3313582a46e"
+    },
+    {
+      "from_sha256": "f29df97cbe7f3b268622907df4051eafdf0c692c2d2e56a33c5fae961bbc641b",
+      "path": "src/elliptic_gnn/experiments/pilot_audit.py",
+      "to_sha256": "f07d3317b8d6523b036846ffd36312b8f180d7ebbff488cb4b5569f12effe478"
+    },
+    {
+      "from_sha256": "d86e3ee07ac2957926894073a4294081a2ad04aa0fea32137f6d6a092094bc20",
+      "path": "src/elliptic_gnn/experiments/pilot_runner.py",
+      "to_sha256": "43f4c847e8326d3814218f63d653a096a1dedd56e6e438e3a71154209ffa8e80"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/finaltest/__init__.py",
+      "to_sha256": "883e3483c39c504d389cd326e1dc43b2d4a1188df7242263f80f8c9dcdb5ce40"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/finaltest/campaign.py",
+      "to_sha256": "556c0ec4fca2f32708b652cd56bc6ca075829f088334ce5852ae101fedd0db78"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/finaltest/data.py",
+      "to_sha256": "22d1fb7051dcdb75faf40bf01bf2949f4207a7a6541ec999ee93fa19a4d989e3"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/finaltest/plan.py",
+      "to_sha256": "9680ef410d80ef97bf3a1336fc7639d9442fec860fdf99501de4d49799db2af6"
+    },
+    {
+      "from_sha256": "98269ae4a12c5f4c2fd4c9bbd7412efc7cfaf9d5e4cb7df6c171c98ccbb0a14f",
+      "path": "src/elliptic_gnn/infrastructure/test_access.py",
+      "to_sha256": "b9131757d2828937fae4f88f671fdb0a1137f3d2b8ff757032483d89bdfe28e6"
+    },
+    {
+      "from_sha256": "d8fcdcbc75d9e76ae1b3cf2d1f57884a79b8cbf575d1a9a40250ed10f3c4df86",
+      "path": "src/elliptic_gnn/training/authorization.py",
+      "to_sha256": "cccfa325737c56e0d5679788e060569428e7d56b6d680ed38e088200b9ffd881"
+    },
+    {
+      "from_sha256": null,
+      "path": "src/elliptic_gnn/training/final_test_authorization.py",
+      "to_sha256": "face9cf8474dd9e010efe5db95d65472900caa8450fce819c762d7b85befcf12"
+    },
+    {
+      "from_sha256": "ceacd19cb7a05d2e47d8b3a867e2baf1cdcf8b36a8d599fb289464d809432c42",
+      "path": "src/elliptic_gnn/training/freeze_sentinels.py",
+      "to_sha256": "87d81e762d6cba131cd53887184ee870c50645513dc00bf229fe51915512fcec"
+    }
+  ],
+  "changed_policy": {
+    "note": "implementation-only transition; models, graphs, data, metrics, thresholds and statistics code unchanged",
+    "numerical_acceptance": "unchanged from v1.0.2",
+    "scientific_methodology": "unchanged"
+  },
+  "compatible": true,
+  "from_version": {
+    "file_sha256": "614e4aaf4d79430a7e26db09ddbbcf69c399bacb3a57cb40f46e087692f48d31",
+    "freeze_commit": "5171abfbd9b422c4f575695c3bc442bac5029e8d",
+    "manifest_sha256": "ff0bf224579fc0c0e024087d0febca45779822af50112fa03dfcf8ec931df474",
+    "protocol_version": "1.0.4",
+    "record": "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.4.json",
+    "source_fingerprint": "fbd58a7bde4642a27473d37ab515644b52bc024b9bc0b466eddde46fd921bd45"
+  },
+  "historical_authorization": [
+    {
+      "campaign_id": "FAZ7A-HPO",
+      "closed_at": "2026-11-27T17:46:52+00:00",
+      "issued_authorization_sha256": "9b5e04e09a89aa95d7924b0c657b912ab0c8b2541835efeca09c8f0f6df605d1",
+      "issued_file_sha256": "45acd1e6cf446351f7aa600d923431c159e686204e114c62bea2717ee4319df7",
+      "protocol_freeze_sha256": "34fb394ade6f0364ed33e8a65e4aa8e9821b8c3b54a2235e117a3bfeb25001fa",
+      "reason": "FAZ 7A-R2 section 2 (pre-amendment safety revocation)",
+      "revoked_authorization_sha256": "f1bf339a086bdc767a188db54b8e6737cf2e0e78d2e77301bbf2de4f289b2282",
+      "revoked_file_sha256": "61f41cedf7c410361fa891bd5f7e68d7315d91f9ea68e043de087c69b6e07bf0",
+      "schema_id": "authorization-revocation/v1",
+      "state_at_revocation": {
+        "attempted": 125,
+        "authorized": 132,
+        "completed": 124,
+        "failed": 1,
+        "never_attempted": 7,
+        "open_attempts": 0
+      }
+    }
+  ],
+  "record_sha256": "a7a28cd4263db287e57f5b860addb7aff03670cd8cacef7c5241e214ab1b57c3",
+  "schema_id": "cross-version-compatibility/v1",
+  "scientific_equivalence": {
+    "added_bound_files": [
+      "final_test_amendment"
+    ],
+    "all_bound_files_identical": true,
+    "all_documents_identical": true,
+    "all_policy_sections_identical": true,
+    "removed_bound_files": [],
+    "scientifically_equivalent": true,
+    "semantic": {
+      "environment": true,
+      "experiment_matrix_status": true,
+      "graph_artifacts": true,
+      "hpo_candidates": true,
+      "model_architecture_fingerprint": true,
+      "model_parameter_counts": true,
+      "research_protocol_status": true
+    }
+  },
+  "semantic_scope": {
+    "ap_and_metrics": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "99b53db82c95b4102741a5cdfa3c8741b5fe24400e471ad5bfe543b82e811955",
+      "identical": true,
+      "to_sha256": "99b53db82c95b4102741a5cdfa3c8741b5fe24400e471ad5bfe543b82e811955"
+    },
+    "candidate_configurations": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "d28c1aaf127b3a3f4b7467d46a43db97849e185ca07ec07572a672e7828c7b31",
+      "identical": true,
+      "to_sha256": "d28c1aaf127b3a3f4b7467d46a43db97849e185ca07ec07572a672e7828c7b31"
+    },
+    "checkpoint_format_and_selection": {
+      "differing": [],
+      "files": 1,
+      "from_sha256": "c7ccec73cb0d989fc61bf95adcf2c2d6d31d9f565c876adbfa3524080700ab5a",
+      "identical": true,
+      "to_sha256": "c7ccec73cb0d989fc61bf95adcf2c2d6d31d9f565c876adbfa3524080700ab5a"
+    },
+    "configuration_schema_and_hashing": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "ce9d6d04a9b0acd212c4a0a10536c1deb0022ee0c27558b99acf7e890f6e8912",
+      "identical": true,
+      "to_sha256": "ce9d6d04a9b0acd212c4a0a10536c1deb0022ee0c27558b99acf7e890f6e8912"
+    },
+    "data_adapter": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "d9accbda8b08f52dcf0e9a30be67cae436a7a4a2bb82ce03728c737ab7154b49",
+      "identical": true,
+      "to_sha256": "d9accbda8b08f52dcf0e9a30be67cae436a7a4a2bb82ce03728c737ab7154b49"
+    },
+    "dataset_and_splits": {
+      "differing": [],
+      "files": 14,
+      "from_sha256": "382cd327baedfecf1681b5bc386162864bb1cd508b1c67e033d6dea06bdbc1a1",
+      "identical": true,
+      "to_sha256": "382cd327baedfecf1681b5bc386162864bb1cd508b1c67e033d6dea06bdbc1a1"
+    },
+    "experiment_plan_and_matrix": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "383fb32404b4ce0b26e8deebabc292d93c83d42e375cc1559bb1ae2b5f949541",
+      "identical": true,
+      "to_sha256": "383fb32404b4ce0b26e8deebabc292d93c83d42e375cc1559bb1ae2b5f949541"
+    },
+    "feature_proxy_and_graph_construction": {
+      "differing": [],
+      "files": 10,
+      "from_sha256": "ab296497b5640a0965c4c69509c22de9e58ffcd5b70bb114ee13570d9a4aa978",
+      "identical": true,
+      "to_sha256": "ab296497b5640a0965c4c69509c22de9e58ffcd5b70bb114ee13570d9a4aa978"
+    },
+    "hpo_selection_rule": {
+      "differing": [],
+      "files": 1,
+      "from_sha256": "609622d78fcb18ae410c5d9f742cfe5245e96c48ef64150ebf62a182976700fe",
+      "identical": true,
+      "to_sha256": "609622d78fcb18ae410c5d9f742cfe5245e96c48ef64150ebf62a182976700fe"
+    },
+    "model_implementation": {
+      "differing": [],
+      "files": 16,
+      "from_sha256": "c4b63e680a15ba4104c1b2307f54e60db1791190367c6a408546e8ab95ae8519",
+      "identical": true,
+      "to_sha256": "c4b63e680a15ba4104c1b2307f54e60db1791190367c6a408546e8ab95ae8519"
+    },
+    "protocol_and_policies": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "7c47dc8634c60c85c39ed45194750f1460a67b6d53fc83ba226f864a808b79c9",
+      "identical": true,
+      "to_sha256": "7c47dc8634c60c85c39ed45194750f1460a67b6d53fc83ba226f864a808b79c9"
+    },
+    "seed_policy": {
+      "differing": [],
+      "files": 1,
+      "from_sha256": "ee4fc4e4739912f8385da84c2d342da31283780406a8b52ca4ccecc5e3ce2cbb",
+      "identical": true,
+      "to_sha256": "ee4fc4e4739912f8385da84c2d342da31283780406a8b52ca4ccecc5e3ce2cbb"
+    },
+    "threshold_policy": {
+      "differing": [],
+      "files": 1,
+      "from_sha256": "0d5b21533afcf477e82dafb11df88e35daa52f99882980689b6eecac8d0288eb",
+      "identical": true,
+      "to_sha256": "0d5b21533afcf477e82dafb11df88e35daa52f99882980689b6eecac8d0288eb"
+    },
+    "training_objective_optimizer_loop": {
+      "differing": [],
+      "files": 2,
+      "from_sha256": "ea9cf005aef89494f93905b113180518247242c3a61ae297c707ccf628544c92",
+      "identical": true,
+      "to_sha256": "ea9cf005aef89494f93905b113180518247242c3a61ae297c707ccf628544c92"
+    }
+  },
+  "to_version": {
+    "file_sha256": "a2a6b05cf9a78dfb7328221075cb5b87bdb9a95f33cdb160d97c7abd1c121c6b",
+    "manifest_sha256": "279debc71700337194bc5f9389b51fabb3b6fb819abd5adf915f9f037f86b4ab",
+    "protocol_version": "1.0.5",
+    "record": "artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.5.json",
+    "source_fingerprint": "f1f718b86de539326a37ba5673976472c9ab5f0aa7da7eea3cb3065ce0ac90bb"
+  }
+}

@@ -1,0 +1,270 @@
+{
+ "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version provenance; v1.0.3 main-development campaign execution; v1.0.4 FAZ 8 execution; v1.0.5 final test infrastructure); scientific content unchanged; numerical acceptance criterion changed in v1.0.2 only",
+ "approval_decisions": [
+  "D-04",
+  "D-18",
+  "D-56",
+  "D-69",
+  "D-73",
+  "D-74",
+  "D-80",
+  "D-82",
+  "D-83",
+  "D-85",
+  "D-88",
+  "D-89",
+  "D-90",
+  "D-91",
+  "D-92",
+  "D-93",
+  "D-94",
+  "D-96",
+  "D-97",
+  "D-98",
+  "D-100",
+  "D-105",
+  "D-107",
+  "D-109"
+ ],
+ "bound_artifacts": {
+  "final_checkpoint_manifest": {
+   "path": "artifacts/manifests/finaltest/final_checkpoint_manifest.json",
+   "sha256": "fdbe46d7a5b97f9e3bba7035557883a5074f298231b6fe640860f6c0be751bce"
+  },
+  "final_test_plan": {
+   "path": "artifacts/manifests/finaltest/final_test_plan.json",
+   "sha256": "f845dae6f6a215cc75bb00e64785eb20d317d083a4d346ca87dcfd796cdf913a"
+  },
+  "hpo_selection_manifest": {
+   "path": "artifacts/manifests/hpo/hpo_selection_FAZ7A-HPO.json",
+   "sha256": "41ab2a9aa9e04478fad3006e442b167f5afd1e3302336a09c4889d86fc9649ff"
+  },
+  "main_checkpoint_manifest": {
+   "path": "artifacts/manifests/main/main_checkpoint_manifest_FAZ7B-MAIN.json",
+   "sha256": "ebdf969260ca237c0332902b90ff30cec186d9ecc8c0e8c3d050afe87543344c"
+  },
+  "main_development_summary": {
+   "path": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+   "sha256": "20d118d7d57d323d4af8294a46df494b8d99727ed37923d0d1f7b6f2d1964242"
+  },
+  "main_threshold_manifest": {
+   "path": "artifacts/manifests/main/validation_threshold_manifest_FAZ7B-MAIN.json",
+   "sha256": "bae8a8aa06d211c4071299907379be94b3448979f8a350b93fcbfd7a08815c8b"
+  }
+ },
+ "bound_documents": {
+  "docs/CONTROLLED_ABLATION_MODELS.md": "e1de30fdb5d5ee59f91431af494ed525089e5d3541326e0655062752c7f67ea4",
+  "docs/CUDA_DETERMINISM_ASSESSMENT.md": "11b3b0f9f72681094de4fe95da89625893622e87ca1b60a84096d2b972f211a0",
+  "docs/EVALUATION_METRICS.md": "1af46b115fb90fc27e308e8caa6f9d2f0e0fb5dcf4d13f94858dfdd5ab027a4e",
+  "docs/EXPERIMENT_MATRIX.md": "2370c59b982cdc66fe61256be3419c21aece7615b15a68ea2cf4fddde4a0ccd2",
+  "docs/HPO_CANDIDATE_MATRIX.md": "b98ad5e001cbdb8da809ff976a368d9ed58aa32b091ec682d43299aaa32c22cd",
+  "docs/HPO_PROTOCOL.md": "60767e0bef5ce370bba853688135ee6155060cbda03176a0526f15348e427066",
+  "docs/PROPOSED_ARCHITECTURE.md": "d990f0af7d9be7af58a9438fd7c88c17de2912d8c538b492a706898dcae64aea",
+  "docs/RESEARCH_PROTOCOL.md": "5df091dedccc3c21c672277bc4386300fcd0527e45c59d8ffeef55661e71fd88",
+  "docs/STATISTICAL_ANALYSIS_PLAN.md": "9f315df6fe5739f6e02629d9b23ac2543e2b492bd6c0b42b639ab81085fe3a78",
+  "docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md": "1fa2817dba306a9ae68cff1e2f65435f4f66c469ec2b6e67ade88c4b6526a4a9",
+  "docs/THRESHOLD_SELECTION.md": "4dc56986a12dd8974a27114b63171976112125aaadaf478b0b5523e7aa8dc4ae"
+ },
+ "bound_files": {
+  "dataset_manifest": {
+   "path": "data/manifests/dataset_manifest.json",
+   "sha256": "1c087f768442af59ebbe474ececaf99f664b82d2f63ac3606e1c4f91a60c8912"
+  },
+  "executed_pilot_plan": {
+   "path": "configs/experiments/pilot_plan_draft.yaml",
+   "sha256": "8c0169d7033c34e9321a4ad6d2256c3494dcd3c63a29c2af77c64593fb41c6e5"
+  },
+  "experiment_matrix": {
+   "path": "configs/experiments/experiment_matrix_v1.0.0.yaml",
+   "sha256": "14c4fb57f8754f84033fcc5d5faeaecbbc75e9017454e32693bf29e6e8b40def"
+  },
+  "feature_mapping": {
+   "path": "data/manifests/feature_mapping.json",
+   "sha256": "fb8a39a1371849932e4cf230344a5fb2a7457b7f5af044bd0ee83211b934f122"
+  },
+  "final_test_amendment": {
+   "path": "configs/protocols/amendment_v1.0.5.yaml",
+   "sha256": "b16f83b6dc196c035c8b8b92944f60963a0170f65f4e7d03c8aba2d6f0b2acfa"
+  },
+  "graph_construction_manifest": {
+   "path": "artifacts/manifests/graphs/graph_construction_manifest.json",
+   "sha256": "42cc4d26e9dfe7fbfc5369b6196b98c7e77dff192acf35d2976c0ab9c35bd0cf"
+  },
+  "hpo_candidate_lists": {
+   "path": "configs/experiments/hpo_candidates_final.yaml",
+   "sha256": "139a194fcf5008dc6b43fb7b5f91a117a8f8ea6c6d9a5471d7cdeb0889c5601b"
+  },
+  "implementation_amendment": {
+   "path": "configs/protocols/amendment_v1.0.1.yaml",
+   "sha256": "d087d5c5046e8546b9cf02d23e49b79962628e8b65eef4da6b8769655c801959"
+  },
+  "license_record": {
+   "path": "data/manifests/license_record.json",
+   "sha256": "46732a4a93a5b77ea1019273883ea7b95c068b33ffd6d43c4a8b59db8341371b"
+  },
+  "main_campaign_amendment": {
+   "path": "configs/protocols/amendment_v1.0.3.yaml",
+   "sha256": "a01d770eb2284a329e757dc7b6ab7b5c451686223773545efdde9127ea819265"
+  },
+  "numerical_validation_amendment": {
+   "path": "configs/protocols/amendment_v1.0.2.yaml",
+   "sha256": "d177c76b5455c6e95b36bcd155f80c3de519ff0b89626ba55a9c01012bbe909b"
+  },
+  "perturbation_manifest": {
+   "path": "artifacts/manifests/graphs/perturbation_manifest.json",
+   "sha256": "7e4ae203de80655276e06670d55610a20aed6c747b8b8f5dd69163566b80863d"
+  },
+  "phase8_amendment": {
+   "path": "configs/protocols/amendment_v1.0.4.yaml",
+   "sha256": "364eff7c0029a517f3f4cbd3ea3def7dc1a31ab609a0c4dde77085a97c49a6d1"
+  },
+  "project_config": {
+   "path": "configs/project.yaml",
+   "sha256": "bb4be9e9085197961f4cfed0cfd9407c87b02431b218817c43d84e7df457a427"
+  },
+  "protocol_policies": {
+   "path": "configs/protocols/protocol_policies_v1.0.0.yaml",
+   "sha256": "866275389124f3eba752a26a5a80690ac96656d9d858bf862f3e93b5be4c463e"
+  },
+  "proxy_scaler_manifest": {
+   "path": "artifacts/manifests/graphs/proxy_scaler_manifest.json",
+   "sha256": "c851fc4718164274b9516ca32f594183fdfa1ed13f1458652c62fc4f52f87878"
+  },
+  "research_protocol": {
+   "path": "configs/protocols/research_protocol_v1.0.0.yaml",
+   "sha256": "b61623bbb30096e4bc306837825a76126b6bd3fd4f87db6ba0482b26d7248a66"
+  },
+  "scaler_manifest": {
+   "path": "artifacts/manifests/graphs/scaler_manifest.json",
+   "sha256": "86ed5c6a2f8e0b1b06cb01b5c63e7ffbe3d59b12df5dc8f96305d3031d745563"
+  },
+  "sp_permutation_manifest": {
+   "path": "artifacts/manifests/graphs/sp_permutation_manifest.json",
+   "sha256": "92ee03ad4d222a8300618897689f94065fa49c94508d57d0ff0182ce219e45a3"
+  },
+  "temporal_partitions": {
+   "path": "data/manifests/partition_manifest.json",
+   "sha256": "e1b63fc56aa487369939dde44807660d52956fef16996cacbd2c3735792d5318"
+  }
+ },
+ "change_control": "post-freeze changes need a change request, justification, impact analysis, version increment, user approval and an ERRATA/amendment record; this file is never overwritten",
+ "environment_fingerprint": "6c7472f837e6a2402d97d1c989cd5738eb3a45ecb89b72c645bb2d3771bbc556",
+ "experiment_matrix_status": [
+  "FROZEN",
+  "1.0.0",
+  true
+ ],
+ "grants_execution_authorization": false,
+ "graph_artifacts": {
+  "artifact_count": 616,
+  "index_sha256": "ba0c8e1c6efc41e6ef3dad1a53cd345eced399f18a7659f8754bc3e9c9ebea72",
+  "root": "artifacts/graphs/629a2117083fbf1e"
+ },
+ "hpo_candidates_sha256": "b40c7378ef971ed3f386ec2af8ddf783eb7dec00937be42b718e94bc55363cdb",
+ "implementation_files": {
+  "src/elliptic_gnn/cli/main.py": "cd08e1ec57f4f5f68c36b0f7479d95a45f28e307529f1fd72cb92896895aee8e",
+  "src/elliptic_gnn/config/freeze.py": "817d09b3f38c160086b362ae25be83c08e4ac7fbd57c26a9a57317cb7c91b1f1",
+  "src/elliptic_gnn/experiments/campaign_kinds.py": "a5e160e8f30c3a92d96588d85b0a4790b07156047cb234f41e91632fde955f02",
+  "src/elliptic_gnn/experiments/campaign_runner.py": "48718b83433d7dfcba42eea80e064c8c867cdfb73336b06b9d791e5b27f0f25b",
+  "src/elliptic_gnn/experiments/cross_version.py": "ab57e5a11bb5732c09c9e1a3c31a1d946a775ef52c45c44843be4da2bade5933",
+  "src/elliptic_gnn/experiments/e2_topo.py": "9ab25e14beae4c74f4b652b4acd75d9ce24a15b102cfcd25c22278cbd1611b33",
+  "src/elliptic_gnn/experiments/historical_audit.py": "7869364dc649e935d90df2e434ccda00d1866b84e9a9f470a68000d379d0722e",
+  "src/elliptic_gnn/experiments/hpo_campaign.py": "22cac35b99444a34229018af5669bfffbf746be21c38aa75a60ae862e17051c8",
+  "src/elliptic_gnn/experiments/hpo_continuation.py": "639b669851e0d7196633534a0502071a5b6d970c11e0fe167ebebaffb27b5f0c",
+  "src/elliptic_gnn/experiments/main_campaign.py": "1698be219e37c626164b322efd443799e7bdd46e558df221281894067da8b513",
+  "src/elliptic_gnn/experiments/numerical_validation.py": "3f4b43331717123e3e19a78ae71b8f0306bb9a0bc26ad57b8518a65746c2371c",
+  "src/elliptic_gnn/experiments/phase8_campaign.py": "b1eb14c9efca5826431ce8c8bf8fca9a089fdc1a8f6b6e563dfcd3313582a46e",
+  "src/elliptic_gnn/experiments/pilot_audit.py": "f07d3317b8d6523b036846ffd36312b8f180d7ebbff488cb4b5569f12effe478",
+  "src/elliptic_gnn/finaltest/campaign.py": "556c0ec4fca2f32708b652cd56bc6ca075829f088334ce5852ae101fedd0db78",
+  "src/elliptic_gnn/finaltest/data.py": "22d1fb7051dcdb75faf40bf01bf2949f4207a7a6541ec999ee93fa19a4d989e3",
+  "src/elliptic_gnn/finaltest/plan.py": "9680ef410d80ef97bf3a1336fc7639d9442fec860fdf99501de4d49799db2af6",
+  "src/elliptic_gnn/infrastructure/ledger.py": "575c838d1dd68cb209a8740c799d8c188e5479a613d8098f9ffb55124ed90aa3",
+  "src/elliptic_gnn/infrastructure/test_access.py": "b9131757d2828937fae4f88f671fdb0a1137f3d2b8ff757032483d89bdfe28e6",
+  "src/elliptic_gnn/training/authorization.py": "cccfa325737c56e0d5679788e060569428e7d56b6d680ed38e088200b9ffd881",
+  "src/elliptic_gnn/training/campaign_authorization.py": "5a3b1fb3dd8583f6d38fb7b65856f35f02535a1403e2248349ef093de2ac36e1",
+  "src/elliptic_gnn/training/continuation_authorization.py": "562514b5afe4bce4928b3c4db83b675b58f52821cd7b6122409bb04f6a85f02b",
+  "src/elliptic_gnn/training/final_test_authorization.py": "face9cf8474dd9e010efe5db95d65472900caa8450fce819c762d7b85befcf12",
+  "src/elliptic_gnn/training/freeze_sentinels.py": "87d81e762d6cba131cd53887184ee870c50645513dc00bf229fe51915512fcec",
+  "src/elliptic_gnn/training/main_authorization.py": "b3e0871f596b57cb298a162675ed2fba887d11a6c554ccdfdd1853641b3d2238",
+  "src/elliptic_gnn/training/operations_authorization.py": "1e9a5925f3e44677e7a4787ea65283bfedf68c720641f49d7afce08b83af4b2b"
+ },
+ "manifest_sha256": "279debc71700337194bc5f9389b51fabb3b6fb819abd5adf915f9f037f86b4ab",
+ "model_architecture": {
+  "models_source_fingerprint": "e567a7e1392b5eb3dac0ba722ce78b709150f3237c34f3200828f11a20b0df7f",
+  "specifications": {
+   "dirsage": {
+    "trainable_parameters_tx_h64": 26177
+   },
+   "dirsage_g": {
+    "trainable_parameters_tx_h64": 27335
+   },
+   "dirsage_uniform": {
+    "trainable_parameters_tx_h64": 26177
+   },
+   "mlp": {
+    "trainable_parameters_tx_h64": 9793
+   },
+   "ra_dirsage": {
+    "trainable_parameters_tx_h64": 27359
+   },
+   "ri_dirsage_g": {
+    "trainable_parameters_tx_h64": 27591
+   },
+   "sage": {
+    "trainable_parameters_tx_h64": 17985
+   },
+   "sp_dirsage": {
+    "trainable_parameters_tx_h64": 27359
+   }
+  }
+ },
+ "policy_section_hashes": {
+  "claim_boundaries": "ea7e3741a71d40988d395b5664cd3228cfa79c7080a53053c083cf46d7f79b52",
+  "determinism_policy": "614de222c69daaf52d97c3e84afea7f992a22bc66594f76e3f026926097eed69",
+  "e2_topo_protocol": "72b050482eafa9106df3fff6913d5a9ba40f6a1f60d9723d8e4a84107a172146",
+  "final_checkpoint_policy": "560c55375e19babac7d0e175f10520768b52128056b59a66a40f27ff46ec6a7c",
+  "hpo_selection": "c268d62d218c94fe3f143c5d2826d750a1ab9583a069d9a8445e894953736b1e",
+  "robustness_protocol": "0e52716ab962cda8d9d8e490d83ea1e0b67ecdd43d0995f44d5e5be93f3d6679",
+  "seed_policy": "2208cbc6aef5209f2dedab05b70cdbcd9eb0db8aaaeeb548c6e177eb928f7544",
+  "statistical_analysis": "d0857abe505332c0aee135d30786a385fc704fd0909d9cb055892f16faee1e31",
+  "threshold_policy": "91b8c411bdc90093eaf097d213de5cfe475c804f43509aa43e0f841dc0c61f83",
+  "training_limits": "eb5d12abdfc2aca618c5b61cb3b573c8d8a51e375d08b5aff52e256235ff858d"
+ },
+ "protocol_version": "1.0.5",
+ "relationship_to_git": "the final local commit contains this manifest and every bound file; the manifest names no commit (no circular dependency); verify with `research freeze-verify`",
+ "research_protocol_status": [
+  "FROZEN",
+  "1.0.0",
+  true
+ ],
+ "schema_id": "protocol-freeze/v1",
+ "scientific_protocol_version": "1.0.0",
+ "source_fingerprint": "f1f718b86de539326a37ba5673976472c9ab5f0aa7da7eea3cb3065ce0ac90bb",
+ "status": "FROZEN",
+ "supersedes": {
+  "protocol_freeze_v1.0.0.json": {
+   "reason": "source fingerprint computed over git-tracked files only (6 new, then untracked modules omitted); every other bound hash identical (ERRATA E-08)",
+   "sha256": "d3fe118b8f9b27320db3c44944a3073722444e1eab342945dea606f7aea511d7"
+  },
+  "protocol_freeze_v1.0.0_r2.json": {
+   "reason": "implementation amendment v1.0.1 (campaign execution infrastructure; ERRATA E-09, D-98); scientific content identical",
+   "sha256": "d4f9581b2a772957cbbdad2dfe1a3f5bca2dce73735383e81e0f943999fc82ec"
+  },
+  "protocol_freeze_v1.0.1.json": {
+   "reason": "implementation and numerical-validation amendment v1.0.2 (round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version provenance; ERRATA E-10, D-100); scientific content identical; the numerical acceptance criterion changed after partial HPO execution",
+   "sha256": "b4e2a313e65d2e9485fdc70293abf00f81dde72bf9518e1966d9f773fb7b9b34"
+  },
+  "protocol_freeze_v1.0.2.json": {
+   "reason": "implementation amendment v1.0.3 (main-development campaign execution: campaign kinds, selected-configuration resolution, main-campaign authorisation, reuse registration, compatibility chain, aggregation; ERRATA E-12, D-105); scientific content and numerical policy identical",
+   "sha256": "3bdfa611f4055a2fbe9d368aa59dfad6375fc63fad791b09cd213502f53469fb"
+  },
+  "protocol_freeze_v1.0.3.json": {
+   "reason": "implementation amendment v1.0.4 (FAZ 8 execution: E2-TOPO graph construction, inheritance resolution, SP and rewired-graph training paths, robustness and cost inference, operations authorisation, robustness aggregation; bound FAZ 7B manifests; ERRATA E-15, D-107); scientific content and numerical policy identical",
+   "sha256": "d161d2a5352bf4da1f352c13147d147d4c22632ec33ad621e5b2dd75b83506ec"
+  },
+  "protocol_freeze_v1.0.4.json": {
+   "reason": "implementation amendment v1.0.5 (final test infrastructure: single-campaign lock lifecycle, final test plan and checkpoint manifest, locked-test data path, final-test authorisation; historical-audit semantics, ERRATA E-16; D-109); scientific content and numerical policy identical",
+   "sha256": "614e4aaf4d79430a7e26db09ddbbcf69c399bacb3a57cb40f46e087692f48d31"
+  }
+ }
+}
