@@ -1,0 +1,13 @@
+{
+  "campaigns": [
+    {
+      "campaign_id": "FAZ9-FINAL",
+      "close_reason": "FAZ 9B complete: 673/673 operations completed, aggregated and verified",
+      "closed_at": "2026-12-01T18:08:20+00:00",
+      "issued_at": "2026-11-29T18:05:01+00:00",
+      "manifest_sha256": "f845dae6f6a215cc75bb00e64785eb20d317d083a4d346ca87dcfd796cdf913a",
+      "opened_at": "2026-11-29T18:05:01+00:00",
+      "state": "CLOSED"
+    }
+  ]
+}

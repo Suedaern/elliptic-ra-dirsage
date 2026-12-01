@@ -1,0 +1,30 @@
+{
+ "graphs": {
+  "passed": true,
+  "manifests": {
+   "test_graph_manifest.json": "9d22c59b2eb0abb9ebc37baa6918044e4030fd00f22d49caed296f8da00c7190",
+   "e2_test_manifest.json": "0dd4cee2b38bbaf131b63aee90522bf9fa143f4ddfb3bdf92ae3478cb98c3de6",
+   "test_perturbation_manifest.json": "ec90eac6c8b19b994f8bf62bbacf33ddf8119d3dc948e995a4ec4a8086e340ac"
+  },
+  "problems": []
+ },
+ "inference_rows": 670,
+ "max_abs_metric_recompute_difference": 0.0,
+ "alignment_passed": 670,
+ "thresholds_frozen_and_bound": 670,
+ "checkpoint_hashes_verified": 670,
+ "gate_records_valid": "405/405",
+ "sp_records": "95/95",
+ "undefined_snapshot_counts": {},
+ "ledger": {
+  "attempts": 1490,
+  "status": {
+   "COMPLETED": 1489,
+   "FAILED": 1
+  },
+  "test_stage": 673,
+  "open": 0
+ },
+ "final_checkpoint_slots": 130,
+ "passed": true
+}
