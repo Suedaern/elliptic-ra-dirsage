@@ -35,8 +35,9 @@ CAMPAIGN = "SYNTH-HPO"
 CONT = "SYNTH-HPO-R2"
 # v1.0.3: the initial campaign runs in the "1.0.2" era and the continuation in the current "1.0.3" era
 # (child processes see the real freeze constants); the continuation logic is version-agnostic.
-# v1.0.4: both eras move one version forward ("1.0.3" -> current "1.0.4"; ERRATA E-15); v1.0.5: again (E-17).
-INITIAL, CURRENT = "1.0.4", "1.0.5"
+# v1.0.4: both eras move one version forward ("1.0.3" -> current "1.0.4"; ERRATA E-15); v1.0.5: again (E-17);
+# v1.0.6: again (E-19).
+INITIAL, CURRENT = "1.0.5", "1.0.6"
 
 
 @pytest.fixture

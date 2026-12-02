@@ -1,0 +1,32 @@
+# Protocol amendment v1.0.6 (implementation only: FAZ 10 analysis orchestration, E-18 normalisation). Bound by
+# artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.6.json. Never edited: a further change needs a new version.
+schema_id: protocol-amendment/v1
+version: 1.0.6
+supersedes_freeze_record: protocol_freeze_v1.0.5.json
+scientific_protocol_version: 1.0.0
+type: implementation_only
+request: docs/FINAL_TEST_EXECUTABLE_READINESS.md (section 6, T8/T9)
+approval:
+  decision: D-111
+  statement: "FAZ 10 instruction (2026-12-02): FAZ 9B reviewed and accepted. APPROVED: implementation-only amendment v1.0.6; resolution of the T8/T9 analysis orchestration blockers; E-18 formatting normalisation; synthetic validation of the complete analysis pipeline; execution of the frozen Method D analysis and the frozen PF1-PF8 comparison family; descriptive scientific analysis; publication-ready aggregate tables and figures; scientific claim audit; FAZ 11 handoff preparation. NOT APPROVED: training, HPO, model inference, graph or perturbation generation, reopening the final test loader or lock, a second test campaign, changes to architectures, hypotheses, statistical methodology, thresholds or the experiment matrix, the final IEEE manuscript."
+reason: "FINAL_TEST_EXECUTABLE_READINESS.md T8 (Method D orchestration) and T9 (PF1-PF8 analysis) were PLANNED; ERRATA E-18 (four files not ruff-formatted)"
+resolved_blockers:
+  T8: "analysis/method_d.py: common draws per block length (frozen draw_valid_steps, seed 42, B = 10,000, L = 1 primary, L = 2/3 sensitivity, <= 10 x B attempts), chunked frozen weighted AP, seed-mean contrasts, PF7 -dRDA, exhaustive step-level randomization (frozen Method A), Holm bookkeeping (frozen holm_family)"
+  T9: "analysis/contrasts.py: PF1-PF8 transcribed from SAP section 7 and checked against research_protocol_v1.0.0.yaml and the statistical_analysis policy; PF1 resolved from validation only; pre-specified secondary contrasts"
+  E18: "ruff format applied to the four recorded files; formatting-only (AST-identical)"
+added:
+  - src/elliptic_gnn/analysis/ (inputs, contrasts, method_d, descriptive, consistency, report, plan, runner, synthetic)
+  - configs/analysis_authorizations/ (final-analysis-authorization/v1; no execution rights)
+changed:
+  - "src/elliptic_gnn/cli/main.py: analysis-* commands"
+  - "src/elliptic_gnn/config/freeze.py: v1.0.6 record; binds the analysis plan, the FAZ 10 analysis-input manifest and the final metric and prediction manifests"
+  - "src/elliptic_gnn/experiments/hpo_continuation.py, main_campaign.py, phase8_campaign.py, finaltest/campaign.py: ruff format only (E-18)"
+compatibility_disclosure:
+  numerical_acceptance: "unchanged from v1.0.2"
+  scientific_methodology: "unchanged"
+  statistical_methodology: "unchanged (statistics/ modules byte-identical; Method D settings read from the frozen policy)"
+  note: "implementation-only transition; models, graphs, data, metrics, thresholds, statistics code and the experiment matrix unchanged"
+unchanged_scientific_content:
+  - research questions RQ1-RQ6, PF1-PF8, Method D, the robustness interpretation rule and the claim boundaries
+  - model architectures, training, checkpoints, HPO selections, thresholds, seeds, E2-TOPO, P1/P2 and RDA policies
+  - experiment matrix (265 training runs; 130 final checkpoints; 670 locked-test evaluations)

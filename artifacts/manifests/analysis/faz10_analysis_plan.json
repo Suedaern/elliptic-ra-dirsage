@@ -1,0 +1,1342 @@
+{
+  "analysis_input_manifest": {
+    "entries": 670,
+    "manifest_sha256": "c1ed4a90b5a3a674eb9c06940d18167f688c63962c361c8ab0acf0f090ce33a2",
+    "path": "artifacts/manifests/finaltest/faz10_analysis_input_manifest.json"
+  },
+  "approval_reference": "FAZ 10 instruction (2026-12-02); D-111",
+  "freeze_binding": "the plan is bound by hash in the protocol freeze record of its version (written after the plan); the analysis authorisation binds both the freeze record and this plan",
+  "grants": {
+    "graph_generation": false,
+    "model_execution": false,
+    "test_access": false,
+    "training": false
+  },
+  "implementation_fingerprint": {
+    "analysis": "74897a13c5c9483ff4df3c95b0d4940f9cb7954514ed40940a91ec9ad0b16852",
+    "statistics": "71cd60fc01833baab7d31ed852817a8d8f9c95b78fb51454234a77be8c4c04a7"
+  },
+  "label": "FAZ 10 final scientific analysis of stored locked-test artifacts (no execution)",
+  "method_d_settings": {
+    "confidence": 0.95,
+    "holm": "descriptive_bookkeeping_pf1_pf8",
+    "max_attempts_factor": 10,
+    "primary_block_length": 1,
+    "quantile_method": "numpy.quantile linear",
+    "randomization": "exhaustive_step_level_swap",
+    "resamples": 10000,
+    "seed": 42,
+    "sensitivity_block_lengths": [
+      2,
+      3
+    ]
+  },
+  "not_executed": [
+    "hierarchical (seed-resampling) bootstrap sensitivity of research_protocol_v1.0.0 statistics.seed_handling (not part of the frozen Method D policy; pending user decision)",
+    "shift measures PSI / Wasserstein (need raw test features; outside the FAZ 10 boundary)"
+  ],
+  "operations": [
+    {
+      "destination": "artifacts/analysis/FAZ10/input_validation.json",
+      "kind": "validate_inputs",
+      "op_id": "A01"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/descriptive.json",
+      "kind": "recompute_descriptive_metrics",
+      "op_id": "A02"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/contrasts.json",
+      "kind": "resolve_contrasts",
+      "op_id": "A03"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/method_d.json",
+      "kind": "bootstrap_L1",
+      "op_id": "A04"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/method_d.json",
+      "kind": "bootstrap_L2",
+      "op_id": "A05"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/method_d.json",
+      "kind": "bootstrap_L3",
+      "op_id": "A06"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/method_d.json",
+      "kind": "randomization_pf1_pf8",
+      "op_id": "A07"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/method_d.json",
+      "kind": "holm_bookkeeping",
+      "op_id": "A08"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/secondary.json",
+      "kind": "secondary_contrasts",
+      "op_id": "A09"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/consistency_audit.json",
+      "kind": "consistency_audit",
+      "op_id": "A10"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/tables",
+      "kind": "publication_tables",
+      "op_id": "A11"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/figures",
+      "kind": "publication_figures",
+      "op_id": "A12"
+    },
+    {
+      "destination": "artifacts/analysis/FAZ10/faz10_analysis_output_manifest.json",
+      "kind": "output_manifest",
+      "op_id": "A13"
+    }
+  ],
+  "output_dir": "artifacts/analysis/FAZ10",
+  "output_manifest": "artifacts/manifests/analysis/faz10_analysis_output_manifest.json",
+  "pf1_resolution": {
+    "feature_set": "TX",
+    "gnn": "dirsage",
+    "means": {
+      "gnn": {
+        "dirsage": 0.7977888374782565,
+        "dirsage_g": 0.7799648762532467,
+        "ra_dirsage": 0.7811264054118925,
+        "sage": 0.748339339806517
+      },
+      "tabular": {
+        "rf": 0.6128885510428619,
+        "xgb": 0.6370639783315835
+      }
+    },
+    "rule": "max mean per-seed F3 validation AP",
+    "source": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+    "source_sha256": "cd302dd4156d7a54fa9b63b99f271d35fc39cbb5c6f4864799ee79abefae6346",
+    "tabular": "xgb"
+  },
+  "pf1_resolution_by_feature_set": {
+    "FULL": {
+      "feature_set": "FULL",
+      "gnn": "dirsage",
+      "means": {
+        "gnn": {
+          "dirsage": 0.9654443046385902,
+          "dirsage_g": 0.9316040114995741,
+          "ra_dirsage": 0.9461230205778456,
+          "sage": 0.963223734425136
+        },
+        "tabular": {
+          "rf": 0.9864938802048908,
+          "xgb": 0.9815766562521994
+        }
+      },
+      "rule": "max mean per-seed F3 validation AP",
+      "source": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+      "source_sha256": "cd302dd4156d7a54fa9b63b99f271d35fc39cbb5c6f4864799ee79abefae6346",
+      "tabular": "rf"
+    },
+    "LOCAL": {
+      "feature_set": "LOCAL",
+      "gnn": "dirsage",
+      "means": {
+        "gnn": {
+          "dirsage": 0.9731179849785809,
+          "dirsage_g": 0.9651975714333544,
+          "ra_dirsage": 0.9701392294358122,
+          "sage": 0.9720654211571886
+        },
+        "tabular": {
+          "rf": 0.986833067359937,
+          "xgb": 0.9759945796248095
+        }
+      },
+      "rule": "max mean per-seed F3 validation AP",
+      "source": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
+      "source_sha256": "cd302dd4156d7a54fa9b63b99f271d35fc39cbb5c6f4864799ee79abefae6346",
+      "tabular": "rf"
+    }
+  },
+  "plan_sha256": "12f913235c22cd260b5cb23a21c9bab31903be9688792e494061cb8b79d92c47",
+  "policy_section_hashes": {
+    "claim_boundaries": "ea7e3741a71d40988d395b5664cd3228cfa79c7080a53053c083cf46d7f79b52",
+    "e2_topo_protocol": "72b050482eafa9106df3fff6913d5a9ba40f6a1f60d9723d8e4a84107a172146",
+    "robustness_protocol": "0e52716ab962cda8d9d8e490d83ea1e0b67ecdd43d0995f44d5e5be93f3d6679",
+    "seed_policy": "2208cbc6aef5209f2dedab05b70cdbcd9eb0db8aaaeeb548c6e177eb928f7544",
+    "statistical_analysis": "d0857abe505332c0aee135d30786a385fc704fd0909d9cb055892f16faee1e31",
+    "threshold_policy": "91b8c411bdc90093eaf097d213de5cfe475c804f43509aa43e0f841dc0c61f83"
+  },
+  "primary_family": [
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "xgb"
+      },
+      "cid": "PF1",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does the best GNN beat the best tabular model on TX?",
+      "rq": "RQ1(a)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "b": {
+        "condition": "p2_max_rewired",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "cid": "PF2",
+      "direction": "positive favours sage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does GraphSAGE on the real graph beat GraphSAGE trained and evaluated on the maximally degree-preserving rewired graph (E2-TOPO)?",
+      "rq": "RQ1(b)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "cid": "PF3",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does directional aggregation improve on GraphSAGE?",
+      "rq": "RQ2(a)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "cid": "PF4",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does node-specific directional gating improve on Dir-SAGE?",
+      "rq": "RQ2(b)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "cid": "PF5",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does reliability conditioning improve on the gated control?",
+      "rq": "RQ3(a)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ri_dirsage_g"
+      },
+      "cid": "PF6",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does reliability conditioning improve on the input-feature proxy control?",
+      "rq": "RQ3(b)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "cid": "PF7",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "five paired seeds; clean + 9 P2 realisations; no FAILED_REWIRING condition",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "nominal-grid RDA under P2 (realisation mean -> per-seed RDA -> seed mean)",
+      "perturbation": "P2",
+      "question": "Does RA-DirSAGE degrade less than Dir-SAGE-G under P2 rewiring (RDA), with mean perturbed AP not lower?",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sp_dirsage"
+      },
+      "cid": "PF8",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "primary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Does reliability conditioning improve on the shuffled-proxy control?",
+      "rq": "RQ3(c)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    }
+  ],
+  "protocol_policies_sha256": "866275389124f3eba752a26a5a80690ac96656d9d858bf862f3e93b5be4c463e",
+  "protocol_version": "1.0.6",
+  "random_seed": 42,
+  "research_protocol_sha256": "b61623bbb30096e4bc306837825a76126b6bd3fd4f87db6ba0482b26d7248a66",
+  "schema_id": "final-analysis-plan/v1",
+  "secondary_contrasts": [
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "rf"
+      },
+      "cid": "S-PF1-LOCAL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF1 analogue on LOCAL (rule applied to LOCAL validation)",
+      "rq": "RQ1(a)/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "xgb"
+      },
+      "cid": "S-PF1-LOCAL-TXPAIR",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF1 analogue on LOCAL (TX-resolved pair)",
+      "rq": "RQ1(a)/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "sage"
+      },
+      "cid": "S-PF3-LOCAL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF3 analogue on LOCAL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "cid": "S-PF4-LOCAL",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF4 analogue on LOCAL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage_g"
+      },
+      "cid": "S-PF5-LOCAL",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF5 analogue on LOCAL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "rf"
+      },
+      "cid": "S-PF1-FULL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF1 analogue on FULL (rule applied to FULL validation)",
+      "rq": "RQ1(a)/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "xgb"
+      },
+      "cid": "S-PF1-FULL-TXPAIR",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF1 analogue on FULL (TX-resolved pair)",
+      "rq": "RQ1(a)/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "sage"
+      },
+      "cid": "S-PF3-FULL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF3 analogue on FULL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "cid": "S-PF4-FULL",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF4 analogue on FULL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage_g"
+      },
+      "cid": "S-PF5-FULL",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "PF5 analogue on FULL",
+      "rq": "RQ2/RQ3/RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "p2_max_rewired",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "cid": "S-E2-DIRSAGE",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Dir-SAGE real vs E2-TOPO rewired (descriptive companion of PF2)",
+      "rq": "RQ1(b)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_uniform"
+      },
+      "cid": "S-UNIFORM",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "Dir-SAGE-G vs uniform directional fusion (ablation)",
+      "rq": "RQ2(b)",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "cid": "S-PF7-P1",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P1",
+      "question": "PF7 analogue under P1 deletion",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "cid": "S-RDA-P1-RA-sage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P1",
+      "question": "RA-DirSAGE vs sage RDA under P1 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "cid": "S-RDA-P2-RA-sage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P2",
+      "question": "RA-DirSAGE vs sage RDA under P2 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "cid": "S-RDA-P1-RA-dirsage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P1",
+      "question": "RA-DirSAGE vs dirsage RDA under P1 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "cid": "S-RDA-P2-RA-dirsage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P2",
+      "question": "RA-DirSAGE vs dirsage RDA under P2 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ri_dirsage_g"
+      },
+      "cid": "S-RDA-P1-RA-ri_dirsage_g",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P1",
+      "question": "RA-DirSAGE vs ri_dirsage_g RDA under P1 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ri_dirsage_g"
+      },
+      "cid": "S-RDA-P2-RA-ri_dirsage_g",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P2",
+      "question": "RA-DirSAGE vs ri_dirsage_g RDA under P2 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sp_dirsage"
+      },
+      "cid": "S-RDA-P1-RA-sp_dirsage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P1",
+      "question": "RA-DirSAGE vs sp_dirsage RDA under P1 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sp_dirsage"
+      },
+      "cid": "S-RDA-P2-RA-sp_dirsage",
+      "direction": "positive favours ra_dirsage (lower RDA)",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim; SAP §6.1: 'more robust' only if RDA is lower AND mean perturbed AP is not lower (point estimate); otherwise 'degrades less from a lower clean level' or no robustness statement",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": "P2",
+      "question": "RA-DirSAGE vs sp_dirsage RDA under P2 (descriptive)",
+      "rq": "RQ4",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "-dRDA"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "rf"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "rf"
+      },
+      "cid": "S-FS-rf-TX-LOCAL",
+      "direction": "positive favours rf",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "rf: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "rf"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "rf"
+      },
+      "cid": "S-FS-rf-TX-FULL",
+      "direction": "positive favours rf",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "rf: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "rf"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "rf"
+      },
+      "cid": "S-FS-rf-LOCAL-FULL",
+      "direction": "positive favours rf",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "rf: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "xgb"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "xgb"
+      },
+      "cid": "S-FS-xgb-TX-LOCAL",
+      "direction": "positive favours xgb",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "xgb: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "xgb"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "xgb"
+      },
+      "cid": "S-FS-xgb-TX-FULL",
+      "direction": "positive favours xgb",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "xgb: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "xgb"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "xgb"
+      },
+      "cid": "S-FS-xgb-LOCAL-FULL",
+      "direction": "positive favours xgb",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "xgb: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "mlp"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "mlp"
+      },
+      "cid": "S-FS-mlp-TX-LOCAL",
+      "direction": "positive favours mlp",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "mlp: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "mlp"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "mlp"
+      },
+      "cid": "S-FS-mlp-TX-FULL",
+      "direction": "positive favours mlp",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "mlp: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "mlp"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "mlp"
+      },
+      "cid": "S-FS-mlp-LOCAL-FULL",
+      "direction": "positive favours mlp",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "mlp: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "sage"
+      },
+      "cid": "S-FS-sage-TX-LOCAL",
+      "direction": "positive favours sage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "sage: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "sage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "sage"
+      },
+      "cid": "S-FS-sage-TX-FULL",
+      "direction": "positive favours sage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "sage: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "sage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "sage"
+      },
+      "cid": "S-FS-sage-LOCAL-FULL",
+      "direction": "positive favours sage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "sage: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "cid": "S-FS-dirsage-TX-LOCAL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "cid": "S-FS-dirsage-TX-FULL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage"
+      },
+      "cid": "S-FS-dirsage-LOCAL-FULL",
+      "direction": "positive favours dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage_g"
+      },
+      "cid": "S-FS-dirsage_g-TX-LOCAL",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage_g: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage_g"
+      },
+      "cid": "S-FS-dirsage_g-TX-FULL",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage_g: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "dirsage_g"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "dirsage_g"
+      },
+      "cid": "S-FS-dirsage_g-LOCAL-FULL",
+      "direction": "positive favours dirsage_g",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "dirsage_g: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "ra_dirsage"
+      },
+      "cid": "S-FS-ra_dirsage-TX-LOCAL",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "ra_dirsage: TX minus LOCAL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "TX",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "ra_dirsage"
+      },
+      "cid": "S-FS-ra_dirsage-TX-FULL",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "ra_dirsage: TX minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    },
+    {
+      "a": {
+        "condition": "clean",
+        "feature_set": "LOCAL",
+        "model": "ra_dirsage"
+      },
+      "b": {
+        "condition": "clean",
+        "feature_set": "FULL",
+        "model": "ra_dirsage"
+      },
+      "cid": "S-FS-ra_dirsage-LOCAL-FULL",
+      "direction": "positive favours ra_dirsage",
+      "eligibility": "all five paired model seeds with a complete, eligible prediction set",
+      "family": "secondary",
+      "interpretation": "Method D (SAP §17): estimation only; nominal 95 % bootstrap uncertainty interval (L = 1; under-coverage disclosed); exploratory sharp-null randomization p-value with descriptive Holm bookkeeping; no significance, superiority, equivalence or non-inferiority claim",
+      "metric": "pooled AP (seed mean of per-seed pooled AP)",
+      "perturbation": null,
+      "question": "ra_dirsage: LOCAL minus FULL (not a leakage-inflation estimate)",
+      "rq": "RQ6",
+      "seed_pairing": "model seed s of A with model seed s of B, s in [42, 123, 2026, 3407, 5678]",
+      "statistic": "dAP"
+    }
+  ],
+  "supersedes_freeze_record": {
+    "manifest_sha256": "279debc71700337194bc5f9389b51fabb3b6fb819abd5adf915f9f037f86b4ab",
+    "name": "protocol_freeze_v1.0.5.json"
+  },
+  "synthetic": false
+}

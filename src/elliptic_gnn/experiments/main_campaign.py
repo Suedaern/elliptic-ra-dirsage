@@ -624,10 +624,7 @@ def close_main_authorization(root: Path, campaign_id: str) -> MainCampaignAuthor
         raise IntegrityError(f"no main-campaign authorisation {campaign_id}")
     if auth.body_hash() != auth.authorization_sha256:
         raise IntegrityError("main-campaign authorisation was edited without re-sealing")
-    closed = seal_main(
-        auth.model_dump(mode="python")
-        | {"revoked": True, "closed_at": datetime.now(tz=UTC)}
-    )
+    closed = seal_main(auth.model_dump(mode="python") | {"revoked": True, "closed_at": datetime.now(tz=UTC)})
     authorization_path(root, campaign_id).write_text(
         json.dumps(closed.model_dump(mode="json"), indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

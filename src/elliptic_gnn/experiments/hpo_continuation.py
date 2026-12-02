@@ -335,8 +335,7 @@ def close_continuation(root: Path, continuation_id: str) -> ContinuationAuthoriz
     if auth.body_hash() != auth.authorization_sha256:
         raise IntegrityError("continuation authorisation was edited without re-sealing")
     closed = seal_continuation(
-        auth.model_dump(mode="python")
-        | {"revoked": True, "closed_at": datetime.now(tz=UTC)}
+        auth.model_dump(mode="python") | {"revoked": True, "closed_at": datetime.now(tz=UTC)}
     )
     continuation_path(root, continuation_id).write_text(
         json.dumps(closed.model_dump(mode="json"), indent=2, sort_keys=True) + "\n", encoding="utf-8"

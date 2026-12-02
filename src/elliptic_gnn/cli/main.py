@@ -1564,6 +1564,84 @@ def cmd_research_final_close(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _analysis_plan(args: argparse.Namespace) -> dict[str, Any]:
+    from elliptic_gnn.analysis.plan import PLAN_PATH
+
+    path = _root(args) / PLAN_PATH
+    if not path.is_file():
+        raise IntegrityError("no FAZ 10 analysis plan (run research analysis-plan-write)")
+    out: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return out
+
+
+def cmd_research_analysis_plan_write(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.plan import build_plan, write_plan
+
+    plan = build_plan(_root(args))
+    path = write_plan(_root(args), plan)
+    _emit(args, plan, f"analysis plan written: {path.name} (plan_sha256 {plan['plan_sha256'][:12]})")
+    return EXIT_OK
+
+
+def cmd_research_analysis_plan_validate(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.plan import validate_plan
+
+    rep = validate_plan(_root(args), _analysis_plan(args))
+    _emit(args, rep, f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep['problems']}")
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_analysis_authorize(args: argparse.Namespace) -> int:
+    from datetime import timedelta
+
+    from elliptic_gnn.analysis.plan import create_authorization
+
+    path = create_authorization(
+        _root(args),
+        _analysis_plan(args),
+        args.authorization,
+        approval_statement=args.statement,
+        approval_reference=args.reference,
+        validity=timedelta(hours=args.valid_hours),
+    )
+    _emit(args, {"path": str(path)}, f"analysis authorisation written: {path.name} (no execution rights)")
+    return EXIT_OK
+
+
+def cmd_research_analysis_dry_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.plan import dry_run
+
+    rep = dry_run(_root(args), _analysis_plan(args), args.authorization)
+    decisions = sorted({o["decision"] for o in rep["operations"]})
+    _emit(args, rep, f"{len(rep['operations'])} analysis operations: {decisions} {rep['reason']}")
+    return EXIT_OK if decisions == ["WOULD_EXECUTE"] else EXIT_FAILED
+
+
+def cmd_research_analysis_run(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.runner import run_analysis
+
+    out = run_analysis(_root(args), args.authorization, log=lambda m: print(m, flush=True))
+    m = out["manifest"]
+    _emit(args, m, f"analysis outputs written: {len(m['files'])} files; manifest {m['manifest_sha256'][:12]}")
+    return EXIT_OK
+
+
+def cmd_research_analysis_verify(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.runner import verify_outputs
+
+    rep = verify_outputs(_root(args), recompute=args.recompute, log=lambda m: print(m, flush=True))
+    _emit(args, rep, f"{'PASSED' if rep['passed'] else 'FAILED'}: {rep['checks']}")
+    return EXIT_OK if rep["passed"] else EXIT_FAILED
+
+
+def cmd_research_analysis_close(args: argparse.Namespace) -> int:
+    from elliptic_gnn.analysis.plan import close_authorization
+
+    auth = close_authorization(_root(args), args.authorization)
+    _emit(args, auth.model_dump(mode="json"), f"analysis authorisation closed at {auth.closed_at}")
+    return EXIT_OK
+
+
 def cmd_research_final_lock_close(args: argparse.Namespace) -> int:
     from elliptic_gnn.finaltest.campaign import close_lock
 
@@ -2326,6 +2404,46 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason", required=True)
     json_flag(p)
     p.set_defaults(func=cmd_research_final_lock_close)
+    # FAZ 10 (amendment v1.0.6): analysis of stored artifacts only (no execution rights)
+    for name, fn, hlp in (
+        ("analysis-plan-write", cmd_research_analysis_plan_write, "write the FAZ 10 analysis plan (once)"),
+        (
+            "analysis-plan-validate",
+            cmd_research_analysis_plan_validate,
+            "recompute and compare the analysis plan",
+        ),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("analysis-authorize", help="write a sealed analysis-only authorisation (once)")
+    p.add_argument("--authorization", required=True)
+    p.add_argument("--statement", required=True)
+    p.add_argument("--reference", required=True)
+    p.add_argument("--valid-hours", type=float, default=72.0)
+    json_flag(p)
+    p.set_defaults(func=cmd_research_analysis_authorize)
+    for name, fn, hlp in (
+        (
+            "analysis-dry-run",
+            cmd_research_analysis_dry_run,
+            "non-executing check of every analysis operation",
+        ),
+        (
+            "analysis-run",
+            cmd_research_analysis_run,
+            "run the authorised FAZ 10 analysis (stored artifacts only)",
+        ),
+        ("analysis-close", cmd_research_analysis_close, "close and revoke an analysis authorisation"),
+    ):
+        p = rs.add_parser(name, help=hlp)
+        p.add_argument("--authorization", required=True)
+        json_flag(p)
+        p.set_defaults(func=fn)
+    p = rs.add_parser("analysis-verify", help="verify analysis outputs (optionally repeat the computation)")
+    p.add_argument("--recompute", action="store_true")
+    json_flag(p)
+    p.set_defaults(func=cmd_research_analysis_verify)
     p = rs.add_parser("compatibility-chain", help="verify the chain of compatibility records")
     json_flag(p)
     p.set_defaults(func=cmd_research_compatibility_chain)

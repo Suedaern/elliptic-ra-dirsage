@@ -348,10 +348,7 @@ def close_final(root: Path, authorization_id: str) -> FinalTestAuthorization:
         raise IntegrityError(f"no final-test authorisation {authorization_id}")
     if auth.body_hash() != auth.authorization_sha256:
         raise IntegrityError("final-test authorisation was edited without re-sealing")
-    closed = seal_final(
-        auth.model_dump(mode="python")
-        | {"revoked": True, "closed_at": datetime.now(tz=UTC)}
-    )
+    closed = seal_final(auth.model_dump(mode="python") | {"revoked": True, "closed_at": datetime.now(tz=UTC)})
     auth_path(root, authorization_id).write_text(
         json.dumps(closed.model_dump(mode="json"), indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

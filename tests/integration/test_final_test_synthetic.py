@@ -100,6 +100,7 @@ def ft_repo(
     )  # synthetic: subset of the 130 slots
     commit(root, "final test plan")
     next_era(root, monkeypatch, "1.0.5")  # binds the final checkpoint manifest and plan
+    next_era(root, monkeypatch, "1.0.6")  # v1.0.6: the current era (child processes see the real constants)
     key = tmp_path_factory.mktemp("outside-keys") / "synthetic.key"  # outside the repository
     generate_key_file(key, root)
     return {"root": root, "key": key, "test_auth": root / "artifacts/test_access/authorization.json"}

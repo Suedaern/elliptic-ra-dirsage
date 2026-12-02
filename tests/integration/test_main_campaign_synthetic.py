@@ -53,6 +53,7 @@ def chain_repo(graph_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # no
     root = build_chain(graph_repo, monkeypatch, "1.0.3")
     next_era(root, monkeypatch, "1.0.4")
     next_era(root, monkeypatch, "1.0.5")
+    next_era(root, monkeypatch, "1.0.6")
     return root
 
 
@@ -113,12 +114,13 @@ def test_synthetic_main_campaign_end_to_end(chain_repo: Path, capsys: pytest.Cap
     assert cli(root, "compatibility-chain", "--json") == EXIT_OK
     chain = json.loads(capsys.readouterr().out)
     assert [(x["from"], x["to"], x["verified"]) for x in chain["links"]] == [
+        ("1.0.5", "1.0.6", True),
         ("1.0.4", "1.0.5", True),
         ("1.0.3", "1.0.4", True),
         ("1.0.2", "1.0.3", True),
         ("1.0.1", "1.0.2", True),
     ]
-    assert len(chain["accepted_freezes"]) == 5
+    assert len(chain["accepted_freezes"]) == 6
     assert cli(root, "main-plan-validate", "--campaign", MAIN, "--json") == EXIT_OK
     ready = json.loads(capsys.readouterr().out)
     assert ready["training_specs"] == 98 and ready["reuse_eligible"] == 7 and ready["logical_slots"] == 105
@@ -328,11 +330,11 @@ def test_synthetic_main_campaign_negative_paths(chain_repo: Path, monkeypatch: p
     from elliptic_gnn.experiments.cross_version import compatibility_chain
 
     fdir = root / "artifacts/manifests/protocol_freeze"
-    old_link, head_link = fdir / "compatibility_v1.0.1_v1.0.2.json", fdir / "compatibility_v1.0.4_v1.0.5.json"
+    old_link, head_link = fdir / "compatibility_v1.0.1_v1.0.2.json", fdir / "compatibility_v1.0.5_v1.0.6.json"
     old_bytes, head_bytes = old_link.read_bytes(), head_link.read_bytes()
     old_link.unlink()
     chain = compatibility_chain(root)
-    assert chain["passed"] and len(chain["accepted_freezes"]) == 4  # 1.0.5, 1.0.4, 1.0.3, 1.0.2
+    assert chain["passed"] and len(chain["accepted_freezes"]) == 5  # 1.0.6, 1.0.5, 1.0.4, 1.0.3, 1.0.2
     _, why = mc.verify_reuse_source(root, src, mc.main_hashes(root))
     assert "source freeze record is not in the verified compatibility chain" in why
     old_link.write_bytes(old_bytes)

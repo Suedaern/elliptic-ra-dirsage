@@ -57,11 +57,14 @@ FREEZE_DIR = Path("artifacts") / "manifests" / "protocol_freeze"
 #: v1.0.5 (D-109, implementation only) adds the final test infrastructure (lock lifecycle, final test plan and
 #: checkpoint manifest, test data path, final-test authorisation) and historical-audit semantics (ERRATA
 #: E-16).
-FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.5.json"
+#: v1.0.6 (D-111, implementation only) adds the FAZ 10 analysis orchestration (Method D, PF1-PF8, publication
+#: outputs) over the immutable final test artifacts, the analysis-only authorisation and the E-18 formatting
+#: normalisation; it binds the analysis plan and the final analysis inputs.
+FREEZE_MANIFEST = FREEZE_DIR / "protocol_freeze_v1.0.6.json"
 #: The record this one supersedes directly (the from-side of the latest compatibility record).
-PREVIOUS_MANIFEST = "protocol_freeze_v1.0.4.json"
+PREVIOUS_MANIFEST = "protocol_freeze_v1.0.5.json"
 #: Bound-file key of the amendment introduced by the current version.
-CURRENT_AMENDMENT_KEY = "final_test_amendment"
+CURRENT_AMENDMENT_KEY = "final_analysis_amendment"
 SUPERSEDED_MANIFESTS = {
     "protocol_freeze_v1.0.0.json": "source fingerprint computed over git-tracked files only (6 new, then "
     "untracked modules omitted); every other bound hash identical (ERRATA E-08)",
@@ -85,8 +88,13 @@ SUPERSEDED_MANIFESTS = {
     "single-campaign lock lifecycle, final test plan and checkpoint manifest, locked-test data path, "
     "final-test authorisation; "
     "historical-audit semantics, ERRATA E-16; D-109); scientific content and numerical policy identical",
+    "protocol_freeze_v1.0.5.json": "implementation amendment v1.0.6 (FAZ 10 analysis orchestration over the "
+    "immutable final test artifacts: Method D, PF1-PF8, Holm bookkeeping, publication tables and figures, "
+    "analysis-only authorisation; ERRATA E-18 formatting normalisation; D-111); scientific content, "
+    "statistical "
+    "methodology and numerical policy identical",
 }
-PROTOCOL_VERSION = "1.0.5"
+PROTOCOL_VERSION = "1.0.6"
 #: Version of the scientific protocol files (research protocol and experiment matrix), unchanged by v1.0.1.
 SCIENTIFIC_PROTOCOL_VERSION = "1.0.0"
 IMPLEMENTATION_FILES = (
@@ -115,6 +123,16 @@ IMPLEMENTATION_FILES = (
     "src/elliptic_gnn/training/final_test_authorization.py",
     "src/elliptic_gnn/infrastructure/test_access.py",
     "src/elliptic_gnn/training/authorization.py",
+    "src/elliptic_gnn/analysis/__init__.py",
+    "src/elliptic_gnn/analysis/inputs.py",
+    "src/elliptic_gnn/analysis/contrasts.py",
+    "src/elliptic_gnn/analysis/method_d.py",
+    "src/elliptic_gnn/analysis/descriptive.py",
+    "src/elliptic_gnn/analysis/consistency.py",
+    "src/elliptic_gnn/analysis/report.py",
+    "src/elliptic_gnn/analysis/plan.py",
+    "src/elliptic_gnn/analysis/runner.py",
+    "src/elliptic_gnn/analysis/synthetic.py",
 )
 BOUND_FILES = {
     "research_protocol": "configs/protocols/research_protocol_v1.0.0.yaml",
@@ -137,6 +155,7 @@ BOUND_FILES = {
     "main_campaign_amendment": "configs/protocols/amendment_v1.0.3.yaml",
     "phase8_amendment": "configs/protocols/amendment_v1.0.4.yaml",
     "final_test_amendment": "configs/protocols/amendment_v1.0.5.yaml",
+    "final_analysis_amendment": "configs/protocols/amendment_v1.0.6.yaml",
 }
 #: Research artifacts bound by hash when present (``None`` when absent, e.g. in synthetic repositories).
 BOUND_ARTIFACTS = {
@@ -146,6 +165,10 @@ BOUND_ARTIFACTS = {
     "main_development_summary": "artifacts/manifests/main/main_development_summary_FAZ7B-MAIN.json",
     "final_checkpoint_manifest": "artifacts/manifests/finaltest/final_checkpoint_manifest.json",
     "final_test_plan": "artifacts/manifests/finaltest/final_test_plan.json",
+    "final_metric_manifest": "artifacts/manifests/finaltest/final_metric_manifest_FAZ9-FINAL-A1.json",
+    "final_prediction_manifest": "artifacts/manifests/finaltest/final_prediction_manifest_FAZ9-FINAL-A1.json",
+    "faz10_analysis_input_manifest": "artifacts/manifests/finaltest/faz10_analysis_input_manifest.json",
+    "final_analysis_plan": "artifacts/manifests/analysis/faz10_analysis_plan.json",
 }
 BOUND_DOCS = (
     "docs/RESEARCH_PROTOCOL.md",
@@ -197,6 +220,7 @@ APPROVALS = (
     "D-105",
     "D-107",
     "D-109",
+    "D-111",
 )
 
 
@@ -251,8 +275,9 @@ def build_freeze_manifest(root: Path) -> dict[str, Any]:
         "amendment": "implementation and numerical validation (v1.0.1 campaign execution infrastructure; "
         "v1.0.2 round-trip acceptance for CUDA message-passing models, recovery, continuation, cross-version "
         "provenance; v1.0.3 main-development campaign execution; v1.0.4 FAZ 8 execution; v1.0.5 final test "
-        "infrastructure); scientific content unchanged; numerical acceptance criterion changed in v1.0.2 "
-        "only",
+        "infrastructure; v1.0.6 FAZ 10 analysis orchestration); scientific content and statistical "
+        "methodology "
+        "unchanged; numerical acceptance criterion changed in v1.0.2 only",
         "status": "FROZEN",
         "grants_execution_authorization": False,
         "research_protocol_status": [proto.get("status"), proto.get("version"), proto.get("frozen")],
