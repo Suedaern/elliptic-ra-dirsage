@@ -1,0 +1,143 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": null,
+   "header": "Features",
+   "key": "feature_set"
+  },
+  {
+   "decimals": 0,
+   "header": "Parameters",
+   "key": "parameters"
+  }
+ ],
+ "data": [
+  {
+   "feature_set": "FULL",
+   "model": "Dir-SAGE",
+   "parameters": 119937,
+   "parameters_all": [
+    119937
+   ]
+  },
+  {
+   "feature_set": "LOCAL",
+   "model": "Dir-SAGE",
+   "parameters": 110721,
+   "parameters_all": [
+    110721
+   ]
+  },
+  {
+   "feature_set": "TX",
+   "model": "Dir-SAGE",
+   "parameters": 101505,
+   "parameters_all": [
+    101505
+   ]
+  },
+  {
+   "feature_set": "FULL",
+   "model": "Dir-SAGE-G",
+   "parameters": 122247,
+   "parameters_all": [
+    122247
+   ]
+  },
+  {
+   "feature_set": "LOCAL",
+   "model": "Dir-SAGE-G",
+   "parameters": 113031,
+   "parameters_all": [
+    113031
+   ]
+  },
+  {
+   "feature_set": "TX",
+   "model": "Dir-SAGE-G",
+   "parameters": 103815,
+   "parameters_all": [
+    103815
+   ]
+  },
+  {
+   "feature_set": "FULL",
+   "model": "MLP",
+   "parameters": 19009,
+   "parameters_all": [
+    19009
+   ]
+  },
+  {
+   "feature_set": "LOCAL",
+   "model": "MLP",
+   "parameters": 14401,
+   "parameters_all": [
+    14401
+   ]
+  },
+  {
+   "feature_set": "TX",
+   "model": "MLP",
+   "parameters": 9793,
+   "parameters_all": [
+    9793
+   ]
+  },
+  {
+   "feature_set": "FULL",
+   "model": "RA-DirSAGE",
+   "parameters": 122271,
+   "parameters_all": [
+    122271
+   ]
+  },
+  {
+   "feature_set": "LOCAL",
+   "model": "RA-DirSAGE",
+   "parameters": 113055,
+   "parameters_all": [
+    113055
+   ]
+  },
+  {
+   "feature_set": "TX",
+   "model": "RA-DirSAGE",
+   "parameters": 103839,
+   "parameters_all": [
+    103839
+   ]
+  },
+  {
+   "feature_set": "FULL",
+   "model": "GraphSAGE",
+   "parameters": 87169,
+   "parameters_all": [
+    87169
+   ]
+  },
+  {
+   "feature_set": "LOCAL",
+   "model": "GraphSAGE",
+   "parameters": 77953,
+   "parameters_all": [
+    77953
+   ]
+  },
+  {
+   "feature_set": "TX",
+   "model": "GraphSAGE",
+   "parameters": 68737,
+   "parameters_all": [
+    68737
+   ]
+  }
+ ],
+ "note": "Trainable parameters of the final checkpoints (tree ensembles: not applicable).",
+ "title": "Model architectures and trainable parameters"
+}

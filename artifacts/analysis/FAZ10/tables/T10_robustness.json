@@ -1,0 +1,146 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": null,
+   "header": "Type",
+   "key": "type"
+  },
+  {
+   "decimals": 4,
+   "header": "Clean",
+   "key": "clean"
+  },
+  {
+   "decimals": 4,
+   "header": "0.10",
+   "key": "ap_0.1"
+  },
+  {
+   "decimals": 4,
+   "header": "0.25",
+   "key": "ap_0.25"
+  },
+  {
+   "decimals": 4,
+   "header": "0.50",
+   "key": "ap_0.5"
+  }
+ ],
+ "data": [
+  {
+   "ap_0.1": 0.27803879489208344,
+   "ap_0.25": 0.2651290799188294,
+   "ap_0.5": 0.2446879472188206,
+   "clean": 0.2871985486161545,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.2726157871405592,
+   "ap_0.25": 0.25507836490573615,
+   "ap_0.5": 0.23312396242000072,
+   "clean": 0.2871985486161545,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "type": "P2"
+  },
+  {
+   "ap_0.1": 0.3675791369873199,
+   "ap_0.25": 0.3472656569613157,
+   "ap_0.5": 0.2967312823674799,
+   "clean": 0.3810668993625489,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.35916702964265695,
+   "ap_0.25": 0.31929059494657364,
+   "ap_0.5": 0.2795521043859056,
+   "clean": 0.3810668993625489,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "type": "P2"
+  },
+  {
+   "ap_0.1": 0.4629276895173421,
+   "ap_0.25": 0.4579129869164028,
+   "ap_0.5": 0.445141091822918,
+   "clean": 0.4636158829601909,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.4441799004981862,
+   "ap_0.25": 0.40962625288846743,
+   "ap_0.5": 0.3758555881065907,
+   "clean": 0.4636158829601909,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "type": "P2"
+  },
+  {
+   "ap_0.1": 0.4004287165171476,
+   "ap_0.25": 0.3908446784617308,
+   "ap_0.5": 0.35806419071683904,
+   "clean": 0.4071697692524128,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.38460190747525186,
+   "ap_0.25": 0.3503832632376906,
+   "ap_0.5": 0.3144235981084812,
+   "clean": 0.4071697692524128,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "type": "P2"
+  },
+  {
+   "ap_0.1": 0.3808859692802413,
+   "ap_0.25": 0.3661304076267001,
+   "ap_0.5": 0.32907789363435397,
+   "clean": 0.3877916399152584,
+   "model": "RI-DirSAGE-G",
+   "model_id": "ri_dirsage_g",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.3691627041650811,
+   "ap_0.25": 0.3345646380290261,
+   "ap_0.5": 0.30148258538415057,
+   "clean": 0.3877916399152584,
+   "model": "RI-DirSAGE-G",
+   "model_id": "ri_dirsage_g",
+   "type": "P2"
+  },
+  {
+   "ap_0.1": 0.47458533213325405,
+   "ap_0.25": 0.46986852962129727,
+   "ap_0.5": 0.4448562687148744,
+   "clean": 0.47563522606083486,
+   "model": "SP-DirSAGE",
+   "model_id": "sp_dirsage",
+   "type": "P1"
+  },
+  {
+   "ap_0.1": 0.4559045165977495,
+   "ap_0.25": 0.4211849409922614,
+   "ap_0.5": 0.38415479054620205,
+   "clean": 0.47563522606083486,
+   "model": "SP-DirSAGE",
+   "model_id": "sp_dirsage",
+   "type": "P2"
+  }
+ ],
+ "note": "Realisation mean (3 perturbation seeds) per level, then seed mean. 18/18 conditions ACHIEVED.",
+ "title": "Structural robustness: AP per corruption level (seed means)"
+}

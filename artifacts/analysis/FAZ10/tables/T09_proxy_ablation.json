@@ -1,0 +1,84 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Contrast",
+   "key": "contrast"
+  },
+  {
+   "decimals": null,
+   "header": "A",
+   "key": "a"
+  },
+  {
+   "decimals": null,
+   "header": "B",
+   "key": "b"
+  },
+  {
+   "decimals": 4,
+   "header": "Delta",
+   "key": "estimate"
+  },
+  {
+   "decimals": 4,
+   "header": "Low",
+   "key": "ci_low"
+  },
+  {
+   "decimals": 4,
+   "header": "High",
+   "key": "ci_high"
+  },
+  {
+   "decimals": 4,
+   "header": "Seed SD",
+   "key": "seed_sd"
+  },
+  {
+   "decimals": 0,
+   "header": "A>B seeds",
+   "key": "positive_seeds"
+  }
+ ],
+ "data": [
+  {
+   "a": "RA-DirSAGE",
+   "b": "Dir-SAGE-G",
+   "ci_high": -0.02665194913018949,
+   "ci_low": -0.08893126744441607,
+   "contrast": "PF5",
+   "estimate": -0.05644611370777806,
+   "positive_seeds": 2,
+   "seed_max": 0.0727829454412467,
+   "seed_min": -0.20228330293683355,
+   "seed_sd": 0.1256517684927389
+  },
+  {
+   "a": "RA-DirSAGE",
+   "b": "RI-DirSAGE-G",
+   "ci_high": 0.046009966682238106,
+   "ci_low": -0.01097704868153708,
+   "contrast": "PF6",
+   "estimate": 0.019378129337154403,
+   "positive_seeds": 3,
+   "seed_max": 0.17586330312393034,
+   "seed_min": -0.11477132843695098,
+   "seed_sd": 0.1316105341689639
+  },
+  {
+   "a": "RA-DirSAGE",
+   "b": "SP-DirSAGE",
+   "ci_high": -0.035256509643749046,
+   "ci_low": -0.0845791257393856,
+   "contrast": "PF8",
+   "estimate": -0.06846545680842207,
+   "positive_seeds": 1,
+   "seed_max": 0.01591492757969193,
+   "seed_min": -0.12386507739374453,
+   "seed_sd": 0.0583997265697032
+  }
+ ],
+ "note": "RI: indirect gating and neighbour-propagation confounds; SP changes proxy correspondence and may add noise. whiskers: nominal 95 % bootstrap interval (L = 1); under-coverage disclosed; exploratory",
+ "title": "Reliability-proxy ablation (TX, test)"
+}

@@ -1,0 +1,62 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Item",
+   "key": "item"
+  },
+  {
+   "decimals": null,
+   "header": "Status",
+   "key": "status"
+  }
+ ],
+ "data": [
+  {
+   "item": "Analysis inputs",
+   "status": "670 records, all eligible"
+  },
+  {
+   "item": "Undefined per-step metrics",
+   "status": "none (every test step has both classes)"
+  },
+  {
+   "item": "Invalid bootstrap draws",
+   "status": "L=1: 0, L=2: 0, L=3: 0"
+  },
+  {
+   "item": "Perturbation conditions",
+   "status": "18/18 ACHIEVED; 60/60 nominal RDA records"
+  },
+  {
+   "item": "E2-TOPO",
+   "status": "one realisation; about 99 % rewired; BELOW_TARGET snapshots"
+  },
+  {
+   "item": "Bootstrap coverage",
+   "status": "not validated (synthetic 0.84-0.92, lower under dependence)"
+  },
+  {
+   "item": "Randomization",
+   "status": "sharp null only; within-step exchangeability not established"
+  },
+  {
+   "item": "Entity overlap",
+   "status": "not auditable (no identifiers); intervals conditional on it"
+  },
+  {
+   "item": "Feature provenance",
+   "status": "TX not proven leakage-free; LOCAL/FULL contain M2 aggregates"
+  },
+  {
+   "item": "Post-43 support",
+   "status": "2-56 illicit nodes per step; low power"
+  },
+  {
+   "item": "Not executed",
+   "status": "hierarchical seed bootstrap (pending decision); PSI/Wasserstein (needs raw features)"
+  }
+ ],
+ "note": "All inference exploratory; no confirmatory claim.",
+ "title": "Scientific limitations and eligibility"
+}

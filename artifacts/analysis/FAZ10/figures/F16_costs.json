@@ -1,0 +1,15 @@
+{
+ "figure": "F16_costs",
+ "plotted": {
+  "dirsage": 12.354999780654907,
+  "dirsage_g": 17.39649986848235,
+  "mlp": 6.376300007104874,
+  "ra_dirsage": 17.891100142151117,
+  "rf": 670.3599002212286,
+  "ri_dirsage_g": 17.722399905323982,
+  "sage": 38.90859987586737,
+  "sp_dirsage": 21.25820005312562,
+  "xgb": 8.926399983465672
+ },
+ "title": "Computational cost comparison"
+}

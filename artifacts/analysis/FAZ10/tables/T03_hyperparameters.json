@@ -1,0 +1,202 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": null,
+   "header": "Candidate",
+   "key": "candidate"
+  },
+  {
+   "decimals": 0,
+   "header": "Hidden",
+   "key": "hidden_dim"
+  },
+  {
+   "decimals": 0,
+   "header": "Layers",
+   "key": "num_layers"
+  },
+  {
+   "decimals": 2,
+   "header": "Dropout",
+   "key": "dropout"
+  },
+  {
+   "decimals": null,
+   "header": "LR",
+   "key": "lr"
+  },
+  {
+   "decimals": null,
+   "header": "WD",
+   "key": "weight_decay"
+  }
+ ],
+ "data": [
+  {
+   "all": {
+    "activation": "relu",
+    "aggregation": "mean",
+    "candidate": "GNN-C6",
+    "dropout": 0.2,
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "raw_highest_candidate": "GNN-C6",
+    "training.batch_snapshots": 4,
+    "training.loss": "weighted_bce",
+    "training.lr": 0.003,
+    "training.max_epochs": 300,
+    "training.patience": 25,
+    "training.weight_decay": 0.0
+   },
+   "candidate": "GNN-C6",
+   "dropout": 0.2,
+   "hidden_dim": 128,
+   "lr": 0.003,
+   "model": "Dir-SAGE",
+   "num_layers": 2,
+   "weight_decay": 0.0
+  },
+  {
+   "all": {
+    "activation": "relu",
+    "aggregation": "mean",
+    "candidate": "GNN-C6",
+    "dropout": 0.2,
+    "fusion": "gate",
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "proxy_mode": "none",
+    "raw_highest_candidate": "GNN-C6",
+    "training.batch_snapshots": 4,
+    "training.loss": "weighted_bce",
+    "training.lr": 0.003,
+    "training.max_epochs": 300,
+    "training.patience": 25,
+    "training.weight_decay": 0.0
+   },
+   "candidate": "GNN-C6",
+   "dropout": 0.2,
+   "hidden_dim": 128,
+   "lr": 0.003,
+   "model": "Dir-SAGE-G",
+   "num_layers": 2,
+   "weight_decay": 0.0
+  },
+  {
+   "all": {
+    "activation": "relu",
+    "candidate": "MLP-C6",
+    "dropout": 0.5,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "raw_highest_candidate": "MLP-C6",
+    "training.batch_snapshots": 4,
+    "training.loss": "weighted_bce",
+    "training.lr": 0.003,
+    "training.max_epochs": 300,
+    "training.patience": 25,
+    "training.weight_decay": 0.0001
+   },
+   "candidate": "MLP-C6",
+   "dropout": 0.5,
+   "hidden_dim": 64,
+   "lr": 0.003,
+   "model": "MLP",
+   "num_layers": 2,
+   "weight_decay": 0.0001
+  },
+  {
+   "all": {
+    "activation": "relu",
+    "aggregation": "mean",
+    "candidate": "GNN-C6",
+    "dropout": 0.2,
+    "fusion": "gate",
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "proxy_mode": "gate_aligned",
+    "raw_highest_candidate": "GNN-C6",
+    "training.batch_snapshots": 4,
+    "training.loss": "weighted_bce",
+    "training.lr": 0.003,
+    "training.max_epochs": 300,
+    "training.patience": 25,
+    "training.weight_decay": 0.0
+   },
+   "candidate": "GNN-C6",
+   "dropout": 0.2,
+   "hidden_dim": 128,
+   "lr": 0.003,
+   "model": "RA-DirSAGE",
+   "num_layers": 2,
+   "weight_decay": 0.0
+  },
+  {
+   "all": {
+    "candidate": "RF-C3",
+    "class_weight": null,
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 5,
+    "n_estimators": 500,
+    "raw_highest_candidate": "RF-C3"
+   },
+   "candidate": "RF-C3",
+   "dropout": null,
+   "hidden_dim": null,
+   "lr": null,
+   "model": "RF",
+   "num_layers": null,
+   "weight_decay": null
+  },
+  {
+   "all": {
+    "activation": "relu",
+    "aggregation": "mean",
+    "candidate": "GNN-C6",
+    "dropout": 0.2,
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "raw_highest_candidate": "GNN-C6",
+    "training.batch_snapshots": 4,
+    "training.loss": "weighted_bce",
+    "training.lr": 0.003,
+    "training.max_epochs": 300,
+    "training.patience": 25,
+    "training.weight_decay": 0.0
+   },
+   "candidate": "GNN-C6",
+   "dropout": 0.2,
+   "hidden_dim": 128,
+   "lr": 0.003,
+   "model": "GraphSAGE",
+   "num_layers": 2,
+   "weight_decay": 0.0
+  },
+  {
+   "all": {
+    "candidate": "XGB-C2",
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.1,
+    "max_depth": 8,
+    "n_estimators": 2000,
+    "raw_highest_candidate": "XGB-C2",
+    "subsample": 1.0
+   },
+   "candidate": "XGB-C2",
+   "dropout": null,
+   "hidden_dim": null,
+   "lr": null,
+   "model": "XGBoost",
+   "num_layers": null,
+   "weight_decay": null
+  }
+ ],
+ "note": "Inherited configurations: {'dirsage_uniform': 'dirsage_g', 'ri_dirsage_g': 'ra_dirsage', 'sp_dirsage': 'ra_dirsage'}.",
+ "title": "Selected hyperparameters (F1-F3 rolling-origin HPO; inherited controls)"
+}

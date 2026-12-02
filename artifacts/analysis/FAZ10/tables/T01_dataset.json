@@ -1,0 +1,102 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Split",
+   "key": "split"
+  },
+  {
+   "decimals": null,
+   "header": "Steps",
+   "key": "steps"
+  },
+  {
+   "decimals": 0,
+   "header": "Transactions",
+   "key": "transactions"
+  },
+  {
+   "decimals": 0,
+   "header": "Labelled",
+   "key": "labelled"
+  },
+  {
+   "decimals": 0,
+   "header": "Illicit",
+   "key": "illicit"
+  },
+  {
+   "decimals": 3,
+   "header": "Prevalence",
+   "key": "prevalence"
+  }
+ ],
+ "data": [
+  {
+   "illicit": null,
+   "labelled": 16044,
+   "prevalence": null,
+   "split": "F1 train",
+   "steps": "1-16",
+   "transactions": 77604
+  },
+  {
+   "illicit": null,
+   "labelled": 5249,
+   "prevalence": null,
+   "split": "F1 val",
+   "steps": "17-22",
+   "transactions": 22589
+  },
+  {
+   "illicit": null,
+   "labelled": 21293,
+   "prevalence": null,
+   "split": "F2 train",
+   "steps": "1-22",
+   "transactions": 100193
+  },
+  {
+   "illicit": null,
+   "labelled": 3914,
+   "prevalence": null,
+   "split": "F2 val",
+   "steps": "23-28",
+   "transactions": 16336
+  },
+  {
+   "illicit": null,
+   "labelled": 25207,
+   "prevalence": null,
+   "split": "F3 train",
+   "steps": "1-28",
+   "transactions": 116529
+  },
+  {
+   "illicit": null,
+   "labelled": 4687,
+   "prevalence": null,
+   "split": "F3 val",
+   "steps": "29-34",
+   "transactions": 19736
+  },
+  {
+   "illicit": null,
+   "labelled": null,
+   "prevalence": null,
+   "split": "TEST test",
+   "steps": "35-49",
+   "transactions": 67504
+  },
+  {
+   "illicit": 1083,
+   "labelled": 16670,
+   "prevalence": 0.06496700659868027,
+   "split": "Test (locked)",
+   "steps": "35-49",
+   "transactions": null
+  }
+ ],
+ "note": "Elliptic Bitcoin dataset (CC BY-NC-ND 4.0). Unknown-label nodes are graph context only.",
+ "title": "Dataset and temporal split characteristics"
+}

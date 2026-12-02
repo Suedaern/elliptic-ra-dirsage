@@ -22,5 +22,5 @@ Status: **DRAFT** (revised in Phase 0-R1 and Phase 1). Each phase starts only wi
 | 7 | Development: HPO + main | HPO-B, HPO-G; E1-L, E1-F; configuration selection | locked | development report |
 | 8 | Development: ablation and robustness | E2-TOPO, E4-REL, E5-ROB on validation; approved optional groups | locked | development analysis report |
 | 9 | Final freeze and locked test | frozen manifest; authorisation file; perturbed test graphs generated after authorisation; **single** campaign (125 clean + 540 perturbed evaluations); archived predictions | **opened once** | **separate explicit user approval** |
-| 10 | Analysis | SAP execution (PF1–PF7, E6-TEMP, S-COST, S-GATE), negative results | read-only | no new experiments without approval |
+| 10 | Analysis (**done**, PHASE_10_REPORT) | SAP execution (PF1–PF8, E6-TEMP, S-COST, S-GATE), negative results; amendment v1.0.6 (implementation only); Method D on the immutable FAZ9-FINAL artifacts; 17 tables, 16 figures; scientific claim audit; FAZ 11 handoff | read-only | no new experiments without approval |
 | 11 | Paper and reproducibility package | IEEE paper (abstract last); rebuild-from-source instructions (no data redistribution) | read-only | user review |

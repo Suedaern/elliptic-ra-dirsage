@@ -1,0 +1,72 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Contrast",
+   "key": "contrast"
+  },
+  {
+   "decimals": null,
+   "header": "A",
+   "key": "a"
+  },
+  {
+   "decimals": null,
+   "header": "B",
+   "key": "b"
+  },
+  {
+   "decimals": 4,
+   "header": "Delta",
+   "key": "estimate"
+  },
+  {
+   "decimals": 4,
+   "header": "Low",
+   "key": "ci_low"
+  },
+  {
+   "decimals": 4,
+   "header": "High",
+   "key": "ci_high"
+  },
+  {
+   "decimals": 4,
+   "header": "Seed SD",
+   "key": "seed_sd"
+  },
+  {
+   "decimals": 0,
+   "header": "A>B seeds",
+   "key": "positive_seeds"
+  }
+ ],
+ "data": [
+  {
+   "a": "GraphSAGE",
+   "b": "GraphSAGE (rewired)",
+   "ci_high": 0.15264868773534354,
+   "ci_low": -0.25453075811585657,
+   "contrast": "PF2",
+   "estimate": -0.04614504650514106,
+   "positive_seeds": 1,
+   "seed_max": 0.022249768076910037,
+   "seed_min": -0.13235249399060747,
+   "seed_sd": 0.06519950939048111
+  },
+  {
+   "a": "Dir-SAGE",
+   "b": "Dir-SAGE (rewired)",
+   "ci_high": 0.239944971899462,
+   "ci_low": -0.04713254543194896,
+   "contrast": "S-E2-DIRSAGE",
+   "estimate": 0.12435620006211542,
+   "positive_seeds": 5,
+   "seed_max": 0.16853747162222898,
+   "seed_min": 0.07900917208829938,
+   "seed_sd": 0.03398380108836834
+  }
+ ],
+ "note": "Achieved rewiring: test 0.9909, development 0.9941; one realisation; not 100 %. whiskers: nominal 95 % bootstrap interval (L = 1); under-coverage disclosed; exploratory",
+ "title": "E2-TOPO: real versus degree-preserving rewired graph (TX, test)"
+}

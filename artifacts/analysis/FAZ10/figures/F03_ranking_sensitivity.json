@@ -1,0 +1,41 @@
+{
+ "figure": "F03_ranking_sensitivity",
+ "plotted": {
+  "dirsage": [
+   5,
+   4,
+   6
+  ],
+  "dirsage_g": [
+   2,
+   5,
+   4
+  ],
+  "mlp": [
+   4,
+   3,
+   7
+  ],
+  "ra_dirsage": [
+   3,
+   6,
+   5
+  ],
+  "rf": [
+   1,
+   1,
+   1
+  ],
+  "sage": [
+   7,
+   7,
+   3
+  ],
+  "xgb": [
+   6,
+   2,
+   2
+  ]
+ },
+ "title": "Feature-set ranking sensitivity"
+}

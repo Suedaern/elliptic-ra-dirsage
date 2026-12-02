@@ -1,0 +1,84 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Contrast",
+   "key": "contrast"
+  },
+  {
+   "decimals": null,
+   "header": "A",
+   "key": "a"
+  },
+  {
+   "decimals": null,
+   "header": "B",
+   "key": "b"
+  },
+  {
+   "decimals": 4,
+   "header": "Delta",
+   "key": "estimate"
+  },
+  {
+   "decimals": 4,
+   "header": "Low",
+   "key": "ci_low"
+  },
+  {
+   "decimals": 4,
+   "header": "High",
+   "key": "ci_high"
+  },
+  {
+   "decimals": 4,
+   "header": "Seed SD",
+   "key": "seed_sd"
+  },
+  {
+   "decimals": 0,
+   "header": "A>B seeds",
+   "key": "positive_seeds"
+  }
+ ],
+ "data": [
+  {
+   "a": "Dir-SAGE",
+   "b": "GraphSAGE",
+   "ci_high": 0.14155330857173024,
+   "ci_low": 0.012317820056841358,
+   "contrast": "PF3",
+   "estimate": 0.09386835074639431,
+   "positive_seeds": 5,
+   "seed_max": 0.1781536925510865,
+   "seed_min": 0.022305685224251692,
+   "seed_sd": 0.060252873383377946
+  },
+  {
+   "a": "Dir-SAGE-G",
+   "b": "Dir-SAGE",
+   "ci_high": 0.1280254982086826,
+   "ci_low": 0.0422894647102575,
+   "contrast": "PF4",
+   "estimate": 0.08254898359764198,
+   "positive_seeds": 3,
+   "seed_max": 0.1907116338737327,
+   "seed_min": -0.01310980693270769,
+   "seed_sd": 0.08822904657993347
+  },
+  {
+   "a": "Dir-SAGE-G",
+   "b": "Uniform Dir-SAGE",
+   "ci_high": 0.20793533116351037,
+   "ci_low": 0.08853198226983282,
+   "contrast": "S-UNIFORM",
+   "estimate": 0.15681428142166257,
+   "positive_seeds": 5,
+   "seed_max": 0.2551448960358128,
+   "seed_min": 0.06471627716421863,
+   "seed_sd": 0.08573570753520113
+  }
+ ],
+ "note": "whiskers: nominal 95 % bootstrap interval (L = 1); under-coverage disclosed; exploratory",
+ "title": "Directional and adaptive fusion ablation (TX, test)"
+}

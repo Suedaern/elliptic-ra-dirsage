@@ -1,0 +1,163 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": null,
+   "header": "Type",
+   "key": "type"
+  },
+  {
+   "decimals": 4,
+   "header": "RDA",
+   "key": "rda"
+  },
+  {
+   "decimals": 4,
+   "header": "SD",
+   "key": "rda_sd"
+  },
+  {
+   "decimals": 4,
+   "header": "Mean pert. AP",
+   "key": "mean_perturbed"
+  },
+  {
+   "decimals": 4,
+   "header": "Worst cond. AP",
+   "key": "worst6"
+  },
+  {
+   "decimals": 4,
+   "header": "Realised RDA*",
+   "key": "realised_rda"
+  }
+ ],
+ "data": [
+  {
+   "mean_perturbed": 0.2626186073432445,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "rda": 0.021745376259281322,
+   "rda_sd": 0.008165582622245794,
+   "realised_rda": 0.02174544585088061,
+   "type": "P1",
+   "worst6": 0.23312396242000072
+  },
+  {
+   "mean_perturbed": 0.25360603815543203,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "rda": 0.030012410402104617,
+   "rda_sd": 0.009085663018181133,
+   "realised_rda": 0.030003425076560602,
+   "type": "P2",
+   "worst6": 0.23312396242000072
+  },
+  {
+   "mean_perturbed": 0.3371920254387052,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "rda": 0.03797634180306775,
+   "rda_sd": 0.006109095008101486,
+   "realised_rda": 0.03797632086789926,
+   "type": "P1",
+   "worst6": 0.2777517471879237
+  },
+  {
+   "mean_perturbed": 0.3193365763250454,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "rda": 0.05556418794052389,
+   "rda_sd": 0.0064288262094948975,
+   "realised_rda": 0.055546552443961617,
+   "type": "P2",
+   "worst6": 0.2777517471879237
+  },
+  {
+   "mean_perturbed": 0.45532725608555424,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "rda": 0.00707190456254565,
+   "rda_sd": 0.012978954684567738,
+   "realised_rda": 0.007071863401368983,
+   "type": "P1",
+   "worst6": 0.3758555881065907
+  },
+  {
+   "mean_perturbed": 0.40988724716441477,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "rda": 0.04839492135759053,
+   "rda_sd": 0.007917551076606999,
+   "realised_rda": 0.04837963019993918,
+   "type": "P2",
+   "worst6": 0.3758555881065907
+  },
+  {
+   "mean_perturbed": 0.38311252856523914,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "rda": 0.020491694133982552,
+   "rda_sd": 0.020750934113474662,
+   "realised_rda": 0.02049163146887987,
+   "type": "P1",
+   "worst6": 0.3144235981084812
+  },
+  {
+   "mean_perturbed": 0.34980292294047455,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "rda": 0.051543110636162036,
+   "rda_sd": 0.008165837490916929,
+   "realised_rda": 0.05152719038607949,
+   "type": "P2",
+   "worst6": 0.3144235981084812
+  },
+  {
+   "mean_perturbed": 0.3586980901804318,
+   "model": "RI-DirSAGE-G",
+   "model_id": "ri_dirsage_g",
+   "rda": 0.025069347144403665,
+   "rda_sd": 0.020259771376104758,
+   "realised_rda": 0.02506929240558887,
+   "type": "P1",
+   "worst6": 0.29373016402791946
+  },
+  {
+   "mean_perturbed": 0.3350699758594192,
+   "model": "RI-DirSAGE-G",
+   "model_id": "ri_dirsage_g",
+   "rda": 0.04752529832481418,
+   "rda_sd": 0.006258120751949625,
+   "realised_rda": 0.047510192116602526,
+   "type": "P2",
+   "worst6": 0.29373016402791946
+  },
+  {
+   "mean_perturbed": 0.46310337682314184,
+   "model": "SP-DirSAGE",
+   "model_id": "sp_dirsage",
+   "rda": 0.010263891394200331,
+   "rda_sd": 0.022861803006189757,
+   "realised_rda": 0.010263774017922866,
+   "type": "P1",
+   "worst6": 0.38357541512630955
+  },
+  {
+   "mean_perturbed": 0.42041474937873763,
+   "model": "SP-DirSAGE",
+   "model_id": "sp_dirsage",
+   "rda": 0.04958290027185893,
+   "rda_sd": 0.006604002517279442,
+   "realised_rda": 0.04956720367147145,
+   "type": "P2",
+   "worst6": 0.38357541512630955
+  }
+ ],
+ "note": "RDA = 0.25 dAP(0.10) + 0.40 dAP(0.25) + 0.25 dAP(0.50). Worst condition: min over the 6 conditions (SAP). *Realised-ratio RDA: sensitivity only, never compared with nominal RDA. Lower RDA alone is not superiority.",
+ "title": "RDA and absolute perturbed AP (seed means)"
+}

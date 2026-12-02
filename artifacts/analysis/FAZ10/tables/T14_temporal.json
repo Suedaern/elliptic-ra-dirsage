@@ -1,0 +1,101 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": 4,
+   "header": "Mean AP 35-42",
+   "key": "pre"
+  },
+  {
+   "decimals": 4,
+   "header": "Mean AP 43-49",
+   "key": "post"
+  },
+  {
+   "decimals": 4,
+   "header": "Degradation",
+   "key": "degradation"
+  },
+  {
+   "decimals": 4,
+   "header": "SD",
+   "key": "degradation_sd"
+  },
+  {
+   "decimals": 4,
+   "header": "Theil-Sen",
+   "key": "slope"
+  }
+ ],
+ "data": [
+  {
+   "degradation": 0.5858930063794617,
+   "degradation_sd": 0.010191624111222028,
+   "model": "RF",
+   "model_id": "rf",
+   "post": 0.07245638418587234,
+   "pre": 0.658349390565334,
+   "slope": -0.06076372029806075
+  },
+  {
+   "degradation": 0.39566662654978,
+   "degradation_sd": 0.17715749508054576,
+   "model": "XGBoost",
+   "model_id": "xgb",
+   "post": 0.10818403066103022,
+   "pre": 0.5038506572108102,
+   "slope": -0.046446579625693096
+  },
+  {
+   "degradation": 0.5393160772893626,
+   "degradation_sd": 0.14527693539424708,
+   "model": "MLP",
+   "model_id": "mlp",
+   "post": 0.04620822644779971,
+   "pre": 0.5855243037371622,
+   "slope": -0.061561939395003214
+  },
+  {
+   "degradation": 0.32477211573666703,
+   "degradation_sd": 0.04341471432095003,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "post": 0.08409470999530773,
+   "pre": 0.40886682573197475,
+   "slope": -0.03382960571808523
+  },
+  {
+   "degradation": 0.37420673902101753,
+   "degradation_sd": 0.033153569223969906,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "post": 0.07637955025643027,
+   "pre": 0.45058628927744787,
+   "slope": -0.03712400592296382
+  },
+  {
+   "degradation": 0.4719937855620747,
+   "degradation_sd": 0.06378111887179382,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "post": 0.06113827600123899,
+   "pre": 0.5331320615633138,
+   "slope": -0.04677915363636689
+  },
+  {
+   "degradation": 0.44336854953082855,
+   "degradation_sd": 0.07208351247374735,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "post": 0.05113379687860507,
+   "pre": 0.4945023464094336,
+   "slope": -0.0408065392406342
+  }
+ ],
+ "note": "Mean of per-step AP. Post-43 steps have 2-56 illicit nodes; AP depends on prevalence; no causal claim.",
+ "title": "Temporal performance (TX): pre/post step 43"
+}

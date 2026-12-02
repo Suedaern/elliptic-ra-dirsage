@@ -1,0 +1,234 @@
+{
+  "document_claims": [
+    {
+      "claim": "RA - Dir-SAGE-G (PF5)",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT / FINAL_TEST_ABLATION_RESULTS",
+      "full_precision": -0.05644611370777806,
+      "quoted": -0.056,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Dir-SAGE - GraphSAGE (PF3)",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT",
+      "full_precision": 0.09386835074639431,
+      "quoted": 0.094,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Dir-SAGE-G - uniform",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT",
+      "full_precision": 0.15681428142166257,
+      "quoted": 0.157,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "RA - RI (PF6)",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT",
+      "full_precision": 0.019378129337154403,
+      "quoted": 0.019,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "RA - SP (PF8)",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT",
+      "full_precision": -0.06846545680842207,
+      "quoted": -0.069,
+      "status": "DISCREPANT"
+    },
+    {
+      "claim": "Dir-SAGE real - rewired",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT / FINAL_TEST_TOPOLOGY_RESULTS",
+      "full_precision": 0.12435620006211542,
+      "quoted": 0.124,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "GraphSAGE real - rewired (PF2)",
+      "decimals": 3,
+      "document": "PHASE_9B_REPORT / FINAL_TEST_TOPOLOGY_RESULTS",
+      "full_precision": -0.04614504650514106,
+      "quoted": -0.046,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Kendall tau TX-LOCAL",
+      "decimals": 3,
+      "document": "FINAL_TEST_FEATURE_SENSITIVITY",
+      "full_precision": 0.23809523809523814,
+      "quoted": 0.238,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Kendall tau TX-FULL",
+      "decimals": 3,
+      "document": "FINAL_TEST_FEATURE_SENSITIVITY",
+      "full_precision": 0.14285714285714288,
+      "quoted": 0.143,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Kendall tau LOCAL-FULL",
+      "decimals": 3,
+      "document": "FINAL_TEST_FEATURE_SENSITIVITY",
+      "full_precision": 0.14285714285714288,
+      "quoted": 0.143,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "E2 test pooled achieved ratio",
+      "decimals": 4,
+      "document": "FINAL_TEST_TOPOLOGY_RESULTS",
+      "full_precision": 0.9908530292083806,
+      "quoted": 0.9909,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "E2 development pooled achieved ratio",
+      "decimals": 4,
+      "document": "TOPOLOGY_EXPERIMENT_RESULTS",
+      "full_precision": 0.9940960068348603,
+      "quoted": 0.9941,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "RA-DirSAGE TX test AP",
+      "decimals": 4,
+      "document": "FINAL_TEST_RESULTS",
+      "full_precision": 0.4071697692524128,
+      "quoted": 0.4072,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "Dir-SAGE-G TX test AP",
+      "decimals": 4,
+      "document": "FINAL_TEST_RESULTS",
+      "full_precision": 0.4636158829601909,
+      "quoted": 0.4636,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "RF TX test AP",
+      "decimals": 4,
+      "document": "FINAL_TEST_RESULTS",
+      "full_precision": 0.5077787946239002,
+      "quoted": 0.5078,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "PF7 P2 RDA RA-DirSAGE",
+      "decimals": 4,
+      "document": "FINAL_TEST_ROBUSTNESS_RESULTS",
+      "full_precision": 0.051543110636162036,
+      "quoted": 0.0515,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "PF7 P2 RDA Dir-SAGE-G",
+      "decimals": 4,
+      "document": "FINAL_TEST_ROBUSTNESS_RESULTS",
+      "full_precision": 0.04839492135759053,
+      "quoted": 0.0484,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "P1 RDA Dir-SAGE-G",
+      "decimals": 4,
+      "document": "FINAL_TEST_ROBUSTNESS_RESULTS",
+      "full_precision": 0.00707190456254565,
+      "quoted": 0.0071,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "PF1 validation AP Dir-SAGE",
+      "decimals": 4,
+      "document": "FAZ10_ANALYSIS_INPUT_READINESS",
+      "full_precision": 0.7977888374782565,
+      "quoted": 0.7978,
+      "status": "CONSISTENT"
+    },
+    {
+      "claim": "PF1 validation AP XGBoost",
+      "decimals": 4,
+      "document": "FAZ10_ANALYSIS_INPUT_READINESS",
+      "full_precision": 0.6370639783315835,
+      "quoted": 0.6371,
+      "status": "CONSISTENT"
+    }
+  ],
+  "faz9b_table_checks": 167,
+  "faz9b_table_discrepancies": [],
+  "passed": false,
+  "pf7": {
+    "delta_mean_perturbed_ap": -0.060084324223940236,
+    "joint_descriptive_criterion": {
+      "lower_rda": false,
+      "mean_perturbed_ap_not_lower": false,
+      "met": false,
+      "note": "descriptive point-estimate rule (SAP §6.1); not a statistical non-inferiority test"
+    },
+    "outcome": "NOT MET (descriptive)",
+    "rda_a": 0.05154311063616198,
+    "rda_b": 0.04839492135759053
+  },
+  "rounding_reconciliation": {
+    "RA_minus_DirSAGE_G_full_precision_seed_mean_difference": -0.05644611370777806,
+    "difference_of_full_precision_means": -0.05644611370777808,
+    "difference_of_rounded_table_means": -0.056400000000000006,
+    "note": "the mean of per-seed differences equals the difference of means (same five seeds); differences taken from 4-decimal table entries can deviate by up to 1e-4 and are not used for calculations"
+  },
+  "tables_file": "artifacts/metrics/phase9b/final_test_tables.json",
+  "worst_condition_definition": {
+    "finding": "FAZ 9B reported a within-type minimum ('P1 worst', 'P2 worst'); SAP §6.1 defines worst-condition AP as the minimum over the 6 conditions (2 types x 3 levels). The FAZ 9B values are correct for what they compute; the SAP quantity is added as a corrected derivative output",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      5678
+    ],
+    "values": [
+      {
+        "faz9b_p1_within_type": 0.2446879472188206,
+        "faz9b_p2_within_type": 0.23312396242000072,
+        "model": "sage",
+        "sap_worst_condition_ap_6_seed_mean": 0.23312396242000072
+      },
+      {
+        "faz9b_p1_within_type": 0.2967312823674799,
+        "faz9b_p2_within_type": 0.2795521043859056,
+        "model": "dirsage",
+        "sap_worst_condition_ap_6_seed_mean": 0.2777517471879237
+      },
+      {
+        "faz9b_p1_within_type": 0.44190934399744497,
+        "faz9b_p2_within_type": 0.3758555881065907,
+        "model": "dirsage_g",
+        "sap_worst_condition_ap_6_seed_mean": 0.3758555881065907
+      },
+      {
+        "faz9b_p1_within_type": 0.35806419071683904,
+        "faz9b_p2_within_type": 0.3144235981084812,
+        "model": "ra_dirsage",
+        "sap_worst_condition_ap_6_seed_mean": 0.3144235981084812
+      },
+      {
+        "faz9b_p1_within_type": 0.32907789363435397,
+        "faz9b_p2_within_type": 0.30148258538415057,
+        "model": "ri_dirsage_g",
+        "sap_worst_condition_ap_6_seed_mean": 0.29373016402791946
+      },
+      {
+        "faz9b_p1_within_type": 0.4429700094017278,
+        "faz9b_p2_within_type": 0.38415479054620205,
+        "model": "sp_dirsage",
+        "sap_worst_condition_ap_6_seed_mean": 0.38357541512630955
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "figure": "F01_primary_tx",
+ "plotted": {
+  "estimates": [
+   0.5077787946239002,
+   0.47563522606083486,
+   0.4636158829601909,
+   0.4071697692524128,
+   0.4060625537491204,
+   0.3877916399152584,
+   0.3810668993625489,
+   0.34170224091065726,
+   0.30680160153852826,
+   0.2871985486161545
+  ],
+  "labels": [
+   "RF",
+   "SP-DirSAGE",
+   "Dir-SAGE-G",
+   "RA-DirSAGE",
+   "MLP",
+   "RI-DirSAGE-G",
+   "Dir-SAGE",
+   "XGBoost",
+   "Uniform Dir-SAGE",
+   "GraphSAGE"
+  ]
+ },
+ "title": "Primary TX model comparison (locked test)"
+}

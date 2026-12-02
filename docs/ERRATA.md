@@ -385,3 +385,67 @@ here: date, phase, description, impact, action, affected runs.
 - **Impact.** Cosmetic only (whitespace / line breaks); no behaviour or semantic difference.
 - **Response.** The bound source is not reformatted after the freeze (that would change the source fingerprint of a
   record that is never overwritten). Formatting is normalised in the next implementation amendment.
+
+## E-18 resolution (FAZ 10, amendment v1.0.6)
+- The four recorded files were formatted with `ruff format` as the first v1.0.6 change (4 insertions, 12 deletions;
+  line breaks and indentation only). `ast.dump` SHA-256 identical before and after for all four files; no other file
+  was reformatted. The v1.0.5 record keeps its source fingerprint; the v1.0.6 record binds the normalised files.
+  Evidence: E18_FORMAT_NORMALIZATION.md. `ruff format --check` passes for the whole repository.
+
+## E-19 (FAZ 10): test adaptations for v1.0.6
+- `tests/integration/synthetic_eras.py` gains the "1.0.6" era (last era = current version) and binds the final metric
+  and prediction manifests, the FAZ 10 analysis-input manifest and the analysis plan only from 1.0.6.
+- `test_main_campaign_synthetic.py`: the chain ends at 1.0.6 (five links, six accepted records; after removing the
+  oldest link five remain; head link `compatibility_v1.0.5_v1.0.6.json`).
+- `test_continuation_synthetic.py`: eras "1.0.5" → current "1.0.6"; `test_phase8_synthetic.py` and
+  `test_final_test_synthetic.py`: the fixture moves on to the current "1.0.6" era before the CLI runs.
+- No assertion was weakened; the expected counts grow by the one new link.
+
+## E-20 (FAZ 10): FAZ 9B "worst condition" was a within-type minimum
+- **What was found.** FINAL_TEST_ROBUSTNESS_RESULTS.md and the FAZ 9B tables report "P1 worst" and "P2 worst"
+  (minimum over the three levels of one perturbation type). SAP §6.1 defines worst-condition AP as the minimum over
+  all six conditions (2 types × 3 levels) per seed, then the seed mean.
+- **Impact.** The FAZ 9B values are correct for what they compute; the SAP quantity is missing. Values can differ when
+  the minimising condition differs between seeds (Dir-SAGE 0.2778 vs within-type 0.2967 / 0.2796; RI-DirSAGE-G 0.2937;
+  SP-DirSAGE 0.3836). No conclusion changes.
+- **Response.** FAZ 10 computes the SAP quantity as a corrected derivative output (table T11, column "Worst cond.
+  AP"; FINAL_RESULT_CONSISTENCY_AUDIT.md §5). FAZ 9B documents are not edited.
+
+## E-21 (FAZ 10): two rounding errors in FAZ 9B prose
+- **What was found.** PHASE_9B_REPORT.md (results summary) and FINAL_TEST_ABLATION_RESULTS.md §2 quote RA-DirSAGE −
+  SP-DirSAGE as −0.069. The full-precision value is −0.068465 (−0.068 at three decimals, −0.0685 at four). The
+  FAZ 10 consistency audit found this as the only discrepancy among 20 quoted values (167 table values: none).
+- PHASE_9B_REPORT.md (results summary) gives the TX temporal degradation range as "0.33–0.59"; the lowest value
+  (GraphSAGE) is 0.3248, i.e. 0.32 (double rounding of 0.325, as tabulated in FINAL_TEST_TEMPORAL_RESULTS.md).
+- **Impact.** Third-decimal rounding errors in prose only; signs, seed counts (PF8: 1/5 positive, "four of five seeds"
+  below SP) and all tables correct.
+- **Response.** Correct values −0.068 and 0.32–0.59. FAZ 9B documents are not edited; FAZ 10 documents and FAZ 11 use
+  the corrected values.
+
+## E-22 (FAZ 10): analysis-plan operation destinations are logical
+- **What was found.** The frozen analysis plan (`faz10_analysis_plan.json`, operations A01–A13) names a destination
+  file per operation (`input_validation.json`, `descriptive.json`, `contrasts.json`, `method_d.json`,
+  `secondary.json`, and the output manifest under `artifacts/analysis/FAZ10/`). The runner writes these operations as
+  sections of `artifacts/analysis/FAZ10/results.json` (`input_validation`, `descriptive`, `primary` / `holm`,
+  `secondary`; contrast definitions inside each contrast) and the output manifest to
+  `artifacts/manifests/analysis/faz10_analysis_output_manifest.json`.
+- **Impact.** Labelling only. Plan validation, authorisation and output verification do not use these names; every
+  operation's output exists and is hashed in the output manifest.
+- **Response.** The plan is bound by freeze v1.0.6 and is not rewritten; the mapping is documented here and in
+  METHOD_D_EXECUTION_REPORT.md. A future amendment should align the names.
+
+## E-23 (FAZ 10): figure layout defects
+- **What was found.** Inspection of the rendered figures: overlapping direct labels in F04, F07 (unreadable at
+  ρ = 0.5), F08 and slightly F09; clipped x-axis label in F05; legend over data in F13; F12 does not identify models.
+- **Impact.** Presentation only; plotted values are correct and match the tables and source JSON.
+- **Response.** The figures are write-once outputs and are not regenerated in FAZ 10. FAZ 11 re-renders the layout
+  from the source JSON without changing values (PUBLICATION_TABLES_AND_FIGURES.md §3).
+
+## E-24 (FAZ 10): FAZ 9B "lower on FULL than on LOCAL in every seed" does not hold for GraphSAGE
+- **What was found.** PHASE_9B_REPORT.md (results summary) states that neural models are lower on FULL than on LOCAL
+  in every seed. Seed-level LOCAL − FULL differences: Dir-SAGE, Dir-SAGE-G, RA-DirSAGE and MLP 5/5 positive;
+  GraphSAGE 3/5 (FULL higher in seeds 2026 and 5678; seed mean +0.043).
+- **Impact.** Overstatement in one prose sentence; the seed-mean statement (neural models lower on FULL than on LOCAL)
+  holds for all five neural models. No table is affected.
+- **Response.** Correct wording: "lower on FULL than on LOCAL on average for every neural model, and in every seed
+  except two GraphSAGE seeds". FAZ 9B documents are not edited.

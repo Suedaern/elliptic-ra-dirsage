@@ -1,0 +1,143 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": 2,
+   "header": "Model-only ms",
+   "key": "model_only_ms"
+  },
+  {
+   "decimals": 2,
+   "header": "End-to-end ms",
+   "key": "end_to_end_ms"
+  },
+  {
+   "decimals": 3,
+   "header": "Test predict s",
+   "key": "test_predict_s"
+  },
+  {
+   "decimals": 0,
+   "header": "Peak RSS MB",
+   "key": "peak_rss_mb"
+  },
+  {
+   "decimals": 0,
+   "header": "Peak CUDA MB",
+   "key": "peak_cuda_mb"
+  },
+  {
+   "decimals": 2,
+   "header": "Checkpoint MB",
+   "key": "checkpoint_mb"
+  }
+ ],
+ "data": [
+  {
+   "checkpoint_mb": 28.55127239227295,
+   "end_to_end_ms": 670.3599002212286,
+   "model": "RF",
+   "model_id": "rf",
+   "model_only_ms": null,
+   "peak_cuda_mb": null,
+   "peak_rss_mb": 677.421875,
+   "test_predict_s": 1.9155339999124408
+  },
+  {
+   "checkpoint_mb": 0.3041515350341797,
+   "end_to_end_ms": 8.926399983465672,
+   "model": "XGBoost",
+   "model_id": "xgb",
+   "model_only_ms": null,
+   "peak_cuda_mb": null,
+   "peak_rss_mb": 637.62109375,
+   "test_predict_s": 0.10904960008338094
+  },
+  {
+   "checkpoint_mb": 0.0400390625,
+   "end_to_end_ms": 6.376300007104874,
+   "model": "MLP",
+   "model_id": "mlp",
+   "model_only_ms": 1.01869972422719,
+   "peak_cuda_mb": 29.9267578125,
+   "peak_rss_mb": 780.68359375,
+   "test_predict_s": 0.09637359995394945
+  },
+  {
+   "checkpoint_mb": 0.26549530029296875,
+   "end_to_end_ms": 38.90859987586737,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "model_only_ms": 5.808699876070023,
+   "peak_cuda_mb": 63.544921875,
+   "peak_rss_mb": 888.80859375,
+   "test_predict_s": 0.23335350002162158
+  },
+  {
+   "checkpoint_mb": 0.3910999298095703,
+   "end_to_end_ms": 12.354999780654907,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "model_only_ms": 7.391699589788914,
+   "peak_cuda_mb": 70.6669921875,
+   "peak_rss_mb": 826.43359375,
+   "test_predict_s": 0.1115290499292314
+  },
+  {
+   "checkpoint_mb": 0.40109825134277344,
+   "end_to_end_ms": 17.39649986848235,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "model_only_ms": 11.749700177460909,
+   "peak_cuda_mb": 110.22021484375,
+   "peak_rss_mb": 1025.2890625,
+   "test_predict_s": 0.2094310000538826
+  },
+  {
+   "checkpoint_mb": 0.40115928649902344,
+   "end_to_end_ms": 17.891100142151117,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "model_only_ms": 12.062199879437685,
+   "peak_cuda_mb": 110.5224609375,
+   "peak_rss_mb": 1026.640625,
+   "test_predict_s": 0.2068166001699865
+  },
+  {
+   "checkpoint_mb": null,
+   "end_to_end_ms": 17.722399905323982,
+   "model": "RI-DirSAGE-G",
+   "model_id": "ri_dirsage_g",
+   "model_only_ms": 11.819600127637386,
+   "peak_cuda_mb": 110.5234375,
+   "peak_rss_mb": 1026.59765625,
+   "test_predict_s": 0.2055113003589213
+  },
+  {
+   "checkpoint_mb": null,
+   "end_to_end_ms": 21.25820005312562,
+   "model": "SP-DirSAGE",
+   "model_id": "sp_dirsage",
+   "model_only_ms": 10.697099845856428,
+   "peak_cuda_mb": 110.5224609375,
+   "peak_rss_mb": 1025.88671875,
+   "test_predict_s": 0.21904530003666878
+  },
+  {
+   "checkpoint_mb": null,
+   "end_to_end_ms": null,
+   "model": "Uniform Dir-SAGE",
+   "model_id": "dirsage_uniform",
+   "model_only_ms": null,
+   "peak_cuda_mb": 110.21044921875,
+   "peak_rss_mb": 861.8984375,
+   "test_predict_s": 0.13365070009604096
+  }
+ ],
+ "note": "Latency: FAZ 8 benchmark on F3 validation (19,736 nodes). Test: FAZ 9B job body medians; process start-up dominated campaign wall time. Training costs are historical.",
+ "title": "Computational cost (existing profiling artifacts; no new benchmark)"
+}

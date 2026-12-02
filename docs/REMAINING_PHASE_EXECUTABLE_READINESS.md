@@ -28,6 +28,9 @@ and the T1–T10 plan remain in the git history of this file (commit `c8c81b7`).
 
 ## FAZ 10: analysis
 
+Status after FAZ 10: implemented in amendment v1.0.6 and executed (PHASE_10_REPORT.md). The table below is the
+pre-FAZ 10 inventory, kept for the record.
+
 | Component | Status | Existing module | Missing | Future amendment | Effort |
 |---|---|---|---|---|---|
 | Method D (estimation-focused) | PARTIAL | `statistics/bootstrap.py` (paired time-step bootstrap), calibration campaign (Phase 6A) | orchestration over final test prediction artifacts | yes | M |

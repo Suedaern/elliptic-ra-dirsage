@@ -1,0 +1,101 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": 4,
+   "header": "Validation AP",
+   "key": "validation"
+  },
+  {
+   "decimals": 4,
+   "header": "Test AP",
+   "key": "test"
+  },
+  {
+   "decimals": 4,
+   "header": "Change",
+   "key": "change"
+  },
+  {
+   "decimals": 0,
+   "header": "Val. rank",
+   "key": "val_rank"
+  },
+  {
+   "decimals": 0,
+   "header": "Test rank",
+   "key": "test_rank"
+  }
+ ],
+ "data": [
+  {
+   "change": -0.10510975641896184,
+   "model": "RF",
+   "model_id": "rf",
+   "test": 0.5077787946239002,
+   "test_rank": 1,
+   "val_rank": 6,
+   "validation": 0.6128885510428619
+  },
+  {
+   "change": -0.2953617374209262,
+   "model": "XGBoost",
+   "model_id": "xgb",
+   "test": 0.34170224091065726,
+   "test_rank": 6,
+   "val_rank": 5,
+   "validation": 0.6370639783315835
+  },
+  {
+   "change": -0.1735125900684789,
+   "model": "MLP",
+   "model_id": "mlp",
+   "test": 0.4060625537491204,
+   "test_rank": 4,
+   "val_rank": 7,
+   "validation": 0.5795751438175992
+  },
+  {
+   "change": -0.46114079119036255,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "test": 0.2871985486161545,
+   "test_rank": 7,
+   "val_rank": 4,
+   "validation": 0.748339339806517
+  },
+  {
+   "change": -0.41672193811570757,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "test": 0.3810668993625489,
+   "test_rank": 5,
+   "val_rank": 1,
+   "validation": 0.7977888374782565
+  },
+  {
+   "change": -0.316348993293056,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "test": 0.4636158829601909,
+   "test_rank": 2,
+   "val_rank": 3,
+   "validation": 0.7799648762532467
+  },
+  {
+   "change": -0.3739566361594797,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "test": 0.4071697692524128,
+   "test_rank": 3,
+   "val_rank": 2,
+   "validation": 0.7811264054118925
+  }
+ ],
+ "note": "Validation: steps 29-34; test: steps 35-49. The validation ranking did not transfer.",
+ "title": "F3 validation versus locked test (TX)"
+}

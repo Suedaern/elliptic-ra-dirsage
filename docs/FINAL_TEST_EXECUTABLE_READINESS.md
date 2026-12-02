@@ -15,8 +15,8 @@ accessed; no real test graph or perturbation was generated; no real test inferen
 | T5 | Test perturbations | IMPLEMENTED (synthetic-validated) | `build_test_perturbations` (18 conditions, `classify_condition`) |
 | T6 | Clean and perturbed test inference | IMPLEMENTED (synthetic-validated) | `finaltest/campaign.inference_body`; frozen thresholds; fit refused |
 | T7 | Single-campaign authorisation and interruption | IMPLEMENTED (synthetic-validated) | lock lifecycle (FINAL_TEST_LOCK_LIFECYCLE.md); `final-test-campaign-authorization/v1`; interruption and continuation tested |
-| T8 | Method D orchestration | PLANNED (FAZ 10) | §6 |
-| T9 | PF1–PF8 analysis | PLANNED (FAZ 10) | §6 |
+| T8 | Method D orchestration | IMPLEMENTED (v1.0.6) and EXECUTED (FAZ 10) | `analysis/method_d.py`, `analysis/runner.py`; METHOD_D_EXECUTION_REPORT.md |
+| T9 | PF1–PF8 analysis | IMPLEMENTED (v1.0.6) and EXECUTED (FAZ 10) | `analysis/contrasts.py` (PF1 by the validation rule); METHOD_D_EXECUTION_REPORT.md |
 | T10 | Final artifact manifests | IMPLEMENTED (synthetic-validated) | `write_final_manifests` (prediction and metric manifests, write-once) |
 
 ## 2. Final checkpoint readiness
@@ -59,7 +59,10 @@ Peak RAM ≈ 2–4 GB (raw CSV parsing during test graph construction, then ≈ 
 perturbations, E2 graphs) + ≈ 1.2 GB predictions and records (670 × ≈ 1.7 MB) ≈ 1.5–2 GB. Recommended authorisation
 validity: **48 h** (conservative runtime plus margin for an interruption and continuation within the same window).
 
-## 6. FAZ 10 readiness inventory and plan (not executed)
+## 6. FAZ 10 readiness inventory and plan
+
+Historical pre-FAZ 10 inventory. Status after FAZ 10: all components implemented in amendment v1.0.6 and executed
+once under `FAZ10-ANALYSIS` (AMENDMENT_IMPLEMENTATION_v1.0.6.md, METHOD_D_EXECUTION_REPORT.md, PHASE_10_REPORT.md).
 
 | Component | Status | Existing | Missing | Plan |
 |---|---|---|---|---|

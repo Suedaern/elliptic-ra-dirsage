@@ -1,0 +1,77 @@
+{
+ "columns": [
+  {
+   "decimals": null,
+   "header": "Model",
+   "key": "model"
+  },
+  {
+   "decimals": 4,
+   "header": "TX AP",
+   "key": "tx"
+  },
+  {
+   "decimals": 4,
+   "header": "LOCAL AP",
+   "key": "local"
+  },
+  {
+   "decimals": 4,
+   "header": "FULL AP",
+   "key": "full"
+  }
+ ],
+ "data": [
+  {
+   "full": 0.7838918091708832,
+   "local": 0.7763793867061752,
+   "model": "RF",
+   "model_id": "rf",
+   "tx": 0.5077787946239002
+  },
+  {
+   "full": 0.7741331572650327,
+   "local": 0.7341686225312837,
+   "model": "XGBoost",
+   "model_id": "xgb",
+   "tx": 0.34170224091065726
+  },
+  {
+   "full": 0.33740667090133053,
+   "local": 0.5790664236003629,
+   "model": "MLP",
+   "model_id": "mlp",
+   "tx": 0.4060625537491204
+  },
+  {
+   "full": 0.4065059427920697,
+   "local": 0.4496185230712995,
+   "model": "GraphSAGE",
+   "model_id": "sage",
+   "tx": 0.2871985486161545
+  },
+  {
+   "full": 0.34862553211643055,
+   "local": 0.5608963928361805,
+   "model": "Dir-SAGE",
+   "model_id": "dirsage",
+   "tx": 0.3810668993625489
+  },
+  {
+   "full": 0.3695104462317465,
+   "local": 0.5496710812340471,
+   "model": "Dir-SAGE-G",
+   "model_id": "dirsage_g",
+   "tx": 0.4636158829601909
+  },
+  {
+   "full": 0.3517920130705911,
+   "local": 0.5107740828913137,
+   "model": "RA-DirSAGE",
+   "model_id": "ra_dirsage",
+   "tx": 0.4071697692524128
+  }
+ ],
+ "note": "LOCAL contains address aggregates computed after the test period (M2); FULL adds precomputed neighbourhood aggregates. Differences are not leakage-inflation estimates.",
+ "title": "LOCAL and FULL (secondary) results"
+}
