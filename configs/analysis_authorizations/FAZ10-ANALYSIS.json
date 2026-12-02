@@ -1,0 +1,42 @@
+{
+  "analysis_input_manifest_sha256": "c1ed4a90b5a3a674eb9c06940d18167f688c63962c361c8ab0acf0f090ce33a2",
+  "approval_reference": "FAZ 10 instruction; D-111; analysis plan 12f913235c22",
+  "approval_statement": "FAZ 10 instruction (2026-12-02): APPROVED execution of the frozen Method D analysis and the frozen PF1-PF8 comparison family, descriptive scientific analysis, publication-ready aggregate tables and figures, using only existing immutable prediction, label, metric and metadata artifacts. NOT APPROVED: training, HPO, model inference, graph or perturbation generation, reopening the final test loader or lock, a second test campaign.",
+  "approved_by_user": true,
+  "approved_phase": "FAZ_10",
+  "authorization_id": "FAZ10-ANALYSIS",
+  "authorization_sha256": "301bea53269cdd0fa67824bf8afebda7a3c9489e9a009b97f278914e738ac50e",
+  "closed_at": null,
+  "expires_at": "2026-12-03T02:12:06Z",
+  "grants_model_execution": false,
+  "grants_test_access": false,
+  "grants_training": false,
+  "implementation_fingerprint": {
+    "analysis": "74897a13c5c9483ff4df3c95b0d4940f9cb7954514ed40940a91ec9ad0b16852",
+    "statistics": "71cd60fc01833baab7d31ed852817a8d8f9c95b78fb51454234a77be8c4c04a7"
+  },
+  "issued_at": "2026-12-02T14:12:06Z",
+  "max_model_inference": 0,
+  "max_training_runs": 0,
+  "operations": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13"
+  ],
+  "plan_sha256": "12f913235c22cd260b5cb23a21c9bab31903be9688792e494061cb8b79d92c47",
+  "protocol_freeze_sha256": "a0d2bd8caf85e06affcfd8bb6288209aeb55333c7b478ca358ea570069b7d956",
+  "revoked": false,
+  "schema_id": "final-analysis-authorization/v1",
+  "scope": "final_analysis",
+  "synthetic": false
+}
