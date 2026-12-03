@@ -1,0 +1,100 @@
+\section{Proposed Method}
+\label{sec:method}
+
+All neural models share one skeleton. Input features $\mathbf{x}_v$ (re-standardised per fold) are projected by
+$\mathbf{h}^{(0)}_v=\mathrm{ReLU}(\mathbf{W}_0\mathbf{x}_v+\mathbf{b}_0)$, followed by $L=2$ message-passing layers
+$\mathbf{h}^{(\ell+1)}_v=\mathrm{ReLU}(\mathrm{layer}_\ell(\mathrm{Dropout}(\mathbf{h}^{(\ell)}))_v)$ and a linear
+head $\hat{y}_v=\sigma(\mathbf{w}^\top\mathrm{Dropout}(\mathbf{h}^{(2)}_v)+b)$. The MLP replaces the message-passing
+layers by linear layers of the same width. Fig.~\ref{fig:arch} shows one \RA{} layer.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_architecture.pdf}
+\caption{One \RA{} layer as implemented. Bias-free self, incoming and outgoing transforms produce three channel
+representations; a node-wise gate, conditioned on the channel representations and on four label-free neighbourhood
+descriptors $\mathbf{r}_v$, yields softmax weights over the channels that are available for the node. The control
+models differ only in the fusion rule or in how $\mathbf{r}_v$ enters (bottom line).}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Directional channels}
+For node $v$ in snapshot $G_t$, let $\mathcal{N}^{\mathrm{in}}(v)=\{u:(u\to v)\in E_t\}$ and
+$\mathcal{N}^{\mathrm{out}}(v)=\{w:(v\to w)\in E_t\}$. With mean aggregation, defined as the zero vector for an
+empty neighbourhood,
+\begin{equation}
+\mathbf{m}^{\mathrm{in}}_v=\frac{1}{|\mathcal{N}^{\mathrm{in}}(v)|}\sum_{u\in\mathcal{N}^{\mathrm{in}}(v)}\mathbf{h}_u,\qquad
+\mathbf{m}^{\mathrm{out}}_v=\frac{1}{|\mathcal{N}^{\mathrm{out}}(v)|}\sum_{w\in\mathcal{N}^{\mathrm{out}}(v)}\mathbf{h}_w,
+\label{eq:means}
+\end{equation}
+each layer computes three separate, bias-free channel representations
+\begin{equation}
+\mathbf{z}^{\mathrm{self}}_v=\mathbf{W}_{\mathrm{self}}\mathbf{h}_v,\quad
+\mathbf{z}^{\mathrm{in}}_v=\mathbf{W}_{\mathrm{in}}\mathbf{m}^{\mathrm{in}}_v,\quad
+\mathbf{z}^{\mathrm{out}}_v=\mathbf{W}_{\mathrm{out}}\mathbf{m}^{\mathrm{out}}_v .
+\label{eq:channels}
+\end{equation}
+The availability mask is $\mathbf{a}_v=[1,\,a^{\mathrm{in}}_v,\,a^{\mathrm{out}}_v]$ with
+$a^{\mathrm{in}}_v=\mathbb{1}[|\mathcal{N}^{\mathrm{in}}(v)|>0]$ and $a^{\mathrm{out}}_v=\mathbb{1}[|\mathcal{N}^{\mathrm{out}}(v)|>0]$,
+computed on the active (clean or perturbed) graph. No self-loops are added.
+
+\subsection{Fusion rules}
+A layer outputs $\sum_{c}\alpha_{v,c}\mathbf{z}^{c}_v+\mathbf{b}$ over $c\in\{\mathrm{self},\mathrm{in},\mathrm{out}\}$,
+with one bias $\mathbf{b}$ outside the fusion. The models differ only in $\boldsymbol{\alpha}_v$:
+\begin{itemize}
+\item \emph{Dir-SAGE} (sum fusion, structurally identical to Dir-SAGE of~\cite{rossi2023}): $\alpha_{v,c}=1$.
+\item \emph{Uniform fusion}: $\alpha_{v,c}=a_{v,c}/\sum_{c'}a_{v,c'}$.
+\item \emph{Dir-SAGE-G} (gated): $\boldsymbol{\alpha}_v=\operatorname{msoftmax}(\mathbf{g}_v,\mathbf{a}_v)$ with
+$\mathbf{g}_v=\mathbf{W}_g[\mathbf{z}^{\mathrm{self}}_v\Vert\mathbf{z}^{\mathrm{in}}_v\Vert\mathbf{z}^{\mathrm{out}}_v]+\mathbf{b}_g$.
+\item \emph{\RA{}} (reliability-conditioned gate):
+\begin{equation}
+\mathbf{g}_v=\mathbf{W}_g\big[\mathbf{z}^{\mathrm{self}}_v\Vert\mathbf{z}^{\mathrm{in}}_v\Vert\mathbf{z}^{\mathrm{out}}_v\Vert\tilde{\mathbf{r}}_v\big]+\mathbf{b}_g,\quad
+\boldsymbol{\alpha}_v=\operatorname{msoftmax}(\mathbf{g}_v,\mathbf{a}_v),
+\label{eq:ragate}
+\end{equation}
+where $\mathbf{W}_g\in\mathbb{R}^{3\times(3d+4)}$ and $\tilde{\mathbf{r}}_v$ is the same proxy vector in both layers.
+\end{itemize}
+The masked softmax is
+\begin{equation}
+\operatorname{msoftmax}(\mathbf{g},\mathbf{a})_c=\frac{a_c\exp(g_c-g^{\star})}{\sum_{c'}a_{c'}\exp(g_{c'}-g^{\star})},\qquad
+g^{\star}=\max_{c:\,a_c=1}g_c ,
+\label{eq:msoftmax}
+\end{equation}
+so unavailable channels receive exactly zero weight and zero gradient, the weights of the available channels sum to
+one, and an isolated node (none exists in the clean development graphs; edge deletion creates them) obtains $\boldsymbol{\alpha}_v=(1,0,0)$, i.e.\ it relies
+on its own representation. The undirected reference is GraphSAGE~\cite{hamilton2017} with mean aggregation over the
+symmetrised neighbourhood.
+
+\subsection{Reliability proxies}
+For each snapshot and on the active graph, the proxy vector is
+\begin{equation}
+\mathbf{r}_v=\big[\log(1+|\mathcal{N}^{\mathrm{in}}(v)|),\ \log(1+|\mathcal{N}^{\mathrm{out}}(v)|),\ s^{\mathrm{in}}_v,\ s^{\mathrm{out}}_v\big],
+\label{eq:proxies}
+\end{equation}
+with $s^{\mathrm{in}}_v=|\mathcal{N}^{\mathrm{in}}(v)|^{-1}\sum_{u\in\mathcal{N}^{\mathrm{in}}(v)}\cos(\mathbf{x}_v,\mathbf{x}_u)$
+on the re-standardised input features of the active feature set, and $s^{\mathrm{out}}_v$ analogously. The proxies use
+no labels, predictions or hidden representations. Each component is standardised with statistics fitted on the clean
+training snapshots of the fold only: degree components over all nodes and each similarity component over the nodes
+that have that neighbourhood; an unavailable similarity is set to zero after the transform and is distinguished from
+a true zero by the mask. The same scaler is reused, never refitted, for validation, test and perturbed graphs, on
+which the proxies are recomputed. The proxies are descriptors of the local neighbourhood; we do not assume that high
+degree or high similarity indicates a reliable neighbourhood, and the model may learn to use or ignore them.
+
+\subsection{Controls}
+\emph{RI-DirSAGE-G} appends $\tilde{\mathbf{r}}_v$ to the input features and uses the unchanged Dir-SAGE-G gate; the
+proxies then reach the gate only indirectly through $\mathbf{z}^{\mathrm{self}}$, and neighbours' proxies reach
+$\mathbf{z}^{\mathrm{in}}$ and $\mathbf{z}^{\mathrm{out}}$. \emph{SP-DirSAGE} has exactly the architecture and
+parameter count of \RA{}, but the rows of the proxy matrix are jointly permuted across all nodes of each snapshot with a
+recorded, label-independent permutation per model seed and snapshot (the same permutation on clean and perturbed
+versions of a snapshot). It preserves the proxy distribution but breaks the alignment between a node and its own
+proxies. The gate adds $3(3d+4)+3$ parameters per layer to the directional transforms ($d=128$: 1,167); \RA{} has 24
+parameters more than Dir-SAGE-G, and Dir-SAGE has 1.5 times the transform parameters of GraphSAGE.
+
+\subsection{Training objective}
+All neural models minimise the class-weighted binary cross-entropy over the labelled training transactions,
+\begin{equation}
+\mathcal{L}=-\frac{1}{N_{\mathrm{lab}}}\sum_{v\in\mathcal{V}_{\mathrm{lab}}}\big[\,\omega\,y_v\log\hat{y}_v+(1-y_v)\log(1-\hat{y}_v)\big],
+\label{eq:loss}
+\end{equation}
+with $\omega=n_{\mathrm{licit}}/n_{\mathrm{illicit}}$ computed from the training labels of the fold. Training is
+equivalent to full-batch optimisation over the disjoint union of the training snapshots (one Adam step per epoch);
+unknown-label nodes enter only as graph context.

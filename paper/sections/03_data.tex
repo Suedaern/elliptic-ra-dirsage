@@ -1,0 +1,43 @@
+\section{Data Set and Problem Formulation}
+\label{sec:data}
+
+\subsection{Elliptic transaction graph}
+The Elliptic data set~\cite{weber2019} contains 203,769 Bitcoin transactions and 234,355 directed edges over 49 time
+steps, about two weeks apart. Each time step is a connected component of transactions observed within a short
+window, and no edge connects different time steps. Labels are licit (42,019), illicit (4,545) or unknown (157,205).
+We denote the snapshot at step $t$ by $G_t=(V_t,E_t)$ with $(u\to v)\in E_t$ if an output of $u$ is spent by $v$.
+The data are distributed under CC BY-NC-ND 4.0 (verified from the official distribution metadata); the files were
+checked against a recorded SHA-256 manifest before use.
+
+\subsection{Task}
+The task is supervised binary node classification of illicit versus licit transactions. Unknown-label transactions
+remain in the graph as context for message passing and proxy computation, but they are excluded from every loss,
+threshold and metric. The illicit class is rare: the locked test period has a prevalence of 0.065
+(Table~\ref{tab:dataset}).
+
+\subsection{Feature sets and provenance}
+Three feature sets are used. \emph{TX} contains the first 21 local features after the time index, which are
+transaction-scoped according to~\cite{safar2026}; it is the primary feature set. \emph{LOCAL} contains all 93
+non-time local features. \emph{FULL} adds the 72 precomputed one-hop aggregate features (165 features, without the
+time index or the transaction identifier). Four provenance concerns reported in~\cite{safar2026} (M1--M4) shape the
+interpretation. (M1) The released values are z-scores computed with data-set-wide statistics; all features are
+re-standardised with statistics fitted on the training snapshots of each fold, which removes this dependence only
+under stated assumptions about the released transformation. (M2) The local features beyond the first 21 are
+address-level aggregates reported to be computed at a block after the end of the data period, so they may contain
+information from the test period; TX excludes them, which targets only this reported mechanism. (M3) Addresses recur
+across the temporal splits and labels may be inherited from entities, so transactions of the same entity can occur in
+training and test data; the anonymised release has no entity identifiers, so this overlap can neither be removed nor
+audited. (M4) Each snapshot covers a short window, so some neighbourhoods are truncated; this is a property of the
+graph, not something the synthetic perturbations of Section~\ref{sec:protocol} simulate. We therefore do not claim
+that TX is free of leakage, and the evaluation is not entity-disjoint. LOCAL and FULL, which retain M2, are secondary
+benchmarks used only for RQ6.
+
+\subsection{Chronological partitions and setting}
+Table~\ref{tab:dataset} lists the partitions. Model selection uses three rolling-origin folds (F1--F3) inside steps
+1--34; the final models are trained on F3 (steps 1--28) with F3 validation (steps 29--34) for early stopping and
+thresholds. Steps 35--49 form the locked test period, which was evaluated in a single campaign after all models,
+configurations and thresholds were frozen. The setting is a retrospective snapshot evaluation: each prediction uses
+the complete snapshot of its step, including outgoing edges to transactions that occur later within the same step.
+It is therefore not a strict real-time prediction setting.
+
+\input{tables/tab_dataset}

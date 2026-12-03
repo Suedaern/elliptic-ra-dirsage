@@ -4,24 +4,12 @@
 Classification: A Leakage-Conscious Evaluation of Structural Robustness
 **Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
 
-> **Status: PHASE 6C (protocol freeze) complete; protocol v1.0.0 FROZEN; FAZ 7 not authorised.** Freeze manifest
-> `artifacts/manifests/protocol_freeze/protocol_freeze_v1.0.0_r2.json` (PROTOCOL_FREEZE; `research freeze-verify`);
-> final HPO lists (HPO_CANDIDATE_MATRIX), HPO_PROTOCOL, CUDA_DETERMINISM_ASSESSMENT, SAP §17 (Method D). Earlier status:
->
-> **PHASE 6B (real-data pilots) complete.** 10/10 pilot training jobs and 2/2
-> perturbation evaluations completed under a sealed pilot authorisation (now revoked); resource profiling, run-7/run-10
-> reproducibility and the runtime projection are in PILOT_EXPERIMENT_RESULTS, PILOT_REPRODUCIBILITY_ASSESSMENT and
-> COMPUTATIONAL_FEASIBILITY. Protocol DRAFT; test lock LOCKED. Earlier status:
->
-> **PHASE 6A (pre-pilot readiness) complete.** Development adapter validated without
-> model execution, execution plan for 265 runs, pilot plan and pilot-authorisation mechanism ready, statistical methods
-> calibrated on synthetic data (STATISTICAL_CALIBRATION_REPORT). Earlier status:
->
-> **PHASE 5 (proposed architecture and controlled ablation models) complete.** RA-DirSAGE, Dir-SAGE-G,
-> RI-DirSAGE-G, SP-DirSAGE and the masked-uniform fusion mode are implemented on one shared directional layer, next
-> to the Phase 4 baselines, and tested **on synthetic data only**. No model has been trained or evaluated on the
-> Elliptic dataset; real-data training is denied by the authorisation guard. Phase 6 is not authorised yet. All
-> protocols are drafts.
+> **Status: FAZ 11 (final IEEE manuscript, publication artifacts and reproducibility package) complete; protocol
+> v1.0.6 (freeze `a0d2bd8c…`).** The single locked test campaign (FAZ9-FINAL) is closed (1/1); the frozen Method D
+> analysis ran once in FAZ 10 (output manifest `72bbba4a…`). Manuscript: `paper/main.tex` (IEEEtran conference) and
+> `paper/supplementary.tex`; final reports: PHASE_11_REPORT, FINAL_PROJECT_ACCEPTANCE, FINAL_REPRODUCIBILITY_GUIDE,
+> PUBLIC_RELEASE_CHECKLIST. No LaTeX toolchain is installed in the development environment, so the PDF must be
+> compiled where one is available (PHASE_11_REPORT §7). Phase history: docs/PHASE_PLAN.md and the phase reports.
 
 ## What this project is
 
@@ -97,9 +85,8 @@ Exit codes: 0 success, 1 check failed, 2 usage error, 3 not implemented, 4 inter
 ## Licences
 
 - **Code:** MIT (`LICENSE`). It applies to this repository's own source code only.
-- **Data:** the Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0** (per Kaggle's public API
-  metadata; official-page confirmation is required before Phase 2, using the template in
-  `data/manifests/license_record.template.json`).
+- **Data:** the Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0** (official Kaggle API metadata,
+  recorded in `data/manifests/license_record.json`).
 - Raw data, processed data and dataset-derived artifacts (perturbed graphs, split ID lists, predictions, checkpoints)
   are **not** redistributed.
 - The MIT licence does not apply to the dataset, derived data, third-party publications or other external resources.
@@ -148,10 +135,15 @@ docs/                  protocols, reports, decisions (map below)
 | `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
 | `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
 | `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` · `docs/PHASE_5_REPORT.md` · `docs/PHASE_6A_REPORT.md` · `docs/PHASE_6B_REPORT.md` · `docs/PHASE_6C_REPORT.md` | Phase reports (Turkish) |
+| `docs/CAMPAIGN_EXECUTION_GUIDE.md` · `docs/MAIN_CAMPAIGN_EXECUTION_GUIDE.md` · `docs/FINAL_TEST_EXECUTION_GUIDE.md` | FAZ 7–9 campaign execution (HPO, main development, FAZ 8, locked test) |
+| `docs/FINAL_SCIENTIFIC_ANALYSIS.md` · `docs/PF1_PF8_RESULTS.md` · `docs/RESEARCH_QUESTION_ANSWERS.md` · `docs/NEGATIVE_RESULTS_AND_INTERPRETATION.md` · `docs/SCIENTIFIC_CLAIM_AUDIT.md` | FAZ 10 results and claim boundaries |
+| `docs/RANDOMIZATION_ENUMERATION_AUDIT.md` · `docs/FINAL_ERRATA_RESOLUTION.md` · `docs/PUBLICATION_FIGURE_VALIDATION.md` · `docs/FINAL_MANUSCRIPT_CLAIM_AUDIT.md` | FAZ 11 audits |
+| `docs/FINAL_REPRODUCIBILITY_GUIDE.md` · `docs/PUBLIC_RELEASE_CHECKLIST.md` · `docs/FINAL_PROJECT_ACCEPTANCE.md` | Reproduction, release rules, final acceptance |
+| `paper/` | IEEE manuscript (`main.tex`, `sections/`, `references.bib`), supplementary material, generated tables and figures, tools (`build_tables.py`, `render_figures.py`, `check_palette.py`, `verify_manuscript.py`) |
+| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` · `docs/PHASE_5_REPORT.md` · `docs/PHASE_6A_REPORT.md` · `docs/PHASE_6B_REPORT.md` · `docs/PHASE_6C_REPORT.md` … `docs/PHASE_11_REPORT.md` | Phase reports |
 
 ## Ground rules
 
-- The final test set (time steps 35–49) stays locked until a separate, explicit user approval (Phase 9).
+- The final test set (time steps 35–49) was evaluated once (FAZ 9B); the lock is closed and must not be reopened.
 - Each phase starts only with user approval.
 - No remote Git operations.

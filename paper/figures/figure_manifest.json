@@ -1,0 +1,427 @@
+{
+ "all_passed": true,
+ "figures": {
+  "F01_primary_tx": {
+   "files": {
+    "F01_primary_tx_v2.pdf": "95471e5e0c1260fd643ff39e8581512a162bedd1eef530528d436397de0a77c7",
+    "F01_primary_tx_v2.png": "3a7a31aad2bdf4228a69aeb6a5fb59bf6f502048c6489c8cec3f35723aab6971",
+    "F01_primary_tx_v2.svg": "4d6c3761d23d900fa47d417cb0a28dbd0880d365df67d14c652ba840c7162c5f"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 18,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.7
+   ]
+  },
+  "F02_feature_sets": {
+   "files": {
+    "F02_feature_sets_v2.pdf": "68a264e5af52f0a72313a226f2f7f51d510d77b3a9449bb9162d89d2e3fa445f",
+    "F02_feature_sets_v2.png": "ce6bba92c48a1c77b1592751a064ee1513d73adacc12006015ecd5ca491c2a82",
+    "F02_feature_sets_v2.svg": "ae929441f72a1ff02606835910b9e08e0274c3da3fcff437079a30458eb6b7ae"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 17,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.9
+   ]
+  },
+  "F03_ranking_sensitivity": {
+   "files": {
+    "F03_ranking_sensitivity_v2.pdf": "f57d4a4654fb59c510ccc887e1e20c0e83962c79748d9fe8817dd0d6983f5c40",
+    "F03_ranking_sensitivity_v2.png": "4dd4528f7d12bfd2ee03d7945ca47e097e71b61be956f8f079708dc968afcbc2",
+    "F03_ranking_sensitivity_v2.svg": "89a35af640a6ea384911c1c89c9a2eceb271a7ce7bf557a97d420599a3a8cea5"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 25,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.6
+   ]
+  },
+  "F04_validation_to_test": {
+   "files": {
+    "F04_validation_to_test_v2.pdf": "7be62ee7bc4765129fb22f1e9c9b9825e4163da3f7b304c1e1a073f9fb3fd8e1",
+    "F04_validation_to_test_v2.png": "eebe4c6ba3ab60f6d36ba5c5201e4ac65177013865dcc4dadf6a3fb8c36befc9",
+    "F04_validation_to_test_v2.svg": "b48937a6441a48511464f017280aa6c2e021730390c330d042ee0f4557e936e9"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 16,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (label collisions)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.4
+   ]
+  },
+  "F05_e2_topology": {
+   "files": {
+    "F05_e2_topology_v2.pdf": "39fd0bfdfa36b1e1fa95888aaa0cbfe2c5543237866158251cb31350d731312f",
+    "F05_e2_topology_v2.png": "33557f1046122c7e3416e8c8ff4f9084198aa857227c3bf4a4d283567b20a51c",
+    "F05_e2_topology_v2.svg": "5a18afb94be51b2c4b149b615b4ae19ae13abf009533f43039477d66f1f6ebe0"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 8,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (clipped x label)",
+   "numerically_equal_to_source": true,
+   "seed_points_from": "results.json primary/secondary L1 per-seed paired differences",
+   "size_in": [
+    3.5,
+    1.85
+   ]
+  },
+  "F06_ablation_effects": {
+   "files": {
+    "F06_ablation_effects_v2.pdf": "5b74edef0ac2fe66ca13872315adde96407ee7c2ea772cd243f65f5365414171",
+    "F06_ablation_effects_v2.png": "69210f3773cfe2b456fd3344649f5325582d9bfa2427c479fb09a43070c0a394",
+    "F06_ablation_effects_v2.svg": "812534e9ec21a560c52d1f1b79cba3c95386a316b584e142df95b7a64a64f8f8"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 12,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "seed_points_from": "results.json primary/secondary L1 per-seed paired differences",
+   "size_in": [
+    7.16,
+    2.1
+   ]
+  },
+  "F07F08_robustness_curves": {
+   "files": {
+    "F07F08_robustness_curves_v2.pdf": "ceba3cd0c656b70e4d9b46207deaa0ea706b6c25d2fc5c174a88e7b2efec649a",
+    "F07F08_robustness_curves_v2.png": "8d55f925680bcd34dd09179cda7e87c9be55a9e624e17369d0b13e60ffd8243e",
+    "F07F08_robustness_curves_v2.svg": "753539d04f3cf02019dd3ff71636a46da50e87c05f960caea5b1d35f8acf9296"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 25,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "main-text combination of F07 and F08",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    7.16,
+    2.45
+   ]
+  },
+  "F07_p1_curves": {
+   "files": {
+    "F07_p1_curves_v2.pdf": "62221f1a4963e90bc905c351e3e16c867aa76416c0f2412fbbdf64ee32a9325c",
+    "F07_p1_curves_v2.png": "57b3a0218bc97258d3ad7ed769900292ae9e107c8adb90e8f4beea77535c80c5",
+    "F07_p1_curves_v2.svg": "f0813ea9826e9d4ef88f8c25a857d70442cc6e8ca1d0c6bd2e36e608e361266a"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 18,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (label collisions)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.6
+   ]
+  },
+  "F08_p2_curves": {
+   "files": {
+    "F08_p2_curves_v2.pdf": "5a4beb73055f4165477282985ac34a03e9eb74a3d55613c9d018919b2f6d2a19",
+    "F08_p2_curves_v2.png": "5d9a893bf8605c05dba2683f87749b24d1e91bef99c7e7425acba43e569b0d49",
+    "F08_p2_curves_v2.svg": "6858c719d17d7fec51cd5d18ec2af850fb3a01f3399076ad7bc9d616974b9d89"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 18,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (label collisions)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.6
+   ]
+  },
+  "F09_rda_vs_perturbed_ap": {
+   "files": {
+    "F09_rda_vs_perturbed_ap_v2.pdf": "9d133e09c14e59a26b4054f65bb686c610f203e77d31b359eafb039e96f4fc8a",
+    "F09_rda_vs_perturbed_ap_v2.png": "dc2ea9306f2604ef94de294d05b04ec058c7c12f2c3f2880c4382170329a51a1",
+    "F09_rda_vs_perturbed_ap_v2.svg": "41333bc7b1afad2214e18f207306eb31967174ff5dd3ba4baf3719ec2fadb278"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 32,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (close labels)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    7.16,
+    2.35
+   ]
+  },
+  "F10_temporal_ap_prevalence": {
+   "files": {
+    "F10_temporal_ap_prevalence_v2.pdf": "f80d359e9acea88f010d9887c3fc966ae9804c31a96d886236e4549d3cbf1d10",
+    "F10_temporal_ap_prevalence_v2.png": "a1a47fab03186b400fab6631c3c5492c25b9ea0e45b454424cf626f5fa21a810",
+    "F10_temporal_ap_prevalence_v2.svg": "4b183842327a8ad7b6d9fa1189c0b0d29439b1298be4dd6d2efc15faefc4c9d8"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 50,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled; all seven HPO models identified",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    7.16,
+    3.6
+   ],
+   "support_labels_from": "results.json descriptive.dataset.test_support_per_step"
+  },
+  "F11_pre_post_43": {
+   "files": {
+    "F11_pre_post_43_v2.pdf": "73ca4dee089ba97dfe1d0e0a386a182c1509ffac4dbd91918bba80fce97ab34f",
+    "F11_pre_post_43_v2.png": "6565b9204ce22c9f5940a9fd920a4002d7d5145f251fd8e5eb33c255ea637353",
+    "F11_pre_post_43_v2.svg": "0bc1598a75fac92ab8519bbe4672f106afb9908bd88fa5f39cb43c10af4b6e94"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 16,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.5
+   ]
+  },
+  "F12_threshold_tradeoffs": {
+   "files": {
+    "F12_threshold_tradeoffs_v2.pdf": "e4c401d9e56ff29a8682b6a74b9c9c44dd68b1f56c3926fcb209978ef59440e0",
+    "F12_threshold_tradeoffs_v2.png": "3ae3af9a7f063be4c4ff713c9cdcbc749728143e9584c7aa51fc8cca602b2ce0",
+    "F12_threshold_tradeoffs_v2.svg": "cc64c1e10a6e72445e36d5b9c498326f0e17945305ab70b1338c92e17edcc303"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 32,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (models not identified)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    7.16,
+    2.3
+   ]
+  },
+  "F13_gate_summaries": {
+   "files": {
+    "F13_gate_summaries_v2.pdf": "f50971e7f916669aab9023b546be4c7a53009ec0d4432cfda119107d83881719",
+    "F13_gate_summaries_v2.png": "0dfd6b6a910d58a55330c226ee431965f6f9bab437d89f452c4c4aa8afad444e",
+    "F13_gate_summaries_v2.svg": "1a02046056301e3836e91a176f1ae3913170f624a810315583aaf070f3d9a1d0"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 16,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "E-23 corrected (legend over a bar)",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.2
+   ]
+  },
+  "F14_pf_intervals": {
+   "files": {
+    "F14_pf_intervals_v2.pdf": "2781ced104109bece6778641fbfacf39d1f24e1d877b4eed5479dbdf05e0c575",
+    "F14_pf_intervals_v2.png": "c58428589d1b29aeff52c4dfd4bf53900f00a6a3686e08957c5debfd310083e1",
+    "F14_pf_intervals_v2.svg": "2b8d0ce7359f8ecef292dcef46abea49378f0cbb805331a5b565e05bd7724224"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 14,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "seed_points_from": "results.json primary/secondary L1 per-seed paired differences",
+   "size_in": [
+    7.16,
+    2.5
+   ]
+  },
+  "F15_block_length": {
+   "estimates_from": "tables/T13_block_length.json",
+   "files": {
+    "F15_block_length_v2.pdf": "e61a885db1b4bffb9f06aa05691fa3c79083a32c1f5364add95c0c74ec64ebf2",
+    "F15_block_length_v2.png": "3aee598f6f6ba35bba5cd35a1d650b4eb877c8e66876d3d4c318890735377a4e",
+    "F15_block_length_v2.svg": "143b04742a24cb3d61a08351f18ce002686e87b9693584918b078fb30929051c"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 18,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.8
+   ]
+  },
+  "F16_costs": {
+   "files": {
+    "F16_costs_v2.pdf": "7ffbf4f67a98073b02d1038493430183050e9b85e117693ce88f077c64dc5313",
+    "F16_costs_v2.png": "4afee951225e520cb8d270e0baa5f7e530b24120195a480ab240d2b2aaf6eabd",
+    "F16_costs_v2.svg": "abae5fc4992d55f3fcd81f06ec111dabfc157866e46e7b4beadd731950fd7689"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 13,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "restyled",
+   "numerically_equal_to_source": true,
+   "size_in": [
+    3.5,
+    2.3
+   ]
+  },
+  "fig_architecture": {
+   "files": {
+    "fig_architecture.pdf": "2399a25c43e013e592407d6e79c73fbbd4d47c6642f4f2896dbb152420949222",
+    "fig_architecture.png": "a2e444bed8e15b3919c43e8b1e82a0037bf64ad69ea9a5e2878a6d1a1bd8d7dc",
+    "fig_architecture.svg": "6d11ca6142dea1de77658c198c03e97dbac232385dc674155468049424089f66"
+   },
+   "layout": {
+    "clipped": [],
+    "legend_over_data": [],
+    "passed": true,
+    "text_items": 12,
+    "text_overlaps": [],
+    "text_under_legend": []
+   },
+   "note": "new schematic",
+   "numerically_equal_to_source": null,
+   "size_in": [
+    7.16,
+    2.75
+   ]
+  }
+ },
+ "inputs": {
+  "artifacts/analysis/FAZ10/figures/F01_primary_tx.json": "f704ce8258b27b5c5362994e9949d8ba7c380048433429099f323a74881c07b2",
+  "artifacts/analysis/FAZ10/figures/F02_feature_sets.json": "b96b224c524bad1ddf405f93d13574fc46f1a2ded55567efc622e9341bc6aa7a",
+  "artifacts/analysis/FAZ10/figures/F03_ranking_sensitivity.json": "14f0420228e14636e435518c1e05b4e204bcf7930699f585c09b94cf23f28b47",
+  "artifacts/analysis/FAZ10/figures/F04_validation_to_test.json": "afd9cde30476614dde521fa3f040372faeb6afa589f47b5408e7ac7d0617de6c",
+  "artifacts/analysis/FAZ10/figures/F05_e2_topology.json": "4657473b0f15aceef6017c610f0e3b6665012e6bc3c4e7b2f9e61154b6c45100",
+  "artifacts/analysis/FAZ10/figures/F06_ablation_effects.json": "0072ca021a8693753ff8126299d60a97d7ec61060c8241e8b3ff0deac50456de",
+  "artifacts/analysis/FAZ10/figures/F07_p1_curves.json": "5dedc9076c08f690155cff8c4ce7de1ab901e743cec7c462a38bdbb8aeac6cce",
+  "artifacts/analysis/FAZ10/figures/F08_p2_curves.json": "5b335a8a81d6cfa05a190a665dff6e7cf441045db7942b32e1852e91ce282ed1",
+  "artifacts/analysis/FAZ10/figures/F09_rda_vs_perturbed_ap.json": "7bf33e7e37a63e203950765067d35e09103a369bb37ba4b4dff7a14a279eb3d7",
+  "artifacts/analysis/FAZ10/figures/F10_temporal_ap_prevalence.json": "422ec9dc5283201335f7daccc0dac6ca74362b4d1611b272b29d4071e4a49211",
+  "artifacts/analysis/FAZ10/figures/F11_pre_post_43.json": "6638d4a5b8a57c2765ec29534b739efe6969222c63ce0d7f05aecc59ee998b9c",
+  "artifacts/analysis/FAZ10/figures/F12_threshold_tradeoffs.json": "905039756a2f7f0d543d64bd9d371d28904b0bd6b7669df3eb1f1cef62236168",
+  "artifacts/analysis/FAZ10/figures/F13_gate_summaries.json": "46bfd713e4557a67cf53bbccdd478053033229c9460c35220b191c29cb6f42a0",
+  "artifacts/analysis/FAZ10/figures/F14_pf_intervals.json": "1a71a36954aa29d4e18e5c6ae3bc746b5a0f387c31799a221f1c9fa618a458bd",
+  "artifacts/analysis/FAZ10/figures/F15_block_length.json": "3634fb70a4812703989fa1c54dbe5154e93fbc47db862536008860e01014c828",
+  "artifacts/analysis/FAZ10/figures/F16_costs.json": "1d43078fbd88c6024f140941d68a62c0e615221d1249775ebaa2a47bcba086e3",
+  "artifacts/analysis/FAZ10/results.json": "26345a312793e4b63261ffc1bf5f837822c8a7a7b1e978b4f46fddfb032b9ab1",
+  "artifacts/analysis/FAZ10/tables/T01_dataset.json": "92a81daae7d260ce3eb82780e25ab42f64ed9eb765faf97707896ebe6df9a3df",
+  "artifacts/analysis/FAZ10/tables/T02_architecture.json": "8687aafe4d1d25a155a9b41a40d38702784583e3e48061e457a4e0a98bafaa3e",
+  "artifacts/analysis/FAZ10/tables/T03_hyperparameters.json": "0898dd6fdd826b648f846da6f366dacd0d65b6d958c8606ef8b653d4bafea688",
+  "artifacts/analysis/FAZ10/tables/T04_tx_primary.json": "424861642ca1b5ee93cf98886e67c3c4a3326889432465063dab1e562edbaca1",
+  "artifacts/analysis/FAZ10/tables/T05_local_full.json": "4a548d54cd0dc8f760625d6642dcd31dc5a9bd5baa079b317fff58e95a222d19",
+  "artifacts/analysis/FAZ10/tables/T06_validation_vs_test.json": "cd50ce9364ed15b746960fe87a08598978416f5e039c68fa32d2864d9f612cfd",
+  "artifacts/analysis/FAZ10/tables/T07_e2_topology.json": "384500b5b9713fbd1f1b605b1080c00fa8271a9683b210e9ba72bbedba251cf2",
+  "artifacts/analysis/FAZ10/tables/T08_fusion_ablation.json": "2665b088c95e26db89c2e5508cdda8cea1cbed1162dfeb6b270386e87b934e0f",
+  "artifacts/analysis/FAZ10/tables/T09_proxy_ablation.json": "029bb10b8d7f215f8f9f36391d6724fca2ed9a6ab6a170b6ef8bc47ea6ca9f3f",
+  "artifacts/analysis/FAZ10/tables/T10_robustness.json": "2ba88412bf178a3ab3b6a22f47aa93354ccb7d1760f7c47746636420aeaafbce",
+  "artifacts/analysis/FAZ10/tables/T11_rda.json": "1e8cdf1f4fd0367ee3d98d57b3adfc77eff78c70699490e83f68748e0d375249",
+  "artifacts/analysis/FAZ10/tables/T12_pf1_pf8.json": "27f922e6050aa193966058d115db3b5a95c2e4b466b822909b34667d981cce46",
+  "artifacts/analysis/FAZ10/tables/T13_block_length.json": "3abc9f6682e4b46095046c3c45b04162356b90285a8d9fd9e1a0922f45e2b4b3",
+  "artifacts/analysis/FAZ10/tables/T14_temporal.json": "5378a236f2d9fb9a11089ea8d50dc3753ef71ceb8af39ecc0a2c059b3c8a1ea3",
+  "artifacts/analysis/FAZ10/tables/T15_thresholds.json": "594b71f823b37de39a96f7b2d5f4f9a933d1b290e682a4ed2cf48180cf70a2e9",
+  "artifacts/analysis/FAZ10/tables/T16_costs.json": "69224736858dc1c90d97b77b867c4f8952301735f7d4723e7947e48535558ded",
+  "artifacts/analysis/FAZ10/tables/T17_limitations.json": "a95cc08f40268bb898968e43ed4a10e61b5d0279b5614fe65171823013617c48"
+ },
+ "renderer": "paper/tools/render_figures.py",
+ "schema": "publication-figures/v1",
+ "version": "v2"
+}

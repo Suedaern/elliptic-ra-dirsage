@@ -1,0 +1,1423 @@
+{
+ "latex": {
+  "files": 36,
+  "labels": 44,
+  "references": 21,
+  "citations_used": [
+   "alarab2020",
+   "altman2023",
+   "bo2021",
+   "breiman2001",
+   "chen2016",
+   "dang2026",
+   "davis2006",
+   "dou2020",
+   "egressy2024",
+   "elmougy2023",
+   "gui2022",
+   "gupta2025",
+   "hamilton2017",
+   "holm1979",
+   "jaume2019",
+   "jin2020prognn",
+   "jin2021simp",
+   "kapoor2023",
+   "kendall1938",
+   "kipf2017",
+   "kunsch1989",
+   "liu2021pcgnn",
+   "liu2021tail",
+   "luan2022",
+   "maganti2026",
+   "pareja2020",
+   "rossi2023",
+   "safar2026",
+   "saito2015",
+   "schlichtkrull2018",
+   "sen1968",
+   "shchur2018",
+   "tang2023gadbench",
+   "vassallo2021",
+   "weber2019",
+   "zeng2024",
+   "zhang2018gaan",
+   "zhang2020gnnguard",
+   "zhang2021magnet",
+   "zhao2021graphsmote",
+   "zhu2020h2gcn",
+   "zhu2021srgnn"
+  ],
+  "bib_entries": 42,
+  "uncited_bib_entries": [],
+  "problems": []
+ },
+ "claims": {
+  "claims": 148,
+  "failed": [],
+  "records": [
+   {
+    "section": "00_abstract",
+    "text": "+0.094 average",
+    "source": "results.primary.PF3.L1.estimate",
+    "value": 0.09386835074639431,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "00_abstract",
+    "text": "5/5 seeds",
+    "source": "PF3 positive seeds",
+    "value": 5,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "00_abstract",
+    "text": "(+0.083, 3/5)",
+    "source": "results.primary.PF4.L1.estimate",
+    "value": 0.08254898359764198,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "00_abstract",
+    "text": "gated ($-$0.056)",
+    "source": "results.primary.PF5.L1.estimate",
+    "value": -0.05644611370777806,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "00_abstract",
+    "text": "shuffled-proxy ($-$0.068)",
+    "source": "results.primary.PF8.L1.estimate (E-21: not -0.069)",
+    "value": -0.06846545680842207,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "00_abstract",
+    "text": "average precision (0.508)",
+    "source": "T04 rf ap_mean",
+    "value": 0.5077787946239002,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "03_data",
+    "text": "prevalence of 0.065",
+    "source": "descriptive.dataset.test_period.pooled_prevalence",
+    "value": 0.06496700659868027,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "05_methodology",
+    "text": "replaced fraction was 0.9941",
+    "source": "T07 note / E2 manifest (development)",
+    "value": 0.9941,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "05_methodology",
+    "text": "0.9909 on the test",
+    "source": "T07 note / E2 manifest (test)",
+    "value": 0.9909,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "05_methodology",
+    "text": "0.1000--0.5001",
+    "source": "min pooled realised ratio",
+    "value": 0.09998451852616369,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "05_methodology",
+    "text": "0.1000--0.5001",
+    "source": "max pooled realised ratio",
+    "value": 0.5001419135101661,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "seed-mean AP (0.508)",
+    "source": "T04",
+    "value": 0.5077787946239002,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(SD 0.004)",
+    "source": "T04",
+    "value": 0.003996188869082244,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "ROC-AUC (0.855)",
+    "source": "T04",
+    "value": 0.8554082909136405,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "SP-DirSAGE (0.476)",
+    "source": "T04",
+    "value": 0.47563522606083486,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE-G\n(0.464)",
+    "source": "T04",
+    "value": 0.4636158829601909,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "\\RA{} (0.407)",
+    "source": "T04",
+    "value": 0.4071697692524128,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "MLP (0.406)",
+    "source": "T04",
+    "value": 0.4060625537491204,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "RI-DirSAGE-G (0.388)",
+    "source": "T04",
+    "value": 0.3877916399152584,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE\n(0.381)",
+    "source": "T04",
+    "value": 0.3810668993625489,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "XGBoost (0.342)",
+    "source": "T04",
+    "value": 0.34170224091065726,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "uniform fusion (0.307)",
+    "source": "T04",
+    "value": 0.30680160153852826,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "GraphSAGE (0.287)",
+    "source": "T04",
+    "value": 0.2871985486161545,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(up to 0.536)",
+    "source": "T04 per seed",
+    "value": 0.5363900928954052,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Random Forest seed\n(0.503)",
+    "source": "T04 per seed",
+    "value": 0.5031042253564935,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "+0.039 with interval $[-0.126,0.156]$",
+    "source": "PF1",
+    "value": 0.03936465845189159,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "+0.039 with interval $[-0.126,0.156]$",
+    "source": "PF1 low",
+    "value": -0.1258765342545368,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "+0.039 with interval $[-0.126,0.156]$",
+    "source": "PF1 high",
+    "value": 0.15634808136051417,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.677$",
+    "source": "PF1 p",
+    "value": 0.676513671875,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(SD 0.135)",
+    "source": "T04",
+    "value": 0.13519596408136386,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.046$, interval $[-0.255,0.153]$",
+    "source": "PF2",
+    "value": -0.04614504650514106,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.046$, interval $[-0.255,0.153]$",
+    "source": "PF2",
+    "value": -0.25453075811585657,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.046$, interval $[-0.255,0.153]$",
+    "source": "PF2",
+    "value": 0.15264868773534354,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.735$",
+    "source": "PF2 p",
+    "value": 0.7354736328125,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.124$ (interval $[-0.047,0.240]$",
+    "source": "S-E2-DIRSAGE",
+    "value": 0.12435620006211542,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.124$ (interval $[-0.047,0.240]$",
+    "source": "S-E2-DIRSAGE",
+    "value": -0.04713254543194896,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.124$ (interval $[-0.047,0.240]$",
+    "source": "S-E2-DIRSAGE",
+    "value": 0.239944971899462,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.094$, interval $[0.012,0.142]$",
+    "source": "PF3",
+    "value": 0.09386835074639431,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.094$, interval $[0.012,0.142]$",
+    "source": "PF3",
+    "value": 0.012317820056841358,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.094$, interval $[0.012,0.142]$",
+    "source": "PF3",
+    "value": 0.14155330857173024,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.023$, Holm 0.141",
+    "source": "holm PF3",
+    "value": 0.140625,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.083$, interval\n$[0.042,0.128]$",
+    "source": "PF4",
+    "value": 0.08254898359764198,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.083$, interval\n$[0.042,0.128]$",
+    "source": "PF4",
+    "value": 0.0422894647102575,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.083$, interval\n$[0.042,0.128]$",
+    "source": "PF4",
+    "value": 0.1280254982086826,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.035$, Holm 0.174",
+    "source": "holm PF4",
+    "value": 0.17425537109375,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.157$ (interval $[0.089,0.208]$",
+    "source": "S-UNIFORM",
+    "value": 0.15681428142166257,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.157$ (interval $[0.089,0.208]$",
+    "source": "S-UNIFORM",
+    "value": 0.08853198226983282,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.157$ (interval $[0.089,0.208]$",
+    "source": "S-UNIFORM",
+    "value": 0.20793533116351037,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "101,505 parameters",
+    "source": "T02 Dir-SAGE TX",
+    "value": 101505,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "68,737 for GraphSAGE",
+    "source": "T02 GraphSAGE TX",
+    "value": 68737,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.111$ on LOCAL (5/5)",
+    "source": "S-PF3-LOCAL",
+    "value": 0.11127786976488094,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.058$ on FULL (0/5)",
+    "source": "S-PF3-FULL",
+    "value": -0.05788041067563906,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.011$ on LOCAL (2/5)",
+    "source": "S-PF4-LOCAL",
+    "value": -0.011225311602133515,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$+0.021$ on FULL (4/5)",
+    "source": "S-PF4-FULL",
+    "value": 0.020884914115315956,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(PF5: $-0.056$, interval\n$[-0.089,-0.027]$",
+    "source": "PF5",
+    "value": -0.08893126744441607,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(PF5: $-0.056$, interval\n$[-0.089,-0.027]$",
+    "source": "PF5",
+    "value": -0.02665194913018949,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.00024$",
+    "source": "PF5 p",
+    "value": 0.000244140625,
+    "printed_precision": 5,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Holm 0.002)",
+    "source": "holm PF5",
+    "value": 0.001953125,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.068$, interval $[-0.085,-0.035]$",
+    "source": "PF8",
+    "value": -0.06846545680842207,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.068$, interval $[-0.085,-0.035]$",
+    "source": "PF8",
+    "value": -0.0845791257393856,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.068$, interval $[-0.085,-0.035]$",
+    "source": "PF8",
+    "value": -0.035256509643749046,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.0046$, Holm 0.032",
+    "source": "holm PF8",
+    "value": 0.03204345703125,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.0046$",
+    "source": "PF8 p",
+    "value": 0.00457763671875,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(PF6: $+0.019$, interval $[-0.011,0.046]$",
+    "source": "PF6",
+    "value": 0.019378129337154403,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(PF6: $+0.019$, interval $[-0.011,0.046]$",
+    "source": "PF6",
+    "value": -0.01097704868153708,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(PF6: $+0.019$, interval $[-0.011,0.046]$",
+    "source": "PF6",
+    "value": 0.046009966682238106,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.255$",
+    "source": "PF6 p",
+    "value": 0.25469970703125,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$\\mathrm{RDA}=0.0515$",
+    "source": "T11",
+    "value": 0.051543110636162036,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "against 0.0484",
+    "source": "T11",
+    "value": 0.04839492135759053,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "perturbed AP of 0.350",
+    "source": "T11",
+    "value": 0.34980292294047455,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "against 0.410",
+    "source": "T11",
+    "value": 0.40988724716441477,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "PF7 was $-0.003$ (interval $[-0.011,0.006]$",
+    "source": "PF7",
+    "value": -0.003148189278571456,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "PF7 was $-0.003$ (interval $[-0.011,0.006]$",
+    "source": "PF7",
+    "value": -0.010656019194348559,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "PF7 was $-0.003$ (interval $[-0.011,0.006]$",
+    "source": "PF7",
+    "value": 0.005974304852579225,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$p_{\\mathrm{rand}}=0.708$",
+    "source": "PF7 p",
+    "value": 0.70751953125,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(RDA 0.0205 against 0.0071",
+    "source": "T11",
+    "value": 0.020491694133982552,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(RDA 0.0205 against 0.0071",
+    "source": "T11",
+    "value": 0.00707190456254565,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "contrast $-0.013$,\ninterval $[-0.020,-0.004]$",
+    "source": "S-PF7-P1",
+    "value": -0.01341978957143689,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "contrast $-0.013$,\ninterval $[-0.020,-0.004]$",
+    "source": "S-PF7-P1",
+    "value": -0.01997297802349573,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "contrast $-0.013$,\ninterval $[-0.020,-0.004]$",
+    "source": "S-PF7-P1",
+    "value": -0.0038109038552131525,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "GraphSAGE (0.0300)",
+    "source": "T11",
+    "value": 0.030012410402104617,
+    "printed_precision": 4,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "SP-DirSAGE (0.384)",
+    "source": "T11 worst6",
+    "value": 0.38357541512630955,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE-G (0.376)",
+    "source": "T11 worst6",
+    "value": 0.3758555881065907,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "against 0.314 for",
+    "source": "T11 worst6",
+    "value": 0.3144235981084812,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Four of the 60",
+    "source": "negative_rda_records",
+    "value": 4,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(0.51--0.73",
+    "source": "gate summary min self",
+    "value": 0.5055646341292889,
+    "printed_precision": 2,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(0.51--0.73",
+    "source": "gate summary max self",
+    "value": 0.7280763201045284,
+    "printed_precision": 2,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "assigns 0.42",
+    "source": "uniform self weight",
+    "value": 0.4172542910977869,
+    "printed_precision": 2,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "rose from 0.728 to 0.836",
+    "source": "F13 self Dir-SAGE-G clean",
+    "value": 0.7280763201045284,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "rose from 0.728 to 0.836",
+    "source": "F13 self Dir-SAGE-G P1",
+    "value": 0.8356792335127261,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.506 to 0.695",
+    "source": "F13 self RA clean",
+    "value": 0.5055646341292889,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.506 to 0.695",
+    "source": "F13 self RA P1",
+    "value": 0.6945650877066238,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Random Forest 0.508, 0.776, 0.784",
+    "source": "T05",
+    "value": 0.7763793867061752,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Random Forest 0.508, 0.776, 0.784",
+    "source": "T05",
+    "value": 0.7838918091708832,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "XGBoost 0.342, 0.734, 0.774",
+    "source": "T05",
+    "value": 0.7341686225312837,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "XGBoost 0.342, 0.734, 0.774",
+    "source": "T05",
+    "value": 0.7741331572650327,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE 0.381, 0.561, 0.349",
+    "source": "T05",
+    "value": 0.5608963928361805,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE 0.381, 0.561, 0.349",
+    "source": "T05",
+    "value": 0.34862553211643055,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$\\tau$ 0.238",
+    "source": "kendall",
+    "value": 0.23809523809523814,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "0.143 between TX and FULL",
+    "source": "kendall",
+    "value": 0.14285714285714288,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "0.143 between TX and FULL and between LOCAL and FULL",
+    "source": "kendall (0.143)",
+    "value": 0.14285714285714288,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "by $-0.215$ (interval\n$[-0.361,-0.097]$)",
+    "source": "S-PF1-LOCAL",
+    "value": -0.21548299386999475,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "by $-0.215$ (interval\n$[-0.361,-0.097]$)",
+    "source": "S-PF1-LOCAL",
+    "value": -0.3613971219273762,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "by $-0.215$ (interval\n$[-0.361,-0.097]$)",
+    "source": "S-PF1-LOCAL",
+    "value": -0.0973239480781836,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.435$ (interval $[-0.552,-0.305]$)",
+    "source": "S-PF1-FULL",
+    "value": -0.43526627705445264,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.435$ (interval $[-0.552,-0.305]$)",
+    "source": "S-PF1-FULL",
+    "value": -0.5519185466601916,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.435$ (interval $[-0.552,-0.305]$)",
+    "source": "S-PF1-FULL",
+    "value": -0.3046818085670233,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from $-0.105$ for the Random Forest",
+    "source": "T06",
+    "value": -0.10510975641896184,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "$-0.461$ for GraphSAGE",
+    "source": "T06",
+    "value": -0.46114079119036255,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.658 (steps 35--42)",
+    "source": "T14",
+    "value": 0.658349390565334,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "to 0.072 (steps 43--49)",
+    "source": "T14 (E-25: not 0.073)",
+    "value": 0.07245638418587234,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.533 to 0.061",
+    "source": "T14",
+    "value": 0.5331320615633138,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.533 to 0.061",
+    "source": "T14",
+    "value": 0.06113827600123899,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.495 to 0.051",
+    "source": "T14",
+    "value": 0.4945023464094336,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.495 to 0.051",
+    "source": "T14",
+    "value": 0.05113379687860507,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 0.32 and 0.59",
+    "source": "T14 degradation min (E-21)",
+    "value": 0.32477211573666703,
+    "printed_precision": 2,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 0.32 and 0.59",
+    "source": "T14 degradation max",
+    "value": 0.5858930063794617,
+    "printed_precision": 2,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 2 and 56",
+    "source": "support post-43 min",
+    "value": 2,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 2 and 56",
+    "source": "support post-43 max",
+    "value": 56,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(33 to 239 before)",
+    "source": "support pre-43 min",
+    "value": 33,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(33 to 239 before)",
+    "source": "support pre-43 max",
+    "value": 239,
+    "printed_precision": null,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 0.085 and 0.185",
+    "source": "T15 default FPR GNN min",
+    "value": 0.08486559312247385,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "between 0.085 and 0.185",
+    "source": "T15 default FPR GNN max",
+    "value": 0.18544941297234874,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "XGBoost 0.219",
+    "source": "T15",
+    "value": 0.21872072881247195,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "FPR of\n0.011 at a recall of 0.559",
+    "source": "T15",
+    "value": 0.010585744530698658,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "FPR of\n0.011 at a recall of 0.559",
+    "source": "T15",
+    "value": 0.5590027700831024,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.003 to 0.027",
+    "source": "T15 low-FPR min",
+    "value": 0.002887021235645089,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "from 0.003 to 0.027",
+    "source": "T15 low-FPR max",
+    "value": 0.0271764932315391,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "recall from 0.058 to 0.300",
+    "source": "T15",
+    "value": 0.05835641735918744,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "recall from 0.058 to 0.300",
+    "source": "T15",
+    "value": 0.3004616805170822,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "10.7 false positives",
+    "source": "T15",
+    "value": 10.726887791107975,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE-G 0.291 at 6.9",
+    "source": "T15",
+    "value": 0.29067405355494,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Dir-SAGE-G 0.291 at 6.9",
+    "source": "T15",
+    "value": 6.928850965548213,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Random Forest 0.184 at 5.9",
+    "source": "T15",
+    "value": 0.18393351800554017,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "Random Forest 0.184 at 5.9",
+    "source": "T15",
+    "value": 5.851029704240713,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "(Dir-SAGE 7.4~ms",
+    "source": "FAZ 8 benchmark",
+    "value": 7.391699589788914,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "GraphSAGE 5.8~ms",
+    "source": "FAZ 8 benchmark",
+    "value": 5.808699876070023,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "MLP 1.0~ms",
+    "source": "FAZ 8 benchmark",
+    "value": 1.01869972422719,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "needed 670.4~ms",
+    "source": "FAZ 8 benchmark",
+    "value": 670.3599002212286,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "13.1~s for \\RA{}",
+    "source": "training_faz7b",
+    "value": 13.11616605008021,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "11.9~s for\nDir-SAGE-G",
+    "source": "training_faz7b",
+    "value": 11.869935099966824,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "26.2~s for Dir-SAGE",
+    "source": "training_faz7b",
+    "value": 26.157529650023207,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "36.0~s for GraphSAGE",
+    "source": "training_faz7b",
+    "value": 35.98979780008085,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "1.8~s for the MLP",
+    "source": "training_faz7b",
+    "value": 1.8463981999084353,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "3.0~s for the Random Forest",
+    "source": "training_faz7b",
+    "value": 2.9727352999616414,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "06_results",
+    "text": "0.5~s for\nXGBoost",
+    "source": "training_faz7b",
+    "value": 0.4579587501939386,
+    "printed_precision": 1,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "07_discussion",
+    "text": "(seed SD 0.037--0.139",
+    "source": "T04 neural SD min",
+    "value": 0.03700415864877286,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   },
+   {
+    "section": "07_discussion",
+    "text": "(seed SD 0.037--0.139",
+    "source": "T04 neural SD max",
+    "value": 0.13912930367517118,
+    "printed_precision": 3,
+    "present": true,
+    "value_matches": true
+   }
+  ]
+ },
+ "backstop": {
+  "authoritative_values": 95314,
+  "unmatched": [
+   {
+    "file": "05_methodology.tex",
+    "number": "97.5",
+    "context": " averaged over seeds, and the 2.5\\% and 97.5\\% quantiles of the "
+   }
+  ]
+ },
+ "wording": [
+  {
+   "file": "supplementary.tex",
+   "pattern": "\\bconfirm",
+   "sentence": "An isolated synthetic check with 8--12 steps confirmed identical observed statistics and p-values for full and half enumeration for both the AP and the RDA statistic."
+  },
+  {
+   "file": "04_method.tex",
+   "pattern": "\\bequivalen",
+   "sentence": "Training is equivalent to full-batch optimisation over the disjoint union of the training snapshots (one Adam step per epoch);"
+  },
+  {
+   "file": "05_methodology.tex",
+   "pattern": "\\bequivalen",
+   "sentence": "later amendments changed implementation only and were checked for scientific equivalence."
+  }
+ ],
+ "claims_summary": {
+  "total": 148,
+  "failed": 0
+ }
+}

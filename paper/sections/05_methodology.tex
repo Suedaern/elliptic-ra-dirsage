@@ -1,0 +1,108 @@
+\section{Experimental Methodology}
+\label{sec:protocol}
+
+The protocol, the model set, the hypotheses, the statistical method and the thresholds were frozen in hash-bound
+protocol records before the test period was opened; later amendments changed implementation only and were checked
+for scientific equivalence.
+
+\subsection{Models and model selection}
+Baselines are a Random Forest~\cite{breiman2001} with 500 trees, XGBoost~\cite{chen2016} with validation early
+stopping on average precision (at most 2,000 rounds, patience 50), an MLP, GraphSAGE and Dir-SAGE; the gated models are
+Dir-SAGE-G and \RA{}; the controls are RI-DirSAGE-G, SP-DirSAGE and uniform fusion. Hyperparameters were selected on
+TX by rolling-origin validation over the folds F1--F3 (Table~\ref{tab:dataset}): 44 pre-registered candidates (six
+shared by the four tuned GNNs, six for the MLP, six for RF and eight for XGBoost), each trained once per fold, scored
+by the equal-weight mean of the three fold-level pooled validation AP values, with ties within 0.002 broken by fewer
+parameters, lower learning rate and lower candidate number. All four tuned GNNs selected the same candidate (hidden
+width 128, two layers, dropout 0.2, learning rate 0.003, no weight decay); the MLP selected width 64, dropout 0.5,
+learning rate 0.003 and weight decay $10^{-4}$. RI-DirSAGE-G and SP-DirSAGE inherit the selection of \RA{}, uniform
+fusion that of Dir-SAGE-G, and LOCAL and FULL runs use the TX selection. No test information entered any selection.
+
+\subsection{Training and final checkpoints}
+Neural models were trained with Adam (coupled $L_2$ weight decay) for at most 300 epochs with early stopping on F3
+validation AP (patience 25; ties keep the earlier epoch; the best state is restored). Class weights use training labels
+only (Eq.~\eqref{eq:loss}; for the tree ensembles, class weighting was an HPO dimension). Each configuration was trained
+on F3 with five model seeds (42, 123, 2026, 3407, 5678); the F3 seed-42 HPO run of each tuned model was reused as its
+seed-42 final checkpoint after an exact provenance check. Preprocessing (feature scaler, proxy scaler) was fitted on
+training snapshots only. The research used 265 training attempts in total: 10 pilot fits, 132 HPO fits, 98 main
+development fits and 25 fits of the controls and the topology control; no model was retrained afterwards. The final
+inventory comprises 130 checkpoint slots (60 TX, 35 LOCAL, 35 FULL; of these 120 on the clean graph and 10 on the
+rewired graph), and the locked test campaign performed 670 inference evaluations: 130 clean or reference evaluations and
+540 robustness evaluations (six graph models, five seeds, 18 perturbed graphs).
+
+\subsection{Thresholds}
+Three thresholds per model and seed were frozen on clean F3 validation predictions before the test period: 0.5, the
+F1-optimal threshold, and the threshold that maximises validation recall among thresholds with a validation
+false-positive rate (FPR) of at most 0.01 (low-FPR; ties resolved towards the larger threshold). They were applied unchanged to clean and perturbed test graphs.
+
+\subsection{Topology control (E2)}
+To test whether the real topology helps (RQ1b), GraphSAGE and Dir-SAGE were trained and evaluated on a maximally
+rewired graph: directed double-edge swaps that preserve every node's in- and out-degree exactly and reject self-loops
+and duplicates, with target ratio 1.0 and at most $100|E_t|$ attempts per snapshot, applied to every training,
+validation and test snapshot. One realisation (seed 404) was shared by both models and all seeds. The achieved
+replaced fraction was 0.9941 on the development snapshots and 0.9909 on the test snapshots, not 100\%.
+
+\subsection{Inference-time structural perturbations (E5)}
+Trained models were evaluated on perturbed test graphs without retraining. P1 deletes $\mathrm{round}(\rho|E_t|)$
+directed edges per snapshot uniformly at random; P2 applies the degree-preserving directed double-edge swap until at
+least $\lceil\rho|E_t|\rceil$ original edges are replaced. Levels are $\rho\in\{0.10,0.25,0.50\}$ with three
+perturbation seeds each (18 conditions); every perturbed graph is shared by all models and seeds, and proxies and masks
+are recomputed on it. All 18 conditions reached their target (pooled realised ratios 0.1000--0.5001). The primary
+robustness measure is the robustness degradation area under P2,
+\begin{equation}
+\mathrm{RDA}=0.25\,\Delta\mathrm{AP}(0.10)+0.40\,\Delta\mathrm{AP}(0.25)+0.25\,\Delta\mathrm{AP}(0.50),
+\label{eq:rda}
+\end{equation}
+where $\Delta\mathrm{AP}(\rho)$ is the clean AP minus the AP at nominal level $\rho$, averaged over the three
+realisations, computed per model seed. Negative values are kept. Because a model with low AP can have a small RDA, RDA
+is always reported with the clean AP, the mean perturbed AP and the worst-condition AP (per-seed minimum over the six
+conditions, then the seed mean). The pre-registered joint descriptive criterion for RQ4 requires
+$\mathrm{RDA}_{\mathrm{P2}}(\text{\RA{}})<\mathrm{RDA}_{\mathrm{P2}}(\text{Dir-SAGE-G})$ \emph{and} a mean perturbed
+AP of \RA{} that is not lower; it is a point-estimate rule, not a non-inferiority test.
+
+\subsection{Metrics}
+The primary metric is average precision (AP) over the pooled labelled transactions of the 15 test steps,
+$\mathrm{AP}=\sum_k(R_k-R_{k-1})P_k$, i.e.\ the step-wise precision--recall summary without linear interpolation, which
+can be optimistic~\cite{davis2006}; it is not the trapezoidal area under the precision--recall curve. AP suits the rare
+illicit class~\cite{saito2015}. Secondary metrics are macro AP (mean of per-step AP), ROC-AUC and, at the frozen
+thresholds, illicit-class precision, recall and F1, FPR and false positives per 1,000 licit transactions. Ranking
+metrics and threshold metrics answer different questions: AP summarises the ordering of transactions, whereas an
+analyst with a limited review budget experiences a specific operating point. Every test step contains both classes, so
+no per-step metric was undefined; the frozen rule would have reported an undefined metric as missing, never as zero.
+
+\subsection{Statistical analysis (Method D)}
+All inference is exploratory. For a contrast between models A and B, the estimate is the seed mean of the paired
+per-seed differences, $\hat{\Delta}=\frac{1}{5}\sum_s[\mathrm{AP}_{A,s}-\mathrm{AP}_{B,s}]$ (PF7: $-(\mathrm{RDA}_A-\mathrm{RDA}_B)$
+under P2, so that positive values favour A). Model-seed variability is reported as the number of seeds with a
+positive difference and the seed standard deviation; five training seeds are not five independent data sets.
+Temporal uncertainty is quantified separately by a paired time-step bootstrap: $B=10{,}000$ resamples (seed 42) of the
+15 test steps with moving blocks of length $L=1$ (primary) and $L=2,3$ (pre-specified sensitivity analyses;
+non-circular, starts uniform in $[0,n-L]$), shared by both models, all seeds and all contrasts. In each resample the
+pooled AP of every seed is recomputed with step multiplicities as weights (the nonlinear pooled metric is recomputed,
+not averaged), the paired differences are averaged over seeds, and the 2.5\% and 97.5\% quantiles of the $B$
+replicates form a \emph{nominal 95\% bootstrap uncertainty interval}. Resamples without both classes would be rejected
+and redrawn up to a fixed limit; none occurred (0 invalid draws at each block length). A frozen synthetic calibration
+study found that these intervals under-cover: null-scenario coverage was 0.918 in the best case and 0.81--0.89 in most
+scenarios, and lower under strong temporal dependence. The intervals are therefore not validated confidence intervals.
+
+As a second exploratory summary, an exact randomization test evaluates, for every subset of test steps, the statistic
+obtained when the two models' predictions are exchanged within the selected steps (the same exchange for every seed and,
+for PF7, for the clean and all perturbed conditions). All $2^{15}=32{,}768$ configurations are represented; because
+exchanging the complement of a subset negates the statistic exactly, the implementation evaluates the 16,384
+configurations with the first step unexchanged and obtains the same two-sided p-value,
+$p=\#\{|\Delta_\pi|\ge|\hat\Delta|\}/32{,}768$, including the identity (smallest attainable value
+$2/32{,}768\approx6.1\times10^{-5}$). This p-value is valid only for the sharp null hypothesis that the paired
+predictions are exchangeable within each step; it does not test equality of expected AP. Holm's
+procedure~\cite{holm1979} over the eight primary contrasts is reported as bookkeeping, not as a decision rule. We do
+not report significance, superiority, equivalence or non-inferiority. A hierarchical bootstrap that also resamples
+model seeds was not executed by design; seed and temporal variability are reported separately.
+
+The primary family PF1--PF8 maps to the research questions as follows: PF1 best validation-selected GNN minus best
+validation-selected tabular model (RQ1a; Dir-SAGE vs XGBoost), PF2 GraphSAGE real minus rewired (RQ1b), PF3 Dir-SAGE
+minus GraphSAGE and PF4 Dir-SAGE-G minus Dir-SAGE (RQ2), PF5, PF6 and PF8 \RA{} minus Dir-SAGE-G, RI-DirSAGE-G and
+SP-DirSAGE (RQ3), and PF7 the RDA contrast of \RA{} and Dir-SAGE-G (RQ4). Forty-two secondary contrasts were
+pre-specified (supplementary material). Ranking agreement across feature sets uses Kendall's
+$\tau$~\cite{kendall1938}, temporal trends the Theil--Sen slope~\cite{sen1968}; both are descriptive.
+
+\subsection{Computational profiling}
+Costs come from profiling recorded during development (GPU for neural models) and from the test campaign's run
+records; no benchmark was run for this paper, and the latencies describe offline research code, not a deployed system.

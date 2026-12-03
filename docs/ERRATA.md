@@ -449,3 +449,27 @@ here: date, phase, description, impact, action, affected runs.
   holds for all five neural models. No table is affected.
 - **Response.** Correct wording: "lower on FULL than on LOCAL on average for every neural model, and in every seed
   except two GraphSAGE seeds". FAZ 9B documents are not edited.
+
+## E-23 resolution (FAZ 11)
+- Corrected publication derivatives `paper/figures/<Fxx>_v2.{pdf,svg,png}` were rendered by
+  `paper/tools/render_figures.py` from the immutable FAZ 10 figure sources: F04 (dumbbell plot), F05 (axis label),
+  F07 and F08 (legend with colour, marker and line style), F09 (per-model markers, panels per type), F12 (panels per
+  threshold policy, models identified), F13 (legend above the axes). Every plotted array equals the archived source
+  exactly; automated text-overlap, clipping and legend checks pass for all figures (`paper/figures/figure_manifest.json`;
+  PUBLICATION_FIGURE_VALIDATION.md). The archived FAZ 10 figures are unchanged.
+
+## E-25 (FAZ 11): two double-rounding slips in FAZ 10 prose
+- **What was found.** The FAZ 11 claim registry (`paper/tools/verify_manuscript.py`) found that FAZ 10 prose quotes
+  the RF post-43 mean per-step AP as 0.073 (FINAL_SCIENTIFIC_ANALYSIS.md §4, NEGATIVE_RESULTS_AND_INTERPRETATION.md
+  §1, RESEARCH_QUESTION_ANSWERS.md RQ5) and Dir-SAGE − RF on LOCAL as −0.216 (FINAL_SCIENTIFIC_ANALYSIS.md §4). Full
+  precision: 0.072456 (→ 0.072) and −0.215483 (→ −0.215).
+- **Impact.** Third-decimal prose only; tables T14 and the secondary results are correct; no conclusion changes.
+- **Response.** The manuscript uses 0.072 and −0.215. FAZ 10 documents are not edited.
+
+## E-26 (FAZ 11): literature-register bibliographic details superseded by index records
+- **What was found.** Verifying the bibliography against Crossref and arXiv: L11's authors are Sy-Duy Dang, Duy Chien
+  Nguyen, Kapil Dev and Jeff Nijsse (register: "Duy, Chien, Dev & Nijsse"); L28's pages are 2999–3007 (register
+  2980–2988); the authors of L12, L20, L24 and L42 are now identified via arXiv.
+- **Impact.** None on results. L28, L12, L20, L24 and L42 are not cited.
+- **Response.** `paper/references.bib` uses the index records (FINAL_MANUSCRIPT_CLAIM_AUDIT.md §4). LITERATURE_REVIEW.md
+  is not edited.

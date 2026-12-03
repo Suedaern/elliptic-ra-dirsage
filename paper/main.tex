@@ -1,0 +1,56 @@
+% main.tex -- IEEE conference manuscript (FAZ 11). Numbers come from artifacts/analysis/FAZ10 (output manifest
+% 72bbba4a...); every quantitative statement is checked by paper/tools/verify_manuscript.py and recorded in
+% docs/FINAL_MANUSCRIPT_CLAIM_AUDIT.md. Author, affiliation and venue fields are placeholders by design.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\newcommand{\RA}{RA-DirSAGE}
+
+\begin{document}
+
+\title{Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction Classification: A Leakage-Conscious Evaluation of Structural Robustness}
+
+\author{\IEEEauthorblockN{[Author names to be added]}
+\IEEEauthorblockA{[Affiliation to be added]\\
+[Contact e-mail to be added]}}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_methodology}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_threats}
+\input{sections/09_conclusion}
+
+\section*{Data and Code Availability}
+The Elliptic data set is distributed by Elliptic under the CC BY-NC-ND 4.0 licence and is not redistributed with
+this work; it must be obtained from the official source. The source code, the frozen protocol records and the
+aggregate result files can be released without data values; transaction identifiers, node-level predictions,
+graph artifacts and model checkpoints derived from the data set are not distributed.
+[Repository location to be added.]
+
+\section*{Acknowledgment}
+[To be added by the authors, if applicable.]
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

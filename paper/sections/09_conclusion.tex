@@ -1,0 +1,18 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We evaluated \RA{}, a directional GraphSAGE-type layer whose node-wise channel gate is conditioned on label-free
+neighbourhood descriptors, against capacity-matched controls and strong baselines under a leakage-conscious,
+pre-registered protocol with a single locked test campaign on the Elliptic data set. Directional aggregation and learned
+gating were associated with higher average precision than undirected aggregation and uniform fusion in the pre-specified
+comparisons on the primary feature set. Reliability conditioning did not provide a consistent additional benefit: \RA{}
+was below its gated and shuffled-proxy controls and did not satisfy the pre-registered robustness criterion under
+degree-preserving rewiring. The choice of feature set and the temporal evaluation changed the conclusions substantially:
+model rankings differed across feature sets, validation rankings did not carry over to the test period, and all models
+degraded sharply after step 43. A Random Forest had the highest seed-mean average precision on every feature set, so
+strong tabular baselines remain necessary. All findings are exploratory and specific to this data set and protocol.
+
+Future work, not carried out here, could examine alternative reliability representations, for example descriptors learned
+from hidden states or estimated from held-out data, multiple rewiring realisations, evaluation on data with entity
+identifiers that permit entity-disjoint splits, and statistical designs with enough temporal units to validate interval
+coverage.

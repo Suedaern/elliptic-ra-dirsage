@@ -1,0 +1,30 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textit{Internal validity.} The directional and gated models have more parameters than GraphSAGE, so PF3 and PF4 confound
+aggregation with capacity; \RA{} and SP-DirSAGE are capacity-matched, but shuffled proxies are structured noise rather
+than an absence of proxies, and RI-DirSAGE-G differs from \RA{} in more than one respect (indirect gating through the
+self channel and propagation of neighbours' proxies). All tuned GNNs share one selected configuration, and the controls
+inherit configurations instead of being tuned. The topology control rests on one rewiring realisation that replaced about
+99\% of the edges. Hyperparameter selection, checkpoints and thresholds used validation data only, and the test period
+was evaluated once; the protocol was frozen before the test campaign and later amendments were implementation-only.
+
+\textit{Construct validity.} The proxies are label-free structural descriptors, not measured neighbour reliability, and
+the gate weights are descriptive. TX targets one reported leakage mechanism (M2) but is not proven free of leakage; the
+fold-local re-standardisation removes the data-set-wide normalisation (M1) only under stated assumptions; entity overlap
+across splits (M3) cannot be audited because the release has no entity identifiers, so the evaluation is not
+entity-disjoint; and truncated neighbourhoods (M4) remain. Unknown labels are excluded from metrics, and the labelled
+subset may not represent all transactions. Predictions use complete snapshots, including outgoing edges, so the setting is
+retrospective and not real-time. P1 and P2 are random, non-adversarial perturbations of the test graphs, not models of
+real data corruption.
+
+\textit{Statistical conclusion validity.} The analysis is exploratory. The test period has 15 steps, the late steps have
+2--56 illicit transactions, and steps are temporally dependent. The calibration study showed that the nominal bootstrap
+intervals under-cover, the randomization p-values are valid only for a sharp null of within-step exchangeability, and
+Holm values are bookkeeping. Five model seeds describe optimisation variability, not sampling variability of the data,
+and several contrasts change sign across seeds; a hierarchical analysis over seeds and time was not performed. The
+absence of a positive result for \RA{} is not evidence that reliability conditioning cannot help.
+
+\textit{External validity.} The study uses one released data set, one chronological split and one historical period, a
+fixed feature protocol and a fixed model family. Costs were measured on one workstation with research code. The results
+do not establish behaviour on other blockchains, other periods, other label sources or deployed systems.

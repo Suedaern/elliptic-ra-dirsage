@@ -1,0 +1,52 @@
+\section{Discussion}
+\label{sec:discussion}
+
+We separate what the data show from explanations that remain hypotheses; none of the explanations below was tested.
+
+\textit{Tabular baselines.} On all three feature sets a Random Forest had the highest seed-mean AP and by far the lowest
+seed variability, consistent with earlier reports on Elliptic~\cite{weber2019,tang2023gadbench,maganti2026}. On TX,
+the per-transaction features may already carry most of the signal that the neighbourhood adds, and tree ensembles are
+insensitive to the optimisation variability that affects the neural models (seed SD 0.037--0.139 for the neural models
+against 0.004). Strong tabular baselines remain necessary for any claim about graph learning on this data set.
+
+\textit{Topology is architecture-dependent.} The undirected GraphSAGE did not benefit from the real topology over a
+degree-preserving rewiring (PF2), in line with the shuffle result of~\cite{maganti2026}, whereas Dir-SAGE was higher on
+the real graph in every seed. A plausible reading is that the direction of spending relations carries information that
+the degree sequence alone does not, and that undirected averaging dilutes it; the single rewiring realisation and the
+capacity difference between the two models prevent a firmer statement.
+
+\textit{Directional aggregation and gating.} Directional aggregation (PF3, 5/5 seeds) and learned gating relative to
+uniform fusion (5/5 seeds) were the most consistent positive associations; gating relative to sum fusion (PF4) was
+positive on average but not in every seed. These associations held on TX and partly on LOCAL, not on FULL, where the
+precomputed neighbourhood aggregates already encode one-hop information. They are architectural associations under this
+protocol, not isolated causal effects: the directional models have more parameters, and all GNNs share one selected
+configuration.
+
+\textit{Reliability conditioning did not help.} The proposed conditioning of the gate on label-free proxies did not
+improve AP over the gated control or the shuffled-proxy control, and it did not improve robustness. That SP-DirSAGE,
+with proxies detached from their nodes, had a higher seed mean than \RA{} indicates that, in this setting, the aligned
+proxies did not inform the gate in a useful way; the shuffled proxies may have acted as noise or regularisation, which is
+a known limit of this control. Several contributors are possible and untested: the proxies are fixed input-space
+statistics that may be dominated by irrelevant feature dimensions, degree and similarity distributions shift over time,
+and the gated models are unstable across seeds. We do not treat the result as an implementation failure: the layer passed
+its correctness tests (masking, isolated nodes, label isolation of the gate inputs), and the result was not used to
+modify the method.
+
+\textit{Robustness versus absolute performance.} RDA measures relative degradation, not performance. GraphSAGE had the
+smallest P2 RDA at the lowest AP, and the two models with the highest perturbed and worst-condition AP (SP-DirSAGE and
+Dir-SAGE-G) did not have the smallest RDA under P2. Under P1 deletion, the gated models shifted weight towards the self
+channel as neighbourhoods disappeared, which is the behaviour the masked gate permits; this is a description of the fitted
+gates, not an explanation of their predictions. Synthetic random perturbations are not a model of adversarial
+manipulation or of the truncated neighbourhoods of the released data.
+
+\textit{Feature provenance and temporal shift.} The large gains of the tree ensembles from LOCAL and FULL coincide with
+the inclusion of address-level aggregates that are reported to contain post-period information (M2), but feature-set
+differences confound information content, dimensionality and provenance and cannot measure leakage. All models degraded
+sharply after step 43, and validation rankings did not carry over to the test period; part of the post-43 collapse in AP
+is mechanical, because AP depends on prevalence and the late steps contain few illicit transactions. Conclusions drawn
+from a single average over the test period would hide this.
+
+\textit{Operational behaviour.} Frozen validation thresholds produced test FPRs that deviated from the validation target,
+and models with similar AP had very different false-alarm rates at the default threshold. For a fixed review budget,
+threshold behaviour under shift matters as much as ranking quality, and thresholds would require monitoring and
+re-calibration in any operational use, which this study does not evaluate.

@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:intro}
+
+Classifying illicit cryptocurrency transactions supports anti-money-laundering analysis, but the task is difficult:
+illicit activity is rare, labels are incomplete, and the behaviour of both illicit and licit actors changes over
+time. The Elliptic data set~\cite{weber2019} represents Bitcoin transactions as nodes of a directed graph in which an
+edge records that the outputs of one transaction are spent by another. Because transactions are linked, graph
+neural networks (GNNs) that aggregate information from neighbouring transactions are a natural candidate for this
+problem~\cite{weber2019,pareja2020,alarab2020}.
+
+Tabular classifiers treat each transaction independently and cannot use the transaction graph except through
+precomputed neighbourhood features. Yet tree ensembles have matched or exceeded GNNs in several evaluations that
+include Elliptic~\cite{weber2019,tang2023gadbench,maganti2026}. Whether message passing adds value therefore
+depends on the evaluation protocol, the feature set and the way neighbourhoods are aggregated.
+
+Two properties of transaction graphs motivate the design studied here. First, direction carries meaning: incoming
+edges point to transactions whose outputs a node spends, and outgoing edges point to later transactions that spend
+its outputs. Direction-aware aggregation with separate transforms for incoming and outgoing neighbours is
+established in general graph learning~\cite{jaume2019,rossi2023,schlichtkrull2018} and in synthetic
+anti-money-laundering graphs~\cite{egressy2024}. Second, neighbourhoods may be uninformative or misleading: a node
+can have no neighbours in one direction, many low-similarity neighbours, or a neighbourhood that changes when edges
+are removed or rewired. A model that relies on its neighbourhood uniformly may then be harmed by it. Node-wise
+adaptive mixing of an identity channel and neighbourhood channels~\cite{luan2022} and similarity-based weighting of
+neighbours~\cite{zhang2020gnnguard,jin2021simp} address related concerns in other settings.
+
+Evaluation on Elliptic raises further issues. Performance drops sharply in the later time steps~\cite{weber2019,maganti2026},
+so random splits and single test averages can hide temporal shift~\cite{gui2022,zhu2021srgnn}. A recent analysis of
+the released features~\cite{safar2026} reports that only the first 21 local features are transaction-scoped and that
+the remaining local features are address-level aggregates computed after the end of the data period, which
+introduces look-ahead information, and that addresses recur across temporal splits. Leakage of this kind is a known
+source of over-optimistic results in machine-learning-based science~\cite{kapoor2023}.
+
+This paper reports a controlled empirical investigation of reliability-conditioned directional graph learning on
+Elliptic under a protocol designed with these concerns in mind. We propose \RA{}, an incremental architectural
+mechanism: a directional GraphSAGE-type layer whose node-wise softmax gate over self, incoming and outgoing channels
+is additionally conditioned on four label-free neighbourhood descriptors (log in- and out-degree and mean in- and
+out-neighbour cosine similarity). We call these descriptors \emph{reliability proxies}; they are not validated
+measures of neighbour reliability. The study asks six pre-registered research questions:
+\begin{itemize}
+\item[RQ1] Does explicit message passing provide measurable benefits with transaction-specific features that exclude
+the reported future address aggregates?
+\item[RQ2] Do directional aggregation and node-specific gating improve classification under this feature protocol?
+\item[RQ3] Does conditioning directional gates on the label-free proxies improve performance relative to gated,
+input-feature and shuffled-proxy controls?
+\item[RQ4] Does \RA{} retain stronger performance under controlled inference-time structural perturbations?
+\item[RQ5] How does performance vary across the chronological benchmark period?
+\item[RQ6] How do performance and model rankings change across the TX, LOCAL and FULL feature sets?
+\end{itemize}
+
+The contributions are an evaluation rather than a new state of the art:
+(i) a formulation of \RA{} together with capacity-matched controls that separate gating, proxy information,
+proxy placement and proxy--node alignment (Dir-SAGE-G, RI-DirSAGE-G, SP-DirSAGE and masked uniform fusion);
+(ii) a leakage-conscious protocol with a transaction-scoped primary feature set (TX), rolling-origin model
+selection on validation data only, frozen thresholds, and a single locked test campaign over steps 35--49;
+(iii) a structural robustness design with directed edge deletion, directed degree-preserving rewiring and a
+degree-preserving topology control, all at verified corruption levels; and
+(iv) an exploratory statistical analysis that reports seed-level and temporal uncertainty separately, with all
+eight primary contrasts reported, including the negative results for the proposed mechanism.
+
+On the locked test period, directional aggregation and learned gating were associated with higher average precision
+than undirected aggregation and ungated or uniform fusion, but \RA{} did not improve on its gated or shuffled-proxy
+controls and did not meet the pre-registered robustness criterion; a Random Forest had the highest seed-mean average
+precision on all three feature sets.
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:data} describes the data and task,
+Section~\ref{sec:method} defines the models, Section~\ref{sec:protocol} gives the experimental and statistical
+methodology, Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them,
+Section~\ref{sec:threats} lists threats to validity and Section~\ref{sec:conclusion} concludes.

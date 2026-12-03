@@ -1,0 +1,22 @@
+\begin{abstract}
+Graph neural networks are often proposed for illicit Bitcoin transaction classification, but their benefit over
+tabular models depends on feature provenance, temporal evaluation and how neighbourhoods are aggregated. We study
+RA-DirSAGE, an incremental mechanism that conditions a node-wise softmax gate over self, incoming and outgoing
+aggregation channels on four label-free neighbourhood descriptors (log degrees and mean cosine similarities per
+direction), and compare it with gated, uniform, input-feature and shuffled-proxy controls, directional and undirected
+GraphSAGE models, an MLP, a Random Forest and XGBoost. On the Elliptic data set we use a transaction-scoped primary
+feature set that excludes address aggregates reported to contain post-period information, rolling-origin model selection
+on validation data, frozen thresholds and a single locked evaluation of the last 15 time steps, together with a
+degree-preserving topology control and inference-time edge deletion and rewiring. Uncertainty is reported as seed counts
+and nominal time-step bootstrap intervals, with exploratory randomization p-values. Directional aggregation (+0.094 average
+precision, positive in 5/5 seeds) and learned gating (+0.083, 3/5) were associated with higher average precision, but
+RA-DirSAGE was below its gated ($-$0.056) and shuffled-proxy ($-$0.068) controls and did not meet the pre-registered
+robustness criterion under rewiring. A Random Forest had the highest average precision (0.508), rankings changed across
+feature sets, and all models degraded sharply after step 43. The study contributes a controlled, negative-result-inclusive
+evaluation of reliability-conditioned directional aggregation rather than a new state of the art.
+\end{abstract}
+
+\begin{IEEEkeywords}
+graph neural networks, directed graphs, illicit transaction classification, Bitcoin, anti-money laundering, temporal
+evaluation, data leakage, structural robustness
+\end{IEEEkeywords}

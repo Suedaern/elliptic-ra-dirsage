@@ -1,0 +1,129 @@
+\section{Results}
+\label{sec:results}
+
+All results refer to the single locked test campaign (steps 35--49; 16,670 labelled transactions, 1,083 illicit).
+Values are seed means over five model seeds; intervals are nominal 95\% time-step bootstrap intervals ($L=1$); ``A$>$B''
+counts seeds with a positive paired difference.
+
+\input{tables/tab_tx}
+
+\subsection{Primary performance on TX}
+Table~\ref{tab:tx} lists the clean TX results. The Random Forest had the highest seed-mean AP (0.508) with the lowest
+seed variability (SD 0.004) and the highest ROC-AUC (0.855). Among the graph models, SP-DirSAGE (0.476) and Dir-SAGE-G
+(0.464) had the highest seed means, followed by \RA{} (0.407), the MLP (0.406), RI-DirSAGE-G (0.388) and Dir-SAGE
+(0.381); XGBoost (0.342), uniform fusion (0.307) and GraphSAGE (0.287) were lowest. The ordering is not uniform across
+seeds: two seeds each of Dir-SAGE-G (up to 0.536), SP-DirSAGE and the MLP exceed the lowest Random Forest seed
+(0.503). The validation rule selected XGBoost as the tabular model and Dir-SAGE as the GNN for PF1, whose estimate is
++0.039 with interval $[-0.126,0.156]$, positive in 3/5 seeds and $p_{\mathrm{rand}}=0.677$
+(Table~\ref{tab:pf}); XGBoost varied strongly between seeds (SD 0.135). PF1 therefore shows no consistent advantage of
+the selected GNN over the selected tabular model. The Random Forest's position is reported as an observation, not as
+a PF1 result, because it was not the validation-selected tabular model.
+
+\input{tables/tab_pf}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{F14_pf_intervals_v2.pdf}
+\caption{Primary contrasts PF1--PF8 on the locked test. Diamonds: seed-mean paired difference; bars: nominal 95\%
+time-step bootstrap interval ($L=1$, not a validated confidence interval); circles: the five per-seed differences.
+Positive values favour the first model; for PF7 the statistic is $-\Delta$RDA under P2.}
+\label{fig:pf}
+\end{figure*}
+
+\subsection{Topology, directional aggregation and gating}
+\textit{Topology (RQ1b).} GraphSAGE on the real graph had lower AP than on the degree-preserving rewired graph (PF2:
+$-0.046$, interval $[-0.255,0.153]$, 1/5 seeds, $p_{\mathrm{rand}}=0.735$). For Dir-SAGE the secondary real-minus-rewired
+contrast was $+0.124$ (interval $[-0.047,0.240]$, 5/5 seeds). The topology control thus gives no evidence that the
+real topology helps the undirected model, while the directional model was higher on the real graph in every seed.
+The rewiring replaced 0.9909 of the test edges in one realisation.
+
+\textit{Direction and gating (RQ2).} Dir-SAGE exceeded GraphSAGE (PF3: $+0.094$, interval $[0.012,0.142]$, 5/5
+seeds, $p_{\mathrm{rand}}=0.023$, Holm 0.141), and Dir-SAGE-G exceeded Dir-SAGE (PF4: $+0.083$, interval
+$[0.042,0.128]$, 3/5 seeds, $p_{\mathrm{rand}}=0.035$, Holm 0.174). Learned gating exceeded masked uniform fusion by
+$+0.157$ (interval $[0.089,0.208]$, 5/5 seeds). Both intervals exclude zero at every block length, but PF4 is negative
+in two of the five seeds. Dir-SAGE has 101,505 parameters against 68,737 for GraphSAGE, so the directional comparison is
+not capacity-matched; the gate itself adds about 2\% to Dir-SAGE. On the secondary feature sets the directional
+contrast was $+0.111$ on LOCAL (5/5) and $-0.058$ on FULL (0/5), and the gating contrast was $-0.011$ on LOCAL (2/5) and
+$+0.021$ on FULL (4/5), so the pattern depends on the feature set.
+
+\textit{Reliability conditioning (RQ3).} \RA{} was below the gated control (PF5: $-0.056$, interval
+$[-0.089,-0.027]$, 2/5 seeds, $p_{\mathrm{rand}}=0.00024$, Holm 0.002) and below the shuffled-proxy control (PF8:
+$-0.068$, interval $[-0.085,-0.035]$, 1/5 seeds, $p_{\mathrm{rand}}=0.0046$, Holm 0.032), and close to the
+input-feature control (PF6: $+0.019$, interval $[-0.011,0.046]$, 3/5 seeds, $p_{\mathrm{rand}}=0.255$). The intervals of
+PF5 and PF8 lie below zero, but the seed signs are mixed for PF5. No seed-mean, interval or seed-count result favours
+\RA{} over Dir-SAGE-G or SP-DirSAGE. With block lengths 2 and 3 no interval of PF1--PF8 changes its position relative
+to zero.
+
+\subsection{Structural robustness}
+\input{tables/tab_robust}
+
+All models lose AP as the corruption ratio grows, and every model has a larger RDA under P2 rewiring than under P1
+deletion (Fig.~\ref{fig:robust}, Table~\ref{tab:robust}). Under P2, \RA{} had $\mathrm{RDA}=0.0515$ against 0.0484 for
+Dir-SAGE-G and a mean perturbed AP of 0.350 against 0.410; PF7 was $-0.003$ (interval $[-0.011,0.006]$, 1/5 seeds,
+$p_{\mathrm{rand}}=0.708$). Neither part of the joint criterion holds, so the pre-registered robustness hypothesis is not
+supported. Under P1, \RA{} also degraded more than Dir-SAGE-G (RDA 0.0205 against 0.0071; secondary contrast $-0.013$,
+interval $[-0.020,-0.004]$, 1/5 seeds). The lowest P2 RDA belongs to GraphSAGE (0.0300), which also has the lowest
+perturbed AP; this illustrates why RDA is read only together with absolute AP. The highest worst-condition AP values were
+those of SP-DirSAGE (0.384) and Dir-SAGE-G (0.376), against 0.314 for \RA{}. Four of the 60 per-seed RDA values (all
+under P1) are negative and are kept.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{F07F08_robustness_curves_v2.pdf}
+\caption{Pooled test AP (TX) under (a) P1 random directed edge deletion and (b) P2 degree-preserving directed rewiring
+at nominal corruption ratios 0.10, 0.25 and 0.50 (mean over three perturbation realisations, then over five seeds).
+Every model has its own colour, marker and line style.}
+\label{fig:robust}
+\end{figure*}
+
+Descriptively, the self channel received the largest mean gate weight in every learned gate on clean TX (0.51--0.73
+across models and layers; masked uniform fusion assigns 0.42). Under P1 at $\rho=0.5$, the mean layer-1 self weight
+rose from 0.728 to 0.836 for Dir-SAGE-G and from 0.506 to 0.695 for \RA{}, while P2, which preserves degrees and
+therefore availability, left it nearly unchanged (supplementary Fig.~S13). These summaries describe the fitted gates and
+do not identify why the models behave as they do.
+
+\subsection{Feature sets and temporal behaviour}
+\input{tables/tab_fs_temporal}
+
+Performance and rankings depended strongly on the feature set (Table~\ref{tab:fstemp}). The tree ensembles gained most
+from LOCAL and FULL (Random Forest 0.508, 0.776, 0.784; XGBoost 0.342, 0.734, 0.774), whereas the GNNs gained less from
+LOCAL and were lower on FULL than on LOCAL (e.g.\ Dir-SAGE 0.381, 0.561, 0.349). Ranking agreement was weak (Kendall
+$\tau$ 0.238 between TX and LOCAL, 0.143 between TX and FULL and between LOCAL and FULL). Applying the validation
+rule to LOCAL and FULL selects Dir-SAGE and the Random Forest; Dir-SAGE was below the Random Forest by $-0.215$ (interval
+$[-0.361,-0.097]$) and $-0.435$ (interval $[-0.552,-0.305]$), 0/5 seeds in both cases. Because LOCAL retains the address
+aggregates of concern M2, these differences cannot be read as estimates of leakage.
+
+Every model lost AP from validation to test, from $-0.105$ for the Random Forest to $-0.461$ for GraphSAGE, and the
+validation ranking did not transfer: Dir-SAGE ranked first on validation and fifth on test, the Random Forest sixth and
+first. Within the test period, per-step AP fell sharply at the pre-registered step-43 boundary for every model
+(Fig.~\ref{fig:temporal}); for example, the Random Forest fell from 0.658 (steps 35--42) to 0.072 (steps 43--49),
+Dir-SAGE-G from 0.533 to 0.061 and \RA{} from 0.495 to 0.051, with drops between 0.32 and 0.59 across the seven tuned
+models and negative Theil--Sen slopes for all of them. After step 43 each step contains between 2 and 56 illicit
+transactions (33 to 239 before), so per-step AP is unstable and depends on prevalence. We do not attribute the decline
+to any external event.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{F10_temporal_ap_prevalence_v2.pdf}
+\caption{Top: per-step test AP (TX, seed mean) of the seven tuned models. Bottom: illicit prevalence per test step;
+numbers give the illicit transactions per step. The dashed line marks the pre-registered step-43 boundary. AP depends
+on prevalence, and the post-43 steps contain few illicit transactions.}
+\label{fig:temporal}
+\end{figure*}
+
+\subsection{Operating points and computational cost}
+\input{tables/tab_ops}
+
+Table~\ref{tab:ops} shows that ranking quality and operating behaviour diverge. At the default threshold 0.5 the GNNs
+flagged between 0.085 and 0.185 of the licit test transactions, and XGBoost 0.219, whereas the Random Forest had an FPR of
+0.011 at a recall of 0.559. With the low-FPR thresholds frozen on validation data (target 0.01), the realised test FPR
+ranged from 0.003 to 0.027 and recall from 0.058 to 0.300; at this operating point \RA{} reached a recall of 0.300 at
+10.7 false positives per 1,000 licit transactions, Dir-SAGE-G 0.291 at 6.9 and the Random Forest 0.184 at 5.9. The
+validation thresholds therefore did not transfer exactly to the test period.
+
+In the historical profiling on the F3 validation graph, the gated models needed about 12~ms of model-only GPU time
+(Dir-SAGE 7.4~ms, GraphSAGE 5.8~ms, MLP 1.0~ms), and the Random Forest needed 670.4~ms end to end on CPU. Computing and
+scaling the proxies added about 5~s to the preparation of the F3 validation graph for the proxy-based models, against
+about 0.2~s without proxies. On TX, the median training time per final model was 13.1~s for \RA{}, 11.9~s for
+Dir-SAGE-G, 26.2~s for Dir-SAGE, 36.0~s for GraphSAGE, 1.8~s for the MLP, 3.0~s for the Random Forest and 0.5~s for
+XGBoost. These figures come from one workstation and research code and are not deployment measurements.

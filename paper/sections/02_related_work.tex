@@ -1,0 +1,62 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Illicit-transaction classification on Elliptic}
+Weber et al.~\cite{weber2019} introduced the Elliptic data set with a temporal split (training on steps 1--34,
+testing on 35--49) and found that a Random Forest on all features exceeded GCN-based models in illicit-class F1, with
+all methods performing poorly after step 43. EvolveGCN~\cite{pareja2020} and GCN variants~\cite{alarab2020} were
+evaluated on the same data, and gradient-boosted trees were reported as strong tabular
+classifiers~\cite{vassallo2021}. Elliptic++~\cite{elmougy2023} extends the data with wallet addresses. GADBench~\cite{tang2023gadbench}
+includes Elliptic among ten graph anomaly detection data sets and finds that tree ensembles with simple neighbourhood
+aggregation lead most of them; its Elliptic split is not chronological. Maganti~\cite{maganti2026} (a preprint)
+re-evaluates GNNs under a strict inductive temporal protocol, reports a Random Forest ahead of all GNNs, reports that
+a graph with shuffled edges gave higher F1 than the real graph, and reports a collapse after step 42; edges are treated as
+undirected and the shuffle is not degree-preserving. Dang et al.~\cite{dang2026} tune on validation AUPRC with a
+chronological split and keep unknown-label nodes for message passing. \v{S}af\'a\v{r} et
+al.~\cite{safar2026} reconstruct the semantics of most released features and report look-ahead address aggregates and
+address recurrence across splits. Our design adopts a transaction-scoped primary feature set in response, uses
+directed and degree-preserving topology controls, and reports temporal uncertainty instead of row-level resampling.
+Synthetic anti-money-laundering graphs~\cite{altman2023} offer ground truth but are outside the present scope.
+
+\subsection{Message passing and directed aggregation}
+GraphSAGE~\cite{hamilton2017} combines a self transform with a mean over neighbours; GCN~\cite{kipf2017} uses
+normalised neighbourhood averaging. Relational GCNs~\cite{schlichtkrull2018} assign separate weights to relation
+types and their inverses, which yields direction-specific transforms for directed edges. edGNN~\cite{jaume2019} uses
+separate weights for incoming and outgoing neighbours, and Dir-GNN~\cite{rossi2023} formalises directional message
+passing; its Dir-SAGE variant, with separate self, incoming and outgoing transforms, is identical in structure to the
+directional reference model used here. Egressy et al.~\cite{egressy2024} show that reverse message passing improves
+minority-class detection on synthetic directed financial multigraphs. Spectral directed GNNs such as
+MagNet~\cite{zhang2021magnet} and recent directional heterophily models~\cite{gupta2025} are alternative families
+not studied here.
+
+\subsection{Adaptive channel fusion and gating}
+H2GCN~\cite{zhu2020h2gcn} separates ego and neighbour embeddings. ACM-GNN~\cite{luan2022} mixes identity, low-pass and
+high-pass channels with node-wise softmax weights computed from the channel representations; Dir-SAGE-G applies the
+same idea to self, incoming and outgoing channels. Gated attention~\cite{zhang2018gaan}, self-gating over frequency
+components~\cite{bo2021} and node-wise mixtures of an MLP and a GNN expert driven by the MLP's prediction
+confidence~\cite{zeng2024} are related forms of adaptive reliance on the neighbourhood.
+
+\subsection{Similarity- and reliability-aware aggregation}
+GNNGuard~\cite{zhang2020gnnguard} weights and prunes edges by the cosine similarity of hidden representations to
+defend against adversarial edges. SimP-GCN~\cite{jin2021simp} balances graph structure and feature similarity.
+Fraud detectors select neighbours with label-aware similarity~\cite{dou2020} or imbalance-aware
+sampling~\cite{liu2021pcgnn}, and Tail-GNN~\cite{liu2021tail} treats low-degree nodes differently.
+
+\textit{Distinction of \RA{}.} \RA{} feeds four fixed, label-free, input-space descriptors (log degrees and mean
+cosine similarities, per direction) into a node-wise softmax gate over the three directional channels of each layer.
+It does not weight individual edges (unlike~\cite{zhang2020gnnguard}), does not use labels to select neighbours
+(unlike~\cite{dou2020}), and its gate inputs are exogenous node descriptors rather than only the channel
+representations (unlike~\cite{luan2022}). These are narrow design differences; within the searched literature we
+found no node-wise direction-channel gate conditioned on such descriptors and evaluated on Elliptic, but the search
+was limited and we make no novelty claim beyond this specific combination.
+
+\subsection{Structural robustness, temporal shift and evaluation}
+Structure learning~\cite{jin2020prognn} and similarity-based edge reweighting~\cite{zhang2020gnnguard} address
+corrupted graphs, usually under adversarial perturbations; we study random, non-adversarial deletion and
+degree-preserving rewiring at inference time. Distribution shift in graphs is categorised in~\cite{gui2022}, and
+shift between biased training data and inference is studied in~\cite{zhu2021srgnn}. Evaluation choices such as the
+split can change GNN rankings~\cite{shchur2018}, and leakage is a recurring cause of over-optimistic
+results~\cite{kapoor2023}. For rare positive classes, precision--recall summaries are more informative than ROC
+summaries~\cite{saito2015}, and interpolation of the precision--recall curve must be handled
+carefully~\cite{davis2006}; oversampling approaches for graph imbalance~\cite{zhao2021graphsmote} are not used here.
+Temporal dependence between evaluation units motivates block resampling~\cite{kunsch1989}.

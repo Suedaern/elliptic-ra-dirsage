@@ -1,0 +1,55 @@
+[
+ {
+  "n_steps": 8,
+  "half_patterns": 128,
+  "full_patterns": 256,
+  "observed_equal": true,
+  "p_half": 0.015625,
+  "p_full": 0.015625,
+  "k_full": 4,
+  "max_abs_delta_plus_complement": 0.0,
+  "pf7_obs_equal": true,
+  "pf7_p_half": 0.0390625,
+  "pf7_p_full": 0.0390625
+ },
+ {
+  "n_steps": 10,
+  "half_patterns": 512,
+  "full_patterns": 1024,
+  "observed_equal": true,
+  "p_half": 0.001953125,
+  "p_full": 0.001953125,
+  "k_full": 2,
+  "max_abs_delta_plus_complement": 0.0,
+  "pf7_obs_equal": true,
+  "pf7_p_half": 0.21875,
+  "pf7_p_full": 0.21875
+ },
+ {
+  "n_steps": 12,
+  "half_patterns": 2048,
+  "full_patterns": 4096,
+  "observed_equal": true,
+  "p_half": 0.00048828125,
+  "p_full": 0.00048828125,
+  "k_full": 2,
+  "max_abs_delta_plus_complement": 0.0,
+  "pf7_obs_equal": true,
+  "pf7_p_half": 0.0576171875,
+  "pf7_p_full": 0.0576171875
+ },
+ {
+  "n_steps": 9,
+  "half_patterns": 256,
+  "full_patterns": 512,
+  "observed_equal": true,
+  "p_half": 0.00390625,
+  "p_full": 0.00390625,
+  "k_full": 2,
+  "max_abs_delta_plus_complement": 0.0,
+  "pf7_obs_equal": true,
+  "pf7_p_half": 0.11328125,
+  "pf7_p_full": 0.11328125
+ }
+]
+ALL EQUAL

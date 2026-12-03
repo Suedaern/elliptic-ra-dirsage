@@ -43,6 +43,11 @@ pre-FAZ 10 inventory, kept for the record.
 
 ## FAZ 11: reproducibility and paper
 
+Status after FAZ 11: done without a code amendment (PHASE_11_REPORT.md). Release manifest and packaging check:
+PUBLIC_RELEASE_CHECKLIST.md and FINAL_REPRODUCIBILITY_GUIDE.md; aggregate exports: `artifacts/analysis/FAZ10/` and
+`paper/tables`, `paper/figures` with hash manifests; paper-to-artifact mapping: FINAL_MANUSCRIPT_CLAIM_AUDIT.md. The
+table below is the pre-FAZ 8 inventory, kept for the record.
+
 | Component | Status | Existing | Missing | Future amendment | Effort |
 |---|---|---|---|---|---|
 | Reproducibility manifests | PARTIAL | freeze records, compatibility chain, ledger export, environment fingerprint, REPRODUCIBILITY.md | one consolidated release manifest | yes | S |

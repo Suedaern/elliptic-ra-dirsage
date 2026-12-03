@@ -1,0 +1,101 @@
+{
+ "colours": {
+  "rf": "#000000",
+  "xgb": "#E69F00",
+  "mlp": "#56B4E9",
+  "sage": "#009E73",
+  "dirsage": "#0072B2",
+  "dirsage_g": "#D55E00",
+  "ra_dirsage": "#CC79A7",
+  "ri_dirsage_g": "#6E6E6E",
+  "sp_dirsage": "#332288"
+ },
+ "normal": {
+  "min_delta_e": 13.1,
+  "closest_pair": [
+   "dirsage",
+   "ri_dirsage_g"
+  ],
+  "pairs_below_8": []
+ },
+ "protan": {
+  "min_delta_e": 9.0,
+  "closest_pair": [
+   "dirsage",
+   "ra_dirsage"
+  ],
+  "pairs_below_8": []
+ },
+ "deutan": {
+  "min_delta_e": 7.9,
+  "closest_pair": [
+   "sage",
+   "ra_dirsage"
+  ],
+  "pairs_below_8": [
+   [
+    7.9,
+    "sage",
+    "ra_dirsage"
+   ]
+  ]
+ },
+ "tritan": {
+  "min_delta_e": 8.4,
+  "closest_pair": [
+   "xgb",
+   "ra_dirsage"
+  ],
+  "pairs_below_8": []
+ },
+ "grayscale_lightness": {
+  "rf": 0.0,
+  "xgb": 0.753,
+  "mlp": 0.735,
+  "sage": 0.62,
+  "dirsage": 0.532,
+  "dirsage_g": 0.621,
+  "ra_dirsage": 0.679,
+  "ri_dirsage_g": 0.538,
+  "sp_dirsage": 0.347
+ },
+ "secondary_encoding": {
+  "rf": {
+   "marker": "o",
+   "linestyle": "-"
+  },
+  "xgb": {
+   "marker": "s",
+   "linestyle": "--"
+  },
+  "mlp": {
+   "marker": "^",
+   "linestyle": ":"
+  },
+  "sage": {
+   "marker": "v",
+   "linestyle": "-."
+  },
+  "dirsage": {
+   "marker": "D",
+   "linestyle": "-"
+  },
+  "dirsage_g": {
+   "marker": "P",
+   "linestyle": "--"
+  },
+  "ra_dirsage": {
+   "marker": "X",
+   "linestyle": "(0, (5, 1, 1, 1))"
+  },
+  "ri_dirsage_g": {
+   "marker": "h",
+   "linestyle": "(0, (1, 1))"
+  },
+  "sp_dirsage": {
+   "marker": "*",
+   "linestyle": "(0, (3, 1, 1, 1, 1, 1))"
+  }
+ },
+ "note": "pairs below 8 are separated by marker and line style (unique per model); colour is never the only encoding"
+}

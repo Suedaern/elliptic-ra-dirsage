@@ -1,0 +1,96 @@
+% supplementary.tex -- supplementary material for the FAZ 11 manuscript. All tables and figures derive from
+% artifacts/analysis/FAZ10 (output manifest 72bbba4a...). The archived FAZ 10 tables are included verbatim.
+\documentclass[journal,onecolumn,11pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{secnumdepth}{2}
+
+\begin{document}
+\title{Supplementary Material: Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
+Classification}
+\author{[Author names to be added]}
+\maketitle
+
+\section{Scope and provenance}
+This supplement reports every result group produced by the frozen analysis of the single locked test campaign (steps
+35--49). Tables S1--S17 are the archived analysis tables, reproduced verbatim; Table S18 lists all 42 pre-specified
+secondary contrasts; Figures S1--S16 are the publication renderings of the 16 archived figure groups (values read
+unchanged from the archived figure sources; layout only re-rendered). All inference is exploratory: intervals are nominal
+95\% time-step bootstrap intervals whose coverage was not validated, randomization p-values are valid only for a sharp null
+of within-step exchangeability, and Holm values are bookkeeping. Archived wording that predates the final decisions is kept
+verbatim; in particular, Table S17 lists the hierarchical seed bootstrap as ``pending decision'': it was subsequently closed
+as not executed by design, and seed and temporal variability are reported separately.
+
+\section{Randomization enumeration}
+For 15 test steps there are $2^{15}=32{,}768$ swap configurations. Exchanging the two models' predictions on the complement
+of a set $S$ of steps gives exactly the negated statistic of $S$, because it equals exchanging the roles of the two models
+on $S$. The implementation therefore evaluates the 16,384 configurations in which the first step is not exchanged; each
+evaluated $|\Delta|$ also stands for its complement, so the count of configurations with $|\Delta_\pi|\ge|\hat\Delta|$ and
+the denominator are both halved and the two-sided p-value is unchanged. An isolated synthetic check with 8--12 steps
+confirmed identical observed statistics and p-values for full and half enumeration for both the AP and the RDA statistic.
+
+\section{Archived analysis tables}
+\input{tables/faz10/T01_dataset}
+\input{tables/faz10/T02_architecture}
+\input{tables/faz10/T03_hyperparameters}
+\input{tables/faz10/T04_tx_primary}
+\input{tables/faz10/T05_local_full}
+\input{tables/faz10/T06_validation_vs_test}
+\input{tables/faz10/T07_e2_topology}
+\input{tables/faz10/T08_fusion_ablation}
+\input{tables/faz10/T09_proxy_ablation}
+\input{tables/faz10/T10_robustness}
+\input{tables/faz10/T11_rda}
+\input{tables/faz10/T12_pf1_pf8}
+\input{tables/faz10/T13_block_length}
+\input{tables/faz10/T14_temporal}
+\input{tables/faz10/T15_thresholds}
+\input{tables/faz10/T16_costs}
+\input{tables/faz10/T17_limitations}
+\clearpage
+
+\section{Secondary contrasts}
+\input{tables/sup_secondary}
+\clearpage
+
+\section{Figures}
+\newcommand{\supfig}[3]{\begin{figure}[H]\centering\includegraphics[width=#3]{#1}\caption{#2}\end{figure}}
+\supfig{F01_primary_tx_v2.pdf}{TX locked-test pooled AP; diamond: seed mean, circles: five seeds.}{0.55\textwidth}
+\supfig{F02_feature_sets_v2.pdf}{Pooled test AP by feature set (TX, LOCAL, FULL); seed means. LOCAL and FULL retain
+address aggregates of concern M2; differences are not leakage estimates.}{0.55\textwidth}
+\supfig{F03_ranking_sensitivity_v2.pdf}{Model ranks by seed-mean pooled AP across feature sets, with Kendall $\tau$
+relative to TX.}{0.55\textwidth}
+\supfig{F04_validation_to_test_v2.pdf}{F3 validation versus locked-test pooled AP (TX, seed means). Corrected layout (E-23):
+dumbbell rows replace overlapping direct labels.}{0.55\textwidth}
+\supfig{F05_e2_topology_v2.pdf}{Real minus rewired pooled AP for GraphSAGE (PF2) and Dir-SAGE (secondary); one rewiring
+realisation, 0.9909 of test edges replaced. Diamond: seed mean; bar: nominal 95\% interval; circles: seeds. Corrected
+layout (E-23): axis label no longer clipped.}{0.55\textwidth}
+\supfig{F06_ablation_effects_v2.pdf}{Fusion and proxy ablations (PF3, PF4, uniform fusion, PF5, PF6, PF8): paired differences
+with nominal 95\% intervals and per-seed values.}{\textwidth}
+\supfig{F07_p1_curves_v2.pdf}{P1 edge-deletion curves (realisation mean, seed mean). Corrected layout (E-23): legend with
+per-model colour, marker and line style replaces colliding labels.}{0.55\textwidth}
+\supfig{F08_p2_curves_v2.pdf}{P2 degree-preserving rewiring curves. Corrected layout (E-23).}{0.55\textwidth}
+\supfig{F09_rda_vs_perturbed_ap_v2.pdf}{RDA versus mean perturbed AP under P1 and P2. A lower RDA alone does not indicate
+better performance.}{\textwidth}
+\supfig{F10_temporal_ap_prevalence_v2.pdf}{Per-step AP of the seven tuned models and illicit prevalence per test step.}{\textwidth}
+\supfig{F11_pre_post_43_v2.pdf}{Mean per-step AP before and after the pre-registered step-43 boundary.}{0.55\textwidth}
+\supfig{F12_threshold_tradeoffs_v2.pdf}{Test FPR and illicit recall at the three frozen threshold policies. Corrected layout
+(E-23): one panel per policy, models identified by marker and colour.}{\textwidth}
+\supfig{F13_gate_summaries_v2.pdf}{Mean layer-1 gate weights over all test nodes for Dir-SAGE-G and RA-DirSAGE on clean graphs
+and at $\rho=0.5$ (descriptive). Corrected layout (E-23): legend moved off the bars.}{0.55\textwidth}
+\supfig{F14_pf_intervals_v2.pdf}{PF1--PF8 with nominal 95\% intervals ($L=1$) and per-seed differences.}{\textwidth}
+\supfig{F15_block_length_v2.pdf}{Nominal 95\% bootstrap intervals for PF1--PF8 at block lengths 1, 2 and 3 (pre-specified;
+$L=1$ primary).}{0.55\textwidth}
+\supfig{F16_costs_v2.pdf}{Historical end-to-end inference latency on the F3 validation graph (log scale); not a deployment
+benchmark.}{0.55\textwidth}
+
+\end{document}
