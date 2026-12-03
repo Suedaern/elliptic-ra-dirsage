@@ -25,7 +25,7 @@ build** (no LaTeX toolchain; §3). FAZ 11 is the final planned phase; no FAZ 12 
 | Licence compliance | PUBLIC_RELEASE_CHECKLIST.md; no restricted file tracked | PASS |
 | Final test CLOSED, campaign 1/1 | `research final-status`: 670/670 inference, 3/3 graph builds, lock LOCKED_CAMPAIGN_LIMIT_REACHED, authorisation revoked | PASS |
 | No active authorisation | all nine authorisation files closed and revoked (pilot, FAZ7A-HPO, FAZ7A-HPO-R2, FAZ7B-MAIN, FAZ8-GRAPH, FAZ8-CTRL, FAZ8-ROB, FAZ9-FINAL-A1, FAZ10-ANALYSIS) | PASS |
-| Regression and quality checks | full regression on the final state, ruff, ruff format, mypy, pip check, `validate_docs` (PHASE_11_REPORT §9) | see PHASE_11_REPORT |
+| Regression and quality checks | 783/783 regression on `67744fa`, ruff, ruff format, mypy, pip check, `validate_docs` all pass (PHASE_11_REPORT §9) | PASS |
 
 ## 2. Final counts
 
