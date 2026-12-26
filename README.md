@@ -1,41 +1,90 @@
-# elliptic-adaptive-gnn
+# RA-DirSAGE: Elliptic Üzerinde Güvenilirlik Duyarlı Yönlü Graf Öğrenmesi
 
-**Working title (Phase 1-R1):** Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction
-Classification: A Leakage-Conscious Evaluation of Structural Robustness
-**Çalışma başlığı (TR):** Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Çizge Öğrenimi: Yapısal Dayanıklılığın Sızıntı Bilinçli Bir Değerlendirmesi
+**Yasa Dışı Bitcoin İşlemlerinin Sınıflandırılması için Güvenilirlik Duyarlı Yönlü Graf Öğrenmesi: Veri Sızıntısını
+Gözeten Yapısal Dayanıklılık Değerlendirmesi**
 
-> **Status: FAZ 11 (final IEEE manuscript, publication artifacts and reproducibility package) complete; protocol
-> v1.0.6 (freeze `a0d2bd8c…`).** The single locked test campaign (FAZ9-FINAL) is closed (1/1); the frozen Method D
-> analysis ran once in FAZ 10 (output manifest `72bbba4a…`). Manuscript: `paper/main.tex` (IEEEtran conference) and
-> `paper/supplementary.tex`; final reports: PHASE_11_REPORT, FINAL_PROJECT_ACCEPTANCE, FINAL_REPRODUCIBILITY_GUIDE,
-> PUBLIC_RELEASE_CHECKLIST. No LaTeX toolchain is installed in the development environment, so the PDF must be
-> compiled where one is available (PHASE_11_REPORT §7). Phase history: docs/PHASE_PLAN.md and the phase reports.
+*English title:* Reliability-Aware Directional Graph Learning for Illicit Bitcoin Transaction Classification: A
+Leakage-Conscious Evaluation of Structural Robustness
 
-## What this project is
+> **Durum:** Proje tamamlandı. Araştırma protokolü v1.0.6 olarak dondurulmuştur (freeze `a0d2bd8c…`). Tek seferlik
+> kilitli nihai test kampanyası yürütülmüş ve kapatılmıştır (1/1). Dondurulmuş istatistiksel analiz bir kez
+> çalıştırılmıştır. İngilizce IEEE makale paketi `paper/` klasöründedir.
 
-A graduate AI course project, to be written up as an IEEE-format conference paper.
+## Proje hakkında
 
-- **Task:** supervised binary node classification on the Elliptic Bitcoin transaction graph. The positive class is
-  illicit; unknown nodes are excluded from the loss and the metrics.
-- **Research questions:**
-  - **RQ1** topology utility beyond local and precomputed features;
-  - **RQ2** directional and gated aggregation;
-  - **RQ3** reliability-conditioned gating versus input and capacity controls;
-  - **RQ4** inference-time structural robustness;
-  - **RQ5** chronological benchmark performance (descriptive);
-  - **RQ6** feature-set sensitivity (TX / LOCAL / FULL; descriptive).
-- **Feature sets:** **TX** (21 transaction-specific features) is primary. LOCAL and FULL are secondary benchmark sets.
-- **Models:** RF, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE, and the RI-DirSAGE-G and SP-DirSAGE
-  controls.
-- **Novelty position:** RA-DirSAGE is an incremental architectural adaptation inside a controlled empirical study
-  (docs/NOVELTY_ASSESSMENT.md).
-- **Validity caveat:** L09 reports look-ahead address features (excluded from TX) and addresses shared across splits
-  (not resolvable) in the released features. The evaluation is not leakage-free (docs/LEAKAGE_PAPER_ASSESSMENT.md).
+Bu depo, yüksek lisans yapay zeka dersi kapsamında yürütülen ve IEEE konferans makalesi biçiminde raporlanan bir
+araştırma projesinin kodunu, protokollerini, deney kayıtlarını ve toplu sonuçlarını içerir.
 
-## Setup and verification (Windows PowerShell)
+- **Görev:** Elliptic Bitcoin işlem grafında denetimli ikili düğüm sınıflandırması. Pozitif sınıf yasa dışı
+  işlemlerdir; etiketi bilinmeyen düğümler graf bağlamında tutulur, ancak kayıp ve metrik hesabına katılmaz.
+- **Önerilen model:** RA-DirSAGE. Gelen ve giden komşulukları ayrı kanallarda işleyen yönlü GraphSAGE katmanlarını,
+  dört etiketten bağımsız göstergeyle (logaritmik gelen/giden derece ve ortalama gelen/giden kosinüs benzerliği)
+  koşullandırılmış maskeli bir kanal kapısıyla birleştirir. Yeni bir kuram değil, kontrollü bir deney içinde sınanan
+  artımlı bir mimari uyarlamadır (docs/NOVELTY_ASSESSMENT.md).
+- **Karşılaştırılan modeller:** Random Forest, XGBoost, MLP, GraphSAGE, Dir-SAGE, Dir-SAGE-G, RA-DirSAGE ve üç kontrol
+  modeli (RI-DirSAGE-G: göstergeler girdi olarak; SP-DirSAGE: göstergeler kesit içinde karıştırılmış; Uniform Fusion:
+  eşit kanal ağırlıkları).
+- **Öznitelik kümeleri:** Birincil küme **TX-21** (işleme özgü 21 öznitelik). LOCAL-93 ve FULL-165 duyarlılık
+  analizinde kullanılır. Yayımlanan özniteliklerde ileriye dönük adres bilgisi ve bölümler arası paylaşılan adresler
+  bulunduğundan değerlendirme sızıntıdan tamamen arındırılmış değildir (docs/LEAKAGE_PAPER_ASSESSMENT.md).
+- **Veri ayrımı:** Kronolojik, genişleyen pencereler. F3: eğitim 1–28, doğrulama 29–34, nihai test 35–49.
 
-Requires Python 3.12 and, for GPU use, an NVIDIA driver ≥ 551.61. Nothing global is modified. Full guide:
-docs/ENVIRONMENT_SETUP.md.
+### Araştırma soruları
+
+| Kod | Soru |
+|---|---|
+| RQ1 | Gerçek işlem topolojisi, yerel özniteliklerin ötesinde katkı sağlıyor mu? |
+| RQ2 | Yönlü toplama ve kapılı kanal birleştirme GraphSAGE'i iyileştiriyor mu? |
+| RQ3 | Güvenilirlik göstergeleriyle koşullandırılmış kapı, girdi ve kapasite kontrollerine göre ek katkı sağlıyor mu? |
+| RQ4 | Önerilen model yapısal bozunumlara (kenar silme, derece koruyan yeniden bağlama) karşı daha dayanıklı mı? |
+| RQ5 | Zamansal dağılım değişimi performansı nasıl etkiliyor? (betimsel) |
+| RQ6 | Öznitelik kümesi seçimi performansı ve model sıralamalarını nasıl etkiliyor? (betimsel) |
+
+## Başlıca sonuçlar
+
+TX-21 nihai test Average Precision (AP) değerleri, beş rastgele tohumun ortalaması ± örneklem standart sapması:
+
+| Model | Test AP |
+|---|---|
+| Random Forest | 0.508 ± 0.004 |
+| SP-DirSAGE (kontrol) | 0.476 ± 0.042 |
+| Dir-SAGE-G | 0.464 ± 0.065 |
+| RA-DirSAGE | 0.407 ± 0.083 |
+| MLP | 0.406 ± 0.139 |
+| RI-DirSAGE-G (kontrol) | 0.388 ± 0.069 |
+| Dir-SAGE | 0.381 ± 0.037 |
+| XGBoost | 0.342 ± 0.135 |
+| Uniform Fusion (kontrol) | 0.307 ± 0.048 |
+| GraphSAGE | 0.287 ± 0.063 |
+
+- Nihai testte en yüksek ortalama AP'yi Random Forest elde etmiştir; doğrulamadaki model sıralaması test dönemine
+  aktarılamamıştır.
+- Yönlü toplama (Dir-SAGE − GraphSAGE: +0.094, 5/5 tohum) ve öğrenilebilir kapılama (Dir-SAGE-G − Dir-SAGE: +0.083)
+  olumlu betimsel farklar üretmiştir.
+- Güvenilirlik koşullandırması desteklenmemiştir: RA-DirSAGE, göstergesiz kapılı modelin (−0.056) ve karıştırılmış
+  gösterge kontrolünün (−0.068) gerisinde kalmıştır.
+- RA-DirSAGE önceden belirlenen ortak yapısal dayanıklılık ölçütünü karşılamamıştır (P2 altında daha yüksek RDA ve
+  daha düşük ortalama bozulmuş AP).
+- Performans ve model sıralamaları öznitelik kümesine güçlü biçimde bağlıdır; 43. zaman adımından sonra bütün
+  modellerde belirgin düşüş gözlenmiştir.
+- Raporlanan aralıklar nominal %95 bootstrap belirsizlik aralıklarıdır, doğrulanmış güven aralıkları değildir; bütün
+  istatistiksel sonuçlar keşifseldir.
+
+Ayrıntılar: docs/FINAL_SCIENTIFIC_ANALYSIS.md, docs/PF1_PF8_RESULTS.md, docs/RESEARCH_QUESTION_ANSWERS.md ve
+docs/NEGATIVE_RESULTS_AND_INTERPRETATION.md. Tam hassasiyetli değerler `artifacts/analysis/FAZ10/results.json`
+dosyasındadır.
+
+### Deney kapsamı
+
+- 265 model eğitimi: 10 pilot, 132 hiperparametre araması (44 aday × 3 kat), 98 ana geliştirme, 25 kontrol ve
+  topoloji deneyi.
+- 670 nihai çıkarım: 130 referans çıkarım ve 540 yapısal bozunum çıkarımı.
+- 783 otomatik regresyon testi.
+
+## Kurulum ve doğrulama (Windows PowerShell)
+
+Python 3.12 ve GPU kullanımı için NVIDIA sürücüsü ≥ 551.61 gerekir. Sistem genelinde hiçbir şey değiştirilmez.
+Ayrıntılı kılavuz: docs/ENVIRONMENT_SETUP.md.
 
 ```powershell
 & C:\Python312\python.exe -m venv .venv
@@ -44,7 +93,7 @@ docs/ENVIRONMENT_SETUP.md.
 & .venv\Scripts\python.exe -m pip install -r requirements\lock-win-py312-cu124.txt
 & .venv\Scripts\python.exe -m pip install --no-deps -e .
 
-# verification
+# doğrulama
 & .venv\Scripts\python.exe -m pip check
 & .venv\Scripts\elliptic-gnn.exe doctor --smoke --require-gpu
 & .venv\Scripts\elliptic-gnn.exe protocol validate
@@ -55,95 +104,89 @@ docs/ENVIRONMENT_SETUP.md.
 & .venv\Scripts\python.exe scripts\validate_docs.py
 ```
 
-The CUDA wheel comes **only** from the official PyTorch index (`download.pytorch.org/whl/cu124`). Every other package
-comes from PyPI at the versions in `requirements/lock-win-py312-cu124.txt`.
+CUDA paketi **yalnızca** resmi PyTorch dizininden (`download.pytorch.org/whl/cu124`) kurulur. Diğer bütün paketler
+PyPI'dan, `requirements/lock-win-py312-cu124.txt` dosyasındaki sürümlerle kurulur.
 
-## CLI
+### Veri
 
-| Command | Purpose |
+Elliptic veri seti bu depoda **bulunmaz**. Kaggle üzerinden, lisans koşulları kabul edilerek indirilmelidir:
+
+```powershell
+elliptic-gnn data status      # lisans kontrolü, ham dosyalar, manifest durumu
+elliptic-gnn data download    # lisans kontrolü -> resmi indirme -> güvenli açma
+elliptic-gnn data validate    # bütünlük doğrulaması
+elliptic-gnn data manifest --verify
+```
+
+İndirilen dosyalar, depodaki veri manifestosunun SHA-256 değerleriyle eşleşmelidir. Yeniden üretim adımları:
+docs/FINAL_REPRODUCIBILITY_GUIDE.md.
+
+## Komut satırı arayüzü
+
+| Komut | Amaç |
 |---|---|
-| `elliptic-gnn version` | package version |
-| `elliptic-gnn doctor [--smoke] [--require-gpu] [--json]` | environment checks (+ synthetic GPU/PyG smoke checks) |
-| `elliptic-gnn config validate [path]` · `config hash <file> [--kind]` | typed validation and canonical SHA-256 |
-| `elliptic-gnn protocol validate` | strict validation of the protocol and experiment matrix |
-| `elliptic-gnn ledger status` | experiment-ledger counts |
-| `elliptic-gnn artifacts verify <run_dir>` | manifest and SHA-256 integrity check |
-| `elliptic-gnn test-lock status` | locked-test guard state |
-| `elliptic-gnn data status · download · validate · manifest [--verify] · feature-mapping · split-validate · eda` | Phase 2 dataset commands (licence gate first; integrity-only access audited) |
-| `elliptic-gnn graph status · build · validate · manifest · proxies · perturb · leakage-check` | Phase 3 development graph commands (steps 1–34 only; `--include-test` is refused) |
-| `elliptic-gnn models list · describe <id> · validate · math-check · parameters · synthetic-check [--device cpu\|cuda] [--model ID] [--phase 4\|5]` | Phase 4–5 models: status, architecture/parameters, sentinels M1–M13 and A1–A12, synthetic mathematical checks, parameter table, synthetic end-to-end check (no real data) |
-| `elliptic-gnn research campaign-plan-validate · campaign-authorize · campaign-dry-run · campaign-execute · campaign-run · campaign-status · campaign-audit · hpo-select · reuse-audit · campaign-close · freeze-compare` | Amendment v1.0.1 campaign execution (CAMPAIGN_EXECUTION_GUIDE) |
-| `elliptic-gnn research numerical-assess · compatibility-build · compatibility-verify · continuation-authorize · continuation-dry-run · campaign-recover · continuation-execute · continuation-run · continuation-status · continuation-close · historical-inventory` | Amendment v1.0.2: synthetic numerical validation, cross-version compatibility, restricted continuation, single recovery assessment, historical-artifact inventory (CAMPAIGN_EXECUTION_GUIDE §5) |
-| `elliptic-gnn research hpo-candidates · freeze-validate · freeze-build · freeze-verify · provenance · determinism-assess` | FAZ 6C candidate lists, freeze sentinels F1–F13, protocol freeze manifest, campaign provenance, synthetic determinism benchmark |
-| `elliptic-gnn research pilot-authorize · pilot-execute · pilot-run · pilot-status · pilot-audit · pilot-close` | Phase 6B pilot authorisation, sequential pilot execution, ledger status, integrity audit, closure |
-| `elliptic-gnn research plan-validate · expand · pilot-plan · dry-run · adapter-validate · authorization-status · resources · readiness-validate` | Phase 6A execution plan, pilot plan, dry run (no execution), development adapter validation (no model), readiness sentinels |
-| `elliptic-gnn metrics validate` · `statistics validate · calibrate · calibration-report` | known-value checks of the metric and statistics code; synthetic size/power study of the bootstrap tests |
-| `train`, `optimize`, `evaluate` | **not implemented**: exit code 3, nothing is done |
+| `elliptic-gnn version` | paket sürümü |
+| `elliptic-gnn doctor [--smoke] [--require-gpu] [--json]` | ortam denetimleri (isteğe bağlı sentetik GPU/PyG denemeleri) |
+| `elliptic-gnn config validate [path]` · `config hash <file> [--kind]` | tipli doğrulama ve kanonik SHA-256 |
+| `elliptic-gnn protocol validate` | protokol ve deney matrisinin katı doğrulaması |
+| `elliptic-gnn ledger status` | deney defteri sayımları |
+| `elliptic-gnn artifacts verify <run_dir>` | manifest ve SHA-256 bütünlük kontrolü |
+| `elliptic-gnn test-lock status` | kilitli test koruma durumu |
+| `elliptic-gnn data status · download · validate · manifest [--verify] · feature-mapping · split-validate · eda` | veri seti komutları (önce lisans kontrolü) |
+| `elliptic-gnn graph status · build · validate · manifest · proxies · perturb · leakage-check` | geliştirme grafı komutları (yalnızca 1–34. adımlar; `--include-test` reddedilir) |
+| `elliptic-gnn models list · describe <id> · validate · math-check · parameters · synthetic-check` | model durumu, mimari ve parametreler, sentetik matematiksel denetimler |
+| `elliptic-gnn research …` | kampanya yetkilendirme, yürütme, denetim ve dondurma komutları (docs/CAMPAIGN_EXECUTION_GUIDE.md) |
+| `elliptic-gnn metrics validate` · `statistics validate · calibrate · calibration-report` | metrik ve istatistik kodunun bilinen değerlerle denetimi; sentetik kalibrasyon |
+| `train`, `optimize`, `evaluate` | **uygulanmadı**: çıkış kodu 3, hiçbir işlem yapılmaz |
 
-Exit codes: 0 success, 1 check failed, 2 usage error, 3 not implemented, 4 internal error.
+Çıkış kodları: 0 başarılı, 1 denetim başarısız, 2 kullanım hatası, 3 uygulanmadı, 4 iç hata.
 
-## Licences
+## Lisanslar
 
-- **Code:** MIT (`LICENSE`). It applies to this repository's own source code only.
-- **Data:** the Elliptic Data Set is distributed on Kaggle under **CC BY-NC-ND 4.0** (official Kaggle API metadata,
-  recorded in `data/manifests/license_record.json`).
-- Raw data, processed data and dataset-derived artifacts (perturbed graphs, split ID lists, predictions, checkpoints)
-  are **not** redistributed.
-- The MIT licence does not apply to the dataset, derived data, third-party publications or other external resources.
+- **Kod:** MIT (`LICENSE`). Yalnızca bu deponun kendi kaynak kodu için geçerlidir.
+- **Veri:** Elliptic Data Set, Kaggle üzerinde **CC BY-NC-ND 4.0** lisansıyla dağıtılmaktadır (resmi Kaggle API
+  meta verisi, `data/manifests/license_record.json`). Ticari olmayan kullanım; yeniden dağıtım yok. Kullanımda
+  Elliptic'e atıf yapılmalı ve Weber ve arkadaşları (2019) kaynak gösterilmelidir.
+- Ham ve işlenmiş veri, işlem kimlikleri, düğüm bazında tahminler, model kayıtları, bozulmuş graflar ve bölüm kimlik
+  listeleri bu depoda **yeniden dağıtılmaz**; yalnızca toplu sonuçlar ve SHA-256 manifestoları yer alır.
+- MIT lisansı veri setini, türetilmiş verileri, üçüncü taraf yayınları veya diğer dış kaynakları kapsamaz.
 
-## Repository layout
+## Depo yapısı
 
 ```
-src/elliptic_gnn/      config/ (schemas, hashing, loaders) · infrastructure/ (ledger, artifacts, test access,
-                       seeds, resources, logging, environment, GPU smoke) · cli/ · package boundaries for later phases
-tests/                 unit/ · integration/ · leakage/ · reproducibility/   (synthetic fixtures only)
-configs/               project.yaml · protocols/ · experiments/ · data/ · models/
-data/                  raw/ · processed/ (git-ignored) · manifests/
-artifacts/             manifests/ (committed) · checkpoints/ · predictions/ · pilots/ (git-ignored) · metrics/ · figures/ · tables/
+src/elliptic_gnn/      config/ · infrastructure/ (defter, artifact, test erişimi, tohumlar, kaynaklar, günlük)
+                       · data/ · graphs/ · models/ · training/ · evaluation/ · statistics/ · experiments/
+                       · finaltest/ · analysis/ · visualization/ · cli/
+tests/                 unit/ · integration/ · leakage/ · reproducibility/   (yalnızca sentetik fikstürler)
+configs/               project.yaml · protocols/ · experiments/ · data/ · models/ · authorizations/
+data/                  raw/ · processed/ (git dışı) · manifests/ (toplu SHA-256 manifestoları)
+artifacts/             manifests/ · metrics/ · analysis/ · figures/ · tables/ (toplu çıktılar)
+paper/                 İngilizce IEEE makale paketi, ek materyal, tablo ve şekil üretim araçları
 requirements/          lock-win-py312-cu124.txt
 scripts/validate_docs.py
-docs/                  protocols, reports, decisions (map below)
+docs/                  protokoller, faz raporları, kararlar ve denetimler
 ```
 
-## Documentation map
+## Belge haritası
 
-| File | Content |
+| Dosya | İçerik |
 |---|---|
-| `docs/PHASE_1_INFRASTRUCTURE.md` | What Phase 1 built, and how the parts fit together |
-| `docs/ENVIRONMENT_SETUP.md` · `docs/DEPENDENCY_MANAGEMENT.md` | Installation and dependency policy |
-| `docs/CONFIGURATION_SCHEMA.md` · `docs/EXPERIMENT_LEDGER.md` · `docs/ARTIFACT_MANAGEMENT.md` | Infrastructure specifications |
-| `docs/TEST_ACCESS_POLICY.md` · `docs/RESOURCE_PROFILING.md` | Locked-test guard; resource measurements |
-| `docs/LEAKAGE_PAPER_ASSESSMENT.md` | Full-text assessment of the L09 leakage paper (+ real-data checks) |
-| `docs/DATASET_ACQUISITION.md` · `docs/DATASET_VALIDATION_REPORT.md` | Licence gate, download, integrity validation |
-| `docs/FEATURE_MAPPING.md` · `docs/TEMPORAL_PARTITION_REPORT.md` · `docs/DEVELOPMENT_EDA_REPORT.md` | Feature sets, partitions, development-only EDA |
-| `docs/GRAPH_CONSTRUCTION.md` · `docs/GRAPH_REPRESENTATIONS.md` · `docs/FOLD_LOCAL_PREPROCESSING.md` | Snapshot graphs, views, scalers |
-| `docs/RELIABILITY_PROXY_SPECIFICATION.md` · `docs/PERTURBATION_GENERATOR_VALIDATION.md` | Proxies; P1/P2 and SP permutations |
-| `docs/LEAKAGE_SENTINELS.md` · `docs/GRAPH_ARTIFACT_MANAGEMENT.md` | Sentinels S1–S12, M1–M13 and A1–A12; artifact store and caching |
-| `docs/BASELINE_MODELS.md` · `docs/MODEL_INTERFACE.md` · `docs/TRAINING_ENGINE.md` | Phase 4 baselines, data contract, shared training engine |
-| `docs/PROTOCOL_FREEZE.md` · `docs/HPO_PROTOCOL.md` · `docs/HPO_CANDIDATE_MATRIX.md` · `docs/CUDA_DETERMINISM_ASSESSMENT.md` | FAZ 6C protocol freeze, HPO protocol and candidates, CUDA determinism assessment |
-| `docs/PILOT_EXPERIMENT_RESULTS.md` · `docs/PILOT_REPRODUCIBILITY_ASSESSMENT.md` · `docs/COMPUTATIONAL_FEASIBILITY.md` | Phase 6B pilot results, run-to-run reproducibility, runtime and disk projection |
-| `docs/PRE_PILOT_READINESS.md` · `docs/STATISTICAL_CALIBRATION_REPORT.md` · `docs/REAL_DATA_ADAPTER.md` · `docs/PROXY_NUMERICAL_CONSISTENCY.md` · `docs/RESEARCH_EXECUTION_POLICY.md` · `docs/PILOT_EXPERIMENT_PLAN.md` · `docs/PILOT_AUTHORIZATION_POLICY.md` | Phase 6A readiness, calibration, adapter, execution and pilot policies |
-| `docs/PROPOSED_ARCHITECTURE.md` · `docs/CONTROLLED_ABLATION_MODELS.md` · `docs/MASKED_DIRECTIONAL_GATING.md` · `docs/GATE_DIAGNOSTICS.md` | Phase 5 RA-DirSAGE, controls, masked gating, gate diagnostics, adapter contract |
-| `docs/CLASS_IMBALANCE_POLICY.md` · `docs/EVALUATION_METRICS.md` · `docs/THRESHOLD_SELECTION.md` · `docs/CHECKPOINT_MANAGEMENT.md` | Imbalance, metrics, thresholds, checkpoints |
-| `docs/PROJECT_SCOPE.md` | Scope, contributions, optional and out-of-scope items |
-| `docs/ENVIRONMENT_REPORT.md` | Hardware/software audit and the installed environment |
-| `docs/LITERATURE_REVIEW.md` | 44 sources with verification levels |
-| `docs/NOVELTY_ASSESSMENT.md` · `docs/RELATED_METHODS_COMPARISON.md` | Novelty and the closest methods |
-| `docs/RESEARCH_PROTOCOL.md` · `docs/DATASET_SPECIFICATION.md` | Protocol, dataset facts, licence |
-| `docs/MODEL_DESIGN.md` · `docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md` | Models, controls, perturbation protocol |
-| `docs/EXPERIMENT_MATRIX.md` · `docs/STATISTICAL_ANALYSIS_PLAN.md` | Budget (260 runs, TX primary) and statistics (single-model primary, PF1–PF8) |
-| `docs/THREATS_TO_VALIDITY.md` · `docs/REPRODUCIBILITY.md` | Risk register; reproducibility requirements |
-| `docs/PHASE_PLAN.md` · `docs/ACCEPTANCE_CRITERIA.md` | Phases and acceptance criteria |
-| `docs/DECISION_LOG.md` · `docs/ERRATA.md` | Decisions and deviations |
-| `docs/CAMPAIGN_EXECUTION_GUIDE.md` · `docs/MAIN_CAMPAIGN_EXECUTION_GUIDE.md` · `docs/FINAL_TEST_EXECUTION_GUIDE.md` | FAZ 7–9 campaign execution (HPO, main development, FAZ 8, locked test) |
-| `docs/FINAL_SCIENTIFIC_ANALYSIS.md` · `docs/PF1_PF8_RESULTS.md` · `docs/RESEARCH_QUESTION_ANSWERS.md` · `docs/NEGATIVE_RESULTS_AND_INTERPRETATION.md` · `docs/SCIENTIFIC_CLAIM_AUDIT.md` | FAZ 10 results and claim boundaries |
-| `docs/RANDOMIZATION_ENUMERATION_AUDIT.md` · `docs/FINAL_ERRATA_RESOLUTION.md` · `docs/PUBLICATION_FIGURE_VALIDATION.md` · `docs/FINAL_MANUSCRIPT_CLAIM_AUDIT.md` | FAZ 11 audits |
-| `docs/FINAL_REPRODUCIBILITY_GUIDE.md` · `docs/PUBLIC_RELEASE_CHECKLIST.md` · `docs/FINAL_PROJECT_ACCEPTANCE.md` | Reproduction, release rules, final acceptance |
-| `paper/` | IEEE manuscript (`main.tex`, `sections/`, `references.bib`), supplementary material, generated tables and figures, tools (`build_tables.py`, `render_figures.py`, `check_palette.py`, `verify_manuscript.py`) |
-| `docs/PHASE_0_REPORT.md` · `docs/PHASE_0_R1_REPORT.md` · `docs/PHASE_1_REPORT.md` · `docs/PHASE_1_R1_REPORT.md` · `docs/PHASE_2_REPORT.md` · `docs/PHASE_3_REPORT.md` · `docs/PHASE_4_REPORT.md` · `docs/PHASE_5_REPORT.md` · `docs/PHASE_6A_REPORT.md` · `docs/PHASE_6B_REPORT.md` · `docs/PHASE_6C_REPORT.md` … `docs/PHASE_11_REPORT.md` | Phase reports |
+| docs/PROJECT_SCOPE.md · docs/RESEARCH_PROTOCOL.md | Kapsam, katkılar ve araştırma protokolü |
+| docs/DATASET_SPECIFICATION.md · docs/FEATURE_MAPPING.md · docs/TEMPORAL_PARTITION_REPORT.md | Veri seti, öznitelik kümeleri ve zamansal bölümler |
+| docs/PROPOSED_ARCHITECTURE.md · docs/RELIABILITY_PROXY_SPECIFICATION.md · docs/CONTROLLED_ABLATION_MODELS.md | RA-DirSAGE, güvenilirlik göstergeleri ve kontrol modelleri |
+| docs/STRUCTURAL_ROBUSTNESS_PROTOCOL.md · docs/STATISTICAL_ANALYSIS_PLAN.md · docs/EXPERIMENT_MATRIX.md | Bozunum protokolü, istatistik planı ve deney bütçesi |
+| docs/HPO_PROTOCOL.md · docs/HPO_CONFIGURATION_SELECTION.md | Hiperparametre araması ve seçilen yapılandırmalar |
+| docs/FINAL_SCIENTIFIC_ANALYSIS.md · docs/PF1_PF8_RESULTS.md · docs/RESEARCH_QUESTION_ANSWERS.md | Nihai sonuçlar ve araştırma sorularının yanıtları |
+| docs/NEGATIVE_RESULTS_AND_INTERPRETATION.md · docs/THREATS_TO_VALIDITY.md · docs/LEAKAGE_PAPER_ASSESSMENT.md | Olumsuz sonuçlar, geçerlilik tehditleri ve veri sızıntısı değerlendirmesi |
+| docs/FINAL_REPRODUCIBILITY_GUIDE.md · docs/PUBLIC_RELEASE_CHECKLIST.md · docs/FINAL_PROJECT_ACCEPTANCE.md | Yeniden üretim, yayın kuralları ve nihai kabul |
+| docs/DECISION_LOG.md · docs/ERRATA.md · docs/PHASE_PLAN.md | Kararlar, sapmalar ve faz planı |
+| docs/LITERATURE_REVIEW.md · docs/NOVELTY_ASSESSMENT.md | Literatür taraması ve yenilik değerlendirmesi |
 
-## Ground rules
+Faz raporları `docs/PHASE_*_REPORT.md` dosyalarındadır (FAZ 0 – FAZ 11). Teknik belgeler İngilizcedir.
 
-- The final test set (time steps 35–49) was evaluated once (FAZ 9B); the lock is closed and must not be reopened.
-- Each phase starts only with user approval.
-- No remote Git operations.
+## Temel kurallar
+
+- Nihai test kümesi (35–49. zaman adımları) bir kez değerlendirilmiştir; test kilidi kapalıdır ve yeniden
+  açılmamalıdır.
+- Dondurulmuş protokol, tarihsel deney çıktıları ve bilimsel sonuçlar değiştirilmez.
+- Veri setinden türetilmiş düğüm düzeyindeki hiçbir çıktı depoya eklenmez.
